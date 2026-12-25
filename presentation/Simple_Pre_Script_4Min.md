@@ -1,152 +1,143 @@
-# Tertia Muse — Ultra-Simple 3.5–4.0 Min Presentation Script (极简口语版文字稿)
+# Tertia Muse — 3.5 Min Ultra-Simple Presentation Script (9 步实操流 · 极简口语版)
 
-> **目标时长 / Timing**：约 **3 分 40 秒**（英文仅 ~500 词，语速轻松自然，含 30 秒切看板实机点击），留足 **1 分钟以上** 给课堂讨论。
-> **用词标准 / Style**：最简单的日常英语 + 最短的句子，零学术生僻词，脱稿好念好记，逐页对应 8 页 Slides（按 `L` 键可随时切换 PPT 中英文）。
+> **目标时长 / Target Time**：**3 分 30 秒（3.5 min）**（英文连同 Step 标题共 **478 词**，轻松语速刚好 3.5 分钟，在 5 分钟上限内留出 **1 分 30 秒** 课堂讨论）
+> **演示网址 / Live Links**：品牌主站 `https://tertia-dining.github.io/` ⇄ AI 看板 `https://tertia-dining.github.io/agent/`
+> **结构说明 / Flow**：严格按「1 抓多平台帖子 → 2 打标分析 → 3 首页选时间看舆论重点 → 4 看具体评论原文 → 5 按 Tag 筛选 → 6 自动生成社媒文案 → 7 加自己想法微调 → 8 配图建议与短视频脚本 → 9 AI 生图/生视频低成本打造矩阵号、制造声量」9 步顺着讲，用词最简单、短句好背、不看稿也能直接说。
 
 ---
 
-## Slide 1 · 开场（0:00 – 0:15 · 15s）
+## 开场 Intro（0:00 – 0:15 · 15s）
 
 **English**
 Hi everyone! I'm Mianhua Wei, student ID 0005927.
-Today I'll share how I built an AI marketing agent for my midterm brand, **Tertia** — a plant-based fine dining restaurant.
-I'll share four simple things: our data, how we checked it, how we use it, and what I learned.
+I built an AI marketing agent for my midterm brand, **Tertia**, live at **tertia-dining.github.io/agent/**.
+Let me walk you through how it works in 9 quick steps.
 
 **中文**
 大家好！我是魏绵华，学号 0005927。
-今天分享我为期中植物餐饮品牌 **Tertia** 做的 AI 营销 Agent。
-我聊四件简单的事：收了什么数据、怎么核对、怎么用、以及收获。
+我给期中品牌 **Tertia** 做了一个 AI 营销 Agent，已上线在 **tertia-dining.github.io/agent/**。
+下面我用 9 个简单步骤，带大家快速走一遍。
 
 ---
 
-## Slide 2 · 为什么不用普通 AI？（0:15 – 0:35 · 20s）
+## Step 1 & 2 · 抓多平台帖子 → 打标与分析核查（0:15 – 0:50 · 35s）
 
 **English**
-Why not just ask a normal AI to write our posts?
-When we tried, it kept saying "#vegan", "fake meat", and "save the planet".
-But **96%** of plant-based buyers also eat meat, and over **61%** of young people dislike food labels.
-So normal AI pushes away real diners.
-That's why we built a 4-step loop: collect real posts, check the AI, make better content, and learn.
+**Step 1: Collect real posts.**
+First, we collected **1,849 real public posts** across Lemmy, Hacker News, Mastodon, and food news, with all usernames hidden.
+
+**Step 2: Tag and analyze the data.**
+Next, our AI reads every post and adds **10 clear tags** — like fake meat, high price, bland taste, and date night.
+We also checked the AI's work: we used the middle number so **76 viral posts** don't mess up the average, **98%** of AI quotes matched the real posts word for word, and we checked 30 posts by hand.
 
 **中文**
-为什么不直接让普通 AI 写文案？
-它张口就是 `#vegan`、假肉、拯救地球。
-但 **96%** 买植物料理的人也吃肉，超 **61%** 年轻人不喜欢饮食标签，普通 AI 反而劝退客人。
-所以我们做了四步闭环：收集原帖、核对 AI、生成内容、总结反思。
+**第 1 步：抓取多平台真实帖子。**
+我们从 Lemmy、Hacker News、Mastodon 和美食资讯抓了 **1,849 条**公开帖子，并隐藏了所有用户名保护隐私。
+
+**第 2 步：打上标签并分析核查。**
+接着 AI 读完每条帖子，打上 **10 个清晰标签**（如假肉、价格贵、味道淡、约会等）。
+我们也核查了 AI 的结果：用中位数避免 **76 条**爆款拉偏均值，**98%** 的引用和原文一字不差，还人工抽查了 30 条帖子。
 
 ---
 
-## Slide 3 · 收集了什么数据？（0:35 – 1:05 · 30s）
+## Step 3, 4 & 5 · 看板选时间看重点 → 看原话 → 按 Tag 筛选（0:50 – 1:30 · 40s）
+
+*(此时切到浏览器 `https://tertia-dining.github.io/agent/` 边点边讲)*
 
 **English**
-First, the data.
-We grew our dataset from 90 posts to **1,849 public posts** across all of 2026, from Lemmy, Hacker News, Mastodon, and food news. All usernames are hidden for privacy.
-Here was a big find: Hacker News and Lemmy had **5 times** more useful food talk than Mastodon.
-By focusing on better sites, we got **882** useful dining posts.
-What do people dislike most?
-First, fake meat — **28.6%**.
-Second, high price — **15.1%**.
+**Step 3: Pick a time range on the home page.**
+On the **Overview** tab, I switch between 30 days, 90 days, or all year to see what diners talk about most — mainly fake meat and high price.
+
+**Step 4: Read the real comments.**
+I click **Posts** to read the exact words people wrote, along with their likes and mood.
+
+**Step 5: Filter by tags.**
+I can also pick any tags — like **Price** and **Date Night** — and see just those exact voices in one second.
 
 **中文**
-先看数据。
-我们把样本从 90 条扩到了 2026 全年 **1,849 条**公开帖子（来自 Lemmy、Hacker News、Mastodon 和美食资讯），全部隐藏了用户名。
-大发现是：HN 和 Lemmy 的有效餐饮讨论是 Mastodon 的 **5 倍**。聚焦高质量平台后，拿到 **882 条**有效食客发言。
-大家最吐槽两点：第一，假肉疲劳（**28.6%**）；第二，价格偏贵（**15.1%**）。
+*（切到浏览器看板边点边演示）*
+
+**第 3 步：在首页选时间区间，看舆论重点。**
+在「总览」页，可以切换近 30 天、近 90 天或全年，一眼看到食客最常聊的重点——主要是假肉疲劳和价格贵。
+
+**第 4 步：进一步看具体评论原文。**
+点进「详情」页，就能直接看到真实食客的原话、点赞数和情绪正负。
+
+**第 5 步：通过 Tag 筛选。**
+还可以自由勾选标签，比如「价格 + 约会」，一秒筛出这批人的真实评论。
 
 ---
 
-## Slide 4 · 提示词和模型设计（1:05 – 1:35 · 30s）
+## Step 6 & 7 · 自动生成社媒文案 → 加入自己想法微调（1:30 – 2:15 · 45s）
+
+*(点击看板 `III. Studio / 策略`，同屏演示)*
 
 **English**
-Next, we split the AI into two jobs.
-Step 1 is an **Analyst AI** that reads posts and adds tags. We improved this prompt three times, from v1 to v3. Now it tags **10 clear topics** — like bland taste, price, and date night — and catches **21** sarcastic posts.
-Step 2 is our **Creative AI**. It writes posts for Instagram Reels, RED, and Threads, plus matching photo and video prompts.
-We can also swap between free and paid Gemini models anytime.
-And at the bottom, non-coders can copy this whole loop using Make, Google Sheets, and Gemini Gem.
+**Step 6: Auto-write social media copy.**
+Now I click **Studio**. Based on those comments, the AI writes ready-to-post copy for **Instagram Reels, RED, and Threads**.
+Our prompt also blocks **20 banned words** — like "#vegan" or "fake meat" — with zero mistakes, so our brand stays clean.
+
+**Step 7: Add my own ideas to tweak it.**
+What if I'm not happy with the draft? Right on the left side, I type my own idea — like *"show we are good value"* — pick a free or paid Gemini model, click **Refine**, and the AI rewrites all three platforms live.
 
 **中文**
-接着我们把 AI 拆成两步。
-第一步**分析 AI**负责打标签，提示词改了三版（v1 到 v3），现在能打 **10 个细分标签**（味道淡、价格、约会等），还抓出 **21 条**反讽。
-第二步**创作 AI**负责写三平台文案，并同步写出配图和视频提示词。
-系统支持随时切换免费或付费 Gemini 模型；底部也给出了 Make + Sheets + Gemini Gem 的零代码复刻办法。
+*（点进看板「策略」页同屏演示）*
+
+**第 6 步：根据聆听结果，自动生成社媒文案。**
+切到「策略」页，AI 会根据刚筛出的评论，自动写出 **IG Reels、小红书、Threads** 三平台成品文案。提示词里还锁了 **20 个品牌禁用词**（像 `#vegan`、假肉），0 违规，保证品牌调性统一。
+
+**第 7 步：不满意就加自己的想法微调。**
+不满意初稿怎么办？直接在同屏左侧输入自己的想法——比如「强调我们性价比高」，选一个免费或付费 Gemini 模型点「微调文案」，右边当场重写全部平台。
 
 ---
 
-## Slide 5 · 四道防出错检查（1:35 – 2:05 · 30s）
+## Step 8 & 9 · 配图建议与短视频脚本 → AI 生图/视频低成本造矩阵号（2:15 – 3:05 · 50s）
+
+*(向下滑动展示实拍布光图 + Agent 视觉提示词交接 + Banana / Omni 开关)*
 
 **English**
-We never trust AI blindly, so we added **4 quick checks**.
-First, **viral posts**: **76** viral posts — one with 881 likes — pulled the average up to 9, while the middle number was only 2. So we rank by count and middle number, not average.
-Second, **quote check**: **98%** of AI quotes matched the real posts word for word, with zero made-up quotes.
-Third, **human check**: by reading 30 posts ourselves, we caught a funny bug — AI thought a home Christmas salad was a restaurant complaint!
-Fourth, **banned words**: **20 banned words** like "#vegan" and "fake meat" — **zero** got through.
+**Step 8: Photo guide and short video scripts.**
+It doesn't stop at text. It also gives a **4-photo plan**, a **15-second video script**, and a free **lighting and camera guide** so our team can shoot right away.
+
+**Step 9: Make AI photos and videos for a low-cost matrix.**
+Even better, the AI turns those comments and my idea into photo and video prompts.
+With one click, I send them to **Banana** for realistic food photos, or **Omni** for short videos with real sound.
+Both switches stay **OFF** by default to save money. When turned on, one person can make posts, photos, and videos at very low cost — making it easy to run multiple accounts as a social matrix and grow buzz fast.
 
 **中文**
-我们加了**四道简单核查**防止 AI 胡说：
-第一，**防爆款拉偏**：抓出 **76 条**爆款（最高 881 赞），把均值拉到 9，其实中位数只有 2，所以按频次和中位数排名。
-第二，**查原话**：**98%** 引用与原文逐字一致，0 编造。
-第三，**人工抽检**：手动看 30 条时抓出一个搞笑误判——AI 把家常圣诞沙拉当成了餐厅差评！
-第四，**禁用词检查**：20 个禁用词，**0 次**违规。
+*（下划展示分镜、实拍布光图和 Banana / Omni 开关）*
+
+**第 8 步：给出配图拍摄建议和短视频脚本。**
+它不止写文字，还会给**四图配图方案、15 秒短视频脚本**，以及免费的**实拍布光与机位图**，团队照着就能拍。
+
+**第 9 步：生成 AI 图片和 AI 视频，低成本打造矩阵号、制造声量。**
+更进一步，AI 会结合筛选留言和我的想法，自动写好图片和视频 Prompt，一键递给 **Banana** 生成写实美食图，或递给 **Omni** 生成带真实音效的短视频。两个开关默认关闭省费用；打开后一个人就能极低成本批量产图文和视频，轻松跑起矩阵号，快速放大社交声量。
 
 ---
 
-## Slide 6 · 现场演示看板（2:05 – 3:05 · 60s）
-
-*(先 10 秒看这页，切浏览器演示 40 秒，切回 10 秒收尾)*
+## 结尾 + 讨论（3:05 – 3:30 · 25s）
 
 **English**
-Now let me show you the live tool!
-Our brand website and AI dashboard are online together, with three simple tabs: **Overview**, **Posts**, and **AI Studio**.
-*(Switch to live dashboard)*
-In **Overview**, we see the whole year fast.
-In **Posts**, we filter by time or topic and read real diner comments.
-Now click **AI Studio** — everything sits on one screen!
-On the left, I pick topics like **Price** and **Date Night**, and type a simple note like *"show we are affordable"*.
-The AI reads those real posts and writes fresh copy for IG Reels, RED, and Threads on the right.
-Right below, it also creates custom photo and video prompts. One click sends them to **Banana** for real photos or **Omni** for short videos — both stay **OFF** by default to save API cost.
-*(Switch back to Slide 6)*
+My main takeaway is simple:
+**AI makes content so fast and cheap that one person can run a whole social matrix — while simple human checks keep the brand real.**
+All APA 7th references are on the last slide.
+Thank you everyone! Any questions?
 
 **中文**
-现在直接看线上工具！
-品牌官网和看板都在网上，看板分三页：**总览、详情、策略**。
-*（切到在线看板）*
-**总览**看全年大盘，**详情**按时间和标签看真实原话。
-点开**策略工坊**，全部操作一屏搞定：左边选「价格 + 约会」，输入一句「强调我们便宜」，AI 读完筛选出的真实留言，右边立刻重写三平台文案。
-下方还会自动写好生图和视频提示词，一键交给 **Banana** 出写实图、交给 **Omni** 出短视频——两个开关默认都是**关闭**的，不点不花钱。
-*（切回第 6 页）*
+我最大的收获很简单：
+**AI 把内容成本降到极低，让一个人也能跑起品牌矩阵号；而简单的人工把关，让品牌始终保持真实。**
+最后一页附了完整的 APA 第七版参考文献。谢谢大家，欢迎提问交流！
 
 ---
 
-## Slide 7 · 三点收获 + 课堂讨论（3:05 – 3:35 · 30s）
+## 脱稿小抄（9 个关键词，看一眼就能顺到底）
 
-**English**
-Three quick lessons I learned:
-One, **good rules and human checks matter more than fancy prompts.**
-Two, **use free models for daily work, and paid models only for final copy, photos, and videos.**
-Three, **own your website and protect user privacy.**
-
-Now I'd love to hear from you:
-**Where should humans stop AI from posting on its own?**
-And **what funny post — like our Christmas salad — could trick your AI?**
-
-**中文**
-三点简单收获：
-一，**好规则加人工核对，比花哨提示词更重要**；
-二，**日常用免费模型，出精稿和图视频再用付费模型**；
-三，**做自有网站、保护用户隐私**。
-
-也想听听大家的看法：
-**哪一步必须人把关、不能让 AI 自动发？**
-以及，**你们的品牌可能会遇到什么像“圣诞沙拉”一样骗过 AI 的帖子？**
-
----
-
-## Slide 8 · 参考文献与提问（3:35 – 3:45 · 10s）
-
-**English**
-Here are all my APA 7th references and open data sources.
-Thank you everyone — let's discuss!
-
-**中文**
-最后一页是完整的 APA 第七版参考文献与数据来源。
-谢谢大家，欢迎提问交流！
+1. **Collect** — 1,849 real posts (4 platforms, no usernames)
+2. **Tag & Check** — 10 tags; middle number (76 viral posts), 98% quote match, 30 hand-checked
+3. **Time Range** — Overview: 30d / 90d / all year → fake meat & high price
+4. **Real Comments** — Posts tab: exact diner words, likes, mood
+5. **Tag Filter** — Pick Price + Date Night → instant slice
+6. **Auto Copy** — Studio: IG Reels, RED, Threads (20 banned words, 0 mistakes)
+7. **Tweak Live** — Left panel: type my idea → pick free/paid Gemini → Refine
+8. **Shoot Guide** — 4-photo plan + 15s script + free lighting diagram
+9. **AI Photo & Video Matrix** — One-click Banana + Omni (OFF by default) → low-cost multi-account buzz
