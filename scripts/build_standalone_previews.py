@@ -186,8 +186,9 @@ def build_lab_preview(out_path: Path, asset_map: dict[str, str], fonts_css: str)
         html,
     )
 
-    # Link AI Dashboard back to the live Brand Homepage on tertia-dining.github.io
+    # Link AI Dashboard back to the live Brand Homepage on tertia-dining.github.io (clean URL, no ?lang=)
     html = html.replace('href="../index.html"', 'href="https://tertia-dining.github.io/"')
+    html = html.replace('href="../"', 'href="https://tertia-dining.github.io/"')
 
     inline_data_script = (
         "<script>\n"

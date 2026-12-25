@@ -1628,9 +1628,14 @@
    * -------------------------------------------------------------------------- */
   function resolveInitialLang() {
     try {
-      const q = new URLSearchParams(window.location.search).get("lang");
+      const url = new URL(window.location.href);
+      const q = (url.searchParams.get("lang") || "").trim().toLowerCase();
       if (q === "zh" || q === "en") {
         localStorage.setItem("tertia_lang", q);
+        try {
+          url.searchParams.delete("lang");
+          window.history.replaceState({}, "", url.pathname + url.search + url.hash);
+        } catch (_) {}
         return q;
       }
       const saved = localStorage.getItem("tertia_lang");
@@ -4976,12 +4981,14 @@ Return ONLY JSON: { "concept": "1-sentence rationale in ${isZh ? "Simplified Chi
     });
     document.getElementById("btn-brand-overview")?.addEventListener("click", () => switchChamber("overview"));
 
-    // Cross-page WebGL Mode-4 Door-Suction Portal Warp when returning to Brand Homepage
-    document.querySelectorAll('a[href^="../index.html"]').forEach((link) => {
+    // Cross-page WebGL Mode-4 Door-Suction Portal Warp when returning to Brand Homepage (clean URL, no ?lang=)
+    document.querySelectorAll("a.masthead-back-link, a.footer-link-brass").forEach((link) => {
       link.addEventListener("click", (e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        const target = link.getAttribute("href") || "../";
+        if (target.startsWith("#")) return;
         e.preventDefault();
-        navigateWithPortalWarp(`../index.html?lang=${state.lang}`);
+        navigateWithPortalWarp(target);
       });
     });
 

@@ -16,11 +16,15 @@
 
   function resolveInitialLang() {
     try {
-      const params = new URLSearchParams(window.location.search);
-      const qLang = (params.get("lang") || "").trim().toLowerCase();
+      const url = new URL(window.location.href);
+      const qLang = (url.searchParams.get("lang") || "").trim().toLowerCase();
       if (qLang === "zh" || qLang === "en") {
         try {
           window.localStorage.setItem(LANG_STORAGE_KEY, qLang);
+        } catch (_) {}
+        try {
+          url.searchParams.delete("lang");
+          window.history.replaceState({}, "", url.pathname + url.search + url.hash);
         } catch (_) {}
         return qLang;
       }
@@ -65,7 +69,7 @@
   }
 
   function syncAgentLinks() {
-    const targetHref = `./agent/?lang=${currentLang}`;
+    const targetHref = "./agent/";
     ["nav-ai-lab-link", "epilogue-ai-lab-cta", "footer-lab-link"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.setAttribute("href", targetHref);
@@ -1128,8 +1132,8 @@
     try {
       const url = new URL(window.location.href);
       if (url.searchParams.has("lang")) {
-        url.searchParams.set("lang", currentLang);
-        window.history.replaceState({}, "", url.toString());
+        url.searchParams.delete("lang");
+        window.history.replaceState({}, "", url.pathname + url.search + url.hash);
       }
     } catch (_) {}
 
