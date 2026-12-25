@@ -124,7 +124,7 @@ def run_pipeline(args: argparse.Namespace) -> int:
         return _merge_human_audit_into_latest(Path(args.score_audit))
 
     run_date = args.date or datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    site_domain = os.environ.get("TERTIA_SITE_DOMAIN", "https://tertia-dining.example.com").strip()
+    site_domain = os.environ.get("TERTIA_SITE_DOMAIN", "https://122562788ab.github.io/tertia-ai-social-agent").strip()
     brand_bible = json.loads((REPO_ROOT / "config" / "tertia_brand_bible.json").read_text(encoding="utf-8"))
     sources_cfg_path = REPO_ROOT / "config" / "sources.json"
     store = CorpusStore(REPO_ROOT / "data" / "archive")

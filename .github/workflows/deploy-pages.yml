@@ -31,6 +31,7 @@ jobs:
           cp -r site/* _pages/
           cp presentation/Tertia_Final_Demo_Slides.html _pages/presentation/
           cp presentation/No_Script_Cue_Card_4Min.md _pages/presentation/
+          cp presentation/Simple_Pre_Script_4Min.md _pages/presentation/
           touch _pages/.nojekyll
           ls -la _pages _pages/agent _pages/presentation
 

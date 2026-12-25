@@ -486,7 +486,7 @@ class PluggableLLMRouter:
 
         # Creative mock mode
         top_tags = mock_context.get("top_pain_points") or ["FAKE_MEAT_FATIGUE", "DATE_NIGHT_DOUBT"]
-        site_domain = mock_context.get("site_domain", "https://tertia-dining.example.com").rstrip("/")
+        site_domain = mock_context.get("site_domain", "https://122562788ab.github.io/tertia-ai-social-agent").rstrip("/")
         payload = {
             "campaign_theme": "Fire, Wild Mushrooms & Candlelight — Zero Imitation",
             "strategic_rationale": (

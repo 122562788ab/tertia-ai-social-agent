@@ -3036,7 +3036,7 @@
     const matchN = state.filteredRecords.length;
     const winN = state.windowRecords.length;
     const sharePct = winN ? (matchN / winN) * 100 : 0;
-    const domain = state.report?.site_domain || "https://tertia-dining.example.com";
+    const domain = state.report?.site_domain || "https://122562788ab.github.io/tertia-ai-social-agent";
     const slug = tags.map((t) => t.code.toLowerCase()).join("_").slice(0, 38);
     const dateStamp = state.endDate.replace(/-/g, "");
     const rev = mode === "refine" ? state.revisionCount + 1 : 1;
@@ -3540,7 +3540,7 @@
     const tags = ctx.tags;
     const isZh = state.lang === "zh";
     const steeringText = (document.getElementById("director-steering-input")?.value || "").trim();
-    const domain = state.report?.site_domain || "https://tertia-dining.example.com";
+    const domain = state.report?.site_domain || "https://122562788ab.github.io/tertia-ai-social-agent";
     const prevBlock =
       isRefine && state.activeStrategy
         ? `\nPREVIOUS DRAFT TO SUBSTANTIVELY REWRITE (apply the Director's new request deeply across headline, hook, angle, value framing, and media prompts):\n${JSON.stringify(state.activeStrategy.channels)}\n`
@@ -4089,7 +4089,7 @@ Return ONLY JSON: { "concept": "1-sentence rationale in ${isZh ? "Simplified Chi
             language: state.lang,
             model,
             previous_strategy: state.activeStrategy?.channels || null,
-            site_domain: state.report?.site_domain || "https://tertia-dining.example.com"
+            site_domain: state.report?.site_domain || "https://122562788ab.github.io/tertia-ai-social-agent"
           })
         });
         const data = await resp.json();
