@@ -1,31 +1,266 @@
 /**
  * ============================================================================
- * App Controller V2 · 瑞士期刊排版渲染器與 WebGL / 物理引擎總成
+ * App Controller V2 · 瑞士期刊排版渲染器與 WebGL / 物理引擎總成（雙語全量引擎）
  * ============================================================================
  */
 
 (function () {
   "use strict";
 
-  const data = window.BRAND_BOOK_DATA;
+  const LANG_STORAGE_KEY = "tertia_lang";
+
+  function getDatasetForLang(lang) {
+    if (lang === "zh" && window.BRAND_BOOK_DATA_ZH) return window.BRAND_BOOK_DATA_ZH;
+    return window.BRAND_BOOK_DATA_EN || window.BRAND_BOOK_DATA;
+  }
+
+  function resolveInitialLang() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const qLang = (params.get("lang") || "").trim().toLowerCase();
+      if (qLang === "zh" || qLang === "en") {
+        try {
+          window.localStorage.setItem(LANG_STORAGE_KEY, qLang);
+        } catch (_) {}
+        return qLang;
+      }
+    } catch (_) {}
+
+    try {
+      const saved = (window.localStorage.getItem(LANG_STORAGE_KEY) || "").trim().toLowerCase();
+      if (saved === "zh" || saved === "en") return saved;
+    } catch (_) {}
+
+    return "en";
+  }
+
+  let currentLang = resolveInitialLang();
+  let data = getDatasetForLang(currentLang);
   if (!data) return;
+  window.BRAND_BOOK_DATA = data;
+
+  let activeDnaTabIdx = 0;
+  let activeBubbleId = data.identity?.bubbles?.[0]?.id || "b1";
+  let activeWorkCatIdx = 0;
+  let activeWorkModalId = null;
 
   const setText = (id, text) => {
     const el = document.getElementById(id);
     if (el && text !== undefined) el.textContent = text;
   };
 
-  function renderTemplateContent() {
-    const { meta, chapters, dna, identity, works, process, roadmap, finale } = data;
+  const setHtml = (id, html) => {
+    const el = document.getElementById(id);
+    if (el && html !== undefined) el.innerHTML = html;
+  };
 
-    if (!meta.presentationModeDefault) {
+  const setAttr = (id, attr, val) => {
+    const el = document.getElementById(id);
+    if (el && val !== undefined) el.setAttribute(attr, val);
+  };
+
+  function formatTemplate(str, vars) {
+    if (!str) return "";
+    return str.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? String(vars[k]) : ""));
+  }
+
+  function syncAgentLinks() {
+    const targetHref = `./agent/?lang=${currentLang}`;
+    ["nav-ai-lab-link", "epilogue-ai-lab-cta", "footer-lab-link"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.setAttribute("href", targetHref);
+    });
+  }
+
+  function syncModeLabels() {
+    const nav = data.ui?.nav;
+    if (!nav) return;
+    const isPortfolio = document.body.classList.contains("portfolio-mode");
+    setText("mode-label", isPortfolio ? nav.modeBrandFull : nav.modeReportFull);
+    setText("mode-label-short", isPortfolio ? nav.modeBrandShort : nav.modeReportShort);
+  }
+
+  function syncLangSwitcherUI() {
+    document.querySelectorAll("#lang-switcher .lang-seg-btn").forEach((btn) => {
+      const isMatch = btn.dataset.lang === currentLang;
+      btn.classList.toggle("is-active", isMatch);
+      btn.setAttribute("aria-pressed", String(isMatch));
+    });
+  }
+
+  function localizeCompassReadout() {
+    const el = document.getElementById("compass-azimuth-readout");
+    const ui = data.ui?.roadmap;
+    if (!el || !ui) return;
+
+    const txt = el.textContent || "";
+    const match = txt.match(/(\d{3})°\s*([A-Z]{1,2}|[东南西北]{1,2})/);
+    const deg = match ? match[1] : "000";
+    const rawDir = match ? match[2] : "N";
+    const zhToEn = {
+      北: "N",
+      东北: "NE",
+      东: "E",
+      东南: "SE",
+      南: "S",
+      西南: "SW",
+      西: "W",
+      西北: "NW"
+    };
+    const dirKey = zhToEn[rawDir] || rawDir;
+    const localizedDir = (ui.compassDirs && ui.compassDirs[dirKey]) || dirKey;
+    const nextText = `${ui.compassPrefix} · ${deg}° ${localizedDir}`;
+    if (el.textContent !== nextText) {
+      el.textContent = nextText;
+    }
+  }
+
+  function renderStaticUI() {
+    const ui = data.ui;
+    if (!ui) return;
+
+    document.documentElement.lang = ui.htmlLang || (currentLang === "zh" ? "zh-CN" : "en");
+    document.title = ui.pageTitle;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc && ui.metaDescription) metaDesc.setAttribute("content", ui.metaDescription);
+
+    syncLangSwitcherUI();
+    syncAgentLinks();
+
+    // Masthead
+    setText("nav-founder-tag", ui.nav.founderTag);
+    setAttr("masthead-index", "aria-label", ui.nav.ariaLabel);
+    setAttr("constellation-rail", "aria-label", ui.nav.railAriaLabel);
+    setAttr("lang-switcher", "aria-label", ui.nav.langSwitcherAria);
+
+    document.querySelectorAll("#masthead-index a[data-nav-idx]").forEach((a) => {
+      const idx = Number(a.dataset.navIdx);
+      const item = ui.nav.links[idx];
+      if (!item) return;
+      const romanEl = a.querySelector("span");
+      const textEl = a.querySelector(".nav-link-text");
+      if (romanEl) romanEl.textContent = item.roman;
+      if (textEl) textEl.textContent = item.label;
+    });
+
+    setText("nav-ai-lab-full", ui.nav.aiLabFull);
+    setText("nav-ai-lab-short", ui.nav.aiLabShort);
+    setAttr("nav-ai-lab-link", "title", ui.nav.aiLabTitle);
+
+    syncModeLabels();
+    setAttr("btn-toggle-mode", "title", ui.nav.modeToggleTitle);
+
+    setText("guide-label-full", ui.nav.guideFull);
+    setText("guide-label-short", ui.nav.guideShort);
+    setAttr("btn-open-guide", "title", ui.nav.guideTitle);
+
+    // Auto Snap Dock & Bottom HUD
+    setAttr("snap-toggle-dock", "aria-label", ui.snap.dockAria);
+    setAttr("btn-snap-toggle", "title", ui.snap.title);
+    setText("snap-label", ui.snap.label);
+
+    setAttr("scrolly-hud", "aria-label", ui.hud.ariaLabel);
+    setAttr("btn-prev-chapter", "title", ui.hud.prevTitle);
+    setAttr("btn-prev-chapter", "aria-label", ui.hud.prevAria);
+    setAttr("btn-next-chapter", "title", ui.hud.nextTitle);
+    setAttr("btn-next-chapter", "aria-label", ui.hud.nextAria);
+
+    // Hero
+    setText("cover-citation-label", ui.hero.citationStandard);
+    setText("cover-label-topic", ui.hero.topicLabel);
+    setText("cover-label-presenter", ui.hero.presenterLabel);
+    setText("cover-label-id", ui.hero.studentIdLabel);
+    setText("hero-cta-primary", ui.hero.ctaPrimary);
+    setText("hero-cta-secondary", ui.hero.ctaSecondary);
+    setAttr("orb-canvas", "aria-label", ui.hero.orbAria);
+    setText("orb-hint", ui.hero.orbHint);
+
+    // Act I
+    setText("dna-act-roman", ui.dna.actRoman);
+    setText("dna-conv-kicker", ui.dna.convKicker);
+    setText("dna-positioning-tag", ui.dna.positioningTag);
+    setText("btn-shuffle-highlight", ui.dna.highlightPeakBtn);
+    setText("vortex-kicker", ui.dna.vortexKicker);
+    setText("vortex-heading", ui.dna.vortexHeading);
+    setText("vortex-sub-hint", ui.dna.vortexSubHint);
+    setText("clarity-eyebrow", ui.dna.clarityEyebrow);
+    setText("clarity-heading", ui.dna.clarityHeading);
+
+    // Act II
+    setText("identity-act-roman", ui.identity.actRoman);
+    setText("id-tab-palettes", ui.identity.tabs.palettes);
+    setText("id-tab-typography", ui.identity.tabs.typography);
+    setText("id-tab-voice", ui.identity.tabs.voice);
+    setText("palette-hint", ui.identity.paletteHint);
+    setText("copy-toast", ui.identity.copyPrompt);
+    setText("bubble-eyebrow", ui.identity.bubbleEyebrow);
+    setAttr("bubble-arena", "aria-label", ui.identity.bubbleArenaAria);
+    setText("liquid-eyebrow", ui.identity.liquidEyebrow);
+    setText("liquid-heading", ui.identity.liquidHeading);
+
+    // Act III
+    setText("works-act-roman", ui.works.actRoman);
+    setText("astral-eyebrow", ui.works.astralEyebrow);
+    setText("astral-heading", ui.works.astralHeading);
+
+    // Act IV
+    setText("process-act-roman", ui.process.actRoman);
+    setAttr("morph-sculpture-canvas", "aria-label", ui.process.sculptureAria);
+    setText("workflow-eyebrow", ui.process.workflowEyebrow);
+
+    // Act V
+    setText("roadmap-act-roman", ui.roadmap.actRoman);
+    setAttr("roadmap-compass-widget", "aria-label", ui.roadmap.compassAria);
+    setAttr("roadmap-compass-widget", "title", ui.roadmap.compassTitle);
+    setText("compass-cardinal-n", ui.roadmap.compassCardinals.N);
+    setText("compass-cardinal-e", ui.roadmap.compassCardinals.E);
+    setText("compass-cardinal-s", ui.roadmap.compassCardinals.S);
+    setText("compass-cardinal-w", ui.roadmap.compassCardinals.W);
+    localizeCompassReadout();
+
+    // Act VI
+    setText("sky-eyebrow", ui.finale.skyEyebrow);
+    setText("finale-card-kicker", ui.finale.callingCardKicker);
+    setText("epilogue-lab-label", ui.finale.labCtaTitle);
+    setText("epilogue-lab-tag", ui.finale.labCtaTag);
+    setText("finale-lab-note", ui.finale.labNote);
+    setText("apa-kicker", ui.finale.apaKicker);
+    setText("apa-heading", ui.finale.apaHeading);
+    setText("apa-badge", ui.finale.apaBadge);
+    setText("footer-copy", ui.finale.footerCopy);
+    setText("footer-lab-link", ui.finale.footerLabLink);
+    setText("footer-back-top", ui.finale.footerBackTop);
+
+    // Modals
+    setText("btn-close-work-modal", ui.modals.closeBtn);
+    setAttr("btn-close-work-modal", "aria-label", ui.modals.closeWorkAria);
+    setText("modal-list-heading", ui.modals.workNotesHeading);
+
+    setText("btn-close-guide-modal", ui.modals.closeBtn);
+    setAttr("btn-close-guide-modal", "aria-label", ui.modals.closeGuideAria);
+    setText("guide-kicker", ui.modals.guideKicker);
+    setText("guide-title", ui.modals.guideTitle);
+    setHtml("guide-summary", ui.modals.guideSummaryHtml);
+    const guideList = document.getElementById("guide-steps-list");
+    if (guideList && Array.isArray(ui.modals.guideStepsHtml)) {
+      guideList.innerHTML = ui.modals.guideStepsHtml.map((li) => `<li>${li}</li>`).join("");
+    }
+  }
+
+  function renderTemplateContent(options = {}) {
+    const isLangSwitch = Boolean(options.isLangSwitch);
+    const activeChapter = options.activeChapter ?? 0;
+    const { meta, chapters, dna, identity, works, process, roadmap, finale, ui } = data;
+
+    if (!isLangSwitch && !meta.presentationModeDefault) {
       document.body.classList.remove("presentation-mode");
       document.body.classList.add("portfolio-mode");
-      setText("mode-label", "Brand View");
     }
 
+    renderStaticUI();
+
     // 頂部期刊眉題
-    setText("nav-monogram", dna.structuredCard.monogram || "AR");
+    setText("nav-monogram", dna.structuredCard.monogram || "T");
     setText("nav-brand-en", meta.brandNameEn);
 
     // 00. 展簽式封面與主標題
@@ -52,31 +287,48 @@
         .join("");
     }
 
-    // 左側星軌刻度 + 底部膠片導覽列
+    // 左側星軌刻度 + 底部膠片導覽列（切語時原地更新，保留 active 狀態）
     const rail = document.getElementById("constellation-rail");
     const hudPills = document.getElementById("hud-chapter-pills");
     if (rail && hudPills) {
-      rail.innerHTML = chapters
-        .map(
-          (c, idx) => `
-          <button type="button" class="rail-dot-btn ${idx === 0 ? "active" : ""}" data-target="${c.id}" aria-label="${c.title}">
-            <span class="rail-dot"></span>
-            <span class="rail-tooltip">${c.code} · ${c.title}</span>
-          </button>`
-        )
-        .join("");
+      const existingRailBtns = Array.from(rail.querySelectorAll(".rail-dot-btn"));
+      const existingPills = Array.from(hudPills.querySelectorAll(".hud-pill"));
+      if (isLangSwitch && existingRailBtns.length === chapters.length && existingPills.length === chapters.length) {
+        chapters.forEach((c, idx) => {
+          existingRailBtns[idx].setAttribute("aria-label", c.title);
+          const tip = existingRailBtns[idx].querySelector(".rail-tooltip");
+          if (tip) tip.textContent = `${c.code} · ${c.title}`;
+          existingPills[idx].setAttribute("title", c.title);
+          existingPills[idx].textContent = c.code;
+        });
+      } else {
+        rail.innerHTML = chapters
+          .map(
+            (c, idx) => `
+            <button type="button" class="rail-dot-btn ${idx === activeChapter ? "active" : ""}" data-target="${c.id}" aria-label="${c.title}">
+              <span class="rail-dot"></span>
+              <span class="rail-tooltip">${c.code} · ${c.title}</span>
+            </button>`
+          )
+          .join("");
 
-      hudPills.innerHTML = chapters
-        .map(
-          (c, idx) => `
-          <button type="button" class="hud-pill ${idx === 0 ? "active" : ""}" data-target="${c.id}" title="${c.title}">
-            ${c.code}
-          </button>`
-        )
-        .join("");
+        hudPills.innerHTML = chapters
+          .map(
+            (c, idx) => `
+            <button type="button" class="hud-pill ${idx === activeChapter ? "active" : ""}" data-target="${c.id}" title="${c.title}">
+              ${c.code}
+            </button>`
+          )
+          .join("");
+      }
+      const curCh = chapters[activeChapter] || chapters[0];
+      if (curCh) {
+        setText("hud-chapter-title", curCh.title);
+        setText("hud-time-badge", curCh.timeHint);
+      }
     }
 
-    // 01. 品牌基因與瑞士網格聚攏
+    // 01. 品牌基因與瑞士網格聚攏（切語時原地更新碎片文字，保全 ScrollyTimelineController 引用與變換）
     setText("dna-eyebrow", dna.eyebrow);
     setText("dna-headline", dna.headline);
     setText("dna-subheadline", dna.subheadline);
@@ -84,15 +336,25 @@
 
     const fragLayer = document.getElementById("fragments-layer");
     if (fragLayer) {
-      fragLayer.innerHTML = dna.floatingFragments
-        .map(
-          (f) => `
-          <div class="fragment-chip" data-ox="${f.x}" data-oy="${f.y}" data-orot="${f.rot || 0}">
-            <span class="fragment-tag">${f.tag}</span>
-            <span class="fragment-text">${f.text}</span>
-          </div>`
-        )
-        .join("");
+      const existingChips = Array.from(fragLayer.querySelectorAll(".fragment-chip"));
+      if (isLangSwitch && existingChips.length === dna.floatingFragments.length) {
+        dna.floatingFragments.forEach((f, idx) => {
+          const tagEl = existingChips[idx].querySelector(".fragment-tag");
+          const txtEl = existingChips[idx].querySelector(".fragment-text");
+          if (tagEl) tagEl.textContent = f.tag;
+          if (txtEl) txtEl.textContent = f.text;
+        });
+      } else {
+        fragLayer.innerHTML = dna.floatingFragments
+          .map(
+            (f) => `
+            <div class="fragment-chip" data-ox="${f.x}" data-oy="${f.y}" data-orot="${f.rot || 0}">
+              <span class="fragment-tag">${f.tag}</span>
+              <span class="fragment-text">${f.text}</span>
+            </div>`
+          )
+          .join("");
+      }
     }
 
     setText("dna-crest", dna.structuredCard.monogram);
@@ -112,7 +374,7 @@
         .join("");
     }
 
-    renderDnaAnalytics(0);
+    renderDnaAnalytics(activeDnaTabIdx, false, isLangSwitch);
 
     // 02. 視覺與語調手冊 + 物理氣泡場
     setText("identity-eyebrow", identity.eyebrow);
@@ -166,6 +428,8 @@
 
     const voiceMatrix = document.getElementById("voice-matrix");
     if (voiceMatrix) {
+      const doLabel = ui?.identity?.voiceDoLabel || "DO · WHAT WE SAY";
+      const dontLabel = ui?.identity?.voiceDontLabel || "AVOID · WHAT WE SKIP";
       voiceMatrix.innerHTML = identity.guidelines.voice
         .map(
           (v) => `
@@ -173,11 +437,11 @@
             <span class="voice-index">${v.index}.</span>
             <h4>${v.dimension}</h4>
             <div class="voice-rule-block">
-              <span class="voice-rule-label">DO · WHAT WE SAY</span>
+              <span class="voice-rule-label">${doLabel}</span>
               <p>${v.doText}</p>
             </div>
             <div class="voice-rule-block">
-              <span class="voice-rule-label">AVOID · WHAT WE SKIP</span>
+              <span class="voice-rule-label">${dontLabel}</span>
               <p>${v.dontText}</p>
             </div>
           </div>`
@@ -189,23 +453,38 @@
     setText("bubble-subtitle", identity.bubbleSubtitle);
     const bubbleArena = document.getElementById("bubble-arena");
     if (bubbleArena && identity.bubbles.length) {
-      bubbleArena.innerHTML = identity.bubbles
-        .map((b, idx) => {
-          const diameter = Math.round(104 + (b.weight - 68) * 2.1);
-          const fg = b.dark ? "#121c19" : "#f4efe6";
-          return `
-            <button
-              type="button"
-              class="mind-bubble ${idx === 0 ? "active" : ""}"
-              data-bubble-id="${b.id}"
-              style="width:${diameter}px; height:${diameter}px; background:${b.color}; color:${fg};"
-            >
-              <strong>${b.name}</strong>
-              <span>${b.category}</span>
-            </button>`;
-        })
-        .join("");
-      updateBubbleInspector(identity.bubbles[0]);
+      const existingBubbles = Array.from(bubbleArena.querySelectorAll(".mind-bubble"));
+      if (isLangSwitch && existingBubbles.length === identity.bubbles.length) {
+        // 原地更新文字，完整保留 BubblePhysicsEngine 的座標、速度與互動狀態
+        identity.bubbles.forEach((b, idx) => {
+          const btn = existingBubbles[idx];
+          btn.dataset.bubbleId = b.id;
+          const strongEl = btn.querySelector("strong");
+          const spanEl = btn.querySelector("span");
+          if (strongEl) strongEl.textContent = b.name;
+          if (spanEl) spanEl.textContent = b.category;
+        });
+      } else {
+        bubbleArena.innerHTML = identity.bubbles
+          .map((b, idx) => {
+            const diameter = Math.round(104 + (b.weight - 68) * 2.1);
+            const fg = b.dark ? "#121c19" : "#f4efe6";
+            return `
+              <button
+                type="button"
+                class="mind-bubble ${idx === 0 ? "active" : ""}"
+                data-bubble-id="${b.id}"
+                style="width:${diameter}px; height:${diameter}px; background:${b.color}; color:${fg};"
+              >
+                <strong>${b.name}</strong>
+                <span>${b.category}</span>
+              </button>`;
+          })
+          .join("");
+      }
+      const selectedBubble =
+        identity.bubbles.find((b) => b.id === activeBubbleId) || identity.bubbles[0];
+      updateBubbleInspector(selectedBubble);
     }
 
     // 03. 代表作品典藏圖版（全油畫實繪插圖）
@@ -215,18 +494,24 @@
 
     const filterBar = document.getElementById("works-filter-bar");
     if (filterBar) {
+      if (activeWorkCatIdx >= works.categories.length) activeWorkCatIdx = 0;
       filterBar.innerHTML = works.categories
         .map(
           (cat, i) => `
-          <button type="button" class="filter-pill ${i === 0 ? "active" : ""}" data-cat="${cat}">
+          <button type="button" class="filter-pill ${i === activeWorkCatIdx ? "active" : ""}" data-cat-idx="${i}" data-cat="${cat}">
             ${cat}
           </button>`
         )
         .join("");
     }
-    renderWorksGallery(works.categories[0]);
+    const worksGrid = document.getElementById("works-gallery-grid");
+    const preservedDeckIdx =
+      isLangSwitch && worksGrid && worksGrid.dataset.activeIdx !== undefined
+        ? Number(worksGrid.dataset.activeIdx)
+        : 0;
+    renderWorksGallery(activeWorkCatIdx, preservedDeckIdx);
 
-    // 04. 設計理念與造物流程（含真實古典油畫圓形浮雕章）
+    // 04. 設計理念與造物流程（原地更新文字，保留 ScrollyTimelineController、reveal-up 與獎章景深事件引用）
     setText("process-eyebrow", process.eyebrow);
     setText("process-headline", process.headline);
     setText("process-subheadline", process.subheadline);
@@ -234,117 +519,169 @@
     const leftCol = document.getElementById("morph-left-col");
     const rightCol = document.getElementById("morph-right-col");
     if (leftCol && rightCol) {
-      leftCol.innerHTML = "";
-      rightCol.innerHTML = "";
-      process.morphStages.forEach((st, idx) => {
-        const cardHtml = `
-          <article class="morph-callout-card ${idx === 0 ? "is-active" : ""}" data-stage-idx="${idx}">
-            <span class="callout-code">${st.code}</span>
-            <h3 class="callout-title">${st.title}</h3>
-            <p class="callout-desc">${st.description}</p>
-            <span class="callout-metric">${st.metric}</span>
-          </article>`;
-        if (idx % 2 === 0) leftCol.insertAdjacentHTML("beforeend", cardHtml);
-        else rightCol.insertAdjacentHTML("beforeend", cardHtml);
-      });
+      const existingMorphCards = document.querySelectorAll(".morph-callout-card");
+      if (isLangSwitch && existingMorphCards.length === process.morphStages.length) {
+        process.morphStages.forEach((st, idx) => {
+          const card = document.querySelector(`.morph-callout-card[data-stage-idx="${idx}"]`);
+          if (!card) return;
+          const codeEl = card.querySelector(".callout-code");
+          const titleEl = card.querySelector(".callout-title");
+          const descEl = card.querySelector(".callout-desc");
+          const metricEl = card.querySelector(".callout-metric");
+          if (codeEl) codeEl.textContent = st.code;
+          if (titleEl) titleEl.textContent = st.title;
+          if (descEl) descEl.textContent = st.description;
+          if (metricEl) metricEl.textContent = st.metric;
+        });
+      } else {
+        leftCol.innerHTML = "";
+        rightCol.innerHTML = "";
+        process.morphStages.forEach((st, idx) => {
+          const cardHtml = `
+            <article class="morph-callout-card ${idx === 0 ? "is-active" : ""}" data-stage-idx="${idx}">
+              <span class="callout-code">${st.code}</span>
+              <h3 class="callout-title">${st.title}</h3>
+              <p class="callout-desc">${st.description}</p>
+              <span class="callout-metric">${st.metric}</span>
+            </article>`;
+          if (idx % 2 === 0) leftCol.insertAdjacentHTML("beforeend", cardHtml);
+          else rightCol.insertAdjacentHTML("beforeend", cardHtml);
+        });
+        if (process.morphStages[0]) {
+          setText("morph-shape-code", process.morphStages[0].code);
+          setText("morph-shape-label", process.morphStages[0].shapeLabel);
+        }
+      }
     }
 
     setText("workflow-title", process.workflowTitle);
     const medallionsTrio = document.getElementById("medallions-trio");
     if (medallionsTrio) {
-      const arcRadius = 112;
-      const arcCircumference = (2 * Math.PI * arcRadius).toFixed(2);
-      medallionsTrio.innerHTML = process.workflowSteps
-        .map((w, idx) => {
-          const pctNum = parseFloat(String(w.ratio).replace(/[^0-9.]/g, "")) || 0;
-          return `
-          <div class="medallion-item reveal-up" data-ratio-pct="${pctNum}">
-            <div class="medallion-portrait-ring">
-              <svg class="medallion-arc-svg" viewBox="0 0 240 240" aria-hidden="true">
-                <defs>
-                  <linearGradient id="medallion-gold-grad-${idx}" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#fff6df" />
-                    <stop offset="46%" stop-color="#e5c892" />
-                    <stop offset="100%" stop-color="#b98c46" />
-                  </linearGradient>
-                </defs>
-                <circle
-                  class="medallion-arc-track"
-                  cx="120"
-                  cy="120"
-                  r="${arcRadius}"
-                  fill="none"
-                />
-                <line
-                  x1="120"
-                  y1="3.5"
-                  x2="120"
-                  y2="13.5"
-                  stroke="rgba(255, 245, 222, 0.72)"
-                  stroke-width="1.6"
-                  stroke-linecap="round"
-                />
-                <circle
-                  class="medallion-arc-progress"
-                  cx="120"
-                  cy="120"
-                  r="${arcRadius}"
-                  fill="none"
-                  stroke="url(#medallion-gold-grad-${idx})"
-                  stroke-dasharray="${arcCircumference}"
-                  stroke-dashoffset="${arcCircumference}"
-                  data-circumference="${arcCircumference}"
-                  transform="rotate(-90 120 120)"
-                />
-                <circle
-                  class="medallion-arc-dot"
-                  cx="120"
-                  cy="${120 - arcRadius}"
-                  r="4.1"
-                  opacity="0"
-                />
-              </svg>
-              <div class="medallion-img-clip">
-                <img src="${w.image}" alt="" decoding="async" />
-                <div class="medallion-overlay-stat">
-                  <span class="medallion-ratio" data-target-pct="${pctNum}">0%</span>
-                  <span class="medallion-en">${w.en}</span>
+      const existingMedallions = Array.from(medallionsTrio.querySelectorAll(".medallion-item"));
+      if (isLangSwitch && existingMedallions.length === process.workflowSteps.length) {
+        // 原地更新獎章文案，完整保留 SVG 弧線動畫、reveal-up 可見狀態與滑鼠景深聚焦綁定
+        process.workflowSteps.forEach((w, idx) => {
+          const item = existingMedallions[idx];
+          const enEl = item.querySelector(".medallion-en");
+          const h4El = item.querySelector(".medallion-sheet-note h4");
+          const pEl = item.querySelector(".medallion-sheet-note p");
+          const qEl = item.querySelector(".medallion-quote");
+          if (enEl) enEl.textContent = w.en;
+          if (h4El) h4El.textContent = w.step;
+          if (pEl) pEl.textContent = w.note;
+          if (qEl) qEl.textContent = w.quote;
+        });
+      } else {
+        const arcRadius = 112;
+        const arcCircumference = (2 * Math.PI * arcRadius).toFixed(2);
+        medallionsTrio.innerHTML = process.workflowSteps
+          .map((w, idx) => {
+            const pctNum = parseFloat(String(w.ratio).replace(/[^0-9.]/g, "")) || 0;
+            return `
+            <div class="medallion-item reveal-up" data-ratio-pct="${pctNum}">
+              <div class="medallion-portrait-ring">
+                <svg class="medallion-arc-svg" viewBox="0 0 240 240" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="medallion-gold-grad-${idx}" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#fff6df" />
+                      <stop offset="46%" stop-color="#e5c892" />
+                      <stop offset="100%" stop-color="#b98c46" />
+                    </linearGradient>
+                  </defs>
+                  <circle
+                    class="medallion-arc-track"
+                    cx="120"
+                    cy="120"
+                    r="${arcRadius}"
+                    fill="none"
+                  />
+                  <line
+                    x1="120"
+                    y1="3.5"
+                    x2="120"
+                    y2="13.5"
+                    stroke="rgba(255, 245, 222, 0.72)"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                  />
+                  <circle
+                    class="medallion-arc-progress"
+                    cx="120"
+                    cy="120"
+                    r="${arcRadius}"
+                    fill="none"
+                    stroke="url(#medallion-gold-grad-${idx})"
+                    stroke-dasharray="${arcCircumference}"
+                    stroke-dashoffset="${arcCircumference}"
+                    data-circumference="${arcCircumference}"
+                    transform="rotate(-90 120 120)"
+                  />
+                  <circle
+                    class="medallion-arc-dot"
+                    cx="120"
+                    cy="${120 - arcRadius}"
+                    r="4.1"
+                    opacity="0"
+                  />
+                </svg>
+                <div class="medallion-img-clip">
+                  <img src="${w.image}" alt="" decoding="async" />
+                  <div class="medallion-overlay-stat">
+                    <span class="medallion-ratio" data-target-pct="${pctNum}">0%</span>
+                    <span class="medallion-en">${w.en}</span>
+                  </div>
                 </div>
               </div>
-            </div>
-            <div class="medallion-sheet-note">
-              <h4>${w.step}</h4>
-              <p>${w.note}</p>
-              <span class="medallion-quote">${w.quote}</span>
-            </div>
-          </div>`;
-        })
-        .join("");
+              <div class="medallion-sheet-note">
+                <h4>${w.step}</h4>
+                <p>${w.note}</p>
+                <span class="medallion-quote">${w.quote}</span>
+              </div>
+            </div>`;
+          })
+          .join("");
+      }
     }
 
-    // 05. Growth Roadmap
+    // 05. Growth Roadmap（原地更新，保留 .reveal-up.is-visible）
     setText("roadmap-eyebrow", roadmap.eyebrow);
     setText("roadmap-headline", roadmap.headline);
     setText("roadmap-subheadline", roadmap.subheadline);
 
     const roadmapGrid = document.getElementById("roadmap-cards-grid");
     if (roadmapGrid) {
-      roadmapGrid.innerHTML = roadmap.phases
-        .map(
-          (ph) => `
-          <article class="roadmap-col reveal-up">
-            <div class="roadmap-phase-top">
-              <span>${ph.index}</span>
-              <span>${ph.horizon}</span>
-            </div>
-            <h3>${ph.title}</h3>
-            <p class="roadmap-goal">${ph.goal}</p>
-            <ul class="roadmap-actions-list">
-              ${ph.actions.map((act) => `<li>${act}</li>`).join("")}
-            </ul>
-          </article>`
-        )
-        .join("");
+      const existingCols = Array.from(roadmapGrid.querySelectorAll(".roadmap-col"));
+      if (isLangSwitch && existingCols.length === roadmap.phases.length) {
+        roadmap.phases.forEach((ph, idx) => {
+          const col = existingCols[idx];
+          const topSpans = col.querySelectorAll(".roadmap-phase-top span");
+          if (topSpans[0]) topSpans[0].textContent = ph.index;
+          if (topSpans[1]) topSpans[1].textContent = ph.horizon;
+          const h3 = col.querySelector("h3");
+          if (h3) h3.textContent = ph.title;
+          const goal = col.querySelector(".roadmap-goal");
+          if (goal) goal.textContent = ph.goal;
+          const ul = col.querySelector(".roadmap-actions-list");
+          if (ul) ul.innerHTML = ph.actions.map((act) => `<li>${act}</li>`).join("");
+        });
+      } else {
+        roadmapGrid.innerHTML = roadmap.phases
+          .map(
+            (ph) => `
+            <article class="roadmap-col reveal-up">
+              <div class="roadmap-phase-top">
+                <span>${ph.index}</span>
+                <span>${ph.horizon}</span>
+              </div>
+              <h3>${ph.title}</h3>
+              <p class="roadmap-goal">${ph.goal}</p>
+              <ul class="roadmap-actions-list">
+                ${ph.actions.map((act) => `<li>${act}</li>`).join("")}
+              </ul>
+            </article>`
+          )
+          .join("");
+      }
     }
 
     // 06. Epilogue: Walnut Doors + Brand Card + APA 7th References
@@ -388,10 +725,10 @@
         .join("");
     }
 
-    setText(
-      "footer-copy",
-      `MIANHUA WEI · FOUNDER PORTFOLIO & BRAND SHOWCASE · ID ${meta.studentId}  |  ${meta.brandNameEn.toUpperCase()} EDITION 2026  |  APA 7TH EDITION`
-    );
+    // 若作品詳情彈窗曾開啟，一併刷新其語言內容，確保隱藏 DOM 亦零殘留
+    if (isLangSwitch && activeWorkModalId) {
+      populateWorkModal(activeWorkModalId);
+    }
   }
 
   let dnaAnimRaf = 0;
@@ -409,6 +746,20 @@
       const fillEl = row.querySelector(".ledger-bar-line-fill");
       if (numEl) numEl.textContent = "0";
       if (fillEl) fillEl.style.width = "0%";
+    });
+  }
+
+  function settleDnaBarsToTarget() {
+    if (dnaAnimRaf) {
+      cancelAnimationFrame(dnaAnimRaf);
+      dnaAnimRaf = 0;
+    }
+    document.querySelectorAll("#dna-bar-list .ledger-bar-row").forEach((row) => {
+      const target = Number(row.dataset.scoreVal || 0);
+      const numEl = row.querySelector(".ledger-count-val");
+      const fillEl = row.querySelector(".ledger-bar-line-fill");
+      if (numEl) numEl.textContent = String(target);
+      if (fillEl) fillEl.style.width = `${target}%`;
     });
   }
 
@@ -593,7 +944,8 @@
     }
   }
 
-  function renderDnaAnalytics(activeTabIndex, playNow = false) {
+  function renderDnaAnalytics(activeTabIndex, playNow = false, instantIfInView = false) {
+    activeDnaTabIdx = activeTabIndex;
     const tabsData = data.dna.analyticsTabs;
     const tabsBox = document.getElementById("dna-tabs");
     const barList = document.getElementById("dna-bar-list");
@@ -635,7 +987,9 @@
         )
         .join("");
 
-      if (playNow || dnaIsInView) {
+      if (instantIfInView && dnaIsInView) {
+        settleDnaBarsToTarget();
+      } else if (playNow || dnaIsInView) {
         animateDnaBars();
       }
     }
@@ -643,7 +997,9 @@
 
   function updateBubbleInspector(bubble) {
     if (!bubble) return;
-    setText("inspector-tag", `${bubble.category}  |  INDEX ${bubble.weight}`);
+    activeBubbleId = bubble.id;
+    const idxLabel = data.ui?.identity?.inspectorIndexLabel || "INDEX";
+    setText("inspector-tag", `${bubble.category}  |  ${idxLabel} ${bubble.weight}`);
     setText("inspector-name", bubble.name);
     setText("inspector-desc", bubble.desc);
   }
@@ -663,30 +1019,43 @@
     });
   }
 
-  function renderWorksGallery(category) {
+  function renderWorksGallery(catIndexOrName, preservedDeckIdx = 0) {
     const grid = document.getElementById("works-gallery-grid");
     if (!grid) return;
-    const allLabel = data.works.categories[0];
-    const isStackedDeck = category === allLabel;
+
+    let catIdx = 0;
+    if (typeof catIndexOrName === "number") {
+      catIdx = Math.max(0, Math.min(data.works.categories.length - 1, catIndexOrName));
+    } else {
+      const found = data.works.categories.indexOf(catIndexOrName);
+      catIdx = found >= 0 ? found : 0;
+    }
+    activeWorkCatIdx = catIdx;
+
+    const category = data.works.categories[catIdx];
+    const isStackedDeck = catIdx === 0;
     const filtered = isStackedDeck
       ? data.works.items
       : data.works.items.filter((item) => item.category === category);
 
+    const safeDeckIdx = Math.max(0, Math.min(filtered.length - 1, preservedDeckIdx || 0));
+
     grid.classList.toggle("is-stacked-deck", isStackedDeck);
     if (isStackedDeck) {
-      grid.dataset.activeIdx = "0";
+      grid.dataset.activeIdx = String(safeDeckIdx);
     } else {
       delete grid.dataset.activeIdx;
     }
 
+    const inspectLabel = data.ui?.works?.inspectLink || "VIEW FULL CASE STUDY →";
+    const ariaPrefix = data.ui?.works?.viewDetailsAria || "View details: ";
+
     grid.innerHTML = filtered
       .map((w, idx) => {
-        const stackAttrs = isStackedDeck
-          ? ` data-deck-idx="${idx}"`
-          : "";
-        const stackClass = isStackedDeck && idx === 0 ? " is-deck-active" : "";
+        const stackAttrs = isStackedDeck ? ` data-deck-idx="${idx}"` : "";
+        const stackClass = isStackedDeck && idx === safeDeckIdx ? " is-deck-active" : "";
         return `
-        <article class="exhibition-plate-card${stackClass}" data-work-id="${w.id}"${stackAttrs} tabindex="0" role="button" aria-label="View details: ${w.title}">
+        <article class="exhibition-plate-card${stackClass}" data-work-id="${w.id}"${stackAttrs} tabindex="0" role="button" aria-label="${ariaPrefix}${w.title}">
           <div class="plate-meta-top">
             <span>${w.plateNo} · ${w.tag}</span>
             <span>${w.year}</span>
@@ -699,20 +1068,17 @@
             <h3 class="plate-title">${w.title}</h3>
             <p class="plate-subtitle">${w.subtitle}</p>
             <p class="plate-summary">${w.summary}</p>
-            <span class="plate-inspect-link">VIEW FULL CASE STUDY →</span>
+            <span class="plate-inspect-link">${inspectLabel}</span>
           </div>
         </article>`;
       })
       .join("");
   }
 
-  function openWorkModal(workId, stateRef) {
+  function populateWorkModal(workId) {
     const item = data.works.items.find((w) => w.id === workId);
-    const modal = document.getElementById("work-modal");
-    if (!item || !modal) return;
-
-    stateRef?.snap?.stopAnimation?.();
-    window.BrandMotionEngine?.cancelSmoothScroll?.();
+    if (!item) return false;
+    activeWorkModalId = workId;
 
     const img = document.getElementById("modal-image");
     if (img) {
@@ -730,12 +1096,65 @@
     if (list) {
       list.innerHTML = item.details.map((d) => `<li>${d}</li>`).join("");
     }
+    return true;
+  }
+
+  function openWorkModal(workId, stateRef) {
+    const modal = document.getElementById("work-modal");
+    if (!modal || !populateWorkModal(workId)) return;
+
+    stateRef?.snap?.stopAnimation?.();
+    window.BrandMotionEngine?.cancelSmoothScroll?.();
 
     const sheet = modal.querySelector(".modal-sheet");
     if (sheet) sheet.scrollTop = 0;
 
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
+  }
+
+  function switchLanguage(nextLang, stateRef) {
+    const normalized = nextLang === "zh" ? "zh" : "en";
+    if (normalized === currentLang) return;
+
+    currentLang = normalized;
+    data = getDatasetForLang(currentLang);
+    window.BRAND_BOOK_DATA = data;
+
+    try {
+      window.localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+    } catch (_) {}
+
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has("lang")) {
+        url.searchParams.set("lang", currentLang);
+        window.history.replaceState({}, "", url.toString());
+      }
+    } catch (_) {}
+
+    renderTemplateContent({
+      isLangSwitch: true,
+      activeChapter: stateRef?.activeChapter ?? 0
+    });
+
+    // 同步更新 3D 星球標籤、雕塑 HUD、羅盤讀數、自動定格狀態與滾軸軌道測量
+    if (stateRef?.orb) {
+      stateRef.orb.badges = data.meta.orbitBadges || [];
+      stateRef.orb.setupNodes();
+    }
+    if (stateRef?.compass) {
+      stateRef.compass.lastReadoutDeg = -1;
+      localizeCompassReadout();
+    }
+    if (stateRef?.scrolly) {
+      stateRef.scrolly.applyMorphStage(stateRef.scrolly.state.morphP);
+      stateRef.scrolly.measureTracks();
+    }
+    if (stateRef?.snap) {
+      stateRef.snap.computeStops();
+      stateRef.snap.emitUI(0);
+    }
   }
 
   // 三枚流程油畫獎章：嚴格限制僅於「圓形畫框內」或「方形文本框內」懸停時整體突出並開啟景深；四角空白與間距處完全歸零無景深
@@ -875,6 +1294,12 @@
     const { smoothScrollToElement, cancelSmoothScroll } = window.BrandMotionEngine;
 
     document.addEventListener("click", (e) => {
+      const langBtn = e.target.closest("#lang-switcher .lang-seg-btn");
+      if (langBtn && langBtn.dataset.lang) {
+        switchLanguage(langBtn.dataset.lang, stateRef);
+        return;
+      }
+
       const scrollLink = e.target.closest("[data-scroll-to]");
       if (scrollLink) {
         e.preventDefault();
@@ -917,7 +1342,8 @@
         if (navigator.clipboard?.writeText) {
           navigator.clipboard.writeText(hex).catch(() => {});
         }
-        setText("copy-toast", `COPIED · ${name} (${hex})`);
+        const fmt = data.ui?.identity?.copiedFmt || "COPIED · {name} ({hex})";
+        setText("copy-toast", formatTemplate(fmt, { name, hex }));
         return;
       }
 
@@ -932,7 +1358,8 @@
       const filterBtn = e.target.closest(".filter-pill");
       if (filterBtn) {
         document.querySelectorAll(".filter-pill").forEach((el) => el.classList.toggle("active", el === filterBtn));
-        renderWorksGallery(filterBtn.dataset.cat);
+        const catIdx = Number(filterBtn.dataset.catIdx);
+        renderWorksGallery(Number.isNaN(catIdx) ? filterBtn.dataset.cat : catIdx);
         stateRef.scrolly?.measureTracks();
         stateRef.snap?.computeStops();
         return;
@@ -983,7 +1410,7 @@
     document.getElementById("btn-toggle-mode")?.addEventListener("click", () => {
       const isPortfolio = document.body.classList.toggle("portfolio-mode");
       document.body.classList.toggle("presentation-mode", !isPortfolio);
-      setText("mode-label", isPortfolio ? "Brand View" : "Report View");
+      syncModeLabels();
       stateRef.scrolly?.measureTracks();
       stateRef.snap?.computeStops();
     });
@@ -1087,7 +1514,7 @@
   }
 
   function bootstrap() {
-    renderTemplateContent();
+    renderTemplateContent({ isLangSwitch: false, activeChapter: 0 });
 
     const webgl = new window.WebGLDreamStage(document.getElementById("webgl-stage"), [
       "assets/realm-1-stardust.jpg",
@@ -1124,7 +1551,13 @@
     bubbles.initFromDOM();
     const morph = new WireframeMorphSculpture(document.getElementById("morph-sculpture-canvas"));
 
-    const stateRef = { activeChapter: 0 };
+    const stateRef = {
+      activeChapter: 0,
+      orb,
+      compass,
+      bubbles,
+      morph
+    };
     const hudTitle = document.getElementById("hud-chapter-title");
     const hudTime = document.getElementById("hud-time-badge");
     const hudBar = document.getElementById("hud-progress-bar");
@@ -1168,20 +1601,35 @@
       scrolly,
       defaultEnabled: true,
       onUpdateUI: ({ enabled, index, total, playProgress, firstVisitSnapActive, visitedCount }) => {
+        const snapUi = data.ui?.snap;
         if (snapBtn) {
           snapBtn.classList.toggle("is-on", enabled);
           snapBtn.setAttribute("aria-checked", String(enabled));
         }
-        if (snapTag) snapTag.textContent = enabled ? "ON" : "OFF";
+        if (snapTag) {
+          snapTag.textContent = enabled ? (snapUi?.on || "ON") : (snapUi?.off || "OFF");
+        }
         if (snapSub) {
           const iStr = String(index).padStart(2, "0");
           const tStr = String(total).padStart(2, "0");
           if (enabled) {
-            snapSub.textContent = `SCENE ${iStr} / ${tStr}`;
+            snapSub.textContent = formatTemplate(snapUi?.sceneFmt || "SCENE {i} / {t}", {
+              i: iStr,
+              t: tStr
+            });
           } else if (firstVisitSnapActive) {
-            snapSub.textContent = `FIRST VISIT · ${iStr}/${tStr}`;
+            snapSub.textContent = formatTemplate(snapUi?.firstVisitFmt || "FIRST VISIT · {i}/{t}", {
+              i: iStr,
+              t: tStr
+            });
           } else {
-            snapSub.textContent = visitedCount >= total ? "FREE SCROLL" : `FREE · ${visitedCount}/${tStr} SEEN`;
+            snapSub.textContent =
+              visitedCount >= total
+                ? (snapUi?.freeScroll || "FREE SCROLL")
+                : formatTemplate(snapUi?.freeSeenFmt || "FREE · {v}/{t} SEEN", {
+                    v: visitedCount,
+                    t: tStr
+                  });
           }
         }
         if (snapBar) {
@@ -1207,12 +1655,19 @@
 
     bindUIEvents(stateRef);
 
+    window.addEventListener("storage", (e) => {
+      if (e.key === LANG_STORAGE_KEY && (e.newValue === "en" || e.newValue === "zh")) {
+        switchLanguage(e.newValue, stateRef);
+      }
+    });
+
     function loop(now) {
       scrolly.update(now);
       webgl.render(now);
       ambient.render(now);
       interactionFx.render(now);
       compass.render(now);
+      localizeCompassReadout();
       orb.render();
       morph.render();
       requestAnimationFrame(loop);
@@ -1226,4 +1681,3 @@
     bootstrap();
   }
 })();
-

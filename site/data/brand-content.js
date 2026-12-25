@@ -13,7 +13,7 @@
  * ============================================================================
  */
 
-window.BRAND_BOOK_DATA = {
+window.BRAND_BOOK_DATA_EN = {
   // --------------------------------------------------------------------------
   // 00. Cover Page & Brand Pitch Identity (Topic, Presenter Name, Student ID)
   // --------------------------------------------------------------------------
@@ -683,6 +683,154 @@ window.BRAND_BOOK_DATA = {
         url: "https://doi.org/10.1016/S0140-6736(18)31788-4"
       }
     ]
+  },
+
+  // --------------------------------------------------------------------------
+  // 07. Full English UI Chrome & Modal Dictionary
+  // --------------------------------------------------------------------------
+  ui: {
+    htmlLang: "en",
+    pageTitle: "Tertia — Mianhua Wei · Founder Portfolio & Brand Showcase",
+    metaDescription:
+      "Tertia — Beyond Meat & Vegan, The Third Taste. Mianhua Wei Founder Portfolio, Michelin Plant-Based Fine Dining Brand Book & AI Social Marketing Lab.",
+    nav: {
+      founderTag: "Mianhua Wei · Founder Portfolio · ID 0005927",
+      ariaLabel: "Chapter Navigation",
+      railAriaLabel: "Chapter Rail Navigation",
+      links: [
+        { roman: "I.", label: "Insight" },
+        { roman: "II.", label: "Identity" },
+        { roman: "III.", label: "Dishes" },
+        { roman: "IV.", label: "Craft" },
+        { roman: "V.", label: "Roadmap" },
+        { roman: "VI.", label: "Sources" }
+      ],
+      langSwitcherAria: "Language Switcher",
+      aiLabFull: "AI Marketing Lab →",
+      aiLabShort: "AI Lab →",
+      aiLabTitle: "Open Tertia Muse — Live AI Social Listening & Campaign Lab",
+      modeReportFull: "Report View",
+      modeReportShort: "Report",
+      modeBrandFull: "Brand View",
+      modeBrandShort: "Brand",
+      modeToggleTitle:
+        "Switch between Midterm Report View (with cover info & 7-minute pacing hints) and clean Brand View",
+      guideFull: "Brief Notes",
+      guideShort: "Notes",
+      guideTitle: "View Presentation Structure & Brief Notes"
+    },
+    snap: {
+      dockAria: "Auto Snap Scroll Toggle",
+      title:
+        "ON: every scene snaps cleanly. OFF: unseen scenes auto-snap on first visit, then scroll freely once visited (Shortcut: S)",
+      label: "Auto Snap",
+      on: "ON",
+      off: "OFF",
+      sceneFmt: "SCENE {i} / {t}",
+      firstVisitFmt: "FIRST VISIT · {i}/{t}",
+      freeScroll: "FREE SCROLL",
+      freeSeenFmt: "FREE · {v}/{t} SEEN"
+    },
+    hud: {
+      ariaLabel: "Chapter and Progress Navigation",
+      prevTitle: "Previous Chapter (←)",
+      prevAria: "Previous Chapter",
+      nextTitle: "Next Chapter (→)",
+      nextAria: "Next Chapter"
+    },
+    hero: {
+      citationStandard: "CITATION STANDARD · APA 7TH EDITION",
+      topicLabel: "REPORT TOPIC",
+      presenterLabel: "PRESENTER",
+      studentIdLabel: "STUDENT ID",
+      ctaPrimary: "Enter the Painting",
+      ctaSecondary: "Brand Craft & Resources",
+      orbAria: "Interactive 3D Third Taste Concept Sphere",
+      orbHint: "DRAG TO ORBIT  /  SCROLL TO ENTER THE PAINTING"
+    },
+    dna: {
+      actRoman: "ACT I",
+      convKicker: "MARKET INSIGHT · SCROLL DOWN TO CONNECT PAIN POINTS & REAL DATA",
+      positioningTag: "THE THIRD TASTE · CORE POSITIONING",
+      highlightPeakBtn: "Highlight Peak Metric",
+      vortexKicker: "SCENE TRANSITION · INTO THE FOREST KITCHEN",
+      vortexHeading: "Into the Forest Kitchen",
+      vortexSubHint: "Keep scrolling · Focus through the frosted lens into our flavor world",
+      clarityEyebrow: "ACT II · BRAND IDENTITY & SOCIAL CHANNELS",
+      clarityHeading: "The Third Taste Awakens."
+    },
+    identity: {
+      actRoman: "ACT II",
+      tabs: {
+        palettes: "I · Color Palette",
+        typography: "II · Menu & Social Fonts",
+        voice: "III · Brand Voice Rules"
+      },
+      paletteHint: "Click any color swatch below to copy its brand HEX code:",
+      copyPrompt: "CLICK A COLOR TO COPY HEX",
+      copiedFmt: "COPIED · {name} ({hex})",
+      voiceDoLabel: "DO · WHAT WE SAY",
+      voiceDontLabel: "AVOID · WHAT WE SKIP",
+      bubbleEyebrow: "SOCIAL MEDIA CHANNEL ECOSYSTEM",
+      bubbleArenaAria: "Interactive Social Media Channel Bubbles",
+      inspectorIndexLabel: "INDEX",
+      liquidEyebrow: "DIVING INTO ACT III · CULINARY GALLERY",
+      liquidHeading: "Dishes, Campaigns & Benchmark"
+    },
+    works: {
+      actRoman: "ACT III",
+      inspectLink: "VIEW FULL CASE STUDY →",
+      viewDetailsAria: "View details: ",
+      astralEyebrow: "ENTERING ACT IV · KITCHEN & SPATIAL CRAFT",
+      astralHeading: "From Flavor to Sanctuary"
+    },
+    process: {
+      actRoman: "ACT IV",
+      sculptureAria: "3D Wireframe Sculpture Transforming Across Three Brand Pillars",
+      workflowEyebrow: "ROLLOUT WORKFLOW & RESOURCE ALLOCATION"
+    },
+    roadmap: {
+      actRoman: "ACT V",
+      compassAria:
+        "Interactive Astrolabe Compass · Move cursor to guide the needle, click for a 360-degree spin",
+      compassTitle: "Move cursor to guide the compass needle · Click to calibrate",
+      compassPrefix: "ASTROLABE",
+      compassCardinals: { N: "N", E: "E", S: "S", W: "W" },
+      compassDirs: { N: "N", NE: "NE", E: "E", SE: "SE", S: "S", SW: "SW", W: "W", NW: "NW" }
+    },
+    finale: {
+      skyEyebrow: "EPILOGUE · BEYOND THE DOORS",
+      callingCardKicker: "FOUNDER PORTFOLIO & BRAND SHOWCASE · RESERVATIONS & BRIEF CONTACT",
+      labCtaTitle: "AI Marketing Lab",
+      labCtaTag: "Tertia Muse Live Dashboard →",
+      labNote:
+        "Automated Multi-Source Social Listening · Analytical Confirmation Gate · Multi-Platform Copy",
+      apaKicker: "REFERENCES · VERIFIED SCIENCE, MARKET & INDUSTRY SOURCES",
+      apaHeading: "References (APA 7th Edition)",
+      apaBadge: "APA 7TH · HANGING INDENT",
+      footerCopy:
+        "MIANHUA WEI · FOUNDER PORTFOLIO & BRAND SHOWCASE · ID 0005927  |  TERTIA EDITION 2026  |  APA 7TH EDITION",
+      footerLabLink: "AI MARKETING LAB →",
+      footerBackTop: "BACK TO TOP ↑"
+    },
+    modals: {
+      closeBtn: "CLOSE [ESC]",
+      closeWorkAria: "Close details",
+      closeGuideAria: "Close notes",
+      workNotesHeading: "KEY STRATEGY & KITCHEN NOTES",
+      guideKicker: "PRESENTATION STRUCTURE · BRAND BOOK & SOCIAL STRATEGY BRIEF",
+      guideTitle: "How This Brand Book Pitch Is Structured",
+      guideSummaryHtml:
+        "<strong>Tertia</strong> serves as a pre-campaign <strong>Brand Book &amp; Social Media Strategy Pitch</strong>—combining <strong>verified scientific &amp; market data</strong> with an original <strong>Michelin plant-based dining brand</strong>:",
+      guideStepsHtml: [
+        "<strong>Market Insight &amp; Audience Personas (Act I):</strong> Connects real Oxford, Lancet, GFI, and Opeepl findings with three clear customer groups, targeting the 96% mainstream flexitarian diners rather than only strict vegans.",
+        "<strong>Brand Identity, Dishes &amp; Benchmark (Acts II–III):</strong> Establishes color, menu typography, anti-preachy brand voice, social channel roles, signature Third Taste plates, and a global Michelin benchmark against <em>Plates London</em>.",
+        "<strong>Dining Experience, Resource Split &amp; Growth Plan (Acts IV–VI):</strong> Covers kitchen &amp; spatial craft, budget allocation (30% / 45% / 25%), SMART KPIs from our Michelin flagship to casual <code>Tertia Bistro</code> dining, and strict APA 7th sources."
+      ]
+    }
   }
 };
+
+window.BRAND_BOOK_DATA = window.BRAND_BOOK_DATA_EN;
+
 

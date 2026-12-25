@@ -22,9 +22,9 @@
   --c-brass: #c8a46b;
   --c-brass-light: #e5c996;
 
-  --font-serif: "Cormorant Garamond", "Noto Serif TC", "Songti TC", "STSong", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", "PingFang TC", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+  --font-serif: "Cormorant Garamond", "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "PingFang SC", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, "PingFang SC", "Noto Sans SC", "Noto Sans CJK SC", monospace;
 }
 
 *,
@@ -3356,7 +3356,162 @@ main {
   border-bottom-color: var(--c-brass-light);
 }
 
-@media (max-width: 1460px) {
+.masthead-index a {
+  white-space: nowrap;
+}
+
+.masthead-index a .nav-link-text {
+  font-style: normal;
+}
+
+.hairline-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.btn-label-short {
+  display: none;
+}
+
+/* Editorial EN | 中文 Segmented Switcher */
+.lang-switcher {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid rgba(200, 164, 107, 0.56);
+  border-radius: 2px;
+  background: rgba(9, 23, 20, 0.42);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.lang-seg-btn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: rgba(244, 239, 230, 0.78);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  padding: 6px 9px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.22s ease, color 0.22s ease;
+}
+
+.lang-seg-btn:hover {
+  color: #ffffff;
+  background: rgba(244, 239, 230, 0.1);
+}
+
+.lang-seg-btn.is-active {
+  background: var(--c-brass-light);
+  color: var(--c-obsidian);
+  font-weight: 600;
+}
+
+.lang-seg-btn:focus-visible {
+  outline: 1px solid var(--c-brass-light);
+  outline-offset: -1px;
+}
+
+.lang-seg-div {
+  width: 1px;
+  background: rgba(200, 164, 107, 0.36);
+  align-self: stretch;
+}
+
+/* CJK Museum-Grade Editorial Typography Polish */
+html[lang="zh-CN"] .display-serif {
+  letter-spacing: 0.025em;
+  line-height: 1.18;
+}
+
+html[lang="zh-CN"] .hero-headline {
+  letter-spacing: 0.03em;
+  line-height: 1.16;
+}
+
+html[lang="zh-CN"] .hero-title-zh {
+  letter-spacing: 0.02em;
+  line-height: 1.45;
+}
+
+html[lang="zh-CN"] .hero-lead,
+html[lang="zh-CN"] .act-subheadline,
+html[lang="zh-CN"] .plate-summary,
+html[lang="zh-CN"] .callout-desc,
+html[lang="zh-CN"] .medallion-sheet-note p,
+html[lang="zh-CN"] .roadmap-actions-list,
+html[lang="zh-CN"] .modal-summary,
+html[lang="zh-CN"] .modal-details-list,
+html[lang="zh-CN"] .guide-steps-list {
+  line-height: 1.72;
+}
+
+html[lang="zh-CN"] .act-roman,
+html[lang="zh-CN"] .medallion-quote {
+  font-style: normal;
+}
+
+html[lang="zh-CN"] .eyebrow-mono,
+html[lang="zh-CN"] .mono-label,
+html[lang="zh-CN"] .mono-micro,
+html[lang="zh-CN"] .hairline-btn,
+html[lang="zh-CN"] .ed-tab,
+html[lang="zh-CN"] .plate-meta-top,
+html[lang="zh-CN"] .plate-inspect-link,
+html[lang="zh-CN"] .mono-status-tag,
+html[lang="zh-CN"] .editorial-outline-btn,
+html[lang="zh-CN"] .masthead-founder-tag {
+  letter-spacing: 0.08em;
+}
+
+html[lang="zh-CN"] .masthead-index a {
+  letter-spacing: 0.08em;
+}
+
+html[lang="zh-CN"] .snap-label {
+  letter-spacing: 0.06em;
+}
+
+html[lang="zh-CN"] .snap-state-tag,
+html[lang="zh-CN"] .snap-sub-status {
+  letter-spacing: 0.06em;
+}
+
+html[lang="zh-CN"] .mind-bubble strong {
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 1580px) {
+  html:not([lang="zh-CN"]) .masthead-founder-sep,
+  html:not([lang="zh-CN"]) .masthead-founder-tag {
+    display: none;
+  }
+}
+
+@media (max-width: 1520px) {
+  .editorial-masthead {
+    padding: 0 2.4vw;
+  }
+  .masthead-index {
+    gap: 18px;
+  }
+  .masthead-actions {
+    gap: 10px;
+  }
+  .hairline-btn {
+    padding: 6px 10px;
+    font-size: 0.65rem;
+  }
+  .masthead-founder-tag {
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+  }
+}
+
+@media (max-width: 1360px) {
   .masthead-founder-sep,
   .masthead-founder-tag {
     display: none;
@@ -3365,15 +3520,104 @@ main {
 
 @media (max-width: 1120px) {
   .masthead-actions {
-    gap: 8px;
+    gap: 7px;
   }
   .hairline-btn {
-    padding: 5px 9px;
-    font-size: 0.64rem;
+    padding: 5px 8px;
+    font-size: 0.63rem;
+  }
+  .lang-seg-btn {
+    padding: 5px 7px;
+    font-size: 0.63rem;
   }
 }
 
 @media (max-width: 640px) {
+  .editorial-masthead {
+    padding: 0 12px;
+    height: 54px;
+    gap: 6px;
+  }
+  .masthead-brand {
+    gap: 7px;
+    flex-shrink: 0;
+  }
+  .masthead-monogram {
+    width: 24px;
+    height: 24px;
+    font-size: 0.82rem;
+  }
+  .masthead-wordmark {
+    font-size: 1rem;
+  }
+  .masthead-actions {
+    gap: 5px;
+  }
+  .btn-label-full {
+    display: none;
+  }
+  .btn-label-short {
+    display: inline;
+  }
+  .hairline-btn {
+    padding: 5px 7px;
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
+  }
+  .lang-seg-btn {
+    padding: 5px 7px;
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
+  }
+  .hero-sticky {
+    align-items: flex-start;
+  }
+  .hero-stage-wrap {
+    padding-top: 64px;
+    padding-bottom: 58px;
+    gap: 8px;
+  }
+  .colophon-top-rule {
+    flex-direction: column;
+    gap: 2px;
+    font-size: 0.58rem;
+  }
+  .colophon-columns {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 12px;
+  }
+  .colophon-topic {
+    grid-column: 1 / -1;
+  }
+  .hero-headline {
+    font-size: clamp(1.9rem, 7.6vw, 2.5rem);
+    margin: 2px 0 4px 0;
+  }
+  .hero-title-zh {
+    font-size: 0.92rem;
+    margin-bottom: 4px;
+  }
+  .hero-lead {
+    font-size: 0.78rem;
+    line-height: 1.46;
+    margin-bottom: 8px;
+  }
+  .hero-cta-row {
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .editorial-btn-primary,
+  .editorial-btn-secondary {
+    padding: 7px 14px;
+    font-size: 0.76rem;
+  }
+  .hero-ledger-strip {
+    gap: 10px 18px;
+    padding-top: 8px;
+  }
+  .orb-canvas-box {
+    width: min(145px, 19vh);
+  }
   .editorial-btn-lab {
     flex-direction: column;
     gap: 6px;
@@ -3384,3 +3628,24 @@ main {
     border-left: none;
   }
 }
+
+@media (max-width: 420px) {
+  .editorial-masthead {
+    padding: 0 8px;
+  }
+  .masthead-wordmark {
+    font-size: 0.92rem;
+  }
+  .masthead-actions {
+    gap: 4px;
+  }
+  .hairline-btn {
+    padding: 4px 6px;
+    font-size: 0.58rem;
+  }
+  .lang-seg-btn {
+    padding: 4px 6px;
+    font-size: 0.58rem;
+  }
+}
+

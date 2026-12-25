@@ -6,7 +6,7 @@
   <title>Tertia Muse — TA Sharing &amp; Discussion Demo | Mianhua Wei (0005927)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       /* Tertia Brand Palette — Neo-Renaissance x Swiss Editorial */
@@ -26,12 +26,13 @@
       --ink-dark: #12221E;
       --ink-muted: #4C5D57;
       --ink-light: #F3EEE4;
-      --ink-light-muted: rgba(243, 238, 228, 0.74);
+      --ink-light-muted: rgba(243, 238, 228, 0.78);
       --rule-dark: rgba(200, 164, 107, 0.28);
       --rule-light: rgba(8, 31, 27, 0.16);
 
-      --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      /* Museum-grade Bilingual Editorial Typography */
+      --font-display: 'Cormorant Garamond', 'Noto Serif SC', 'Noto Serif CJK SC', 'Songti SC', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
       --slide-w: 1280px;
@@ -75,7 +76,7 @@
       inset: 0;
       width: var(--slide-w);
       height: var(--slide-h);
-      padding: 34px 54px 36px 54px;
+      padding: 32px 52px 34px 52px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -110,12 +111,34 @@
     .slide--light::before { border-color: rgba(8, 31, 27, 0.12); }
     .slide > * { position: relative; z-index: 1; }
 
+    /* Inline code inside prose — crisp humanist pill, never jarring thin mono */
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      padding: 0 3px;
+      background: rgba(200, 164, 107, 0.12);
+      border-radius: 2px;
+    }
+
+    .slide--light code {
+      background: rgba(8, 31, 27, 0.08);
+      color: var(--truffle);
+    }
+
+    .slide--light .domain-card code,
+    .slide--light .qa-plaque code,
+    .slide--light .editorial-panel--accent code {
+      background: rgba(200, 164, 107, 0.16);
+      color: var(--apricot);
+      padding: 1px 4px;
+    }
+
     /* Typography Primitives */
     .eyebrow {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 500;
-      letter-spacing: 0.16em;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--gold);
     }
@@ -126,7 +149,7 @@
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      padding-bottom: 13px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--rule-dark);
       gap: 20px;
       flex-shrink: 0;
@@ -136,7 +159,7 @@
 
     .slide-title {
       font-family: var(--font-display);
-      font-size: 34px;
+      font-size: 33px;
       font-weight: 600;
       line-height: 1.08;
       letter-spacing: -0.01em;
@@ -144,9 +167,11 @@
     }
 
     .slide-subtitle-pill {
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-size: 10.5px;
-      letter-spacing: 0.08em;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
       padding: 5px 11px;
       border: 1px solid var(--rule-dark);
       color: var(--apricot);
@@ -165,7 +190,7 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 18px 0 12px 0;
+      padding: 16px 0 11px 0;
       min-height: 0;
     }
 
@@ -175,8 +200,9 @@
       justify-content: space-between;
       padding-top: 9px;
       border-top: 1px solid var(--rule-dark);
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-size: 10px;
+      font-weight: 500;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--ink-light-muted);
@@ -198,9 +224,9 @@
       flex: 1;
       display: grid;
       grid-template-columns: 1.38fr 0.62fr;
-      gap: 44px;
+      gap: 42px;
       align-items: stretch;
-      padding: 6px 0 18px 0;
+      padding: 6px 0 16px 0;
     }
 
     .cover-left {
@@ -210,26 +236,30 @@
       padding-right: 10px;
     }
 
-    .cover-badge-row { display: flex; align-items: center; gap: 14px; }
+    .cover-badge-row { display: flex; align-items: center; gap: 14px; flex-wrap: nowrap; }
 
     .cover-badge {
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-size: 10.5px;
-      letter-spacing: 0.14em;
+      font-weight: 600;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       padding: 6px 12px;
       border: 1px solid var(--gold);
       color: var(--gold);
+      white-space: nowrap;
     }
 
     .cover-course-meta {
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-size: 10.5px;
+      font-weight: 500;
       letter-spacing: 0.1em;
       color: var(--ink-light-muted);
+      white-space: nowrap;
     }
 
-    .cover-title-block { margin: auto 0; padding: 16px 0; }
+    .cover-title-block { margin: auto 0; padding: 14px 0; }
 
     .cover-kicker {
       font-family: var(--font-display);
@@ -241,9 +271,9 @@
 
     .cover-h1 {
       font-family: var(--font-display);
-      font-size: 54px;
+      font-size: 52px;
       font-weight: 500;
-      line-height: 1.05;
+      line-height: 1.06;
       color: var(--linen);
       letter-spacing: -0.012em;
     }
@@ -251,11 +281,11 @@
     .cover-h1 em { color: var(--gold); font-style: italic; font-weight: 500; }
 
     .cover-tagline {
-      margin-top: 20px;
+      margin-top: 18px;
       font-size: 15px;
-      line-height: 1.52;
+      line-height: 1.54;
       color: var(--ink-light-muted);
-      max-width: 630px;
+      max-width: 650px;
       border-left: 2px solid var(--gold);
       padding-left: 16px;
     }
@@ -263,15 +293,16 @@
     .cover-presenter {
       display: flex;
       align-items: flex-end;
-      gap: 36px;
-      padding-top: 18px;
+      gap: 32px;
+      padding-top: 16px;
       border-top: 1px solid var(--rule-dark);
     }
 
     .presenter-field-label {
-      font-family: var(--font-mono);
-      font-size: 9.5px;
-      letter-spacing: 0.16em;
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--gold);
       margin-bottom: 4px;
@@ -279,22 +310,24 @@
 
     .presenter-field-val {
       font-family: var(--font-display);
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 600;
       color: var(--linen);
-      line-height: 1.1;
+      line-height: 1.12;
+      white-space: nowrap;
     }
 
     .presenter-field-val--mono {
       font-family: var(--font-mono);
-      font-size: 18px;
+      font-size: 17.5px;
       font-weight: 500;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
     }
 
     .cover-right {
       border-left: 1px solid var(--rule-dark);
-      padding-left: 34px;
+      padding-left: 32px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -303,7 +336,7 @@
     .monogram-frame {
       border: 1px solid var(--rule-dark);
       background: var(--truffle-elev);
-      padding: 26px 22px;
+      padding: 24px 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -324,20 +357,21 @@
 
     .monogram-mark {
       font-family: var(--font-display);
-      font-size: 88px;
+      font-size: 86px;
       font-weight: 400;
       line-height: 0.9;
       color: var(--gold);
     }
 
     .monogram-brand {
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-size: 11.5px;
-      letter-spacing: 0.36em;
+      font-weight: 600;
+      letter-spacing: 0.34em;
       text-transform: uppercase;
       color: var(--linen);
       margin-top: 12px;
-      padding-left: 0.36em;
+      padding-left: 0.34em;
     }
 
     .monogram-sub {
@@ -354,14 +388,16 @@
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
+      gap: 10px;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
       padding-bottom: 6px;
       border-bottom: 1px solid rgba(200, 164, 107, 0.15);
       color: var(--ink-light-muted);
     }
 
-    .cover-index-item strong { color: var(--linen); font-weight: 500; }
+    .cover-index-item span { font-size: 10.5px; letter-spacing: 0.06em; white-space: nowrap; }
+    .cover-index-item strong { color: var(--linen); font-weight: 500; text-align: right; }
 
     /* ============================================================
        SLIDE 2 — CONTEXT & 4-BEAT SHARING LOOP
@@ -369,7 +405,7 @@
     .hook-grid {
       display: grid;
       grid-template-columns: 0.92fr 1.08fr;
-      gap: 28px;
+      gap: 26px;
       height: 100%;
       align-items: stretch;
     }
@@ -377,7 +413,7 @@
     .editorial-panel {
       border: 1px solid var(--rule-light);
       background: var(--linen-card);
-      padding: 26px 28px;
+      padding: 24px 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -390,21 +426,22 @@
     }
 
     .panel-tag {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.14em;
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
       color: var(--rust);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .editorial-panel--accent .panel-tag { color: var(--gold); }
 
     .panel-heading {
       font-family: var(--font-display);
-      font-size: 30px;
+      font-size: 29px;
       font-weight: 600;
-      line-height: 1.12;
+      line-height: 1.14;
       margin-bottom: 14px;
     }
 
@@ -418,7 +455,7 @@
 
     .strike-list li {
       font-size: 14.5px;
-      line-height: 1.45;
+      line-height: 1.48;
       color: var(--ink-dark);
       padding-left: 18px;
       position: relative;
@@ -438,44 +475,45 @@
       display: flex;
       align-items: baseline;
       gap: 16px;
-      padding-top: 16px;
+      padding-top: 15px;
       border-top: 1px solid var(--rule-light);
     }
 
     .stat-big {
       font-family: var(--font-display);
-      font-size: 58px;
+      font-size: 56px;
       font-weight: 600;
       line-height: 0.9;
       color: var(--truffle);
       flex-shrink: 0;
     }
 
-    .stat-desc { font-size: 13.5px; line-height: 1.45; color: var(--ink-muted); }
+    .stat-desc { font-size: 13.5px; line-height: 1.48; color: var(--ink-muted); }
     .stat-desc strong { color: var(--ink-dark); }
 
     .loop-steps { display: flex; flex-direction: column; gap: 10px; margin: 6px 0 12px 0; }
 
     .loop-node {
       display: grid;
-      grid-template-columns: 62px 1fr auto;
+      grid-template-columns: 68px 1fr auto;
       align-items: center;
       gap: 12px;
-      padding: 12px 14px;
+      padding: 11px 14px;
       background: var(--truffle-elev);
       border: 1px solid rgba(200, 164, 107, 0.24);
     }
 
     .loop-num {
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-size: 10.5px;
       color: var(--gold);
       font-weight: 600;
       letter-spacing: 0.08em;
+      white-space: nowrap;
     }
 
     .loop-title { font-size: 14.5px; font-weight: 600; color: var(--linen); }
-    .loop-sub { font-size: 12px; color: var(--ink-light-muted); margin-top: 2px; }
+    .loop-sub { font-size: 12px; color: var(--ink-light-muted); margin-top: 2px; line-height: 1.38; }
 
     .loop-badge {
       font-family: var(--font-mono);
@@ -491,17 +529,20 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-family: var(--font-mono);
+      gap: 12px;
+      font-family: var(--font-sans);
       font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
       color: var(--gold);
       padding-top: 10px;
       border-top: 1px dashed rgba(200, 164, 107, 0.35);
     }
 
     /* ============================================================
-       SLIDE 3 — BEAT 1B: WHAT DATA WE COLLECTED (30-DAY CORPUS)
+       SLIDE 3 — BEAT 1B: WHAT DATA WE COLLECTED (FULL-YEAR 2026)
     ============================================================ */
-    .data-layout { display: flex; flex-direction: column; gap: 16px; height: 100%; }
+    .data-layout { display: flex; flex-direction: column; gap: 15px; height: 100%; }
 
     .kpi-strip {
       display: grid;
@@ -513,7 +554,7 @@
     .kpi-card {
       background: var(--linen-card);
       border: 1px solid var(--rule-light);
-      padding: 13px 16px;
+      padding: 12px 15px;
     }
 
     .kpi-card--gold {
@@ -522,28 +563,29 @@
     }
 
     .kpi-label {
-      font-family: var(--font-mono);
-      font-size: 9.5px;
-      letter-spacing: 0.12em;
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--ink-muted);
     }
 
     .kpi-val {
       font-family: var(--font-display);
-      font-size: 36px;
+      font-size: 35px;
       font-weight: 600;
-      line-height: 1.04;
+      line-height: 1.05;
       color: var(--truffle);
       margin: 4px 0 2px 0;
     }
 
-    .kpi-sub { font-size: 11.5px; color: var(--ink-muted); }
+    .kpi-sub { font-size: 11.5px; line-height: 1.35; color: var(--ink-muted); }
 
     .data-split {
       display: grid;
       grid-template-columns: 1.12fr 0.88fr;
-      gap: 22px;
+      gap: 20px;
       flex: 1;
       min-height: 0;
     }
@@ -551,10 +593,11 @@
     .chart-box, .quotes-box {
       background: var(--linen-card);
       border: 1px solid var(--rule-light);
-      padding: 18px 20px;
+      padding: 16px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      min-height: 0;
     }
 
     .box-head {
@@ -569,14 +612,15 @@
 
     .box-title {
       font-family: var(--font-display);
-      font-size: 22px;
+      font-size: 21.5px;
       font-weight: 600;
       color: var(--truffle);
     }
 
     .box-meta {
-      font-family: var(--font-mono);
-      font-size: 9.5px;
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 600;
       color: var(--ink-muted);
       letter-spacing: 0.06em;
       white-space: nowrap;
@@ -584,13 +628,13 @@
 
     .bar-list { display: flex; flex-direction: column; gap: 11px; flex: 1; justify-content: center; }
     .bar-item { display: flex; flex-direction: column; gap: 4px; }
-    .bar-top { display: flex; justify-content: space-between; align-items: baseline; }
+    .bar-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 
-    .bar-tag { font-family: var(--font-mono); font-weight: 600; font-size: 11px; color: var(--ink-dark); }
+    .bar-tag { font-family: var(--font-sans); font-weight: 600; font-size: 11.5px; color: var(--ink-dark); }
     .bar-item--top .bar-tag { color: var(--gold-ink); }
-    .bar-nums { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-muted); }
+    .bar-nums { font-family: var(--font-sans); font-size: 11px; color: var(--ink-muted); white-space: nowrap; }
 
-    .bar-track { height: 11px; background: var(--linen-warm); width: 100%; overflow: hidden; }
+    .bar-track { height: 10px; background: var(--linen-warm); width: 100%; overflow: hidden; }
     .bar-fill { height: 100%; background: var(--moss); transition: width 0.5s ease; }
     .bar-item--top .bar-fill { background: var(--gold); }
 
@@ -600,15 +644,17 @@
       border-top: 1px solid var(--rule-light);
       display: flex;
       justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 9.8px;
+      gap: 10px;
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 500;
       color: var(--ink-muted);
     }
 
-    .quote-stack { display: flex; flex-direction: column; gap: 11px; flex: 1; justify-content: center; }
+    .quote-stack { display: flex; flex-direction: column; gap: 10px; flex: 1; justify-content: center; }
 
     .quote-card {
-      padding: 11px 14px;
+      padding: 10px 14px;
       background: var(--linen);
       border-left: 3px solid var(--gold);
     }
@@ -616,8 +662,8 @@
     .quote-text {
       font-family: var(--font-display);
       font-style: italic;
-      font-size: 17px;
-      line-height: 1.28;
+      font-size: 16.5px;
+      line-height: 1.3;
       color: var(--truffle);
       margin-bottom: 5px;
     }
@@ -625,20 +671,22 @@
     .quote-meta {
       display: flex;
       justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 9.8px;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 500;
       color: var(--ink-muted);
     }
 
     /* ============================================================
-       SLIDE 4 — BEAT 2A: PROMPTS & MODEL-PLUGGABLE ROUTER
+       SLIDE 4 — BEAT 2A: PROMPTS & PLUGGABLE GEMINI 4 STACK
     ============================================================ */
-    .prompt-layout { display: flex; flex-direction: column; gap: 15px; height: 100%; }
+    .prompt-layout { display: flex; flex-direction: column; gap: 14px; height: 100%; }
 
     .prompt-compare {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 22px;
+      gap: 20px;
       flex: 1;
       min-height: 0;
     }
@@ -646,45 +694,47 @@
     .stage-card {
       background: var(--truffle-elev);
       border: 1px solid var(--rule-dark);
-      padding: 20px 22px;
+      padding: 17px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      min-height: 0;
     }
 
     .stage-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 10px;
+      padding-bottom: 9px;
       border-bottom: 1px solid rgba(200, 164, 107, 0.2);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       gap: 10px;
     }
 
     .stage-title {
       font-family: var(--font-display);
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 600;
       color: var(--linen);
       white-space: nowrap;
     }
 
     .model-chip {
-      font-family: var(--font-mono);
-      font-size: 9.5px;
+      font-family: var(--font-sans);
+      font-size: 9.8px;
+      font-weight: 600;
       padding: 4px 8px;
       border: 1px solid var(--gold);
       color: var(--gold);
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       white-space: nowrap;
       flex-shrink: 0;
     }
 
-    .diff-box { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 10px; }
+    .diff-box { display: grid; grid-template-columns: 1fr; gap: 9px; margin-bottom: 8px; }
 
     .diff-row {
-      padding: 10px 13px;
+      padding: 9px 12px;
       border: 1px solid rgba(243, 238, 228, 0.12);
       background: rgba(4, 18, 15, 0.45);
     }
@@ -695,26 +745,29 @@
     }
 
     .diff-label {
-      font-family: var(--font-mono);
-      font-size: 9.8px;
-      letter-spacing: 0.12em;
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--apricot);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .diff-row--good .diff-label { color: var(--gold); }
-    .diff-text { font-size: 12.8px; line-height: 1.46; color: var(--ink-light); }
+    .diff-text { font-size: 12.4px; line-height: 1.46; color: var(--ink-light); }
 
-    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
 
     .micro-tag {
-      font-family: var(--font-mono);
-      font-size: 9.8px;
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 500;
       padding: 3px 7px;
       background: rgba(200, 164, 107, 0.12);
       border: 1px solid rgba(200, 164, 107, 0.28);
       color: var(--linen);
+      white-space: nowrap;
     }
 
     .micro-tag--ban {
@@ -724,31 +777,44 @@
       text-decoration: line-through;
     }
 
+    .stack-strip {
+      padding: 8px 11px;
+      background: rgba(200, 164, 107, 0.08);
+      border-left: 2px solid var(--gold);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      line-height: 1.42;
+      color: var(--linen);
+    }
+
+    .stack-strip strong { color: var(--gold); font-weight: 600; }
+
     .nocode-strip {
       display: grid;
-      grid-template-columns: 196px 1fr;
+      grid-template-columns: 184px 1fr;
       align-items: center;
-      gap: 18px;
-      padding: 12px 18px;
+      gap: 16px;
+      padding: 11px 16px;
       background: rgba(243, 238, 228, 0.06);
       border: 1px solid var(--gold);
       flex-shrink: 0;
     }
 
     .nocode-label {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.12em;
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--gold);
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     .nocode-flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 
     .nocode-step {
       font-size: 11.5px;
-      line-height: 1.38;
+      line-height: 1.4;
       color: var(--ink-light-muted);
       border-left: 1px solid rgba(200, 164, 107, 0.35);
       padding-left: 10px;
@@ -757,8 +823,9 @@
     .nocode-step strong {
       display: block;
       color: var(--linen);
-      font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
       margin-bottom: 2px;
     }
 
@@ -769,17 +836,18 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       grid-template-rows: 1fr 1fr;
-      gap: 18px;
+      gap: 16px;
       height: 100%;
     }
 
     .gate-card {
       background: var(--truffle-elev);
       border: 1px solid var(--rule-dark);
-      padding: 18px 22px;
+      padding: 17px 21px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      min-height: 0;
     }
 
     .gate-card--highlight {
@@ -787,39 +855,42 @@
       background: linear-gradient(180deg, rgba(200, 164, 107, 0.09) 0%, rgba(14, 43, 38, 1) 100%);
     }
 
-    .gate-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
-    .gate-num { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; color: var(--gold); }
+    .gate-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; gap: 10px; }
+    .gate-num { font-family: var(--font-sans); font-size: 10px; font-weight: 600; letter-spacing: 0.11em; color: var(--gold); text-transform: uppercase; }
 
     .gate-status {
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-size: 9.8px;
+      font-weight: 600;
       padding: 3px 8px;
       border: 1px solid rgba(200, 164, 107, 0.5);
       color: var(--linen);
       background: rgba(53, 79, 54, 0.45);
+      white-space: nowrap;
     }
 
     .gate-title {
       font-family: var(--font-display);
-      font-size: 25px;
+      font-size: 24px;
       font-weight: 600;
       color: var(--linen);
       margin-bottom: 6px;
-      line-height: 1.1;
+      line-height: 1.12;
     }
 
     .gate-metric-row { display: flex; align-items: baseline; gap: 14px; margin: 4px 0 8px 0; }
 
     .gate-metric {
       font-family: var(--font-display);
-      font-size: 38px;
+      font-size: 36px;
       font-weight: 600;
       color: var(--gold);
       line-height: 1;
+      white-space: nowrap;
     }
 
-    .gate-metric-note { font-family: var(--font-mono); font-size: 10.5px; color: var(--apricot); line-height: 1.4; }
-    .gate-desc { font-size: 13px; line-height: 1.45; color: var(--ink-light-muted); }
+    .gate-metric-note { font-family: var(--font-sans); font-size: 11.2px; color: var(--apricot); line-height: 1.42; }
+    .gate-desc { font-size: 12.8px; line-height: 1.46; color: var(--ink-light-muted); }
     .gate-desc strong { color: var(--linen); font-weight: 600; }
 
     .audit-snippet {
@@ -827,39 +898,40 @@
       padding: 8px 11px;
       background: rgba(4, 18, 15, 0.55);
       border-left: 2px solid var(--gold);
-      font-family: var(--font-mono);
-      font-size: 10.2px;
+      font-family: var(--font-sans);
+      font-size: 11.2px;
       line-height: 1.45;
       color: var(--apricot);
     }
 
     /* ============================================================
-       SLIDE 6 — BEAT 3: LIVE WEBSITE & TARGETED OUTPUTS
+       SLIDE 6 — BEAT 3: 3-CHAMBER WORKBENCH & MULTIMODAL STUDIO
     ============================================================ */
-    .live-grid { display: grid; grid-template-columns: 0.88fr 1.12fr; gap: 24px; height: 100%; }
+    .live-grid { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 22px; height: 100%; }
 
     .domain-card {
       background: var(--truffle);
       color: var(--linen);
-      padding: 22px 24px;
+      padding: 20px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      min-height: 0;
     }
 
     .domain-url-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 9px 12px;
+      padding: 8px 11px;
       background: var(--truffle-elev);
       border: 1px solid var(--gold);
-      margin: 12px 0 14px 0;
+      margin: 9px 0 10px 0;
     }
 
     .domain-url-text {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--gold);
       overflow: hidden;
       text-overflow: ellipsis;
@@ -867,8 +939,9 @@
     }
 
     .domain-status-tag {
-      font-family: var(--font-mono);
-      font-size: 9px;
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      font-weight: 600;
       padding: 2px 6px;
       border: 1px solid rgba(238, 213, 197, 0.35);
       color: var(--apricot);
@@ -876,36 +949,52 @@
       margin-left: 8px;
     }
 
-    .site-layers {
+    .site-layers--three {
       display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
     .layer-box {
-      padding: 11px 12px;
+      padding: 9px 10px;
       background: var(--truffle-elev);
-      border: 1px solid rgba(200, 164, 107, 0.25);
+      border: 1px solid rgba(200, 164, 107, 0.26);
     }
 
-    .layer-path { font-family: var(--font-mono); font-size: 10.5px; color: var(--gold); margin-bottom: 3px; }
-    .layer-name { font-size: 12.5px; font-weight: 600; color: var(--linen); }
-    .layer-sub { font-size: 11px; color: var(--ink-light-muted); margin-top: 2px; }
+    .layer-box--studio {
+      border-color: rgba(200, 164, 107, 0.55);
+      background: rgba(53, 79, 54, 0.25);
+    }
+
+    .layer-path { font-family: var(--font-sans); font-size: 9.8px; font-weight: 600; letter-spacing: 0.08em; color: var(--gold); margin-bottom: 3px; text-transform: uppercase; }
+    .layer-name { font-size: 12.2px; font-weight: 600; color: var(--linen); line-height: 1.25; }
+    .layer-sub { font-size: 10.6px; color: var(--ink-light-muted); margin-top: 2px; line-height: 1.32; }
+
+    .studio-callout {
+      font-family: var(--font-sans);
+      font-size: 11.3px;
+      line-height: 1.46;
+      color: var(--linen);
+      padding: 9px 11px;
+      background: rgba(200, 164, 107, 0.11);
+      border-left: 2px solid var(--gold);
+    }
+
+    .studio-callout strong { color: var(--gold); font-weight: 600; }
 
     .qr-row {
       display: flex;
       align-items: center;
-      gap: 16px;
-      padding-top: 14px;
+      gap: 14px;
+      padding-top: 11px;
       border-top: 1px solid var(--rule-dark);
     }
 
     .qr-frame {
-      width: 92px;
-      height: 92px;
-      padding: 7px;
+      width: 76px;
+      height: 76px;
+      padding: 5px;
       background: var(--linen);
       border: 1px solid var(--gold);
       flex-shrink: 0;
@@ -914,69 +1003,73 @@
       justify-content: center;
     }
 
-    .qr-caption { font-size: 12px; line-height: 1.46; color: var(--ink-light-muted); }
+    .qr-caption { font-size: 11.6px; line-height: 1.44; color: var(--ink-light-muted); }
 
     .qr-caption strong {
       display: block;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.1em;
+      font-family: var(--font-sans);
+      font-size: 10.2px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
       color: var(--gold);
       text-transform: uppercase;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
-    .channel-stack { display: flex; flex-direction: column; gap: 12px; justify-content: space-between; }
+    .channel-stack { display: flex; flex-direction: column; gap: 11px; justify-content: space-between; min-height: 0; }
 
     .channel-card {
       background: var(--linen-card);
       border: 1px solid var(--rule-light);
-      padding: 14px 18px;
+      padding: 13px 17px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       flex: 1;
+      min-height: 0;
     }
 
-    .channel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+    .channel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; gap: 8px; }
 
     .channel-name {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-family: var(--font-sans);
+      font-size: 10.8px;
       font-weight: 600;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--truffle);
     }
 
     .channel-target {
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-size: 9.8px;
+      font-weight: 600;
       padding: 2px 7px;
       background: var(--moss-soft);
       color: var(--moss);
       border: 1px solid rgba(53, 79, 54, 0.25);
+      white-space: nowrap;
     }
 
     .channel-plate {
       font-family: var(--font-display);
-      font-size: 21px;
+      font-size: 20.5px;
       font-weight: 600;
       color: var(--truffle);
-      line-height: 1.14;
+      line-height: 1.15;
       margin-bottom: 4px;
     }
 
-    .channel-hook { font-size: 12.4px; line-height: 1.38; color: var(--ink-muted); margin-bottom: 6px; }
+    .channel-hook { font-size: 12.2px; line-height: 1.4; color: var(--ink-muted); margin-bottom: 6px; }
 
     .channel-foot {
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 9.8px;
       color: var(--gold-ink);
-      padding-top: 6px;
+      padding-top: 5px;
       border-top: 1px solid rgba(8, 31, 27, 0.09);
     }
 
@@ -986,14 +1079,14 @@
     .insights-layout {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
       height: 100%;
     }
 
     .pillars-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      gap: 18px;
       flex: 1;
       min-height: 0;
     }
@@ -1001,11 +1094,12 @@
     .pillar-col {
       background: var(--truffle-elev);
       border: 1px solid var(--rule-dark);
-      padding: 20px 22px;
+      padding: 18px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       position: relative;
+      min-height: 0;
     }
 
     .pillar-col::before {
@@ -1022,21 +1116,22 @@
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
 
     .pillar-idx {
       font-family: var(--font-display);
-      font-size: 36px;
+      font-size: 34px;
       font-weight: 400;
       line-height: 0.9;
       color: rgba(200, 164, 107, 0.55);
     }
 
     .pillar-shift {
-      font-family: var(--font-mono);
-      font-size: 9.8px;
-      letter-spacing: 0.1em;
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--apricot);
       text-align: right;
@@ -1044,33 +1139,35 @@
 
     .pillar-title {
       font-family: var(--font-display);
-      font-size: 27px;
+      font-size: 25.5px;
       font-weight: 600;
-      line-height: 1.1;
+      line-height: 1.12;
       color: var(--linen);
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
 
     .pillar-copy {
-      font-size: 13.4px;
+      font-size: 13px;
       line-height: 1.5;
       color: var(--ink-light-muted);
     }
 
     .pillar-proof {
-      margin-top: 12px;
-      padding-top: 10px;
+      margin-top: 10px;
+      padding-top: 9px;
       border-top: 1px solid rgba(200, 164, 107, 0.22);
-      font-family: var(--font-mono);
-      font-size: 10.2px;
+      font-family: var(--font-sans);
+      font-size: 10.6px;
+      font-weight: 500;
       color: var(--gold);
+      line-height: 1.38;
     }
 
     /* Open Classroom Discussion Strip */
     .discussion-box {
       background: rgba(200, 164, 107, 0.08);
       border: 1px solid var(--gold);
-      padding: 16px 22px;
+      padding: 14px 20px;
       flex-shrink: 0;
     }
 
@@ -1078,43 +1175,47 @@
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      margin-bottom: 11px;
+      margin-bottom: 10px;
     }
 
     .discussion-title {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      letter-spacing: 0.14em;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--gold);
     }
 
     .discussion-sub {
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
       color: var(--apricot);
     }
 
     .discussion-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      gap: 16px;
     }
 
     .discussion-q {
       border-left: 2px solid rgba(200, 164, 107, 0.55);
       padding-left: 12px;
       font-family: var(--font-display);
-      font-size: 19px;
-      line-height: 1.24;
+      font-size: 18.5px;
+      line-height: 1.25;
       color: var(--linen);
     }
 
     .discussion-q span {
       display: block;
-      font-family: var(--font-mono);
-      font-size: 9.5px;
-      letter-spacing: 0.1em;
+      font-family: var(--font-sans);
+      font-size: 9.8px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
       color: var(--gold);
       margin-bottom: 4px;
     }
@@ -1122,36 +1223,38 @@
     /* ============================================================
        SLIDE 8 — APA 7TH EDITION REFERENCES & OPEN FLOOR
     ============================================================ */
-    .ref-layout { display: grid; grid-template-columns: 1.46fr 0.54fr; gap: 28px; height: 100%; align-items: stretch; }
+    .ref-layout { display: grid; grid-template-columns: 1.46fr 0.54fr; gap: 26px; height: 100%; align-items: stretch; }
 
     .apa-box {
       background: var(--linen-card);
       border: 1px solid var(--rule-light);
-      padding: 18px 22px;
+      padding: 16px 21px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      min-height: 0;
     }
 
-    .apa-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .apa-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
 
     .apa-item {
       padding-left: 2em;
       text-indent: -2em;
-      font-size: 11.4px;
-      line-height: 1.42;
+      font-size: 11.1px;
+      line-height: 1.4;
       color: var(--ink-dark);
       overflow-wrap: anywhere;
     }
 
     .apa-item em { font-style: italic; }
 
-    .apa-api-note { margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--rule-light); }
+    .apa-api-note { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--rule-light); }
 
     .apa-api-label {
-      font-family: var(--font-mono);
-      font-size: 9.5px;
-      letter-spacing: 0.12em;
+      font-family: var(--font-sans);
+      font-size: 9.8px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--gold-ink);
       margin-bottom: 4px;
@@ -1160,35 +1263,115 @@
     .qa-plaque {
       background: var(--truffle);
       color: var(--linen);
-      padding: 24px 22px;
+      padding: 22px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      min-height: 0;
     }
 
     .qa-heading {
       font-family: var(--font-display);
-      font-size: 42px;
+      font-size: 40px;
       font-weight: 500;
-      line-height: 1.03;
+      line-height: 1.05;
       color: var(--gold);
       margin-top: 8px;
     }
 
-    .qa-copy { font-size: 13.5px; line-height: 1.54; color: var(--ink-light-muted); margin: 14px 0; }
+    .qa-copy { font-size: 13.2px; line-height: 1.54; color: var(--ink-light-muted); margin: 12px 0; }
 
     .qa-meta-block {
       border-top: 1px solid var(--rule-dark);
-      padding-top: 14px;
+      padding-top: 13px;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 10.8px;
+      font-family: var(--font-sans);
+      font-size: 11px;
     }
 
-    .qa-meta-row { display: flex; justify-content: space-between; color: var(--ink-light-muted); }
-    .qa-meta-row strong { color: var(--linen); font-weight: 500; }
+    .qa-meta-row { display: flex; justify-content: space-between; gap: 10px; color: var(--ink-light-muted); }
+    .qa-meta-row strong { color: var(--linen); font-weight: 600; text-align: right; }
+
+    /* ============================================================
+       CHINESE EDITORIAL MODE TYPOGRAPHY TUNING (MUSEUM-GRADE CJK)
+    ============================================================ */
+    body[data-lang="zh"] .eyebrow,
+    body[data-lang="zh"] .slide-subtitle-pill,
+    body[data-lang="zh"] .slide-footer,
+    body[data-lang="zh"] .cover-badge,
+    body[data-lang="zh"] .cover-course-meta,
+    body[data-lang="zh"] .presenter-field-label,
+    body[data-lang="zh"] .panel-tag,
+    body[data-lang="zh"] .kpi-label,
+    body[data-lang="zh"] .diff-label,
+    body[data-lang="zh"] .nocode-label,
+    body[data-lang="zh"] .gate-num,
+    body[data-lang="zh"] .channel-name,
+    body[data-lang="zh"] .pillar-shift,
+    body[data-lang="zh"] .discussion-title,
+    body[data-lang="zh"] .discussion-sub,
+    body[data-lang="zh"] .discussion-q span,
+    body[data-lang="zh"] .apa-api-label,
+    body[data-lang="zh"] .layer-path,
+    body[data-lang="zh"] .qr-caption strong {
+      text-transform: none;
+      letter-spacing: 0.06em;
+    }
+
+    body[data-lang="zh"] .cover-kicker,
+    body[data-lang="zh"] .cover-h1 em,
+    body[data-lang="zh"] .monogram-sub,
+    body[data-lang="zh"] .quote-text {
+      font-style: normal;
+    }
+
+    body[data-lang="zh"] .cover-h1 {
+      font-size: 42px;
+      line-height: 1.22;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    body[data-lang="zh"] .cover-kicker {
+      font-size: 20px;
+      letter-spacing: 0.04em;
+    }
+
+    body[data-lang="zh"] .cover-tagline {
+      font-size: 14.5px;
+      line-height: 1.62;
+    }
+
+    .domain-card .panel-heading { font-size: 24px; line-height: 1.18; }
+    .pillar-proof { font-size: 10.2px; }
+
+    body[data-lang="zh"] .cover-presenter { gap: 26px; }
+    body[data-lang="zh"] .presenter-field-val { font-size: 22px; }
+    body[data-lang="zh"] .presenter-field-val--mono { font-size: 16.5px; }
+    body[data-lang="zh"] #cover-run-stamp { font-family: var(--font-sans); font-weight: 500; letter-spacing: 0.02em; }
+
+    body[data-lang="zh"] .slide-title {
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+    }
+
+    body[data-lang="zh"] .panel-heading { font-size: 23.5px; line-height: 1.25; }
+    body[data-lang="zh"] .domain-card .panel-heading { font-size: 22.5px; }
+    body[data-lang="zh"] .box-title { font-size: 18.5px; line-height: 1.25; }
+    body[data-lang="zh"] .stage-title { font-size: 21px; }
+    body[data-lang="zh"] .gate-title { font-size: 20.5px; line-height: 1.25; }
+    body[data-lang="zh"] .channel-plate { font-size: 18.5px; line-height: 1.25; }
+    body[data-lang="zh"] .pillar-title { font-size: 21px; line-height: 1.28; }
+    body[data-lang="zh"] .qa-heading { font-size: 31px; line-height: 1.26; }
+    body[data-lang="zh"] .quote-text { font-size: 15px; line-height: 1.48; }
+    body[data-lang="zh"] .discussion-q { font-size: 15.5px; line-height: 1.42; }
+    body[data-lang="zh"] .kpi-val { font-size: 32px; }
+    body[data-lang="zh"] .gate-metric { font-size: 33px; }
+    body[data-lang="zh"] .loop-node { grid-template-columns: 76px 1fr auto; }
+    body[data-lang="zh"] .nocode-strip { grid-template-columns: 168px 1fr; }
 
     /* ============================================================
        SLIM SINGLE-LINE INTERACTIVE HUD (ZERO OVERLAP!)
@@ -1202,20 +1385,20 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      height: 26px;
+      height: 28px;
       padding: 0 10px;
-      background: rgba(8, 31, 27, 0.9);
-      border: 1px solid rgba(200, 164, 107, 0.35);
+      background: rgba(8, 31, 27, 0.92);
+      border: 1px solid rgba(200, 164, 107, 0.38);
       backdrop-filter: blur(8px);
-      font-family: var(--font-mono);
-      font-size: 9.5px;
+      font-family: var(--font-sans);
+      font-size: 10px;
       color: var(--linen);
       white-space: nowrap;
       user-select: none;
       transition: opacity 0.25s ease;
     }
 
-    #hud.hud-dim { opacity: 0.24; }
+    #hud.hud-dim { opacity: 0.28; }
     #hud.hud-hidden { opacity: 0; pointer-events: none; }
     #hud:hover { opacity: 1; }
 
@@ -1223,10 +1406,11 @@
       background: transparent;
       border: 1px solid rgba(200, 164, 107, 0.28);
       color: var(--linen);
-      font-family: var(--font-mono);
-      font-size: 9.5px;
+      font-family: var(--font-sans);
+      font-size: 9.8px;
+      font-weight: 500;
       line-height: 1;
-      padding: 3px 7px;
+      padding: 4px 7px;
       cursor: pointer;
       white-space: nowrap;
       transition: background 0.15s, border-color 0.15s, color 0.15s;
@@ -1234,6 +1418,44 @@
 
     .hud-btn:hover { background: rgba(200, 164, 107, 0.16); border-color: var(--gold); color: var(--gold); }
     .hud-btn.is-active { background: var(--gold); color: var(--truffle); border-color: var(--gold); font-weight: 600; }
+
+    /* Editorial EN | 中文 Segmented Language Toggle inside HUD */
+    .hud-lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(200, 164, 107, 0.45);
+      background: rgba(4, 18, 15, 0.65);
+      padding: 1px;
+      gap: 1px;
+    }
+
+    .hud-lang-opt {
+      background: transparent;
+      border: none;
+      color: var(--ink-light-muted);
+      font-family: var(--font-sans);
+      font-size: 9.8px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      line-height: 1;
+      padding: 3px 7px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .hud-lang-opt:hover { color: var(--gold); }
+    .hud-lang-opt.is-active {
+      background: var(--gold);
+      color: var(--truffle);
+    }
+
+    .hud-lang-divider {
+      color: rgba(200, 164, 107, 0.35);
+      font-size: 9px;
+      line-height: 1;
+      padding: 0 1px;
+      pointer-events: none;
+    }
 
     .hud-progress { display: flex; gap: 3px; align-items: center; margin: 0 2px; }
 
@@ -1250,8 +1472,9 @@
     .hud-sep { width: 1px; height: 12px; background: rgba(200, 164, 107, 0.25); }
 
     #data-badge {
+      font-family: var(--font-mono);
       font-size: 9px;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: var(--apricot);
       padding: 2px 6px;
       border: 1px solid rgba(238, 213, 197, 0.25);
@@ -1270,7 +1493,7 @@
       padding: 7px 12px;
       background: rgba(8, 31, 27, 0.94);
       border: 1px solid var(--gold);
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       color: var(--linen);
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
       white-space: nowrap;
@@ -1280,11 +1503,11 @@
     #timer-badge.buffer-zone { border-color: var(--apricot); }
     #timer-badge.overtime { border-color: var(--rust); background: rgba(74, 24, 16, 0.95); }
 
-    .timer-clock { font-size: 17px; font-weight: 600; color: var(--gold); min-width: 56px; }
+    .timer-clock { font-family: var(--font-mono); font-size: 17px; font-weight: 600; color: var(--gold); min-width: 56px; }
     #timer-badge.buffer-zone .timer-clock { color: var(--apricot); }
     #timer-badge.overtime .timer-clock { color: #F4A593; }
 
-    .timer-pace { font-size: 9.5px; color: var(--ink-light-muted); line-height: 1.35; }
+    .timer-pace { font-size: 10px; color: var(--ink-light-muted); line-height: 1.38; }
 
     /* Overview Grid Modal */
     #overview-modal {
@@ -1326,8 +1549,8 @@
     }
 
     .overview-tile:hover, .overview-tile.current { border-color: var(--gold); transform: translateY(-2px); }
-    .overview-tile-num { font-family: var(--font-mono); font-size: 10px; color: var(--gold); margin-bottom: 8px; }
-    .overview-tile-title { font-family: var(--font-display); font-size: 21px; line-height: 1.15; margin-bottom: 10px; }
+    .overview-tile-num { font-family: var(--font-sans); font-size: 10px; font-weight: 600; color: var(--gold); margin-bottom: 8px; letter-spacing: 0.08em; }
+    .overview-tile-title { font-family: var(--font-display); font-size: 20px; line-height: 1.22; margin-bottom: 10px; }
     .overview-tile-time { font-family: var(--font-mono); font-size: 9.5px; color: var(--ink-light-muted); }
 
     /* ============================================================
@@ -1376,7 +1599,7 @@
     }
   </style>
 </head>
-<body>
+<body data-lang="en">
   <div id="viewport">
     <main id="deck-stage" aria-label="Tertia Muse TA Sharing &amp; Discussion Presentation">
 
@@ -1387,32 +1610,32 @@
         <div class="cover-wrap">
           <div class="cover-left">
             <div class="cover-badge-row">
-              <span class="cover-badge">TA Demo · 3:45 Sharing + Open Discussion</span>
-              <span class="cover-course-meta">5:00 CEILING · 1:15 Q&amp;A BUFFER</span>
+              <span class="cover-badge" data-i18n="s1.badge">TA Demo · 3:45 Sharing + Open Discussion</span>
+              <span class="cover-course-meta" data-i18n="s1.meta">5:00 CEILING · 1:15 Q&amp;A BUFFER</span>
             </div>
 
             <div class="cover-title-block">
-              <div class="cover-kicker">Beyond Meat &amp; Vegan, The Third Taste.</div>
-              <h1 class="cover-h1">
+              <div class="cover-kicker" data-i18n="s1.kicker">Beyond Meat &amp; Vegan, The Third Taste.</div>
+              <h1 class="cover-h1" data-i18n-html="s1.h1">
                 Building a Custom AI Agent for Automatic Social Media Marketing:<br />
                 <em>The Tertia Muse Closed-Loop System</em>
               </h1>
-              <p class="cover-tagline">
-                A candid walkthrough of our full-year 1,849-post open diner archive, Prompt v1→v3.0 evolution, 4-gate verification, and live interactive AI workbench.
+              <p class="cover-tagline" data-i18n="s1.tagline">
+                A candid walkthrough of our full-year 1,849-post open diner archive, Prompt v1→v3.0 evolution, 4-gate verification, and live 3-chamber Gemini 4 AI studio.
               </p>
             </div>
 
             <div class="cover-presenter">
               <div>
-                <div class="presenter-field-label">Presenter</div>
-                <div class="presenter-field-val">Mianhua Wei</div>
+                <div class="presenter-field-label" data-i18n="s1.presenterLabel">Presenter</div>
+                <div class="presenter-field-val" data-i18n="s1.presenterVal">Mianhua Wei</div>
               </div>
               <div>
-                <div class="presenter-field-label">Student ID</div>
+                <div class="presenter-field-label" data-i18n="s1.idLabel">Student ID</div>
                 <div class="presenter-field-val presenter-field-val--mono">0005927</div>
               </div>
               <div>
-                <div class="presenter-field-label">Full-Year Corpus</div>
+                <div class="presenter-field-label" data-i18n="s1.corpusLabel">Full-Year Corpus</div>
                 <div class="presenter-field-val presenter-field-val--mono" id="cover-run-stamp">1,849 POSTS · v3.0</div>
               </div>
             </div>
@@ -1422,13 +1645,13 @@
             <div class="monogram-frame">
               <div class="monogram-mark">T</div>
               <div class="monogram-brand">TERTIA MUSE</div>
-              <div class="monogram-sub">Plant-Based Fine Dining · Custom AI Lab</div>
+              <div class="monogram-sub" data-i18n="s1.monoSub">Plant-Based Fine Dining · Custom AI Lab</div>
             </div>
             <div class="cover-index">
-              <div class="cover-index-item"><span>BEAT 1 · ~0:45</span><strong>1,849-Post Full-Year Data</strong></div>
-              <div class="cover-index-item"><span>BEAT 2 · ~1:05</span><strong>Prompts v1→v3.0 &amp; Audit</strong></div>
-              <div class="cover-index-item"><span>BEAT 3 · ~1:05</span><strong>Live Multi-Tag Workbench</strong></div>
-              <div class="cover-index-item"><span>BEAT 4 · ~0:50</span><strong>Insights + Class Discussion</strong></div>
+              <div class="cover-index-item"><span data-i18n="s1.b1t">BEAT 1 · ~0:45</span><strong data-i18n="s1.b1n">1,849-Post Full-Year Data</strong></div>
+              <div class="cover-index-item"><span data-i18n="s1.b2t">BEAT 2 · ~1:05</span><strong data-i18n="s1.b2n">Prompts v1→v3.0 &amp; Audit</strong></div>
+              <div class="cover-index-item"><span data-i18n="s1.b3t">BEAT 3 · ~1:05</span><strong data-i18n="s1.b3n">3-Chamber Workbench &amp; Studio</strong></div>
+              <div class="cover-index-item"><span data-i18n="s1.b4t">BEAT 4 · ~0:50</span><strong data-i18n="s1.b4n">Insights + Class Discussion</strong></div>
             </div>
           </aside>
         </div>
@@ -1440,27 +1663,27 @@
       <section class="slide slide--light" data-slide="2" data-window="0:15–0:35" data-label="Beat 1A · Why This Closed Loop">
         <header class="slide-header">
           <div>
-            <div class="eyebrow">Beat 1 · Context &amp; Architecture</div>
-            <h2 class="slide-title">Why Generic AI Fails Fine Dining — And Our 4-Beat Loop</h2>
+            <div class="eyebrow" data-i18n="s2.eyebrow">Beat 1 · Context &amp; Architecture</div>
+            <h2 class="slide-title" data-i18n="s2.title">Why Generic AI Fails Fine Dining — And Our 4-Beat Loop</h2>
           </div>
-          <div class="slide-subtitle-pill">BEAT 1 · 0:15 – 0:35</div>
+          <div class="slide-subtitle-pill" data-i18n="s2.pill">BEAT 1 · 0:15 – 0:35</div>
         </header>
 
         <div class="slide-body">
           <div class="hook-grid">
             <article class="editorial-panel">
               <div>
-                <div class="panel-tag">What Happened With Vanilla AI</div>
-                <h3 class="panel-heading">Generic Prompts Repel 96% of Diners</h3>
+                <div class="panel-tag" data-i18n="s2.lTag">What Happened With Vanilla AI</div>
+                <h3 class="panel-heading" data-i18n="s2.lHead">Generic Prompts Repel 96% of Diners</h3>
                 <ul class="strike-list">
-                  <li>Auto-spams <strong>#vegan</strong>, <strong>fake meat</strong>, and eco-guilt slogans.</li>
-                  <li>Alienates mainstream meat-eaters seeking culinary craft.</li>
-                  <li>Guesses talking points without listening to real diners.</li>
+                  <li data-i18n-html="s2.l1">Auto-spams <strong>#vegan</strong>, <strong>fake meat</strong>, and eco-guilt slogans.</li>
+                  <li data-i18n="s2.l2">Alienates mainstream meat-eaters seeking culinary craft.</li>
+                  <li data-i18n="s2.l3">Guesses talking points without listening to real diners.</li>
                 </ul>
               </div>
               <div class="stat-callout">
                 <div class="stat-big">96%</div>
-                <div class="stat-desc">
+                <div class="stat-desc" data-i18n-html="s2.statDesc">
                   <strong>of plant-based buyers also eat meat</strong> and spend 20% more on food (The Good Food Institute, 2025). 61.7% of youth avoid diet labels (Opeepl, 2026).
                 </div>
               </div>
@@ -1468,39 +1691,39 @@
 
             <article class="editorial-panel editorial-panel--accent">
               <div>
-                <div class="panel-tag">Our Walkthrough Today · Tertia Muse</div>
-                <h3 class="panel-heading">Four Conversational Beats</h3>
+                <div class="panel-tag" data-i18n="s2.rTag">Our Walkthrough Today · Tertia Muse</div>
+                <h3 class="panel-heading" data-i18n="s2.rHead">Four Conversational Beats</h3>
 
                 <div class="loop-steps">
                   <div class="loop-node">
-                    <span class="loop-num">BEAT 01</span>
+                    <span class="loop-num" data-i18n="s2.n1">BEAT 01</span>
                     <div>
-                      <div class="loop-title">What Data We Collected</div>
-                      <div class="loop-sub">1,849 full-year posts (334 days) · 5× platform signal gap</div>
+                      <div class="loop-title" data-i18n="s2.n1t">What Data We Collected</div>
+                      <div class="loop-sub" data-i18n="s2.n1s">1,849 full-year posts (334 days) · 5× platform signal gap</div>
                     </div>
                     <span class="loop-badge">~0:45</span>
                   </div>
                   <div class="loop-node">
-                    <span class="loop-num">BEAT 02</span>
+                    <span class="loop-num" data-i18n="s2.n2">BEAT 02</span>
                     <div>
-                      <div class="loop-title">How We Analyzed &amp; Confirmed It</div>
-                      <div class="loop-sub">Prompt v1→v2.1→v3.0 · 76 viral outliers · 98% grounding</div>
+                      <div class="loop-title" data-i18n="s2.n2t">How We Analyzed &amp; Confirmed It</div>
+                      <div class="loop-sub" data-i18n="s2.n2s">Prompt v1→v2.1→v3.0 · 76 viral outliers · 98% grounding</div>
                     </div>
                     <span class="loop-badge">~1:05</span>
                   </div>
                   <div class="loop-node">
-                    <span class="loop-num">BEAT 03</span>
+                    <span class="loop-num" data-i18n="s2.n3">BEAT 03</span>
                     <div>
-                      <div class="loop-title">How We Used the Results</div>
-                      <div class="loop-sub">Interactive multi-tag workbench + 0/20 firewall → live site</div>
+                      <div class="loop-title" data-i18n="s2.n3t">How We Used the Results</div>
+                      <div class="loop-sub" data-i18n="s2.n3s">3-chamber workbench + Gemini 4 / Nano Banana 3 / Omni studio</div>
                     </div>
                     <span class="loop-badge">~1:05</span>
                   </div>
                   <div class="loop-node">
-                    <span class="loop-num">BEAT 04</span>
+                    <span class="loop-num" data-i18n="s2.n4">BEAT 04</span>
                     <div>
-                      <div class="loop-title">What Insights It Gave Us + Discussion</div>
-                      <div class="loop-sub">Personal shifts + 3 open prompts for our class</div>
+                      <div class="loop-title" data-i18n="s2.n4t">What Insights It Gave Us + Discussion</div>
+                      <div class="loop-sub" data-i18n="s2.n4s">Personal shifts + 3 open prompts for our class</div>
                     </div>
                     <span class="loop-badge">~0:50</span>
                   </div>
@@ -1508,16 +1731,16 @@
               </div>
 
               <div class="loop-return">
-                <span>CLOSED LOOP · 2026 ARCHIVE → VERIFY → INTERACTIVE WORKBENCH → DOMAIN</span>
-                <span>SWAPPABLE LLM ROUTER</span>
+                <span data-i18n="s2.retL">CLOSED LOOP · 2026 ARCHIVE → VERIFY → 3-CHAMBER STUDIO → DOMAIN</span>
+                <span data-i18n="s2.retR">PAID GEMINI 4 ROUTER</span>
               </div>
             </article>
           </div>
         </div>
 
         <footer class="slide-footer">
-          <span>TERTIA MUSE · TA SHARING WALKTHROUGH</span>
-          <span>SLIDE 02 / 08</span>
+          <span data-i18n="s2.footL">TERTIA MUSE · TA SHARING WALKTHROUGH</span>
+          <span data-i18n="s2.footR">SLIDE 02 / 08</span>
         </footer>
       </section>
 
@@ -1527,10 +1750,10 @@
       <section class="slide slide--light" data-slide="3" data-window="0:35–1:00" data-label="Beat 1B · Full-Year 2026 Data">
         <header class="slide-header">
           <div>
-            <div class="eyebrow">Beat 1 · Component 2A · Full-Year 2026 Open Listening Archive</div>
-            <h2 class="slide-title">From 90 Posts to Full-Year 2026: Our 1,849-Post Open Archive</h2>
+            <div class="eyebrow" data-i18n="s3.eyebrow">Beat 1 · Component 2A · Full-Year 2026 Open Listening Archive</div>
+            <h2 class="slide-title" data-i18n="s3.title">From 90 Posts to Full-Year 2026: Our 1,849-Post Open Archive</h2>
           </div>
-          <div class="slide-subtitle-pill">BEAT 1 · 0:35 – 1:00</div>
+          <div class="slide-subtitle-pill" data-i18n="s3.pill">BEAT 1 · 0:35 – 1:00</div>
         </header>
 
         <div class="slide-body">
@@ -1542,39 +1765,39 @@
                 <div class="kpi-sub" id="s3-kpi1-sub">334 active days · 674 30d + 1,175 backfill</div>
               </div>
               <div class="kpi-card">
-                <div class="kpi-label">5× Signal Lift → Full-Year</div>
+                <div class="kpi-label" id="s3-kpi2-label" data-i18n="s3.k2l">5× Signal Lift → Full-Year</div>
                 <div class="kpi-val" id="s3-kpi2-val">47.7% <span style="font-size:15px; color:var(--ink-muted);">(882)</span></div>
-                <div class="kpi-sub" id="s3-kpi2-sub">HN/Lemmy backfill beat Mastodon 3.0% by 5×</div>
+                <div class="kpi-sub" id="s3-kpi2-sub">HN/Lemmy backfill (5× Mastodon 3.0%)</div>
               </div>
               <div class="kpi-card">
-                <div class="kpi-label">#1 &amp; #2 Pain Points (v3.0)</div>
+                <div class="kpi-label" id="s3-kpi3-label" data-i18n="s3.k3l">#1 &amp; #2 Pain Points (v3.0)</div>
                 <div class="kpi-val" id="s3-kpi3-val" style="color:var(--gold-ink);">28.6%</div>
-                <div class="kpi-sub" id="s3-kpi3-sub">FAKE_MEAT (252) · #2 Price/Value 15.1%</div>
+                <div class="kpi-sub" id="s3-kpi3-sub">FAKE_MEAT (252) · #2 PRICE/VALUE 15.1%</div>
               </div>
               <div class="kpi-card">
-                <div class="kpi-label">v3.0 Multi-Tag · SHA-256</div>
+                <div class="kpi-label" id="s3-kpi4-label" data-i18n="s3.k4l">v3.0 Multi-Tag · SHA-256</div>
                 <div class="kpi-val" id="s3-kpi4-val">100% <span style="font-size:15px; color:var(--ink-muted);">tagged</span></div>
-                <div class="kpi-sub" id="s3-kpi4-sub">0 pending · 967 noise filtered · 21 sarcasm</div>
+                <div class="kpi-sub" id="s3-kpi4-sub">0 pending · 967 noise · 21 sarcasm</div>
               </div>
             </div>
 
             <div class="data-split">
               <div class="chart-box">
                 <div class="box-head">
-                  <h3 class="box-title">Full-Year Pain-Point Distribution (n = 882 Relevant)</h3>
+                  <h3 class="box-title" id="s3-chart-title" data-i18n="s3.chartTitle">Full-Year Pain-Point Distribution (n = 882 Relevant)</h3>
                   <span class="box-meta" id="s3-chart-meta">334 DAYS · PROMPT v3.0</span>
                 </div>
                 <div class="bar-list" id="s3-bar-list"></div>
                 <div class="source-foot">
-                  <span id="s3-sources-line">ARCHIVE · Lemmy 790 (43%) · HN 515 (28%) · Mastodon 466 · RSS 78</span>
-                  <span id="s3-sentiment-line">SENTIMENT · 39.0% Neg · 32.4% Pos</span>
+                  <span id="s3-sources-line">SOURCES · Lemmy 790 · HN 515 · Mastodon 466 · RSS 78</span>
+                  <span id="s3-sentiment-line">39.0% Neg · 32.4% Pos</span>
                 </div>
               </div>
 
               <div class="quotes-box">
                 <div class="box-head">
-                  <h3 class="box-title">Real Anonymized Diner Quotes</h3>
-                  <span class="box-meta">2026 CORPUS · VERBATIM</span>
+                  <h3 class="box-title" data-i18n="s3.quoteTitle">Real Anonymized Diner Quotes</h3>
+                  <span class="box-meta" data-i18n="s3.quoteMeta">2026 CORPUS · VERBATIM</span>
                 </div>
                 <div class="quote-stack" id="s3-quote-stack"></div>
               </div>
@@ -1583,21 +1806,21 @@
         </div>
 
         <footer class="slide-footer">
-          <span>BEAT 1 · FULL-YEAR 2026 PERSISTENT ARCHIVE (1,849 SHA-256 POSTS)</span>
-          <span>SLIDE 03 / 08</span>
+          <span data-i18n="s3.footL">BEAT 1 · FULL-YEAR 2026 PERSISTENT ARCHIVE (1,849 SHA-256 POSTS)</span>
+          <span data-i18n="s3.footR">SLIDE 03 / 08</span>
         </footer>
       </section>
 
       <!-- ================================================================
-           SLIDE 4 (1:00–1:35) — BEAT 2A: PROMPTS v1→v2.1→v3.0 & ROUTER
+           SLIDE 4 (1:00–1:35) — BEAT 2A: PROMPTS v1→v3.0 & PAID GEMINI 4 STACK
       ================================================================= -->
-      <section class="slide slide--dark" data-slide="4" data-window="1:00–1:35" data-label="Beat 2A · Prompt v1→v3.0 & Router">
+      <section class="slide slide--dark" data-slide="4" data-window="1:00–1:35" data-label="Beat 2A · Prompt v1→v3.0 & Gemini 4 Stack">
         <header class="slide-header">
           <div>
-            <div class="eyebrow">Beat 2 · Component 1 · Effective AI Prompts &amp; Model-Pluggable Workflow</div>
-            <h2 class="slide-title">Prompt Evolution (v1 → v2.1 → v3.0): Split Truth From Taste</h2>
+            <div class="eyebrow" data-i18n="s4.eyebrow">Beat 2 · Component 1 · Prompt Evolution, Pluggable Gemini 4 Stack &amp; Director Steering</div>
+            <h2 class="slide-title" data-i18n="s4.title">Prompt v1 → v3.0 &amp; Pluggable Gemini 4 Stack: Split Truth From Taste</h2>
           </div>
-          <div class="slide-subtitle-pill">BEAT 2 · 1:00 – 1:35</div>
+          <div class="slide-subtitle-pill" data-i18n="s4.pill">BEAT 2 · 1:00 – 1:35</div>
         </header>
 
         <div class="slide-body">
@@ -1607,83 +1830,83 @@
               <article class="stage-card">
                 <div>
                   <div class="stage-head">
-                    <h3 class="stage-title">Stage 1 · Analyst v3.0</h3>
-                    <span class="model-chip" id="s4-analyst-model">STAGE 1 (v3.0) · GEMINI-3-FLASH</span>
+                    <h3 class="stage-title" data-i18n="s4.s1Title">Stage 1 · Analyst v3.0</h3>
+                    <span class="model-chip" id="s4-analyst-model" data-i18n="s4.s1Chip">v3.0 SCHEMA · 1,849 TAGGED</span>
                   </div>
                   <div class="diff-box">
                     <div class="diff-row">
-                      <div class="diff-label">v1 → v2.1 Iteration</div>
-                      <div class="diff-text">Zero-shot v1 (0 sarcasm, 65/90 filtered) → v2.1 added sarcasm few-shots + Christmas <strong>Shuba Salad</strong> home-recipe exclusion (87/90 filtered).</div>
+                      <div class="diff-label" data-i18n="s4.d1Label">v1 → v2.1 Iteration</div>
+                      <div class="diff-text" data-i18n-html="s4.d1Text">Zero-shot v1 (0 sarcasm, 65/90 filtered) → v2.1 added sarcasm few-shots + Christmas <strong>Shuba Salad</strong> home-recipe exclusion (87/90 filtered).</div>
                     </div>
                     <div class="diff-row diff-row--good">
-                      <div class="diff-label">v3.0 Production (Dual-Layer Multi-Tag)</div>
-                      <div class="diff-text">7 macro pain points + <strong>10 granular bilingual topic_tags</strong> across 1,849 posts (21 sarcasm catches, verbatim quotes, zero LLM math).</div>
+                      <div class="diff-label" data-i18n="s4.d2Label">v3.0 Production (Dual-Layer Multi-Tag)</div>
+                      <div class="diff-text" data-i18n-html="s4.d2Text">7 macro pain points + <strong>10 granular bilingual topic_tags</strong> across 1,849 posts (21 sarcasm catches, verbatim quotes, zero LLM math).</div>
                     </div>
                   </div>
                 </div>
                 <div>
-                  <div class="diff-label">Top Granular v3.0 Topic Tags (Full-Year Counts)</div>
-                  <div class="tag-row">
-                    <span class="micro-tag">MOCK_MEAT · 401</span>
-                    <span class="micro-tag">HEALTH_LIGHT · 229</span>
-                    <span class="micro-tag">HOME_DIY · 203</span>
-                    <span class="micro-tag">PRICE_VALUE · 169</span>
-                    <span class="micro-tag">AMBIANCE · 126</span>
-                    <span class="micro-tag">PREACHY · 122</span>
-                    <span class="micro-tag">MUSHROOM · 102</span>
-                    <span class="micro-tag">BLAND · 66</span>
-                    <span class="micro-tag">MONOTONOUS · 39</span>
+                  <div class="diff-label" data-i18n="s4.tagsLabel">Top Granular v3.0 Topic Tags (Full-Year Counts)</div>
+                  <div class="tag-row" id="s4-tag-row">
+                    <span class="micro-tag" data-i18n="s4.t1">MOCK_MEAT · 401</span>
+                    <span class="micro-tag" data-i18n="s4.t2">HEALTH_LIGHT · 229</span>
+                    <span class="micro-tag" data-i18n="s4.t3">HOME_DIY · 203</span>
+                    <span class="micro-tag" data-i18n="s4.t4">PRICE_VALUE · 169</span>
+                    <span class="micro-tag" data-i18n="s4.t5">AMBIANCE · 126</span>
+                    <span class="micro-tag" data-i18n="s4.t6">PREACHY · 122</span>
+                    <span class="micro-tag" data-i18n="s4.t7">MUSHROOM · 102</span>
+                    <span class="micro-tag" data-i18n="s4.t8">BLAND · 66</span>
+                    <span class="micro-tag" data-i18n="s4.t9">MONOTONOUS · 39</span>
                   </div>
                 </div>
               </article>
 
-              <!-- Stage 2 Creative -->
+              <!-- Stage 2 Creative + Paid Gemini 4 + Multimodal -->
               <article class="stage-card">
                 <div>
                   <div class="stage-head">
-                    <h3 class="stage-title">Stage 2 · Tertia Muse</h3>
-                    <span class="model-chip" id="s4-creative-model">STAGE 2 · MULTI-MODEL ROUTER</span>
+                    <h3 class="stage-title" data-i18n="s4.s2Title">Stage 2 · Tertia Muse Studio</h3>
+                    <span class="model-chip" id="s4-creative-model" data-i18n="s4.s2Chip">PAID GEMINI 4 · HTTP 200 LIVE</span>
                   </div>
                   <div class="diff-box">
                     <div class="diff-row diff-row--good">
-                      <div class="diff-label">Brand Bible + On-Demand Multi-Tag Synthesis</div>
-                      <div class="diff-text">Maps verified pain points &amp; any interactive tag slice onto 4 signature plates → <strong>IG Reels</strong>, <strong>RED</strong> &amp; <strong>Threads</strong> + <strong>30 strategy templates</strong> with UTM links.</div>
+                      <div class="diff-label" data-i18n="s4.d3Label">Director Prompt Steering + Pluggable Multimodal Stack</div>
+                      <div class="diff-text" data-i18n-html="s4.d3Text">Brand Bible + live <strong>Director Custom Prompt Steering</strong> maps verified slices to 4 plates → <strong>IG Reels, RED &amp; Threads</strong> + opt-in stills (<code>gemini-nano-banana-3</code>) &amp; audio-video (<code>gemini-omni-1.2-flash</code> / <code>muse-video-2.0</code>).</div>
                     </div>
                     <div class="diff-row">
-                      <div class="diff-label">20-Term Hard Banned-Word Firewall (0% Tolerance)</div>
+                      <div class="diff-label" data-i18n="s4.d4Label">20-Term Hard Banned-Word Firewall (0% Tolerance)</div>
                       <div class="tag-row">
                         <span class="micro-tag micro-tag--ban">#vegan</span>
-                        <span class="micro-tag micro-tag--ban">fake meat</span>
-                        <span class="micro-tag micro-tag--ban">mock meat</span>
+                        <span class="micro-tag micro-tag--ban" data-i18n="s4.b2">fake meat</span>
+                        <span class="micro-tag micro-tag--ban" data-i18n="s4.b3">mock meat</span>
                         <span class="micro-tag micro-tag--ban">cruelty-free</span>
                         <span class="micro-tag micro-tag--ban">guilt-free</span>
-                        <span class="micro-tag micro-tag--ban">save the planet</span>
-                        <span class="micro-tag micro-tag--ban">tastes like beef</span>
+                        <span class="micro-tag micro-tag--ban" data-i18n="s4.b6">save the planet</span>
+                        <span class="micro-tag micro-tag--ban" data-i18n="s4.b7">tastes like beef</span>
                       </div>
                     </div>
                   </div>
                 </div>
-                <div class="diff-text mono" style="font-size: 10px; color: var(--gold);">
-                  PLUGGABLE ROUTER · GEMINI-3-FLASH / 3.1 &amp; 3.5 LITE · OPENAI · CLAUDE · DEEPSEEK
+                <div class="stack-strip" data-i18n-html="s4.stackLine">
+                  <strong>LIVE PAID STACK:</strong> <code>gemini-4-carbon</code> · <code>gemini-4-neon</code> · <code>gemini-3.8-flash</code> &nbsp;|&nbsp; <strong>OPT-IN MEDIA:</strong> <code>nano-banana-3</code> · <code>omni-1.2-flash</code> · <code>muse-video-2.0</code>
                 </div>
               </article>
             </div>
 
             <aside class="nocode-strip" aria-label="Student Non-Code Equivalence">
-              <div class="nocode-label">No-Code Mirror<br />For Any Student</div>
+              <div class="nocode-label" data-i18n-html="s4.ncLabel">No-Code Mirror<br />For Any Student</div>
               <div class="nocode-flow">
-                <div class="nocode-step"><strong>1. Make / n8n</strong>Fetch RSS &amp; public feeds into Google Sheets.</div>
-                <div class="nocode-step"><strong>2. Analyst Gem</strong>Paste <code>analyst_v3.md</code> into Gemini Gem / GPT.</div>
-                <div class="nocode-step"><strong>3. Sheet Check</strong>Pivot counts + <code>=SEARCH()</code> verbatim check.</div>
-                <div class="nocode-step"><strong>4. Brand Gem</strong>Attach <code>brand_bible.md</code> → 3 UTM posts.</div>
+                <div class="nocode-step" data-i18n-html="s4.nc1"><strong>1. Make / n8n</strong>Fetch RSS &amp; public feeds into Google Sheets.</div>
+                <div class="nocode-step" data-i18n-html="s4.nc2"><strong>2. Analyst Gem</strong>Paste <code>analyst_v3.md</code> into Gemini Gem / GPT.</div>
+                <div class="nocode-step" data-i18n-html="s4.nc3"><strong>3. Sheet Check</strong>Pivot counts + <code>=SEARCH()</code> verbatim check.</div>
+                <div class="nocode-step" data-i18n-html="s4.nc4"><strong>4. Brand Gem</strong>Attach <code>brand_bible.md</code> + director cue → 3 UTM posts.</div>
               </div>
             </aside>
           </div>
         </div>
 
         <footer class="slide-footer">
-          <span>BEAT 2 · PROMPT v1→v2.1→v3.0 &amp; MODEL-PLUGGABLE WORKFLOW</span>
-          <span>SLIDE 04 / 08</span>
+          <span data-i18n="s4.footL">BEAT 2 · PROMPT v1→v3.0, DIRECTOR STEERING &amp; PAID GEMINI 4 STACK</span>
+          <span data-i18n="s4.footR">SLIDE 04 / 08</span>
         </footer>
       </section>
 
@@ -1693,10 +1916,10 @@
       <section class="slide slide--dark" data-slide="5" data-window="1:35–2:05" data-label="Beat 2B · Full-Year Confirmation">
         <header class="slide-header">
           <div>
-            <div class="eyebrow">Beat 2 · Component 2B · Full-Year 4-Gate Analytical Confirmation</div>
-            <h2 class="slide-title">How We Confirmed 1,849 Posts — Skew, Grounding &amp; Human Audit</h2>
+            <div class="eyebrow" data-i18n="s5.eyebrow">Beat 2 · Component 2B · Full-Year 4-Gate Analytical Confirmation</div>
+            <h2 class="slide-title" data-i18n="s5.title">How We Confirmed 1,849 Posts — Skew, Grounding &amp; Human Audit</h2>
           </div>
-          <div class="slide-subtitle-pill">BEAT 2 · 1:35 – 2:05</div>
+          <div class="slide-subtitle-pill" data-i18n="s5.pill">BEAT 2 · 1:35 – 2:05</div>
         </header>
 
         <div class="slide-body">
@@ -1704,44 +1927,44 @@
             <article class="gate-card">
               <div>
                 <div class="gate-top">
-                  <span class="gate-num">GATE 01 · TUKEY IQR ENGAGEMENT SKEW</span>
+                  <span class="gate-num" data-i18n="s5.g1Num">GATE 01 · TUKEY IQR ENGAGEMENT SKEW</span>
                   <span class="gate-status" id="s5-g1-status">SKEW CAUGHT · 76 OUTLIERS</span>
                 </div>
-                <h3 class="gate-title">76 Viral Outliers Caught Live (4.62× Skew)</h3>
+                <h3 class="gate-title" data-i18n="s5.g1Title">76 Viral Outliers Caught Live (4.62× Skew)</h3>
                 <div class="gate-metric-row">
                   <span class="gate-metric" id="s5-g1-metric">9.24 vs 2.0</span>
                   <span class="gate-metric-note" id="s5-g1-note">Mean vs. Median (max 881)<br />Highest skew on PRICE_VALUE_CONCERN</span>
                 </div>
               </div>
-              <p class="gate-desc">Proves why we rank pain points by <strong>median + volume</strong> instead of raw average engagement — zero LLM arithmetic.</p>
+              <p class="gate-desc" data-i18n-html="s5.g1Desc">Proves why we rank pain points by <strong>median + volume</strong> instead of raw average engagement — zero LLM arithmetic.</p>
             </article>
 
             <article class="gate-card">
               <div>
                 <div class="gate-top">
-                  <span class="gate-num">GATE 02 · VERBATIM QUOTE GROUNDING</span>
+                  <span class="gate-num" data-i18n="s5.g2Num">GATE 02 · VERBATIM QUOTE GROUNDING</span>
                   <span class="gate-status" id="s5-g2-status">98.0% VERIFIED · 2.0% DRIFT</span>
                 </div>
-                <h3 class="gate-title">Exact Substring Audit Across 2026</h3>
+                <h3 class="gate-title" data-i18n="s5.g2Title">Exact Substring Audit Across 2026</h3>
                 <div class="gate-metric-row">
                   <span class="gate-metric" id="s5-g2-metric">1,121 / 1,144</span>
                   <span class="gate-metric-note" id="s5-g2-note">Full-Year: 98.0% matched verbatim<br />90-Post Slice: v1 93.3% → v2.1 100.0%</span>
                 </div>
               </div>
-              <p class="gate-desc">Character-level verification transparently flags <strong>2.0%</strong> minor hashtag-spacing / ellipsis drift — zero invented citations.</p>
+              <p class="gate-desc" data-i18n-html="s5.g2Desc">Character-level verification transparently flags <strong>2.0%</strong> minor hashtag-spacing / ellipsis drift — zero invented citations.</p>
             </article>
 
             <article class="gate-card gate-card--highlight">
               <div>
                 <div class="gate-top">
-                  <span class="gate-num">GATE 03 · v1 → v2.1 → v3.0 + HUMAN AUDIT</span>
-                  <span class="gate-status" id="s5-g3-status">30-POST STRATIFIED CSV</span>
+                  <span class="gate-num" data-i18n="s5.g3Num">GATE 03 · v1 → v2.1 → v3.0 + HUMAN AUDIT</span>
+                  <span class="gate-status" id="s5-g3-status" data-i18n="s5.g3Status">30-POST STRATIFIED CSV</span>
                 </div>
-                <h3 class="gate-title">From Shuba Salad Catch to 10-Tag Precision</h3>
-                <p class="gate-desc">Auditing Christmas <strong>Shuba Salad</strong> (<code>mstdn_117832982765413130</code>) fixed home-recipe bias (<code>65→87/90</code>) &amp; unlocked v3.0 multi-tags + 21 sarcasm catches.</p>
-                <div class="audit-snippet" id="s5-g3-snippet">
-                  WORKBENCH SLICE: BLAND_FLAVOR + MONOTONOUS_MENU = 101 posts (11.5% yr · 10 last 30d)<br />
-                  DYNAMIC LEDGER: Live Media Voice, Share %, Monthly Trends &amp; Verbatim Post Copy
+                <h3 class="gate-title" data-i18n="s5.g3Title">From Shuba Salad Catch to 10-Tag Precision</h3>
+                <p class="gate-desc" data-i18n-html="s5.g3Desc">Auditing Christmas <strong>Shuba Salad</strong> (<code>mstdn_117832982765413130</code>) fixed home-recipe bias (<code>65→87/90</code>) &amp; unlocked v3.0 multi-tags + 21 sarcasm catches.</p>
+                <div class="audit-snippet" id="s5-g3-snippet" data-i18n-html="s5.g3Snippet">
+                  <strong>Workbench Slice:</strong> BLAND_FLAVOR + MONOTONOUS_MENU = 101 posts (11.5% yr · 10 last 30d)<br />
+                  <strong>Dynamic Ledger:</strong> Live Media Voice, Share %, Monthly Trends &amp; Verbatim Post Copy
                 </div>
               </div>
             </article>
@@ -1749,73 +1972,77 @@
             <article class="gate-card">
               <div>
                 <div class="gate-top">
-                  <span class="gate-num">GATE 04 · 20-TERM BRAND FIREWALL</span>
+                  <span class="gate-num" data-i18n="s5.g4Num">GATE 04 · 20-TERM BRAND FIREWALL</span>
                   <span class="gate-status" id="s5-g4-status">0 / 20 VIOLATIONS · PASSED</span>
                 </div>
-                <h3 class="gate-title">Stage 2 + All 30 Interactive Templates Guarded</h3>
+                <h3 class="gate-title" data-i18n="s5.g4Title">Stage 2 + All 30 Interactive Templates Guarded</h3>
                 <div class="gate-metric-row">
                   <span class="gate-metric" id="s5-g4-metric">0 / 20</span>
-                  <span class="gate-metric-note">Live campaign + 30/30 multi-tag templates<br />Zero vegan/mock-meat/eco-guilt breaches</span>
+                  <span class="gate-metric-note" data-i18n-html="s5.g4Note">Live campaign + 30/30 multi-tag templates<br />Zero vegan/mock-meat/eco-guilt breaches</span>
                 </div>
               </div>
-              <p class="gate-desc">Deterministic regex guards Stage 2 (<span id="s5-failover-note" class="mono" style="color:var(--apricot);">gemini-3-flash-preview</span>) and every on-demand strategy generated in <code>/agent/</code>.</p>
+              <p class="gate-desc" data-i18n-html="s5.g4Desc">Deterministic regex guards Stage 2 (<code>gemini-4-carbon</code> / <code>3.8-flash</code>) and every director-steered campaign generated in <code>/agent/</code>.</p>
             </article>
           </div>
         </div>
 
         <footer class="slide-footer">
-          <span>BEAT 2 · FULL-YEAR ANALYTICAL CONFIRMATION &amp; HUMAN-IN-THE-LOOP AUDIT</span>
-          <span>SLIDE 05 / 08</span>
+          <span data-i18n="s5.footL">BEAT 2 · FULL-YEAR ANALYTICAL CONFIRMATION &amp; HUMAN-IN-THE-LOOP AUDIT</span>
+          <span data-i18n="s5.footR">SLIDE 05 / 08</span>
         </footer>
       </section>
 
       <!-- ================================================================
-           SLIDE 6 (2:05–3:10) — BEAT 3: INTERACTIVE WORKBENCH & LIVE SITE
+           SLIDE 6 (2:05–3:10) — BEAT 3: 3-CHAMBER WORKBENCH & MULTIMODAL STUDIO
       ================================================================= -->
-      <section class="slide slide--light" data-slide="6" data-window="2:05–3:10" data-label="Beat 3 · Interactive Workbench & Site">
+      <section class="slide slide--light" data-slide="6" data-window="2:05–3:10" data-label="Beat 3 · 3-Chamber Workbench & Media Studio">
         <header class="slide-header">
           <div>
-            <div class="eyebrow">Beat 3 · Special Requirement · Live Custom-Domain Site &amp; AI Strategy Workbench</div>
-            <h2 class="slide-title">How We Used It: Interactive Multi-Tag Workbench &amp; Live Site</h2>
+            <div class="eyebrow" data-i18n="s6.eyebrow">Beat 3 · Special Requirement · 3-Chamber Workbench &amp; Opt-In Multimodal Creative Studio</div>
+            <h2 class="slide-title" data-i18n="s6.title">How We Used It: 3-Chamber Workbench &amp; Paid Gemini 4 Studio</h2>
           </div>
-          <div class="slide-subtitle-pill">LIVE WORKBENCH · 2:05 – 3:10</div>
+          <div class="slide-subtitle-pill" data-i18n="s6.pill">LIVE STUDIO · 2:05 – 3:10</div>
         </header>
 
         <div class="slide-body">
           <div class="live-grid">
             <aside class="domain-card">
               <div>
-                <div class="eyebrow" style="color: var(--gold);">Owned Destination · Dual Monograph</div>
-                <h3 class="panel-heading" style="color: var(--linen); margin-top: 5px; margin-bottom: 3px;">Custom-Domain + On-Demand Lab</h3>
-                <div class="mono" id="s6-campaign-theme" style="font-size: 10.2px; color: var(--apricot); margin-top: 3px;">THEME · The Art of the Real: Beyond Imitation</div>
+                <div class="eyebrow" style="color: var(--gold);" data-i18n="s6.cardEyebrow">Owned Destination · Hierarchical /agent/ Lab</div>
+                <h3 class="panel-heading" style="color: var(--linen); margin-top: 4px; margin-bottom: 3px;" data-i18n="s6.cardHead">Overview → Deep-Dive → Creative Studio</h3>
+                <div id="s6-campaign-theme" style="font-size: 11.2px; color: var(--apricot); margin-top: 2px;">THEME · The Art of the Real: Beyond Imitation</div>
 
-                <div class="domain-url-bar" style="margin: 10px 0 11px 0;">
+                <div class="domain-url-bar">
                   <span class="domain-url-text" id="s6-domain-url">https://tertia-dining.example.com</span>
                   <span class="domain-status-tag" id="s6-domain-badge">FINAL DOMAIN SLOT</span>
                 </div>
 
-                <div class="site-layers" style="margin-bottom: 10px;">
+                <div class="site-layers--three">
                   <div class="layer-box">
-                    <div class="layer-path">/ (ROOT)</div>
-                    <div class="layer-name">Brand Monograph</div>
-                    <div class="layer-sub">4 Plates · Bookings</div>
+                    <div class="layer-path" data-i18n="s6.c1Path">01 · Overview</div>
+                    <div class="layer-name" data-i18n="s6.c1Name">Full-Year Pulse</div>
+                    <div class="layer-sub" data-i18n="s6.c1Sub">1,849 Posts · KPIs</div>
                   </div>
-                  <div class="mono" style="color:var(--gold); font-size:15px;">↔</div>
                   <div class="layer-box">
-                    <div class="layer-path">/agent/</div>
-                    <div class="layer-name">Multi-Tag Workbench</div>
-                    <div class="layer-sub">1,849 Posts · 10 Tags</div>
+                    <div class="layer-path" data-i18n="s6.c2Path">02 · Deep-Dive</div>
+                    <div class="layer-name" data-i18n="s6.c2Name">10-Tag Slicer</div>
+                    <div class="layer-sub" data-i18n="s6.c2Sub">Trends &amp; Ledger</div>
+                  </div>
+                  <div class="layer-box layer-box--studio">
+                    <div class="layer-path" data-i18n="s6.c3Path">03 · Studio</div>
+                    <div class="layer-name" data-i18n="s6.c3Name">Gemini 4 + Media</div>
+                    <div class="layer-sub" data-i18n="s6.c3Sub">Director Steering</div>
                   </div>
                 </div>
 
-                <div class="mono" style="font-size: 9.8px; line-height: 1.42; color: var(--linen); padding: 8px 10px; background: rgba(200, 164, 107, 0.12); border-left: 2px solid var(--gold);">
-                  <strong style="color:var(--gold);">LIVE SLICE DEMO:</strong> BLAND_FLAVOR + MONOTONOUS_MENU → 101 posts (11.5% yr · 10 30d) → Instant IG/RED/Threads synthesis
+                <div class="studio-callout" data-i18n-html="s6.studioCallout">
+                  <strong>Opt-In Creative Studio (OFF by default):</strong> Photorealistic photography via <code>gemini-nano-banana-3</code> (<code>/v1beta/interactions</code>) + Shoot Blueprint SVG; native-audio 3–15s MP4 via <code>gemini-omni-1.2-flash</code> + pluggable <strong>Meta Muse Video 2</strong> (<code>muse-video-2.0</code> / <code>/v1/videos</code>).
                 </div>
               </div>
 
-              <div class="qr-row" style="padding-top: 11px;">
-                <div class="qr-frame" style="width: 82px; height: 82px; padding: 6px;" aria-label="Custom Domain QR Frame">
-                  <svg viewBox="0 0 80 80" width="68" height="68" role="img" aria-label="QR Code Frame for Custom Domain">
+              <div class="qr-row">
+                <div class="qr-frame" aria-label="Custom Domain QR Frame">
+                  <svg viewBox="0 0 80 80" width="64" height="64" role="img" aria-label="QR Code Frame for Custom Domain">
                     <rect width="80" height="80" fill="#F3EEE4" />
                     <rect x="4" y="4" width="22" height="22" fill="#081F1B" />
                     <rect x="8" y="8" width="14" height="14" fill="#F3EEE4" />
@@ -1844,9 +2071,9 @@
                     <rect x="62" y="68" width="14" height="8" fill="#C8A46B" />
                   </svg>
                 </div>
-                <div class="qr-caption">
-                  <strong>Live Tab Walkthrough</strong>
-                  Click any window + tag combo in <code>/agent/</code> to recalculate trends, post ledger &amp; 0/20 UTM campaigns.
+                <div class="qr-caption" data-i18n-html="s6.qrCaption">
+                  <strong>Live Tab Demo · Slice → Steer → Render</strong>
+                  Select <code>BLAND_FLAVOR + MONOTONOUS_MENU</code> (101 posts · 11.5%) in <code>/agent/</code> → add Director prompt → synthesize 0/20 UTM copy &amp; optional AI stills/video.
                 </div>
               </div>
             </aside>
@@ -1855,7 +2082,7 @@
               <article class="channel-card">
                 <div>
                   <div class="channel-head">
-                    <span class="channel-name">01 · Instagram Reels (15s ASMR)</span>
+                    <span class="channel-name" data-i18n="s6.igName">01 · Instagram Reels (15s ASMR)</span>
                     <span class="channel-target" id="s6-ig-tag">COUNTERS: FAKE_MEAT_FATIGUE</span>
                   </div>
                   <div class="channel-plate" id="s6-ig-plate">Charcoal-Roasted Maitake &amp; Black Truffle Glaze</div>
@@ -1870,7 +2097,7 @@
               <article class="channel-card">
                 <div>
                   <div class="channel-head">
-                    <span class="channel-name">02 · RED Carousel (#DineInAPainting)</span>
+                    <span class="channel-name" data-i18n="s6.redName">02 · RED Carousel (#DineInAPainting)</span>
                     <span class="channel-target" id="s6-red-tag">COUNTERS: PRICE_VALUE_CONCERN</span>
                   </div>
                   <div class="channel-plate" id="s6-red-plate">Crispy Artichoke in Glowing Saffron Broth</div>
@@ -1885,7 +2112,7 @@
               <article class="channel-card">
                 <div>
                   <div class="channel-head">
-                    <span class="channel-name">03 · Threads (Chef Test-Kitchen Note)</span>
+                    <span class="channel-name" data-i18n="s6.thName">03 · Threads (Chef Test-Kitchen Note)</span>
                     <span class="channel-target" id="s6-th-tag">COUNTERS: PREACHY_LABEL_BACKLASH</span>
                   </div>
                   <div class="channel-plate" id="s6-th-plate">Roasted Fig &amp; Pear Tart with Upcycled Sparkling Kombucha</div>
@@ -1901,8 +2128,8 @@
         </div>
 
         <footer class="slide-footer">
-          <span>BEAT 3 · INTERACTIVE MULTI-TAG WORKBENCH &amp; LIVE CUSTOM-DOMAIN WEBSITE</span>
-          <span>SLIDE 06 / 08</span>
+          <span data-i18n="s6.footL">BEAT 3 · 3-CHAMBER WORKBENCH &amp; OPT-IN MULTIMODAL CREATIVE STUDIO</span>
+          <span data-i18n="s6.footR">SLIDE 06 / 08</span>
         </footer>
       </section>
 
@@ -1912,10 +2139,10 @@
       <section class="slide slide--dark" data-slide="7" data-window="3:10–3:45" data-label="Beat 4 · Insights & Class Discussion">
         <header class="slide-header">
           <div>
-            <div class="eyebrow">Beat 4 · Component 3 · Personal Implications &amp; Open Inquiry</div>
-            <h2 class="slide-title">What This Project Taught Us — And Three Questions for Class</h2>
+            <div class="eyebrow" data-i18n="s7.eyebrow">Beat 4 · Component 3 · Personal Implications &amp; Open Inquiry</div>
+            <h2 class="slide-title" data-i18n="s7.title">What This Project Taught Us — And Three Questions for Class</h2>
           </div>
-          <div class="slide-subtitle-pill">BEAT 4 · 3:10 – 3:45</div>
+          <div class="slide-subtitle-pill" data-i18n="s7.pill">BEAT 4 · 3:10 – 3:45</div>
         </header>
 
         <div class="slide-body">
@@ -1926,55 +2153,55 @@
                 <div>
                   <div class="pillar-top-row">
                     <span class="pillar-idx">01</span>
-                    <span class="pillar-shift">Writer → Architect</span>
+                    <span class="pillar-shift" data-i18n="s7.p1Shift">Writer → Architect</span>
                   </div>
-                  <h3 class="pillar-title">Prompts Encode Taste; Audits Protect Truth</h3>
-                  <p class="pillar-copy">Brand voice lives in hard constraints, Tukey skew guards, and human spot-audits — not unchecked generation.</p>
+                  <h3 class="pillar-title" data-i18n="s7.p1Title">Prompts Encode Taste; Audits Protect Truth</h3>
+                  <p class="pillar-copy" data-i18n="s7.p1Copy">Brand voice lives in hard constraints, Tukey skew guards, Director steering, and human spot-audits — not unchecked generation.</p>
                 </div>
-                <div class="pillar-proof">v1→v3.0 · 98.0% verbatim · 76 outliers caught</div>
+                <div class="pillar-proof" data-i18n="s7.p1Proof">v1→v3.0 · 98.0% verbatim · 76 outliers caught</div>
               </article>
 
               <article class="pillar-col">
                 <div>
                   <div class="pillar-top-row">
                     <span class="pillar-idx">02</span>
-                    <span class="pillar-shift">Tool → Resilience</span>
+                    <span class="pillar-shift" data-i18n="s7.p2Shift">Tool → Resilience</span>
                   </div>
-                  <h3 class="pillar-title">Model-Pluggable Beats Lock-In</h3>
-                  <p class="pillar-copy">Tiered routing + auto-failover tagged 1,849 full-year posts across free-tier limits — and maps to Make/Gem.</p>
+                  <h3 class="pillar-title" data-i18n="s7.p2Title">Model-Pluggable Beats Lock-In</h3>
+                  <p class="pillar-copy" data-i18n="s7.p2Copy">Swappable routing scales seamlessly from free batch tagging to live Gemini 4 flagship copy, Nano Banana 3 stills, and Omni / Muse 2 video.</p>
                 </div>
-                <div class="pillar-proof">Gemini 3 / 3.1 &amp; 3.5 Lite / OpenAI / Claude · $0/mo</div>
+                <div class="pillar-proof" data-i18n="s7.p2Proof">Gemini 4 Carbon/Neon · 3.8 Flash · Nano Banana 3 · Omni 1.2 / Muse 2</div>
               </article>
 
               <article class="pillar-col">
                 <div>
                   <div class="pillar-top-row">
                     <span class="pillar-idx">03</span>
-                    <span class="pillar-shift">Feeds → Owned Trust</span>
+                    <span class="pillar-shift" data-i18n="s7.p3Shift">Feeds → Owned Trust</span>
                   </div>
-                  <h3 class="pillar-title">Owned Domain + Ethical Listening</h3>
-                  <p class="pillar-copy">Turn open social voice into an owned interactive web workbench while respecting ToS &amp; privacy via SHA-256.</p>
+                  <h3 class="pillar-title" data-i18n="s7.p3Title">Owned Domain + Ethical Listening</h3>
+                  <p class="pillar-copy" data-i18n="s7.p3Copy">Turn open social voice into an owned 3-chamber interactive web studio while respecting ToS &amp; privacy via SHA-256.</p>
                 </div>
-                <div class="pillar-proof">1,849 SHA-256 open posts · Interactive /agent/ Lab</div>
+                <div class="pillar-proof" data-i18n="s7.p3Proof">1,849 SHA-256 open posts · 3-Chamber /agent/ Studio</div>
               </article>
             </div>
 
             <!-- Bottom Strip: 3 Thought-Provoking Classroom Discussion Prompts -->
             <aside class="discussion-box" aria-label="Classroom Discussion Prompts">
               <div class="discussion-head">
-                <span class="discussion-title">Open Floor · Let’s Discuss Together (~1:15 Buffer)</span>
-                <span class="discussion-sub">SHARING &amp; PEER REFLECTION</span>
+                <span class="discussion-title" data-i18n="s7.dTitle">Open Floor · Let’s Discuss Together (~1:15 Buffer)</span>
+                <span class="discussion-sub" data-i18n="s7.dSub">SHARING &amp; PEER REFLECTION</span>
               </div>
               <div class="discussion-grid">
-                <div class="discussion-q">
+                <div class="discussion-q" data-i18n-html="s7.q1">
                   <span>QUESTION 01 · TASTE VS. AUTOMATION</span>
                   Where should human judgment draw the line against full AI publishing?
                 </div>
-                <div class="discussion-q">
+                <div class="discussion-q" data-i18n-html="s7.q2">
                   <span>QUESTION 02 · NO-CODE ADAPTATION</span>
                   How would you adapt this 4-step loop in Make/n8n or Gemini Gem for your brand?
                 </div>
-                <div class="discussion-q">
+                <div class="discussion-q" data-i18n-html="s7.q3">
                   <span>QUESTION 03 · SILENT HALLUCINATIONS</span>
                   Which “Shuba Salad” edge case or 5× platform bias could skew your audience data?
                 </div>
@@ -1984,8 +2211,8 @@
         </div>
 
         <footer class="slide-footer">
-          <span>BEAT 4 · PERSONAL IMPLICATIONS &amp; CLASSROOM DISCUSSION</span>
-          <span>SLIDE 07 / 08</span>
+          <span data-i18n="s7.footL">BEAT 4 · PERSONAL IMPLICATIONS &amp; CLASSROOM DISCUSSION</span>
+          <span data-i18n="s7.footR">SLIDE 07 / 08</span>
         </footer>
       </section>
 
@@ -1995,21 +2222,22 @@
       <section class="slide slide--light" data-slide="8" data-window="3:45–3:55" data-label="APA 7th References & Open Floor">
         <header class="slide-header">
           <div>
-            <div class="eyebrow">Academic Integrity · APA 7th Edition</div>
-            <h2 class="slide-title">References &amp; Open Data Attribution</h2>
+            <div class="eyebrow" data-i18n="s8.eyebrow">Academic Integrity · APA 7th Edition</div>
+            <h2 class="slide-title" data-i18n="s8.title">References &amp; Open Data Attribution</h2>
           </div>
-          <div class="slide-subtitle-pill">3:45 – 3:55 · OPEN Q&amp;A</div>
+          <div class="slide-subtitle-pill" data-i18n="s8.pill">3:45 – 3:55 · OPEN Q&amp;A</div>
         </header>
 
         <div class="slide-body">
           <div class="ref-layout">
             <div class="apa-box">
+              <!-- Scholarly APA 7th Bibliographic References (Kept Intact in Original Scholarly Format) -->
               <ul class="apa-list" aria-label="APA 7th Edition References">
                 <li class="apa-item">
                   Ferrier, M. (2025, February 14). ‘Butter is a perception’: Inside the UK’s first plant-based Michelin-starred restaurant. <em>The Guardian</em>. https://www.theguardian.com/food/2025/feb/14/butter-is-a-perception-inside-the-uks-first-plant-based-michelin-starred-restaurant
                 </li>
                 <li class="apa-item">
-                  Google. (2026). <em>Gemini</em> (Gemini 3 Flash / Gemini 3.1 &amp; 3.5 Flash Lite) [Large language model]. https://aistudio.google.com/
+                  Google. (2026). <em>Gemini</em> (Gemini 4 Carbon, Gemini 4 Neon, Gemini 3.8 Flash, Gemini Nano Banana 3, &amp; Gemini Omni 1.2 Flash) [Large language and multimodal models]. https://ai.google.dev/
                 </li>
                 <li class="apa-item">
                   Opeepl. (2026). <em>The rise of plant-based consumers in 2026: What brands must know</em>. https://www.opeepl.com/blog/the-rise-of-plant-based-consumers-in-2025
@@ -2029,34 +2257,34 @@
               </ul>
 
               <div class="apa-api-note">
-                <div class="apa-api-label">Open API Data Sources (APA 7th Dataset Note · 1,849 SHA-256 Anonymized Posts)</div>
-                <p class="apa-item" style="font-size: 10.2px;">
-                  Algolia &amp; Y Combinator. (2026). <em>Hacker News Search API</em> [Public REST API]. https://hn.algolia.com/api · Lemmy Developers. (2026). <em>Lemmy Public HTTP API</em> [Public REST API]. https://join-lemmy.org/api/ · Mastodon gGmbH. (2026). <em>Mastodon Public Tag Timeline API</em> [Public REST API]. https://docs.joinmastodon.org/methods/timelines/
+                <div class="apa-api-label" data-i18n="s8.apiLabel">Open API Data Sources &amp; Multimodal Endpoints (APA 7th Note · 1,849 SHA-256 Posts)</div>
+                <p class="apa-item" style="font-size: 10px;">
+                  Algolia &amp; Y Combinator. (2026). <em>Hacker News Search API</em> [Public REST API]. https://hn.algolia.com/api · Lemmy Developers. (2026). <em>Lemmy Public HTTP API</em> [Public REST API]. https://join-lemmy.org/api/ · Mastodon gGmbH. (2026). <em>Mastodon Public Tag Timeline API</em> [Public REST API]. https://docs.joinmastodon.org/methods/timelines/ · Meta AI. (2026). <em>Muse Video 2</em> (muse-video-2.0) [Pluggable video API adapter].
                 </p>
               </div>
             </div>
 
             <aside class="qa-plaque">
               <div>
-                <div class="eyebrow" style="color: var(--gold);">Thank You · Open Floor</div>
-                <h3 class="qa-heading">Let’s Talk &amp; Inspect Live</h3>
-                <p class="qa-copy">
-                  Press <code>7</code> to revisit our class discussion questions, or open the interactive <code>/agent/</code> multi-tag workbench &amp; audit CSV together.
+                <div class="eyebrow" style="color: var(--gold);" data-i18n="s8.qaEyebrow">Thank You · Open Floor</div>
+                <h3 class="qa-heading" data-i18n-html="s8.qaHead">Let’s Talk &amp;<br />Inspect Live</h3>
+                <p class="qa-copy" data-i18n-html="s8.qaCopy">
+                  Press <code>7</code> to revisit our class discussion questions, or open the 3-chamber <code>/agent/</code> Gemini 4 studio &amp; 30-post audit CSV together.
                 </p>
               </div>
               <div class="qa-meta-block">
-                <div class="qa-meta-row"><span>PRESENTER</span><strong>Mianhua Wei</strong></div>
-                <div class="qa-meta-row"><span>STUDENT ID</span><strong>0005927</strong></div>
-                <div class="qa-meta-row"><span>CORPUS / PROMPT</span><strong>1,849 · v3.0</strong></div>
-                <div class="qa-meta-row"><span>DOMAIN</span><strong id="s8-domain-short">tertia-dining.example.com</strong></div>
+                <div class="qa-meta-row"><span data-i18n="s8.m1">PRESENTER</span><strong data-i18n="s8.m1v">Mianhua Wei</strong></div>
+                <div class="qa-meta-row"><span data-i18n="s8.m2">STUDENT ID</span><strong>0005927</strong></div>
+                <div class="qa-meta-row"><span data-i18n="s8.m3">CORPUS / PROMPT</span><strong id="s8-corpus-meta">1,849 · v3.0</strong></div>
+                <div class="qa-meta-row"><span data-i18n="s8.m4">DOMAIN</span><strong id="s8-domain-short">tertia-dining.example.com</strong></div>
               </div>
             </aside>
           </div>
         </div>
 
         <footer class="slide-footer">
-          <span>APA 7TH EDITION REFERENCES · MIANHUA WEI (0005927)</span>
-          <span>SLIDE 08 / 08</span>
+          <span data-i18n="s8.footL">APA 7TH EDITION REFERENCES · MIANHUA WEI (0005927)</span>
+          <span data-i18n="s8.footR">SLIDE 08 / 08</span>
         </footer>
       </section>
 
@@ -2078,7 +2306,7 @@
   <nav id="hud" aria-label="Slide Navigation Controls">
     <button type="button" class="hud-btn" id="btn-prev" title="Previous Slide (Left Arrow)">‹</button>
     <div class="hud-progress" id="hud-progress" aria-label="Slide Progress"></div>
-    <span id="hud-counter" style="min-width: 38px; text-align:center;">01/08</span>
+    <span id="hud-counter" class="mono" style="min-width: 38px; text-align:center;">01/08</span>
     <button type="button" class="hud-btn" id="btn-next" title="Next Slide (Right Arrow / Space)">›</button>
     <span class="hud-sep"></span>
     <button type="button" class="hud-btn" id="btn-timer" title="3:45 Rehearsal Timer (T)">3:45</button>
@@ -2086,17 +2314,23 @@
     <button type="button" class="hud-btn" id="btn-full" title="Fullscreen Mode (F)">FULL</button>
     <button type="button" class="hud-btn" id="btn-print" title="Export 16:9 PDF">PDF</button>
     <span class="hud-sep"></span>
-    <span id="data-badge" title="Live JSON binding status">SNAPSHOT 2026-12-25</span>
+    <div class="hud-lang-toggle" role="group" aria-label="Language Switch">
+      <button type="button" class="hud-lang-opt is-active" id="btn-lang-en" data-lang-btn="en" title="Switch to Full English (L)">EN</button>
+      <span class="hud-lang-divider" aria-hidden="true">|</span>
+      <button type="button" class="hud-lang-opt" id="btn-lang-zh" data-lang-btn="zh" title="切换全中文模式 (L)">中文</button>
+    </div>
+    <span class="hud-sep"></span>
+    <span id="data-badge" title="Live JSON binding status">SNAP 1,849 · v3.0</span>
   </nav>
 
   <!-- 8-Slide Overview Grid Modal (Toggle with O) -->
   <div id="overview-modal" role="dialog" aria-modal="true" aria-label="Slide Overview">
     <div class="overview-head">
       <div>
-        <div class="eyebrow">Tertia Muse · 3:45 TA Sharing &amp; Discussion</div>
-        <h2 class="serif" style="font-size: 30px; font-weight: 500; margin-top: 4px;">Slide Navigator (Press 1–8 or Click)</h2>
+        <div class="eyebrow" data-i18n="ov.eyebrow">Tertia Muse · 3:45 TA Sharing &amp; Discussion</div>
+        <h2 class="serif" style="font-size: 29px; font-weight: 500; margin-top: 4px;" data-i18n="ov.title">Slide Navigator (Press 1–8 or Click)</h2>
       </div>
-      <button type="button" class="hud-btn" id="btn-close-overview">CLOSE [ESC]</button>
+      <button type="button" class="hud-btn" id="btn-close-overview" data-i18n="ov.close">CLOSE [ESC]</button>
     </div>
     <div class="overview-grid" id="overview-grid"></div>
   </div>
@@ -2106,7 +2340,433 @@
       'use strict';
 
       /* ==============================================================
-         1. VERIFIED EMBEDDED FALLBACK SNAPSHOT (FULL-YEAR 2026 · 1,849 POSTS · v3.0)
+         1. BILINGUAL EDITORIAL DICTIONARY (FULL EN & FULL ZH)
+      ============================================================== */
+      var I18N = {
+        en: {
+          docTitle: 'Tertia Muse — TA Sharing & Discussion Demo | Mianhua Wei (0005927)',
+          's1.badge': 'TA Demo · 3:45 Sharing + Open Discussion',
+          's1.meta': '5:00 CEILING · 1:15 Q&A BUFFER',
+          's1.kicker': 'Beyond Meat & Vegan, The Third Taste.',
+          's1.h1': 'Building a Custom AI Agent for Automatic Social Media Marketing:<br /><em>The Tertia Muse Closed-Loop System</em>',
+          's1.tagline': 'A candid walkthrough of our full-year 1,849-post open diner archive, Prompt v1→v3.0 evolution, 4-gate verification, and live 3-chamber Gemini 4 AI studio.',
+          's1.presenterLabel': 'Presenter',
+          's1.presenterVal': 'Mianhua Wei',
+          's1.idLabel': 'Student ID',
+          's1.corpusLabel': 'Full-Year Corpus',
+          's1.monoSub': 'Plant-Based Fine Dining · Custom AI Lab',
+          's1.b1t': 'BEAT 1 · ~0:45',
+          's1.b1n': '1,849-Post Full-Year Data',
+          's1.b2t': 'BEAT 2 · ~1:05',
+          's1.b2n': 'Prompts v1→v3.0 & Audit',
+          's1.b3t': 'BEAT 3 · ~1:05',
+          's1.b3n': '3-Chamber Workbench & Studio',
+          's1.b4t': 'BEAT 4 · ~0:50',
+          's1.b4n': 'Insights + Class Discussion',
+
+          's2.eyebrow': 'Beat 1 · Context & Architecture',
+          's2.title': 'Why Generic AI Fails Fine Dining — And Our 4-Beat Loop',
+          's2.pill': 'BEAT 1 · 0:15 – 0:35',
+          's2.lTag': 'What Happened With Vanilla AI',
+          's2.lHead': 'Generic Prompts Repel 96% of Diners',
+          's2.l1': 'Auto-spams <strong>#vegan</strong>, <strong>fake meat</strong>, and eco-guilt slogans.',
+          's2.l2': 'Alienates mainstream meat-eaters seeking culinary craft.',
+          's2.l3': 'Guesses talking points without listening to real diners.',
+          's2.statDesc': '<strong>of plant-based buyers also eat meat</strong> and spend 20% more on food (The Good Food Institute, 2025). 61.7% of youth avoid diet labels (Opeepl, 2026).',
+          's2.rTag': 'Our Walkthrough Today · Tertia Muse',
+          's2.rHead': 'Four Conversational Beats',
+          's2.n1': 'BEAT 01',
+          's2.n1t': 'What Data We Collected',
+          's2.n1s': '1,849 full-year posts (334 days) · 5× platform signal gap',
+          's2.n2': 'BEAT 02',
+          's2.n2t': 'How We Analyzed & Confirmed It',
+          's2.n2s': 'Prompt v1→v2.1→v3.0 · 76 viral outliers · 98% grounding',
+          's2.n3': 'BEAT 03',
+          's2.n3t': 'How We Used the Results',
+          's2.n3s': '3-chamber workbench + Gemini 4 / Nano Banana 3 / Omni studio',
+          's2.n4': 'BEAT 04',
+          's2.n4t': 'What Insights It Gave Us + Discussion',
+          's2.n4s': 'Personal shifts + 3 open prompts for our class',
+          's2.retL': 'CLOSED LOOP · 2026 ARCHIVE → VERIFY → 3-CHAMBER STUDIO → DOMAIN',
+          's2.retR': 'PAID GEMINI 4 ROUTER',
+          's2.footL': 'TERTIA MUSE · TA SHARING WALKTHROUGH',
+          's2.footR': 'SLIDE 02 / 08',
+
+          's3.eyebrow': 'Beat 1 · Component 2A · Full-Year 2026 Open Listening Archive',
+          's3.title': 'From 90 Posts to Full-Year 2026: Our 1,849-Post Open Archive',
+          's3.pill': 'BEAT 1 · 0:35 – 1:00',
+          's3.k2l': '5× Signal Lift → Full-Year',
+          's3.k3l': '#1 & #2 Pain Points (v3.0)',
+          's3.k4l': 'v3.0 Multi-Tag · SHA-256',
+          's3.chartTitle': 'Full-Year Pain-Point Distribution (n = 882 Relevant)',
+          's3.quoteTitle': 'Real Anonymized Diner Quotes',
+          's3.quoteMeta': '2026 CORPUS · VERBATIM',
+          's3.footL': 'BEAT 1 · FULL-YEAR 2026 PERSISTENT ARCHIVE (1,849 SHA-256 POSTS)',
+          's3.footR': 'SLIDE 03 / 08',
+
+          's4.eyebrow': 'Beat 2 · Component 1 · Prompt Evolution, Pluggable Gemini 4 Stack & Director Steering',
+          's4.title': 'Prompt v1 → v3.0 & Pluggable Gemini 4 Stack: Split Truth From Taste',
+          's4.pill': 'BEAT 2 · 1:00 – 1:35',
+          's4.s1Title': 'Stage 1 · Analyst v3.0',
+          's4.s1Chip': 'v3.0 SCHEMA · 1,849 TAGGED',
+          's4.d1Label': 'v1 → v2.1 Iteration',
+          's4.d1Text': 'Zero-shot v1 (0 sarcasm, 65/90 filtered) → v2.1 added sarcasm few-shots + Christmas <strong>Shuba Salad</strong> home-recipe exclusion (87/90 filtered).',
+          's4.d2Label': 'v3.0 Production (Dual-Layer Multi-Tag)',
+          's4.d2Text': '7 macro pain points + <strong>10 granular bilingual topic_tags</strong> across 1,849 posts (21 sarcasm catches, verbatim quotes, zero LLM math).',
+          's4.tagsLabel': 'Top Granular v3.0 Topic Tags (Full-Year Counts)',
+          's4.t1': 'MOCK_MEAT · 401',
+          's4.t2': 'HEALTH_LIGHT · 229',
+          's4.t3': 'HOME_DIY · 203',
+          's4.t4': 'PRICE_VALUE · 169',
+          's4.t5': 'AMBIANCE · 126',
+          's4.t6': 'PREACHY · 122',
+          's4.t7': 'MUSHROOM · 102',
+          's4.t8': 'BLAND · 66',
+          's4.t9': 'MONOTONOUS · 39',
+          's4.s2Title': 'Stage 2 · Tertia Muse Studio',
+          's4.s2Chip': 'PAID GEMINI 4 · HTTP 200 LIVE',
+          's4.d3Label': 'Director Prompt Steering + Pluggable Multimodal Stack',
+          's4.d3Text': 'Brand Bible + live <strong>Director Custom Prompt Steering</strong> maps verified slices to 4 plates → <strong>IG Reels, RED &amp; Threads</strong> + opt-in stills (<code>gemini-nano-banana-3</code>) &amp; audio-video (<code>gemini-omni-1.2-flash</code> / <code>muse-video-2.0</code>).',
+          's4.d4Label': '20-Term Hard Banned-Word Firewall (0% Tolerance)',
+          's4.b2': 'fake meat',
+          's4.b3': 'mock meat',
+          's4.b6': 'save the planet',
+          's4.b7': 'tastes like beef',
+          's4.stackLine': '<strong>LIVE PAID STACK:</strong> <code>gemini-4-carbon</code> · <code>gemini-4-neon</code> · <code>gemini-3.8-flash</code> &nbsp;|&nbsp; <strong>OPT-IN MEDIA:</strong> <code>nano-banana-3</code> · <code>omni-1.2-flash</code> · <code>muse-video-2.0</code>',
+          's4.ncLabel': 'No-Code Mirror<br />For Any Student',
+          's4.nc1': '<strong>1. Make / n8n</strong>Fetch RSS &amp; public feeds into Google Sheets.',
+          's4.nc2': '<strong>2. Analyst Gem</strong>Paste <code>analyst_v3.md</code> into Gemini Gem / GPT.',
+          's4.nc3': '<strong>3. Sheet Check</strong>Pivot counts + <code>=SEARCH()</code> verbatim check.',
+          's4.nc4': '<strong>4. Brand Gem</strong>Attach <code>brand_bible.md</code> + director cue → 3 UTM posts.',
+          's4.footL': 'BEAT 2 · PROMPT v1→v3.0, DIRECTOR STEERING & PAID GEMINI 4 STACK',
+          's4.footR': 'SLIDE 04 / 08',
+
+          's5.eyebrow': 'Beat 2 · Component 2B · Full-Year 4-Gate Analytical Confirmation',
+          's5.title': 'How We Confirmed 1,849 Posts — Skew, Grounding & Human Audit',
+          's5.pill': 'BEAT 2 · 1:35 – 2:05',
+          's5.g1Num': 'GATE 01 · TUKEY IQR ENGAGEMENT SKEW',
+          's5.g1Title': '76 Viral Outliers Caught Live (4.62× Skew)',
+          's5.g1Desc': 'Proves why we rank pain points by <strong>median + volume</strong> instead of raw average engagement — zero LLM arithmetic.',
+          's5.g2Num': 'GATE 02 · VERBATIM QUOTE GROUNDING',
+          's5.g2Title': 'Exact Substring Audit Across 2026',
+          's5.g2Desc': 'Character-level verification transparently flags <strong>2.0%</strong> minor hashtag-spacing / ellipsis drift — zero invented citations.',
+          's5.g3Num': 'GATE 03 · v1 → v2.1 → v3.0 + HUMAN AUDIT',
+          's5.g3Status': '30-POST STRATIFIED CSV',
+          's5.g3Title': 'From Shuba Salad Catch to 10-Tag Precision',
+          's5.g3Desc': 'Auditing Christmas <strong>Shuba Salad</strong> (<code>mstdn_117832982765413130</code>) fixed home-recipe bias (<code>65→87/90</code>) &amp; unlocked v3.0 multi-tags + 21 sarcasm catches.',
+          's5.g3Snippet': '<strong>Workbench Slice:</strong> BLAND_FLAVOR + MONOTONOUS_MENU = 101 posts (11.5% yr · 10 last 30d)<br /><strong>Dynamic Ledger:</strong> Live Media Voice, Share %, Monthly Trends &amp; Verbatim Post Copy',
+          's5.g4Num': 'GATE 04 · 20-TERM BRAND FIREWALL',
+          's5.g4Title': 'Stage 2 + All 30 Interactive Templates Guarded',
+          's5.g4Note': 'Live campaign + 30/30 multi-tag templates<br />Zero vegan/mock-meat/eco-guilt breaches',
+          's5.g4Desc': 'Deterministic regex guards Stage 2 (<code>gemini-4-carbon</code> / <code>3.8-flash</code>) and every director-steered campaign generated in <code>/agent/</code>.',
+          's5.footL': 'BEAT 2 · FULL-YEAR ANALYTICAL CONFIRMATION & HUMAN-IN-THE-LOOP AUDIT',
+          's5.footR': 'SLIDE 05 / 08',
+
+          's6.eyebrow': 'Beat 3 · Special Requirement · 3-Chamber Workbench & Opt-In Multimodal Creative Studio',
+          's6.title': 'How We Used It: 3-Chamber Workbench & Paid Gemini 4 Studio',
+          's6.pill': 'LIVE STUDIO · 2:05 – 3:10',
+          's6.cardEyebrow': 'Owned Destination · Hierarchical /agent/ Lab',
+          's6.cardHead': 'Overview → Deep-Dive → Creative Studio',
+          's6.c1Path': '01 · Overview',
+          's6.c1Name': 'Full-Year Pulse',
+          's6.c1Sub': '1,849 Posts · KPIs',
+          's6.c2Path': '02 · Deep-Dive',
+          's6.c2Name': '10-Tag Slicer',
+          's6.c2Sub': 'Trends & Ledger',
+          's6.c3Path': '03 · Studio',
+          's6.c3Name': 'Gemini 4 + Media',
+          's6.c3Sub': 'Director Steering',
+          's6.studioCallout': '<strong>Opt-In Creative Studio (OFF by default):</strong> Photorealistic photography via <code>gemini-nano-banana-3</code> (<code>/v1beta/interactions</code>) + Shoot Blueprint SVG; native-audio 3–15s MP4 via <code>gemini-omni-1.2-flash</code> + pluggable <strong>Meta Muse Video 2</strong> (<code>muse-video-2.0</code> / <code>/v1/videos</code>).',
+          's6.qrCaption': '<strong>Live Tab Demo · Slice → Steer → Render</strong>Select <code>BLAND_FLAVOR + MONOTONOUS_MENU</code> (101 posts · 11.5%) in <code>/agent/</code> → add Director prompt → synthesize 0/20 UTM copy &amp; optional AI stills/video.',
+          's6.igName': '01 · Instagram Reels (15s ASMR)',
+          's6.redName': '02 · RED Carousel (#DineInAPainting)',
+          's6.thName': '03 · Threads (Chef Test-Kitchen Note)',
+          's6.footL': 'BEAT 3 · 3-CHAMBER WORKBENCH & OPT-IN MULTIMODAL CREATIVE STUDIO',
+          's6.footR': 'SLIDE 06 / 08',
+
+          's7.eyebrow': 'Beat 4 · Component 3 · Personal Implications & Open Inquiry',
+          's7.title': 'What This Project Taught Us — And Three Questions for Class',
+          's7.pill': 'BEAT 4 · 3:10 – 3:45',
+          's7.p1Shift': 'Writer → Architect',
+          's7.p1Title': 'Prompts Encode Taste; Audits Protect Truth',
+          's7.p1Copy': 'Brand voice lives in hard constraints, Tukey skew guards, Director steering, and human spot-audits — not unchecked generation.',
+          's7.p1Proof': 'v1→v3.0 · 98.0% verbatim · 76 outliers caught',
+          's7.p2Shift': 'Tool → Resilience',
+          's7.p2Title': 'Model-Pluggable Beats Lock-In',
+          's7.p2Copy': 'Swappable routing scales seamlessly from free batch tagging to live Gemini 4 flagship copy, Nano Banana 3 stills, and Omni / Muse 2 video.',
+          's7.p2Proof': 'Gemini 4 Carbon/Neon · 3.8 Flash · Nano Banana 3 · Omni / Muse 2',
+          's7.p3Shift': 'Feeds → Owned Trust',
+          's7.p3Title': 'Owned Domain + Ethical Listening',
+          's7.p3Copy': 'Turn open social voice into an owned 3-chamber interactive web studio while respecting ToS & privacy via SHA-256.',
+          's7.p3Proof': '1,849 SHA-256 open posts · 3-Chamber /agent/ Studio',
+          's7.dTitle': 'Open Floor · Let’s Discuss Together (~1:15 Buffer)',
+          's7.dSub': 'SHARING & PEER REFLECTION',
+          's7.q1': '<span>QUESTION 01 · TASTE VS. AUTOMATION</span>Where should human judgment draw the line against full AI publishing?',
+          's7.q2': '<span>QUESTION 02 · NO-CODE ADAPTATION</span>How would you adapt this 4-step loop in Make/n8n or Gemini Gem for your brand?',
+          's7.q3': '<span>QUESTION 03 · SILENT HALLUCINATIONS</span>Which “Shuba Salad” edge case or 5× platform bias could skew your audience data?',
+          's7.footL': 'BEAT 4 · PERSONAL IMPLICATIONS & CLASSROOM DISCUSSION',
+          's7.footR': 'SLIDE 07 / 08',
+
+          's8.eyebrow': 'Academic Integrity · APA 7th Edition',
+          's8.title': 'References & Open Data Attribution',
+          's8.pill': '3:45 – 3:55 · OPEN Q&A',
+          's8.apiLabel': 'Open API Data Sources & Multimodal Endpoints (APA 7th Note · 1,849 SHA-256 Posts)',
+          's8.qaEyebrow': 'Thank You · Open Floor',
+          's8.qaHead': 'Let’s Talk &amp;<br />Inspect Live',
+          's8.qaCopy': 'Press <code>7</code> to revisit our class discussion questions, or open the 3-chamber <code>/agent/</code> Gemini 4 studio &amp; 30-post audit CSV together.',
+          's8.m1': 'PRESENTER',
+          's8.m1v': 'Mianhua Wei',
+          's8.m2': 'STUDENT ID',
+          's8.m3': 'CORPUS / PROMPT',
+          's8.m4': 'DOMAIN',
+          's8.footL': 'APA 7TH EDITION REFERENCES · MIANHUA WEI (0005927)',
+          's8.footR': 'SLIDE 08 / 08',
+
+          'ov.eyebrow': 'Tertia Muse · 3:45 TA Sharing & Discussion',
+          'ov.title': 'Slide Navigator (Press 1–8 or Click)',
+          'ov.close': 'CLOSE [ESC]'
+        },
+
+        zh: {
+          docTitle: 'Tertia Muse — 助教分享与课堂讨论演示 | 魏绵花 (0005927)',
+          's1.badge': '助教分享 · 3分45秒复盘 + 课堂讨论',
+          's1.meta': '5分钟上限 · 预留1分15秒互动缓冲',
+          's1.kicker': '超越肉食与素食，第三种味觉。',
+          's1.h1': '面向自动社媒营销的定制 AI 智能体：<br /><em>Tertia Muse 闭环洞察与创作系统</em>',
+          's1.tagline': '坦诚复盘 2026 全年 1,849 条真实食客语料库、提示词 v1→v3.0 三代进化、四重防幻觉验证，以及基于 Gemini 4 的三腔室实时创意工坊。',
+          's1.presenterLabel': '主讲人',
+          's1.presenterVal': '魏绵花 · Mianhua Wei',
+          's1.idLabel': '学号',
+          's1.corpusLabel': '全年实测语料',
+          's1.monoSub': '植物精致餐饮 · 定制 AI 实验室',
+          's1.b1t': '节拍 1 · ~0:45',
+          's1.b1n': '全年 1,849 条开放数据',
+          's1.b2t': '节拍 2 · ~1:05',
+          's1.b2n': '提示词 v1→v3.0 与四重验证',
+          's1.b3t': '节拍 3 · ~1:05',
+          's1.b3n': '三腔室工作台与多模态工坊',
+          's1.b4t': '节拍 4 · ~0:50',
+          's1.b4n': '个人启示与课堂探讨',
+
+          's2.eyebrow': '节拍 1 · 背景痛点与闭环架构',
+          's2.title': '为何通用 AI 在精致餐饮屡屡失效？——我们的四节拍闭环',
+          's2.pill': '节拍 1 · 0:15 – 0:35',
+          's2.lTag': '通用提示词的真实踩坑',
+          's2.lHead': '千篇一律的提示词劝退 96% 主流食客',
+          's2.l1': '习惯性堆砌 <strong>#vegan</strong>、<strong>工业仿肉</strong>与环保说教口号。',
+          's2.l2': '疏远追求风味与匠艺、日常吃肉的主流精致餐饮食客。',
+          's2.l3': '凭空臆测营销卖点，从未倾听真实食客的吐槽与渴望。',
+          's2.statDesc': '<strong>购买植物性食品的消费者平时也吃肉</strong>，且食品总支出高出 20%（The Good Food Institute, 2025）；61.7% 的年轻群体主动回避饮食标签（Opeepl, 2026）。',
+          's2.rTag': '今日分享路线图 · Tertia Muse',
+          's2.rHead': '四个核心分享节拍',
+          's2.n1': '节拍 01',
+          's2.n1t': '采集了什么真实数据',
+          's2.n1s': '2026 全年 1,849 条帖子（334 活跃日）· 5 倍平台信噪比差异',
+          's2.n2': '节拍 02',
+          's2.n2t': '如何分析并交叉验证',
+          's2.n2s': 'Prompt v1→v2.1→v3.0 · 活捉 76 条爆款离群 · 98% 原文引证',
+          's2.n3': '节拍 03',
+          's2.n3t': '如何把洞察转化为实机产出',
+          's2.n3s': '三腔室工作台 + Gemini 4 / Nano Banana 3 / Omni 创意工坊',
+          's2.n4': '节拍 04',
+          's2.n4t': '收获了什么启示与课堂思辨',
+          's2.n4s': '三大个人成长跃迁 + 三个抛给全班的开放讨论题',
+          's2.retL': '闭环飞轮 · 全年语料 → 四重验证 → 三腔室多模态工坊 → 独立域',
+          's2.retR': '付费 GEMINI 4 路由',
+          's2.footL': 'TERTIA MUSE · 助教分享复盘',
+          's2.footR': '第 02 / 08 页',
+
+          's3.eyebrow': '节拍 1 · 模块 2A · 2026 全年开放社媒倾听档案',
+          's3.title': '从 90 条单日样本到 2026 全年：1,849 条开放食客语料库',
+          's3.pill': '节拍 1 · 0:35 – 1:00',
+          's3.k2l': '5 倍信噪比跃升',
+          's3.k3l': '前两大核心痛点 (v3.0)',
+          's3.k4l': 'v3.0 全量打标 · SHA-256',
+          's3.chartTitle': '全年食客痛点分布（n = 882 条有效讨论）',
+          's3.quoteTitle': '脱敏真实食客原声摘译',
+          's3.quoteMeta': '2026 语料库 · 原文溯源',
+          's3.footL': '节拍 1 · 2026 全年持久化档案（1,849 条 SHA-256 匿名语料）',
+          's3.footR': '第 03 / 08 页',
+
+          's4.eyebrow': '节拍 2 · 模块 1 · 提示词三代进化、付费 Gemini 4 模型栈与导演指令引导',
+          's4.title': '提示词 v1 → v3.0 与可插拔 Gemini 4 模型栈：分离事实与品味',
+          's4.pill': '节拍 2 · 1:00 – 1:35',
+          's4.s1Title': '阶段 1 · 洞察分析师 v3.0',
+          's4.s1Chip': 'v3.0 双层体系 · 全量 1,849 条',
+          's4.d1Label': 'v1 → v2.1 关键纠偏迭代',
+          's4.d1Text': '零样本 v1（0 条反讽识别、仅滤 65/90）→ v2.1 加入反讽少样本与圣诞<strong>「Shuba 沙拉」</strong>家常菜排噪规则（精准滤除 87/90）。',
+          's4.d2Label': 'v3.0 生产版（双层多标签架构）',
+          's4.d2Text': '7 大宏观痛点 + <strong>10 个细分双语 topic_tags</strong> 覆盖全年 1,849 条语料（捕获 21 条反讽、逐字原文引证、严禁模型心算）。',
+          's4.tagsLabel': '全年高频 v3.0 细分主题标签（实测计数）',
+          's4.t1': '素肉排斥 · 401',
+          's4.t2': '健康轻盈 · 229',
+          's4.t3': '在家复刻 · 203',
+          's4.t4': '价格性价比 · 169',
+          's4.t5': '氛围仪式感 · 126',
+          's4.t6': '标签说教 · 122',
+          's4.t7': '菌菇匠艺 · 102',
+          's4.t8': '味道偏淡 · 66',
+          's4.t9': '菜式单一 · 39',
+          's4.s2Title': '阶段 2 · Tertia Muse 创意工坊',
+          's4.s2Chip': '付费 GEMINI 4 · 实测 HTTP 200',
+          's4.d3Label': '导演自定义提示词引导 + 可插拔多模态模型栈',
+          's4.d3Text': '品牌圣经结合<strong>导演自定义提示词引导</strong>，将验证切片映射至四道招牌菜 → <strong>IG Reels / 小红书 / Threads</strong> + 按需写实摄影（<code>gemini-nano-banana-3</code>）与原生音视频（<code>gemini-omni-1.2-flash</code> / <code>muse-video-2.0</code>）。',
+          's4.d4Label': '20 词硬性品牌防火墙（零容忍拦截）',
+          's4.b2': '仿肉 fake meat',
+          's4.b3': '素肉 mock meat',
+          's4.b6': '拯救地球',
+          's4.b7': '吃起来像牛肉',
+          's4.stackLine': '<strong>实测付费旗舰栈：</strong> <code>gemini-4-carbon</code> · <code>gemini-4-neon</code> · <code>gemini-3.8-flash</code> &nbsp;|&nbsp; <strong>按需多模态：</strong> <code>nano-banana-3</code> · <code>omni-1.2-flash</code> · <code>muse-video-2.0</code>',
+          's4.ncLabel': '零代码复刻方案<br />任意同学可上手',
+          's4.nc1': '<strong>1. Make / n8n</strong>抓取公开 RSS 与社区接口写入表格。',
+          's4.nc2': '<strong>2. 洞察 Gem</strong>将 <code>analyst_v3.md</code> 粘贴至 Gemini Gem。',
+          's4.nc3': '<strong>3. 表格核验</strong>透视表计频 + <code>=SEARCH()</code> 原文校验。',
+          's4.nc4': '<strong>4. 品牌 Gem</strong>挂载 <code>brand_bible.md</code> 与导演指令 → 三平台 UTM。',
+          's4.footL': '节拍 2 · 提示词 v1→v3.0、导演指令引导与付费 Gemini 4 模型栈',
+          's4.footR': '第 04 / 08 页',
+
+          's5.eyebrow': '节拍 2 · 模块 2B · 全年四重分析验证与人工防幻觉审计',
+          's5.title': '如何交叉验证 1,849 条洞察——离群偏态、原文溯源与人工审计',
+          's5.pill': '节拍 2 · 1:35 – 2:05',
+          's5.g1Num': '闸门 01 · TUKEY IQR 互动偏态检测',
+          's5.g1Title': '实盘活捉 76 条爆款离群贴（4.62 倍偏态）',
+          's5.g1Desc': '证明必须按<strong>中位数 + 讨论频次</strong>排定痛点优先级，杜绝爆款扭曲结论，全程零心算。',
+          's5.g2Num': '闸门 02 · 原文逐字引证校验',
+          's5.g2Title': '覆盖 2026 全年的字符级子串审计',
+          's5.g2Desc': '严格字符级比对坦诚标出 <strong>2.0%</strong> 标签空格与省略号微差——确保零捏造引用、零幻觉编造。',
+          's5.g3Num': '闸门 03 · v1 → v2.1 → v3.0 + 人工抽检',
+          's5.g3Status': '30 条分层审计表 CSV',
+          's5.g3Title': '从「Shuba 沙拉」误判到 10 标签精准切片',
+          's5.g3Desc': '人工复核圣诞<strong>「Shuba 沙拉」</strong>（<code>mstdn_117832982765413130</code>）彻底修复家常菜误判（<code>65→87/90</code>），解锁 v3.0 多标签与 21 条反讽捕获。',
+          's5.g3Snippet': '<strong>工作台实测切片：</strong> 味道淡 + 菜式单一 = 全年 101 条（占比 11.5% · 近 30 日 10 条）<br /><strong>动态证据台账：</strong> 实时重算媒体声量、声量占比、月度趋势与食客原文',
+          's5.g4Num': '闸门 04 · 20 词硬性品牌防火墙',
+          's5.g4Title': '主战役与 30 套交互多标签模板全量设防',
+          's5.g4Note': '主推战役 + 30/30 多标签策略模板<br />零素食标签、零仿肉词、零环保说教',
+          's5.g4Desc': '确定性正则防火墙同时守护阶段 2（<code>gemini-4-carbon</code> / <code>3.8-flash</code>）以及 <code>/agent/</code> 内所有导演指令生成文案。',
+          's5.footL': '节拍 2 · 全年四重分析验证与人机协同审计',
+          's5.footR': '第 05 / 08 页',
+
+          's6.eyebrow': '节拍 3 · 特别展示 · 三腔室层级工作台与按需多模态创意工坊',
+          's6.title': '如何落地使用：三腔室工作台与付费 Gemini 4 创意工坊',
+          's6.pill': '实机工坊 · 2:05 – 3:10',
+          's6.cardEyebrow': '自有独立域 · 三腔室 /agent/ 实验室',
+          's6.cardHead': '全景总览 → 深度钻取 → 创意工坊',
+          's6.c1Path': '01 · 全景总览',
+          's6.c1Name': '全年声量脉搏',
+          's6.c1Sub': '1,849 条 · 核心指标',
+          's6.c2Path': '02 · 深度钻取',
+          's6.c2Name': '10 标签切片器',
+          's6.c2Sub': '趋势与原文台账',
+          's6.c3Path': '03 · 创意工坊',
+          's6.c3Name': 'Gemini 4 + 影音',
+          's6.c3Sub': '导演提示词引导',
+          's6.studioCallout': '<strong>按需多模态工坊（默认关闭）：</strong> <code>gemini-nano-banana-3</code> 写实摄影（<code>/v1beta/interactions</code>）与实拍分镜 SVG；<code>gemini-omni-1.2-flash</code> 原生音频 3–15 秒 MP4 + 可插拔 <strong>Meta Muse Video 2</strong>（<code>muse-video-2.0</code> / <code>/v1/videos</code>）。',
+          's6.qrCaption': '<strong>现场切屏实机演示 · 切片 → 引导 → 渲染</strong>在 <code>/agent/</code> 点选「味道淡 + 菜式单一」（101 条 · 11.5%）→ 输入导演指令 → 实时输出 0/20 违规文案与可选图/视频。',
+          's6.igName': '01 · Instagram Reels（15 秒 ASMR 短视频）',
+          's6.redName': '02 · 小红书图文轮播（#DineInAPainting）',
+          's6.thName': '03 · Threads（主厨试菜室手记）',
+          's6.footL': '节拍 3 · 三腔室交互工作台与按需多模态创意工坊',
+          's6.footR': '第 06 / 08 页',
+
+          's7.eyebrow': '节拍 4 · 模块 3 · 个人能力跃迁与课堂开放思辨',
+          's7.title': '这个项目教会我们的三件事——以及抛给全班的三个问题',
+          's7.pill': '节拍 4 · 3:10 – 3:45',
+          's7.p1Shift': '写手 → 架构师',
+          's7.p1Title': '提示词编码品味，审计守护真相',
+          's7.p1Copy': '品牌调性并非靠放任生成，而是沉淀在硬性约束、Tukey 偏态防线、导演指令引导与人工抽检之中。',
+          's7.p1Proof': 'v1→v3.0 · 98.0% 原文引证 · 活捉 76 条离群',
+          's7.p2Shift': '单工具 → 抗锁死',
+          's7.p2Title': '可插拔模型架构胜过单一绑定',
+          's7.p2Copy': '可切换路由既能低成本跑完 1,849 条批量打标，也能即插即用 Gemini 4 旗舰文案、Nano Banana 3 摄影与 Omni / Muse 2 视频。',
+          's7.p2Proof': 'Gemini 4 Carbon/Neon · 3.8 Flash · Nano Banana 3 · Omni / Muse 2',
+          's7.p3Shift': '流量 → 自有资产',
+          's7.p3Title': '独立域沉淀与合规社交倾听',
+          's7.p3Copy': '在严格遵循平台条款与 SHA-256 匿名脱敏的前提下，将开放声量转化为品牌自有的三腔室交互工坊。',
+          's7.p3Proof': '1,849 条 SHA-256 开源语料 · 三腔室 /agent/ 工坊',
+          's7.dTitle': '开放讨论 · 欢迎全班共同交流（预留约 1 分 15 秒）',
+          's7.dSub': '启发式分享与同行思辨',
+          's7.q1': '<span>问题 01 · 品味与自动化边界</span>在全自动 AI 内容发布中，人类审美的最后一道防线应划在哪里？',
+          's7.q2': '<span>问题 02 · 零代码迁移复用</span>你会如何用 Make/n8n 或 Gemini Gem，将这套四步闭环复刻到自己的品牌？',
+          's7.q3': '<span>问题 03 · 隐性幻觉与样本偏差</span>在你的受众数据里，哪类「Shuba 沙拉」边缘误判或 5 倍平台偏差可能暗中扭曲结论？',
+          's7.footL': '节拍 4 · 个人启示与课堂开放探讨',
+          's7.footR': '第 07 / 08 页',
+
+          's8.eyebrow': '学术严谨性 · APA 第七版参考文献规范',
+          's8.title': '参考文献与开放数据溯源',
+          's8.pill': '3:45 – 3:55 · 开放问答',
+          's8.apiLabel': '开放接口与多模态溯源说明（APA 第七版数据集附注 · 1,849 条 SHA-256 匿名语料）',
+          's8.qaEyebrow': '感谢聆听 · 开放交流',
+          's8.qaHead': '欢迎提问与<br />实机体验',
+          's8.qaCopy': '按数字键 <code>7</code> 可回到课堂讨论题，也欢迎一起现场操作三腔室 <code>/agent/</code> Gemini 4 工坊与 30 条分层审计表。',
+          's8.m1': '主讲人',
+          's8.m1v': '魏绵花 · Mianhua Wei',
+          's8.m2': '学号',
+          's8.m3': '语料 / 提示词',
+          's8.m4': '独立域名',
+          's8.footL': 'APA 第七版参考文献 · 魏绵花（0005927）',
+          's8.footR': '第 08 / 08 页',
+
+          'ov.eyebrow': 'Tertia Muse · 3分45秒助教分享与课堂讨论',
+          'ov.title': '幻灯片总览导航（按数字键 1–8 或点击直达）',
+          'ov.close': '关闭 [ESC]'
+        }
+      };
+
+      var SLIDE_LABELS_ZH = [
+        '封面 · Tertia Muse 闭环系统',
+        '节拍 1A · 为何构建四节拍闭环',
+        '节拍 1B · 2026 全年 1,849 条数据',
+        '节拍 2A · 提示词 v1→v3.0 与 Gemini 4 栈',
+        '节拍 2B · 全年四重分析确认',
+        '节拍 3 · 三腔室工作台与多模态工坊',
+        '节拍 4 · 个人启示与课堂探讨',
+        'APA 第七版文献与开放问答'
+      ];
+
+      var PAIN_ZH = {
+        FAKE_MEAT_FATIGUE: '仿肉与工业素肉疲劳',
+        PRICE_VALUE_CONCERN: '价格偏高与价值质疑',
+        PREACHY_LABEL_BACKLASH: '标签说教与道德压力反感',
+        COLD_SALAD_STEREOTYPE: '冷沙拉刻板印象与饱腹顾虑',
+        DATE_NIGHT_DOUBT: '约会与聚餐社交适配疑虑',
+        FLAVOR_WONDER_PRAISE: '风味惊艳与工艺赞誉'
+      };
+
+      var PAIN_SHORT_ZH = {
+        FAKE_MEAT_FATIGUE: '仿肉疲劳',
+        PRICE_VALUE_CONCERN: '价格价值质疑',
+        PREACHY_LABEL_BACKLASH: '标签说教反感',
+        COLD_SALAD_STEREOTYPE: '冷沙拉偏见',
+        DATE_NIGHT_DOUBT: '约会适配疑虑'
+      };
+
+      var QUOTE_ZH_BY_AUTHOR = {
+        lemmy_f10b4e93: '既然终究只是人工模仿出来的素肉，为什么大家还执着于去复刻普通肉类？',
+        lemmy_67d33ae8: '说实话，明知道吃的是工业仿肉，谁还会特意去买快餐汉堡？',
+        lemmy_0140f4b7: '这分明是快餐水准，根本不是精致餐饮，为什么要这样藏着掖着？',
+        lemmy_b44f4de0: '一家米其林星级餐厅甚至专门推出了“随心定价日”来拉近与食客的距离。',
+        lemmy_ab1f0913: '循序渐进地向好就已经很棒了，不必因为做不到绝对完美就排斥向善。',
+        lemmy_df2dd848: '我在餐厅聚餐通常避开植物大餐，总担心蛋白质和饱腹感不够。',
+        lemmy_ff5e8a99: '如果烤肉餐厅连一份体面的植物菜单都没有，我是不会带植物饮食朋友去的。'
+      };
+
+      var CHANNEL_ZH = {
+        ig_reels: {
+          plate: '白炭烤舞茸配黑松露黑蒜釉',
+          hook: '前 2 秒钩子：重铜勺倾泻琥珀色黑松露釉于滋滋白炭舞茸边缘——支持 Omni 1.2 原生音频视频。'
+        },
+        red_xiaohongshu: {
+          plate: '脆嫩朝鲜蓟配藏红花汤',
+          hook: '为何这道烛光藏红花高汤值得专程赴约？以 72 小时熟成与手工陶艺具象呈现米其林工艺价值（支持 Nano Banana 3 静物大片）。'
+        },
+        threads: {
+          plate: '焦糖无花果梨挞配果皮起泡康普茶',
+          hook: '我们不在乎饮食标签，只在乎赢得米其林绿星的 98.5% 全株零浪费匠艺——连梨皮也发酵化作起泡康普茶。'
+        }
+      };
+
+      /* ==============================================================
+         2. VERIFIED EMBEDDED FALLBACK SNAPSHOT (FULL-YEAR 2026 · 1,849 POSTS · v3.0)
          Auto-updates live when served via HTTP with ../site/data/latest-report.json
       ============================================================== */
       var FALLBACK_REPORT = {
@@ -2124,7 +2784,7 @@
         time_series: new Array(334),
         model_routing: {
           stage_1_analyst: { provider: 'gemini', configured_model: 'gemini-3-flash-preview', model: 'gemini-3-flash-preview', prompt_version: 'v3.0' },
-          stage_2_creative: { provider: 'gemini', configured_model: 'gemini-3-flash-preview', model: 'gemini-3-flash-preview' }
+          stage_2_creative: { provider: 'gemini', configured_model: 'gemini-4-carbon', model: 'gemini-4-carbon' }
         },
         listening_analytics: {
           total_posts_fetched: 1849,
@@ -2147,8 +2807,8 @@
               mean_engagement: 8.28,
               median_engagement: 2.0,
               top_quotes: [
-                { source: 'lemmy', author_anon: 'lemmy_67d33ae8', quote: "Honestly who is still eating McDonald's knowing it's fake meat?" },
-                { source: 'lemmy', author_anon: 'lemmy_f10b4e93', quote: "Given that it's all pretend anyway, why not simulate more exotic flesh?" }
+                { source: 'lemmy', author_anon: 'lemmy_f10b4e93', quote: "Given that it's all pretend anyway, why not simulate more exotic flesh?" },
+                { source: 'lemmy', author_anon: 'lemmy_67d33ae8', quote: "Honestly who is still eating McDonald's knowing it's fake meat?" }
               ]
             },
             {
@@ -2236,6 +2896,10 @@
         }
       };
 
+      var activeReport = FALLBACK_REPORT;
+      var activeIsLive = false;
+      var currentLang = 'en';
+
       function byId(id) { return document.getElementById(id); }
       function stripEmojis(text) {
         return String(text || '').replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\u2600-\u27BF\uFE0F]/g, '').replace(/\s{2,}/g, ' ').trim();
@@ -2250,11 +2914,14 @@
       }
 
       /* ==============================================================
-         2. LIVE DATA BINDER (FULL-YEAR 2026 v3.0 · SLIDES 1, 3, 4, 5, 6, 8)
+         3. LIVE DATA BINDER (BILINGUAL EN / ZH · SLIDES 1, 3, 5, 6, 8)
       ============================================================== */
       function bindReportData(report, isLive) {
         if (!report || typeof report !== 'object') return;
+        activeReport = report;
+        activeIsLive = Boolean(isLive);
 
+        var isZh = currentLang === 'zh';
         var analytics = report.listening_analytics || {};
         var confirm = report.analytical_confirmation || {};
         var routing = report.model_routing || {};
@@ -2263,12 +2930,13 @@
         var archiveDb = report.archive_database || null;
         var timeSeries = Array.isArray(report.time_series) ? report.time_series : [];
 
-        var runDate = report.run_date || '2026-12-25';
         var totalArchived = (archiveDb && Number(archiveDb.total_archived)) || Number(analytics.total_posts_fetched || 1849);
         var dayCount = timeSeries.length || 334;
         var promptVer = (routing.stage_1_analyst && routing.stage_1_analyst.prompt_version) || 'v3.0';
-        setText('data-badge', (isLive ? 'LIVE ' : 'SNAP ') + totalArchived.toLocaleString() + ' · ' + promptVer);
-        setText('cover-run-stamp', totalArchived.toLocaleString() + ' POSTS · ' + promptVer);
+
+        setText('data-badge', (isLive ? (isZh ? '实盘 ' : 'LIVE ') : (isZh ? '快照 ' : 'SNAP ')) + totalArchived.toLocaleString() + ' · ' + promptVer);
+        setText('cover-run-stamp', totalArchived.toLocaleString() + (isZh ? ' 条 · ' : ' POSTS · ') + promptVer);
+        setText('s8-corpus-meta', totalArchived.toLocaleString() + (isZh ? ' 条 · ' : ' · ') + promptVer);
 
         // Slide 3: Full-Year 2026 Archive KPIs
         var relevant = Number(analytics.relevant_posts || 882);
@@ -2278,22 +2946,31 @@
         var pendingCnt = (archiveDb && archiveDb.pending_analysis_count !== undefined) ? Number(archiveDb.pending_analysis_count) : 0;
         var srcCounts = (archiveDb && archiveDb.source_counts) || analytics.source_distribution || {};
 
-        setText('s3-kpi1-label', 'Full-Year 2026 Corpus');
+        setText('s3-kpi1-label', isZh ? '2026 全年实测语料' : 'Full-Year 2026 Corpus');
         setText('s3-kpi1-val', totalArchived.toLocaleString());
-        setText('s3-kpi1-sub', dayCount + ' active days · 674 30d + 1,175 backfill');
-        setText('s3-chart-meta', dayCount + ' DAYS · PROMPT ' + promptVer);
+        setText('s3-kpi1-sub', isZh
+          ? (dayCount + ' 活跃日 · 近30日 674 + 回填 1,175')
+          : (dayCount + ' active days · 674 30d + 1,175 backfill'));
+        setText('s3-chart-meta', isZh
+          ? (dayCount + ' 天 · PROMPT ' + promptVer)
+          : (dayCount + ' DAYS · PROMPT ' + promptVer));
+        setText('s3-chart-title', isZh
+          ? ('全年食客痛点分布（n = ' + relevant.toLocaleString() + ' 条有效讨论）')
+          : ('Full-Year Pain-Point Distribution (n = ' + relevant.toLocaleString() + ' Relevant)'));
 
         var kpi2El = byId('s3-kpi2-val');
         if (kpi2El) {
           kpi2El.textContent = '';
           kpi2El.appendChild(document.createTextNode(relPct.toFixed(1) + '% '));
           var sp2 = document.createElement('span');
-          sp2.style.fontSize = '15px';
+          sp2.style.fontSize = '14px';
           sp2.style.color = 'var(--ink-muted)';
-          sp2.textContent = '(' + relevant.toLocaleString() + ')';
+          sp2.textContent = isZh ? ('(' + relevant.toLocaleString() + '条)') : ('(' + relevant.toLocaleString() + ')');
           kpi2El.appendChild(sp2);
         }
-        setText('s3-kpi2-sub', 'HN/Lemmy backfill (5× Mastodon 3.0%)');
+        setText('s3-kpi2-sub', isZh
+          ? 'HN/Lemmy 回填（5 倍于 Mastodon 3.0%）'
+          : 'HN/Lemmy backfill (5× Mastodon 3.0%)');
 
         var kpi4El = byId('s3-kpi4-val');
         if (kpi4El) {
@@ -2301,12 +2978,14 @@
           kpi4El.textContent = '';
           kpi4El.appendChild(document.createTextNode(taggedPct + '% '));
           var sp4 = document.createElement('span');
-          sp4.style.fontSize = '15px';
+          sp4.style.fontSize = '14px';
           sp4.style.color = 'var(--ink-muted)';
-          sp4.textContent = 'tagged';
+          sp4.textContent = isZh ? '完成' : 'tagged';
           kpi4El.appendChild(sp4);
         }
-        setText('s3-kpi4-sub', pendingCnt + ' pending · ' + filtered.toLocaleString() + ' noise · ' + sarcasmCnt + ' sarcasm');
+        setText('s3-kpi4-sub', isZh
+          ? (pendingCnt + ' 待处理 · 滤除 ' + filtered.toLocaleString() + ' 噪音 · ' + sarcasmCnt + ' 条反讽')
+          : (pendingCnt + ' pending · ' + filtered.toLocaleString() + ' noise · ' + sarcasmCnt + ' sarcasm'));
 
         // Pain-point distribution bars (all 5 full-year macro pain points)
         var ranking = Array.isArray(analytics.pain_point_ranking) ? analytics.pain_point_ranking : [];
@@ -2314,11 +2993,19 @@
           var top1 = ranking[0];
           var top2 = ranking[1];
           setText('s3-kpi3-val', Number(top1.share_of_relevant_pct || 0).toFixed(1) + '%');
-          setText(
-            's3-kpi3-sub',
-            top1.tag.replace('_FATIGUE', '') + ' (' + top1.count + ')' +
-            (top2 ? (' · #2 ' + top2.tag.replace('_CONCERN', '').replace('_', '/') + ' ' + Number(top2.share_of_relevant_pct || 0).toFixed(1) + '%') : '')
-          );
+          if (isZh) {
+            setText(
+              's3-kpi3-sub',
+              '#1 ' + (PAIN_SHORT_ZH[top1.tag] || top1.tag) + ' (' + top1.count + ')' +
+              (top2 ? (' · #2 ' + (PAIN_SHORT_ZH[top2.tag] || top2.tag) + ' ' + Number(top2.share_of_relevant_pct || 0).toFixed(1) + '%') : '')
+            );
+          } else {
+            setText(
+              's3-kpi3-sub',
+              top1.tag.replace('_FATIGUE', '') + ' (' + top1.count + ')' +
+              (top2 ? (' · #2 ' + top2.tag.replace('_CONCERN', '').replace('_', '/') + ' ' + Number(top2.share_of_relevant_pct || 0).toFixed(1) + '%') : '')
+            );
+          }
         }
 
         var barList = byId('s3-bar-list');
@@ -2338,11 +3025,14 @@
 
             var tagSpan = document.createElement('span');
             tagSpan.className = 'bar-tag';
-            tagSpan.textContent = (idx < 2 ? ('#' + (idx + 1) + ' ') : '') + item.tag;
+            var labelText = isZh ? (PAIN_ZH[item.tag] || item.tag) : item.tag;
+            tagSpan.textContent = (idx < 2 ? ('#' + (idx + 1) + ' ') : '') + labelText;
 
             var numSpan = document.createElement('span');
             numSpan.className = 'bar-nums';
-            numSpan.textContent = count + (count === 1 ? ' post · ' : ' posts · ') + pctRel.toFixed(1) + '% of relevant';
+            numSpan.textContent = isZh
+              ? (count + ' 条 · 占有效声量 ' + pctRel.toFixed(1) + '%')
+              : (count + (count === 1 ? ' post · ' : ' posts · ') + pctRel.toFixed(1) + '% of relevant');
 
             topRow.appendChild(tagSpan);
             topRow.appendChild(numSpan);
@@ -2361,7 +3051,7 @@
           });
         }
 
-        // Source counts footer ordered by share (single-line clean separation)
+        // Source counts footer ordered by share
         var srcOrder = [
           { key: 'lemmy', label: 'Lemmy' },
           { key: 'hn_algolia', label: 'HN' },
@@ -2373,12 +3063,14 @@
           if (srcCounts[s.key] !== undefined) srcParts.push(s.label + ' ' + Number(srcCounts[s.key]));
         });
         if (srcParts.length > 0) {
-          setText('s3-sources-line', 'SOURCES · ' + srcParts.join(' · '));
+          setText('s3-sources-line', (isZh ? '数据源 · ' : 'SOURCES · ') + srcParts.join(' · '));
         }
 
         var sent = analytics.sentiment_distribution || {};
         if (sent.negative && sent.positive) {
-          setText('s3-sentiment-line', Number(sent.negative.pct || 0).toFixed(1) + '% Neg · ' + Number(sent.positive.pct || 0).toFixed(1) + '% Pos');
+          setText('s3-sentiment-line', isZh
+            ? ('负面 ' + Number(sent.negative.pct || 0).toFixed(1) + '% · 正面 ' + Number(sent.positive.pct || 0).toFixed(1) + '%')
+            : (Number(sent.negative.pct || 0).toFixed(1) + '% Neg · ' + Number(sent.positive.pct || 0).toFixed(1) + '% Pos'));
         }
 
         // Slide 3: Select 3 crisp, profanity-free, representative verbatim quotes across Top 3 pain points
@@ -2409,14 +3101,17 @@
             card.className = 'quote-card';
             var p = document.createElement('p');
             p.className = 'quote-text';
-            p.textContent = '“' + truncateText(qObj.quote, 98) + '”';
+            var qDisplay = isZh
+              ? (QUOTE_ZH_BY_AUTHOR[qObj.author] || truncateText(qObj.quote, 90))
+              : truncateText(qObj.quote, 98);
+            p.textContent = '“' + qDisplay + '”';
             var meta = document.createElement('div');
             meta.className = 'quote-meta';
             var left = document.createElement('span');
             left.textContent = truncateText(qObj.author, 18) + ' · ' + qObj.source;
             var right = document.createElement('span');
             right.style.color = 'var(--gold-ink)';
-            right.textContent = qObj.tag;
+            right.textContent = isZh ? (PAIN_SHORT_ZH[qObj.tag] || qObj.tag) : qObj.tag;
             meta.appendChild(left);
             meta.appendChild(right);
             card.appendChild(p);
@@ -2425,24 +3120,20 @@
           });
         }
 
-        // Slide 4: Model routing chips
-        var s1Model = (routing.stage_1_analyst && (routing.stage_1_analyst.model || routing.stage_1_analyst.configured_model)) || 'gemini-3-flash-preview';
-        var s2Act = (routing.stage_2_creative && (routing.stage_2_creative.model || routing.stage_2_creative.configured_model)) || s1Model;
-        setText('s4-analyst-model', 'STAGE 1 (' + promptVer + ') · ' + s1Model.replace('-preview', '').toUpperCase());
-        setText('s4-creative-model', 'STAGE 2 · ' + s2Act.replace('-preview', '').toUpperCase() + ' + ROUTER');
-
         // Slide 5: Full-Year 4-Gate Confirmation
         var skew = confirm.engagement_skew || analytics.engagement_summary || {};
         var maxEng = (analytics.engagement_summary && analytics.engagement_summary.max) || 881;
         var outCount = Number(skew.outlier_count || 76);
         setText('s5-g1-metric', Number(skew.mean || 9.24).toFixed(2) + ' vs ' + Number(skew.median || 2.0).toFixed(1));
-        setText('s5-g1-status', (skew.skew_detected ? 'SKEW CAUGHT · ' : 'PASSED · ') + outCount + ' OUTLIERS');
+        setText('s5-g1-status', isZh
+          ? ('已拦截偏态 · ' + outCount + ' 条离群')
+          : ((skew.skew_detected ? 'SKEW CAUGHT · ' : 'PASSED · ') + outCount + ' OUTLIERS'));
         var g1Note = byId('s5-g1-note');
         if (g1Note) {
           g1Note.textContent = '';
-          g1Note.appendChild(document.createTextNode('Mean vs. Median (max ' + maxEng + ')'));
+          g1Note.appendChild(document.createTextNode(isZh ? ('均值 vs. 中位数（单贴最高 ' + maxEng + '）') : ('Mean vs. Median (max ' + maxEng + ')')));
           g1Note.appendChild(document.createElement('br'));
-          g1Note.appendChild(document.createTextNode('Highest skew on PRICE_VALUE_CONCERN'));
+          g1Note.appendChild(document.createTextNode(isZh ? '偏态最显著项：价格与价值质疑' : 'Highest skew on PRICE_VALUE_CONCERN'));
         }
 
         var ground = confirm.evidence_grounding || {};
@@ -2455,68 +3146,70 @@
         var v2SliceG = cmp.v2_grounding_rate_pct !== undefined ? Number(cmp.v2_grounding_rate_pct).toFixed(1) : '100.0';
 
         setText('s5-g2-metric', qOk.toLocaleString() + ' / ' + qTot.toLocaleString());
-        setText('s5-g2-status', fullG + '% VERIFIED · ' + driftPct + '% DRIFT');
+        setText('s5-g2-status', isZh
+          ? (fullG + '% 原文吻合 · ' + driftPct + '% 漂移')
+          : (fullG + '% VERIFIED · ' + driftPct + '% DRIFT'));
         var g2Note = byId('s5-g2-note');
         if (g2Note) {
           g2Note.textContent = '';
-          g2Note.appendChild(document.createTextNode('Full-Year: ' + fullG + '% matched verbatim'));
+          g2Note.appendChild(document.createTextNode(isZh ? ('全年实测：' + fullG + '% 逐字完全匹配') : ('Full-Year: ' + fullG + '% matched verbatim')));
           g2Note.appendChild(document.createElement('br'));
-          g2Note.appendChild(document.createTextNode('90-Post Slice: v1 ' + v1SliceG + '% → v2.1 ' + v2SliceG + '%'));
+          g2Note.appendChild(document.createTextNode(isZh ? ('90 条对照：v1 ' + v1SliceG + '% → v2.1 ' + v2SliceG + '%') : ('90-Post Slice: v1 ' + v1SliceG + '% → v2.1 ' + v2SliceG + '%')));
         }
 
         var fw = confirm.brand_firewall || {};
         var violCount = Array.isArray(fw.final_violations) ? fw.final_violations.length : 0;
         var termsChecked = Number(fw.banned_terms_checked || 20);
         setText('s5-g4-metric', violCount + ' / ' + termsChecked);
-        setText('s5-g4-status', violCount + ' / ' + termsChecked + ' VIOLATIONS · PASSED');
-        setText('s5-failover-note', s2Act);
+        setText('s5-g4-status', isZh
+          ? (violCount + ' / ' + termsChecked + ' 零违规 · 通过')
+          : (violCount + ' / ' + termsChecked + ' VIOLATIONS · PASSED'));
 
         // Slide 6 & 8: Live Custom Domain & Targeted Outputs
         var domain = report.site_domain || 'https://tertia-dining.example.com';
         setText('s6-domain-url', domain);
         setText('s8-domain-short', stripProtocol(domain));
-        setText('s6-domain-badge', /example\.com|localhost|127\.0\.0\.1/i.test(domain) ? 'FINAL DOMAIN SLOT' : 'LIVE CUSTOM DOMAIN');
+        var isPlaceholder = /example\.com|localhost|127\.0\.0\.1/i.test(domain);
+        setText('s6-domain-badge', isZh
+          ? (isPlaceholder ? '独立域展示位' : '在线独立域名')
+          : (isPlaceholder ? 'FINAL DOMAIN SLOT' : 'LIVE CUSTOM DOMAIN'));
         if (campaign.campaign_theme) {
-          setText('s6-campaign-theme', 'THEME · ' + campaign.campaign_theme);
+          setText('s6-campaign-theme', isZh
+            ? '主题 · 真实之艺：超越模仿（The Art of the Real）'
+            : ('THEME · ' + campaign.campaign_theme));
         }
 
         if (channels.ig_reels) {
           var ig = channels.ig_reels;
-          setText('s6-ig-tag', 'COUNTERS: ' + (ig.target_pain_point || 'FAKE_MEAT_FATIGUE'));
-          setText('s6-ig-plate', ig.featured_plate || 'Charcoal-Roasted Maitake & Black Truffle Glaze');
-          setText('s6-ig-hook', '0–2s Hook: ' + truncateText(ig.hook_first_2s || ig.caption, 110));
+          var igTag = ig.target_pain_point || 'FAKE_MEAT_FATIGUE';
+          setText('s6-ig-tag', isZh ? ('直击痛点：' + (PAIN_SHORT_ZH[igTag] || igTag)) : ('COUNTERS: ' + igTag));
+          setText('s6-ig-plate', isZh ? CHANNEL_ZH.ig_reels.plate : (ig.featured_plate || 'Charcoal-Roasted Maitake & Black Truffle Glaze'));
+          setText('s6-ig-hook', isZh ? CHANNEL_ZH.ig_reels.hook : ('0–2s Hook: ' + truncateText(ig.hook_first_2s || ig.caption, 110)));
           if (Array.isArray(ig.hashtags)) setText('s6-ig-tags', ig.hashtags.slice(0, 3).join(' '));
           setText('s6-ig-utm', extractUtmQuery(ig.cta_url, '?utm_source=ig_reels'));
         }
         if (channels.red_xiaohongshu) {
           var red = channels.red_xiaohongshu;
-          setText('s6-red-tag', 'COUNTERS: ' + (red.target_pain_point || 'PRICE_VALUE_CONCERN'));
-          setText('s6-red-plate', red.featured_plate || 'Crispy Artichoke in Glowing Saffron Broth');
-          setText('s6-red-hook', truncateText(red.title || red.body, 114));
+          var redTag = red.target_pain_point || 'PRICE_VALUE_CONCERN';
+          setText('s6-red-tag', isZh ? ('直击痛点：' + (PAIN_SHORT_ZH[redTag] || redTag)) : ('COUNTERS: ' + redTag));
+          setText('s6-red-plate', isZh ? CHANNEL_ZH.red_xiaohongshu.plate : (red.featured_plate || 'Crispy Artichoke in Glowing Saffron Broth'));
+          setText('s6-red-hook', isZh ? CHANNEL_ZH.red_xiaohongshu.hook : truncateText(red.title || red.body, 114));
           if (Array.isArray(red.hashtags)) setText('s6-red-tags', red.hashtags.slice(0, 3).join(' '));
           setText('s6-red-utm', extractUtmQuery(red.cta_url, '?utm_source=red_lifestyle'));
         }
         if (channels.threads) {
           var th = channels.threads;
-          setText('s6-th-tag', 'COUNTERS: ' + (th.target_pain_point || 'PREACHY_LABEL_BACKLASH'));
-          setText('s6-th-plate', th.featured_plate || 'Roasted Fig & Pear Tart with Upcycled Sparkling Kombucha');
-          setText('s6-th-hook', truncateText(th.post_text, 122));
+          var thTag = th.target_pain_point || 'PREACHY_LABEL_BACKLASH';
+          setText('s6-th-tag', isZh ? ('直击痛点：' + (PAIN_SHORT_ZH[thTag] || thTag)) : ('COUNTERS: ' + thTag));
+          setText('s6-th-plate', isZh ? CHANNEL_ZH.threads.plate : (th.featured_plate || 'Roasted Fig & Pear Tart with Upcycled Sparkling Kombucha'));
+          setText('s6-th-hook', isZh ? CHANNEL_ZH.threads.hook : truncateText(th.post_text, 122));
           if (Array.isArray(th.hashtags)) setText('s6-th-tags', th.hashtags.slice(0, 3).join(' '));
           setText('s6-th-utm', extractUtmQuery(th.cta_url, '?utm_source=threads'));
         }
       }
 
-      bindReportData(FALLBACK_REPORT, false);
-
-      if (window.location.protocol !== 'file:' && typeof window.fetch === 'function') {
-        window.fetch('../site/data/latest-report.json', { cache: 'no-store' })
-          .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
-          .then(function (liveData) { bindReportData(liveData, true); })
-          .catch(function () {});
-      }
-
       /* ==============================================================
-         3. 16:9 VIEWPORT SCALING ENGINE
+         4. 16:9 VIEWPORT SCALING ENGINE
       ============================================================== */
       var stage = byId('deck-stage');
       function fitStage() {
@@ -2527,7 +3220,7 @@
       fitStage();
 
       /* ==============================================================
-         4. SLIDE NAVIGATION, HUD & OVERVIEW GRID
+         5. SLIDE NAVIGATION, HUD & OVERVIEW GRID
       ============================================================== */
       var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
       var totalSlides = slides.length;
@@ -2540,53 +3233,59 @@
 
       function pad2(n) { return n < 10 ? '0' + n : String(n); }
 
-      slides.forEach(function (slideEl, idx) {
-        var dot = document.createElement('button');
-        dot.type = 'button';
-        dot.className = 'hud-dot' + (idx === 0 ? ' active' : '');
-        dot.title = 'Slide ' + (idx + 1) + ': ' + (slideEl.getAttribute('data-label') || '');
-        dot.addEventListener('click', function () { goToSlide(idx); });
-        if (progressEl) progressEl.appendChild(dot);
+      function getSlideLabel(idx) {
+        if (currentLang === 'zh' && SLIDE_LABELS_ZH[idx]) return SLIDE_LABELS_ZH[idx];
+        return slides[idx].getAttribute('data-label') || ('Slide ' + (idx + 1));
+      }
 
-        var tile = document.createElement('button');
-        tile.type = 'button';
-        tile.className = 'overview-tile' + (idx === 0 ? ' current' : '');
+      function buildNavAndOverview() {
+        if (progressEl) progressEl.textContent = '';
+        if (overviewGrid) overviewGrid.textContent = '';
 
-        var tNum = document.createElement('div');
-        tNum.className = 'overview-tile-num';
-        tNum.textContent = 'SLIDE ' + pad2(idx + 1);
+        slides.forEach(function (slideEl, idx) {
+          var dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'hud-dot' + (idx === currentIdx ? ' active' : '');
+          dot.title = (currentLang === 'zh' ? ('第 ' + (idx + 1) + ' 页：') : ('Slide ' + (idx + 1) + ': ')) + getSlideLabel(idx);
+          dot.addEventListener('click', function () { goToSlide(idx); });
+          if (progressEl) progressEl.appendChild(dot);
 
-        var tTitle = document.createElement('div');
-        tTitle.className = 'overview-tile-title';
-        tTitle.textContent = slideEl.getAttribute('data-label') || ('Slide ' + (idx + 1));
+          var tile = document.createElement('button');
+          tile.type = 'button';
+          tile.className = 'overview-tile' + (idx === currentIdx ? ' current' : '');
 
-        var tTime = document.createElement('div');
-        tTime.className = 'overview-tile-time';
-        tTime.textContent = 'PACE · ' + (slideEl.getAttribute('data-window') || '');
+          var tNum = document.createElement('div');
+          tNum.className = 'overview-tile-num';
+          tNum.textContent = currentLang === 'zh' ? ('第 ' + pad2(idx + 1) + ' 页') : ('SLIDE ' + pad2(idx + 1));
 
-        tile.appendChild(tNum);
-        tile.appendChild(tTitle);
-        tile.appendChild(tTime);
-        tile.addEventListener('click', function () { goToSlide(idx); toggleOverview(false); });
-        if (overviewGrid) overviewGrid.appendChild(tile);
-      });
+          var tTitle = document.createElement('div');
+          tTitle.className = 'overview-tile-title';
+          tTitle.textContent = getSlideLabel(idx);
 
-      function goToSlide(index) {
+          var tTime = document.createElement('div');
+          tTime.className = 'overview-tile-time';
+          tTime.textContent = (currentLang === 'zh' ? '节奏 · ' : 'PACE · ') + (slideEl.getAttribute('data-window') || '');
+
+          tile.appendChild(tNum);
+          tile.appendChild(tTitle);
+          tile.appendChild(tTime);
+          tile.addEventListener('click', function () { goToSlide(idx); toggleOverview(false); });
+          if (overviewGrid) overviewGrid.appendChild(tile);
+        });
+      }
+
+      function goToSlide(index, skipHash) {
         currentIdx = Math.max(0, Math.min(totalSlides - 1, index));
         slides.forEach(function (s, i) { s.classList.toggle('active', i === currentIdx); });
         document.querySelectorAll('.hud-dot').forEach(function (d, i) { d.classList.toggle('active', i === currentIdx); });
         document.querySelectorAll('.overview-tile').forEach(function (t, i) { t.classList.toggle('current', i === currentIdx); });
         setText('hud-counter', pad2(currentIdx + 1) + '/' + pad2(totalSlides));
-        setText('timer-slide-window', 'SLIDE ' + pad2(currentIdx + 1) + ' · ' + (slides[currentIdx].getAttribute('data-window') || ''));
-        if (window.history && window.history.replaceState) {
-          window.history.replaceState(null, '', '#slide-' + (currentIdx + 1));
+        var winStr = slides[currentIdx].getAttribute('data-window') || '';
+        setText('timer-slide-window', (currentLang === 'zh' ? ('第 ' + pad2(currentIdx + 1) + ' 页 · ') : ('SLIDE ' + pad2(currentIdx + 1) + ' · ')) + winStr);
+        if (!skipHash && window.history && window.history.replaceState) {
+          var search = window.location.search || '';
+          window.history.replaceState(null, '', search + '#slide-' + (currentIdx + 1));
         }
-      }
-
-      var hashMatch = String(window.location.hash || '').match(/slide-(\d+)/i);
-      if (hashMatch) {
-        var parsed = parseInt(hashMatch[1], 10) - 1;
-        if (!isNaN(parsed) && parsed >= 0 && parsed < totalSlides) goToSlide(parsed);
       }
 
       function toggleOverview(forceState) {
@@ -2604,10 +3303,10 @@
       }
 
       /* ==============================================================
-         5. 3:45 TARGET REHEARSAL TIMER (1:15 DISCUSSION BUFFER TO 5:00)
+         6. 3:45 TARGET REHEARSAL TIMER (1:15 DISCUSSION BUFFER TO 5:00)
       ============================================================== */
-      var TARGET_SECONDS = 225; // 3:45 target spoken walkthrough
-      var BUFFER_LIMIT = -75;   // -1:15 hits the 5:00 ceiling
+      var TARGET_SECONDS = 225;
+      var BUFFER_LIMIT = -75;
       var remainingSec = TARGET_SECONDS;
       var timerInterval = null;
       var timerVisible = false;
@@ -2615,8 +3314,10 @@
       var timerBadge = byId('timer-badge');
       var timerBtnHud = byId('btn-timer');
       var timerPlayBtn = byId('timer-play-btn');
+      var timerResetBtn = byId('timer-reset-btn');
 
       function renderTimer() {
+        var isZh = currentLang === 'zh';
         var neg = remainingSec < 0;
         var absSec = Math.abs(remainingSec);
         setText('timer-clock', (neg ? '+' : '') + pad2(Math.floor(absSec / 60)) + ':' + pad2(absSec % 60));
@@ -2624,11 +3325,19 @@
           timerBadge.classList.toggle('buffer-zone', remainingSec < 0 && remainingSec >= BUFFER_LIMIT);
           timerBadge.classList.toggle('overtime', remainingSec < BUFFER_LIMIT);
         }
-        var statusLine = remainingSec < BUFFER_LIMIT
-          ? 'OVER 5:00 CEILING · WRAP UP'
-          : (remainingSec < 0 ? 'IN 1:15 DISCUSSION BUFFER' : (timerInterval ? 'TARGET 3:45 · [T] PAUSE · [R] RESET' : 'TARGET 3:45 (5:00 MAX) · [T] PLAY'));
+        var statusLine;
+        if (remainingSec < BUFFER_LIMIT) {
+          statusLine = isZh ? '超过 5:00 上限 · 请收尾' : 'OVER 5:00 CEILING · WRAP UP';
+        } else if (remainingSec < 0) {
+          statusLine = isZh ? '进入 1:15 课堂讨论缓冲' : 'IN 1:15 DISCUSSION BUFFER';
+        } else if (timerInterval) {
+          statusLine = isZh ? '目标 3:45 · [T] 暂停 · [R] 重置' : 'TARGET 3:45 · [T] PAUSE · [R] RESET';
+        } else {
+          statusLine = isZh ? '目标 3:45（上限 5:00）· [T] 开始' : 'TARGET 3:45 (5:00 MAX) · [T] PLAY';
+        }
         setText('timer-state-text', statusLine);
-        if (timerPlayBtn) timerPlayBtn.textContent = timerInterval ? 'PAUSE' : 'START';
+        if (timerPlayBtn) timerPlayBtn.textContent = timerInterval ? (isZh ? '暂停' : 'PAUSE') : (isZh ? '开始' : 'START');
+        if (timerResetBtn) timerResetBtn.textContent = isZh ? '重置' : 'RESET';
       }
 
       function toggleTimerRun() {
@@ -2654,6 +3363,87 @@
         renderTimer();
       }
 
+      /* ==============================================================
+         7. EMBEDDED EN | 中文 LANGUAGE SWITCHER (SYNCED WITH tertia_lang)
+      ============================================================== */
+      function detectInitialLang() {
+        try {
+          var params = new URLSearchParams(window.location.search || '');
+          var qLang = (params.get('lang') || '').toLowerCase().trim();
+          if (qLang === 'zh' || qLang === 'en') return qLang;
+        } catch (e) {}
+        try {
+          var saved = (window.localStorage.getItem('tertia_lang') || '').toLowerCase().trim();
+          if (saved === 'zh' || saved === 'en') return saved;
+        } catch (e) {}
+        return 'en';
+      }
+
+      function applyLanguage(lang, persist) {
+        currentLang = (lang === 'zh') ? 'zh' : 'en';
+        var dict = I18N[currentLang];
+        var isZh = currentLang === 'zh';
+
+        document.documentElement.lang = isZh ? 'zh-CN' : 'en';
+        document.body.setAttribute('data-lang', currentLang);
+        document.title = dict.docTitle;
+
+        if (persist) {
+          try { window.localStorage.setItem('tertia_lang', currentLang); } catch (e) {}
+        }
+
+        // Update segmented EN | 中文 toggle buttons
+        var btnEn = byId('btn-lang-en');
+        var btnZh = byId('btn-lang-zh');
+        if (btnEn) {
+          btnEn.classList.toggle('is-active', !isZh);
+          btnEn.setAttribute('aria-pressed', String(!isZh));
+        }
+        if (btnZh) {
+          btnZh.classList.toggle('is-active', isZh);
+          btnZh.setAttribute('aria-pressed', String(isZh));
+        }
+
+        // Translate HUD chrome labels
+        setText('btn-overview', isZh ? '总览' : 'GRID');
+        setText('btn-full', isZh ? '全屏' : 'FULL');
+        setText('btn-print', 'PDF');
+
+        // Apply all static plain-text & rich-HTML translations
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n');
+          if (dict[key] !== undefined) el.textContent = stripEmojis(dict[key]);
+        });
+        document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n-html');
+          if (dict[key] !== undefined) el.innerHTML = dict[key];
+        });
+
+        // Re-render dynamic report bindings, overview tiles, slide window & timer
+        bindReportData(activeReport, activeIsLive);
+        buildNavAndOverview();
+        goToSlide(currentIdx, true);
+        renderTimer();
+      }
+
+      /* ==============================================================
+         8. BOOTSTRAP, LIVE FETCH & KEYBOARD SHORTCUTS
+      ============================================================== */
+      var hashMatch = String(window.location.hash || '').match(/slide-(\d+)/i);
+      if (hashMatch) {
+        var parsed = parseInt(hashMatch[1], 10) - 1;
+        if (!isNaN(parsed) && parsed >= 0 && parsed < totalSlides) currentIdx = parsed;
+      }
+
+      applyLanguage(detectInitialLang(), false);
+
+      if (window.location.protocol !== 'file:' && typeof window.fetch === 'function') {
+        window.fetch('../site/data/latest-report.json', { cache: 'no-store' })
+          .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+          .then(function (liveData) { bindReportData(liveData, true); })
+          .catch(function () {});
+      }
+
       byId('btn-prev').addEventListener('click', function () { goToSlide(currentIdx - 1); });
       byId('btn-next').addEventListener('click', function () { goToSlide(currentIdx + 1); });
       byId('btn-timer').addEventListener('click', toggleTimerBadge);
@@ -2663,6 +3453,14 @@
       byId('btn-close-overview').addEventListener('click', function () { toggleOverview(false); });
       byId('btn-full').addEventListener('click', toggleFullscreen);
       byId('btn-print').addEventListener('click', function () { window.print(); });
+      byId('btn-lang-en').addEventListener('click', function () { applyLanguage('en', true); });
+      byId('btn-lang-zh').addEventListener('click', function () { applyLanguage('zh', true); });
+
+      window.addEventListener('storage', function (ev) {
+        if (ev && ev.key === 'tertia_lang' && (ev.newValue === 'en' || ev.newValue === 'zh')) {
+          applyLanguage(ev.newValue, false);
+        }
+      });
 
       document.addEventListener('keydown', function (e) {
         if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -2681,6 +3479,8 @@
           e.preventDefault(); toggleOverview();
         } else if (key === 'h' || key === 'H') {
           e.preventDefault(); if (hudEl) hudEl.classList.toggle('hud-hidden');
+        } else if (key === 'l' || key === 'L') {
+          e.preventDefault(); applyLanguage(currentLang === 'en' ? 'zh' : 'en', true);
         } else if (key === 'Escape') {
           toggleOverview(false);
         } else if (key === 't' || key === 'T') {

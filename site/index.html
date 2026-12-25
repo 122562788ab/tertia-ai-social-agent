@@ -33,26 +33,32 @@
       <span class="masthead-monogram" id="nav-monogram">T</span>
       <span class="masthead-wordmark" id="nav-brand-en">Tertia</span>
       <span class="masthead-founder-sep" aria-hidden="true"></span>
-      <span class="masthead-founder-tag">Mianhua Wei · Founder Portfolio · ID 0005927</span>
+      <span class="masthead-founder-tag" id="nav-founder-tag">Mianhua Wei · Founder Portfolio · ID 0005927</span>
     </a>
 
-    <nav class="masthead-index" aria-label="Chapter Navigation">
-      <a href="#chapter-dna" data-scroll-to="chapter-dna"><span>I.</span> Insight</a>
-      <a href="#chapter-identity" data-scroll-to="chapter-identity"><span>II.</span> Identity</a>
-      <a href="#chapter-works" data-scroll-to="chapter-works"><span>III.</span> Dishes</a>
-      <a href="#chapter-process" data-scroll-to="chapter-process"><span>IV.</span> Craft</a>
-      <a href="#chapter-roadmap" data-scroll-to="chapter-roadmap"><span>V.</span> Roadmap</a>
-      <a href="#chapter-finale" data-scroll-to="chapter-finale"><span>VI.</span> Sources</a>
+    <nav class="masthead-index" id="masthead-index" aria-label="Chapter Navigation">
+      <a href="#chapter-dna" data-scroll-to="chapter-dna" data-nav-idx="0"><span>I.</span> <em class="nav-link-text">Insight</em></a>
+      <a href="#chapter-identity" data-scroll-to="chapter-identity" data-nav-idx="1"><span>II.</span> <em class="nav-link-text">Identity</em></a>
+      <a href="#chapter-works" data-scroll-to="chapter-works" data-nav-idx="2"><span>III.</span> <em class="nav-link-text">Dishes</em></a>
+      <a href="#chapter-process" data-scroll-to="chapter-process" data-nav-idx="3"><span>IV.</span> <em class="nav-link-text">Craft</em></a>
+      <a href="#chapter-roadmap" data-scroll-to="chapter-roadmap" data-nav-idx="4"><span>V.</span> <em class="nav-link-text">Roadmap</em></a>
+      <a href="#chapter-finale" data-scroll-to="chapter-finale" data-nav-idx="5"><span>VI.</span> <em class="nav-link-text">Sources</em></a>
     </nav>
 
     <div class="masthead-actions">
+      <div class="lang-switcher" id="lang-switcher" role="group" aria-label="Language Switcher">
+        <button type="button" class="lang-seg-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+        <span class="lang-seg-div" aria-hidden="true"></span>
+        <button type="button" class="lang-seg-btn" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
       <a
         href="./agent/"
         class="hairline-btn hairline-btn-brass"
         id="nav-ai-lab-link"
         title="Open Tertia Muse — Live AI Social Listening &amp; Campaign Lab"
       >
-        AI Marketing Lab &rarr;
+        <span class="btn-label-full" id="nav-ai-lab-full">AI Marketing Lab &rarr;</span>
+        <span class="btn-label-short" id="nav-ai-lab-short">AI Lab &rarr;</span>
       </a>
       <button
         type="button"
@@ -61,7 +67,8 @@
         title="Switch between Midterm Report View (with cover info &amp; 7-minute pacing hints) and clean Brand View"
       >
         <span class="mode-bracket">[</span>
-        <span id="mode-label">Report View</span>
+        <span class="btn-label-full" id="mode-label">Report View</span>
+        <span class="btn-label-short" id="mode-label-short">Report</span>
         <span class="mode-bracket">]</span>
       </button>
       <button
@@ -70,7 +77,8 @@
         id="btn-open-guide"
         title="View Presentation Structure &amp; Brief Notes"
       >
-        Brief Notes
+        <span class="btn-label-full" id="guide-label-full">Brief Notes</span>
+        <span class="btn-label-short" id="guide-label-short">Notes</span>
       </button>
     </div>
   </header>
@@ -93,7 +101,7 @@
       </span>
       <span class="snap-text-col">
         <span class="snap-title-row">
-          <span class="snap-label">Auto Snap</span>
+          <span class="snap-label" id="snap-label">Auto Snap</span>
           <span class="snap-state-tag" id="snap-state-tag">ON</span>
         </span>
         <span class="snap-sub-status" id="snap-sub-status">SCENE 01 / 24</span>
@@ -141,19 +149,19 @@
             <div class="exhibition-colophon presentation-only" id="cover-compliance-card">
               <div class="colophon-top-rule">
                 <span class="mono-label" id="cover-course-label">BRAND BOOK &amp; SOCIAL MEDIA STRATEGY BRIEF</span>
-                <span class="mono-label">CITATION STANDARD · APA 7TH EDITION</span>
+                <span class="mono-label" id="cover-citation-label">CITATION STANDARD · APA 7TH EDITION</span>
               </div>
               <div class="colophon-columns">
                 <div class="colophon-cell colophon-topic">
-                  <span class="mono-micro">REPORT TOPIC</span>
+                  <span class="mono-micro" id="cover-label-topic">REPORT TOPIC</span>
                   <strong id="cover-topic"></strong>
                 </div>
                 <div class="colophon-cell">
-                  <span class="mono-micro">PRESENTER</span>
+                  <span class="mono-micro" id="cover-label-presenter">PRESENTER</span>
                   <strong id="cover-name"></strong>
                 </div>
                 <div class="colophon-cell">
-                  <span class="mono-micro">STUDENT ID</span>
+                  <span class="mono-micro" id="cover-label-id">STUDENT ID</span>
                   <strong class="mono" id="cover-id"></strong>
                 </div>
               </div>
@@ -169,10 +177,10 @@
 
                 <div class="hero-cta-row">
                   <a href="#chapter-dna" data-scroll-to="chapter-dna" class="editorial-btn-primary">
-                    <span>Enter the Painting</span>
+                    <span id="hero-cta-primary">Enter the Painting</span>
                     <svg viewBox="0 0 20 20" width="15" height="15"><path d="M10 3v14M4 11l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
                   </a>
-                  <a href="#chapter-process" data-scroll-to="chapter-process" class="editorial-btn-secondary">
+                  <a href="#chapter-process" data-scroll-to="chapter-process" class="editorial-btn-secondary" id="hero-cta-secondary">
                     Brand Craft &amp; Resources
                   </a>
                 </div>
@@ -201,7 +209,7 @@
     <section class="act-section act-clouds" id="chapter-dna" data-chapter="1">
       <div class="container act-header ink-on-light">
         <div class="act-index-row">
-          <span class="act-roman">ACT I</span>
+          <span class="act-roman" id="dna-act-roman">ACT I</span>
           <span class="hairline-rule"></span>
           <span class="eyebrow-mono" id="dna-eyebrow"></span>
         </div>
@@ -221,7 +229,7 @@
             <div class="convergence-grid-paper" id="convergence-grid-overlay"></div>
 
             <div class="convergence-thesis" id="convergence-center-copy">
-              <span class="mono-micro">MARKET INSIGHT · SCROLL DOWN TO CONNECT PAIN POINTS &amp; REAL DATA</span>
+              <span class="mono-micro" id="dna-conv-kicker">MARKET INSIGHT · SCROLL DOWN TO CONNECT PAIN POINTS &amp; REAL DATA</span>
               <h3 class="display-serif thesis-quote" id="dna-chaos-statement"></h3>
             </div>
 
@@ -231,7 +239,7 @@
             <article class="monograph-sheet dna-monograph-card" id="dna-verified-card">
               <div class="sheet-top-bar">
                 <span class="mono-micro" id="dna-badge"></span>
-                <span class="mono-micro">THE THIRD TASTE · CORE POSITIONING</span>
+                <span class="mono-micro" id="dna-positioning-tag">THE THIRD TASTE · CORE POSITIONING</span>
               </div>
               <div class="dna-header-row">
                 <div class="dna-monogram-seal" id="dna-crest">T</div>
@@ -268,8 +276,8 @@
       <div class="pinned-track vortex-portal-track" id="vortex-portal-track">
         <div class="pinned-sticky vortex-sticky">
           <div class="vortex-carrier-rig" id="vortex-carrier-rig">
-            <p class="mono-micro ink-on-light">SCENE TRANSITION · INTO THE FOREST KITCHEN</p>
-            <h3 class="display-serif vortex-pre-heading ink-on-light">Into the Forest Kitchen</h3>
+            <p class="mono-micro ink-on-light" id="vortex-kicker">SCENE TRANSITION · INTO THE FOREST KITCHEN</p>
+            <h3 class="display-serif vortex-pre-heading ink-on-light" id="vortex-heading">Into the Forest Kitchen</h3>
 
             <div class="astrolabe-seal-wrap" id="vortex-astrolabe-seal">
               <svg viewBox="0 0 220 220" class="astrolabe-seal-svg">
@@ -282,7 +290,7 @@
                 <line x1="8" y1="110" x2="212" y2="110" stroke="currentColor" stroke-width="0.8" opacity="0.6" />
               </svg>
             </div>
-            <p class="vortex-sub-hint ink-on-light">Keep scrolling · Focus through the frosted lens into our flavor world</p>
+            <p class="vortex-sub-hint ink-on-light" id="vortex-sub-hint">Keep scrolling · Focus through the frosted lens into our flavor world</p>
           </div>
 
           <div class="frosted-iris-lens" id="frosted-iris-lens" aria-hidden="true">
@@ -290,8 +298,8 @@
           </div>
 
           <div class="clarity-reveal-headline" id="clarity-reveal-headline">
-            <span class="eyebrow-mono">ACT II · BRAND IDENTITY &amp; SOCIAL CHANNELS</span>
-            <h3 class="display-serif">The Third Taste Awakens.</h3>
+            <span class="eyebrow-mono" id="clarity-eyebrow">ACT II · BRAND IDENTITY &amp; SOCIAL CHANNELS</span>
+            <h3 class="display-serif" id="clarity-heading">The Third Taste Awakens.</h3>
           </div>
         </div>
       </div>
@@ -304,7 +312,7 @@
       <div class="container">
         <div class="act-header">
           <div class="act-index-row">
-            <span class="act-roman">ACT II</span>
+            <span class="act-roman" id="identity-act-roman">ACT II</span>
             <span class="hairline-rule"></span>
             <span class="eyebrow-mono" id="identity-eyebrow"></span>
           </div>
@@ -320,15 +328,15 @@
           <span class="reg-tick br"></span>
 
           <div class="sheet-tabs" id="identity-tabs" role="tablist">
-            <button type="button" class="ed-tab active" data-id-tab="palettes">I · Color Palette</button>
-            <button type="button" class="ed-tab" data-id-tab="typography">II · Menu &amp; Social Fonts</button>
-            <button type="button" class="ed-tab" data-id-tab="voice">III · Brand Voice Rules</button>
+            <button type="button" class="ed-tab active" data-id-tab="palettes" id="id-tab-palettes">I · Color Palette</button>
+            <button type="button" class="ed-tab" data-id-tab="typography" id="id-tab-typography">II · Menu &amp; Social Fonts</button>
+            <button type="button" class="ed-tab" data-id-tab="voice" id="id-tab-voice">III · Brand Voice Rules</button>
           </div>
 
           <div class="sheet-body">
             <div class="id-tab-panel active" id="panel-palettes">
               <div class="panel-head-inline">
-                <p class="sheet-subtitle">Click any color swatch below to copy its brand HEX code:</p>
+                <p class="sheet-subtitle" id="palette-hint">Click any color swatch below to copy its brand HEX code:</p>
                 <span class="mono-status-tag" id="copy-toast" aria-live="polite">CLICK A COLOR TO COPY HEX</span>
               </div>
               <div class="palette-swatches-grid" id="palette-swatches-grid"></div>
@@ -348,7 +356,7 @@
         <div class="physics-bubble-stage reveal-up">
           <div class="bubble-stage-header">
             <div>
-              <span class="eyebrow-mono">SOCIAL MEDIA CHANNEL ECOSYSTEM</span>
+              <span class="eyebrow-mono" id="bubble-eyebrow">SOCIAL MEDIA CHANNEL ECOSYSTEM</span>
               <h3 class="display-serif bubble-title" id="bubble-title"></h3>
               <p class="bubble-subtitle" id="bubble-subtitle"></p>
             </div>
@@ -370,8 +378,8 @@
             <div class="droplet-caustic-ring"></div>
           </div>
           <div class="liquid-caption" id="liquid-caption">
-            <span class="eyebrow-mono">DIVING INTO ACT III · CULINARY GALLERY</span>
-            <h3 class="display-serif">Dishes, Campaigns &amp; Benchmark</h3>
+            <span class="eyebrow-mono" id="liquid-eyebrow">DIVING INTO ACT III · CULINARY GALLERY</span>
+            <h3 class="display-serif" id="liquid-heading">Dishes, Campaigns &amp; Benchmark</h3>
           </div>
         </div>
       </div>
@@ -384,7 +392,7 @@
       <div class="container">
         <div class="act-header">
           <div class="act-index-row">
-            <span class="act-roman">ACT III</span>
+            <span class="act-roman" id="works-act-roman">ACT III</span>
             <span class="hairline-rule"></span>
             <span class="eyebrow-mono" id="works-eyebrow"></span>
           </div>
@@ -401,8 +409,8 @@
       <div class="pinned-track astral-warp-track" id="astral-warp-track">
         <div class="pinned-sticky astral-warp-sticky">
           <div class="astral-frame-portal" id="astral-frame-portal">
-            <span class="eyebrow-mono">ENTERING ACT IV · KITCHEN &amp; SPATIAL CRAFT</span>
-            <h3 class="display-serif">From Flavor to Sanctuary</h3>
+            <span class="eyebrow-mono" id="astral-eyebrow">ENTERING ACT IV · KITCHEN &amp; SPATIAL CRAFT</span>
+            <h3 class="display-serif" id="astral-heading">From Flavor to Sanctuary</h3>
           </div>
         </div>
       </div>
@@ -415,7 +423,7 @@
       <div class="container">
         <div class="act-header">
           <div class="act-index-row">
-            <span class="act-roman">ACT IV</span>
+            <span class="act-roman" id="process-act-roman">ACT IV</span>
             <span class="hairline-rule"></span>
             <span class="eyebrow-mono" id="process-eyebrow"></span>
           </div>
@@ -456,7 +464,7 @@
       <!-- 3 Circular Brass Workflow & Resource Medallions with Animated Golden Proportional Rings -->
       <div class="container workflow-medallions-section" id="workflow-medallions-section">
         <div class="subsection-heading-wrap">
-          <span class="eyebrow-mono">ROLLOUT WORKFLOW &amp; RESOURCE ALLOCATION</span>
+          <span class="eyebrow-mono" id="workflow-eyebrow">ROLLOUT WORKFLOW &amp; RESOURCE ALLOCATION</span>
           <h3 class="display-serif subsection-serif-title" id="workflow-title"></h3>
         </div>
         <div class="medallions-trio" id="medallions-trio"></div>
@@ -558,10 +566,10 @@
 
                 <line x1="110" y1="38" x2="110" y2="182" stroke="rgba(229, 201, 150, 0.3)" stroke-width="0.85" />
                 <line x1="38" y1="110" x2="182" y2="110" stroke="rgba(229, 201, 150, 0.3)" stroke-width="0.85" />
-                <text x="110" y="30" text-anchor="middle" class="compass-cardinal is-north">N</text>
-                <text x="193" y="114.5" text-anchor="middle" class="compass-cardinal">E</text>
-                <text x="110" y="199" text-anchor="middle" class="compass-cardinal">S</text>
-                <text x="27" y="114.5" text-anchor="middle" class="compass-cardinal">W</text>
+                <text x="110" y="30" text-anchor="middle" class="compass-cardinal is-north" id="compass-cardinal-n">N</text>
+                <text x="193" y="114.5" text-anchor="middle" class="compass-cardinal" id="compass-cardinal-e">E</text>
+                <text x="110" y="199" text-anchor="middle" class="compass-cardinal" id="compass-cardinal-s">S</text>
+                <text x="27" y="114.5" text-anchor="middle" class="compass-cardinal" id="compass-cardinal-w">W</text>
 
                 <g id="compass-needle-group">
                   <polygon points="110,24 110,110 101,102" fill="#fff5de" />
@@ -578,7 +586,7 @@
 
           <div class="act-header">
             <div class="act-index-row">
-              <span class="act-roman">ACT V</span>
+              <span class="act-roman" id="roadmap-act-roman">ACT V</span>
               <span class="hairline-rule"></span>
               <span class="eyebrow-mono" id="roadmap-eyebrow"></span>
             </div>
@@ -598,7 +606,7 @@
       <div class="pinned-track doorway-track" id="doorway-track">
         <div class="pinned-sticky doorway-sticky">
           <div class="sky-arrival-plaque" id="sky-welcome-headline">
-            <span class="eyebrow-mono ink-on-light">EPILOGUE · BEYOND THE DOORS</span>
+            <span class="eyebrow-mono ink-on-light" id="sky-eyebrow">EPILOGUE · BEYOND THE DOORS</span>
             <h2 class="display-serif sky-serif-title" id="finale-showcase-title"></h2>
             <p class="sky-subtitle" id="finale-showcase-subtitle"></p>
           </div>
@@ -654,16 +662,16 @@
             <span class="reg-tick tr"></span>
             <span class="reg-tick bl"></span>
             <span class="reg-tick br"></span>
-            <span class="mono-micro">FOUNDER PORTFOLIO &amp; BRAND SHOWCASE · RESERVATIONS &amp; BRIEF CONTACT</span>
+            <span class="mono-micro" id="finale-card-kicker">FOUNDER PORTFOLIO &amp; BRAND SHOWCASE · RESERVATIONS &amp; BRIEF CONTACT</span>
             <h3 class="display-serif showcase-brand-name" id="finale-brand-name"></h3>
             <p class="showcase-role" id="finale-role"></p>
             <div class="contact-ledger-row" id="finale-contacts"></div>
             <div class="finale-lab-cta-wrap">
               <a href="./agent/" class="editorial-btn-lab" id="epilogue-ai-lab-cta">
-                <span>AI Marketing Lab</span>
-                <span class="lab-btn-tag">Tertia Muse Live Dashboard &rarr;</span>
+                <span id="epilogue-lab-label">AI Marketing Lab</span>
+                <span class="lab-btn-tag" id="epilogue-lab-tag">Tertia Muse Live Dashboard &rarr;</span>
               </a>
-              <span class="finale-lab-note">Automated Multi-Source Social Listening · Analytical Confirmation Gate · Multi-Platform Copy</span>
+              <span class="finale-lab-note" id="finale-lab-note">Automated Multi-Source Social Listening · Analytical Confirmation Gate · Multi-Platform Copy</span>
             </div>
           </div>
 
@@ -672,11 +680,11 @@
             <span class="reg-tick tr"></span>
             <div class="apa-sheet-header">
               <div>
-                <span class="mono-micro">REFERENCES · VERIFIED SCIENCE, MARKET &amp; INDUSTRY SOURCES</span>
+                <span class="mono-micro" id="apa-kicker">REFERENCES · VERIFIED SCIENCE, MARKET &amp; INDUSTRY SOURCES</span>
                 <h3 class="display-serif sheet-title" id="apa-heading">References (APA 7th Edition)</h3>
                 <p class="sheet-subtitle" id="apa-note"></p>
               </div>
-              <span class="mono-status-tag">APA 7TH · HANGING INDENT</span>
+              <span class="mono-status-tag" id="apa-badge">APA 7TH · HANGING INDENT</span>
             </div>
             <div class="apa-list" id="apa-list" role="list"></div>
           </section>
@@ -684,8 +692,8 @@
           <footer class="colophon-footer">
             <p id="footer-copy"></p>
             <div class="footer-links-group">
-              <a href="./agent/" class="footer-lab-link">AI MARKETING LAB &rarr;</a>
-              <a href="#chapter-hero" data-scroll-to="chapter-hero" class="back-to-top-link">BACK TO TOP ↑</a>
+              <a href="./agent/" class="footer-lab-link" id="footer-lab-link">AI MARKETING LAB &rarr;</a>
+              <a href="#chapter-hero" data-scroll-to="chapter-hero" class="back-to-top-link" id="footer-back-top">BACK TO TOP ↑</a>
             </div>
           </footer>
         </div>
@@ -712,7 +720,7 @@
         <p class="modal-subtitle" id="modal-subtitle"></p>
         <p class="modal-summary" id="modal-summary"></p>
         <div class="modal-divider"></div>
-        <h4 class="mono-micro modal-list-heading">KEY STRATEGY &amp; KITCHEN NOTES</h4>
+        <h4 class="mono-micro modal-list-heading" id="modal-list-heading">KEY STRATEGY &amp; KITCHEN NOTES</h4>
         <ul class="modal-details-list" id="modal-details-list"></ul>
       </div>
     </div>
@@ -725,12 +733,12 @@
     <div class="modal-sheet guide-modal-sheet">
       <button type="button" class="modal-close-btn" id="btn-close-guide-modal" aria-label="Close notes">CLOSE [ESC]</button>
       <div class="modal-body">
-        <span class="mono-micro">PRESENTATION STRUCTURE · BRAND BOOK &amp; SOCIAL STRATEGY BRIEF</span>
-        <h3 class="display-serif modal-title">How This Brand Book Pitch Is Structured</h3>
-        <p class="modal-summary">
+        <span class="mono-micro" id="guide-kicker">PRESENTATION STRUCTURE · BRAND BOOK &amp; SOCIAL STRATEGY BRIEF</span>
+        <h3 class="display-serif modal-title" id="guide-title">How This Brand Book Pitch Is Structured</h3>
+        <p class="modal-summary" id="guide-summary">
           <strong>Tertia</strong> serves as a pre-campaign <strong>Brand Book &amp; Social Media Strategy Pitch</strong>—combining <strong>verified scientific &amp; market data</strong> with an original <strong>Michelin plant-based dining brand</strong>:
         </p>
-        <ol class="guide-steps-list">
+        <ol class="guide-steps-list" id="guide-steps-list">
           <li>
             <strong>Market Insight &amp; Audience Personas (Act I):</strong> Connects real Oxford, Lancet, GFI, and Opeepl findings with three clear customer groups, targeting the 96% mainstream flexitarian diners rather than only strict vegans.
           </li>
@@ -746,6 +754,7 @@
   </div>
 
   <script src="data/brand-content.js"></script>
+  <script src="data/brand-content-zh.js"></script>
   <script src="js/webgl-shader-stage.js"></script>
   <script src="js/motion-engine.js"></script>
   <script src="js/app.js"></script>

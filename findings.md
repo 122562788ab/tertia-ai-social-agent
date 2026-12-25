@@ -84,7 +84,9 @@ tertia-ai-social-agent/
 | 标签体系 | Prompt v3.0（7 宏观痛点 + 10 细粒度双语多标签） | 满足用户任意组合勾选（如 `味道淡 + 菜式单一`）即时查看声量、占比、文案并定向生成社媒策略 |
 | 离群偏态检测 | Tukey IQR 栅栏 (`Q3 + 1.5*IQR`) + `3×Median` | 避免高赞爆款贴（如单帖 881 互动）扭曲均值排序 |
 | 统计与验证分离 | LLM 仅做语义标注与原文摘引，所有计数/占比/趋势/防火墙一律由确定性 Python/JS 计算 | 彻底杜绝大模型算术幻觉与禁用词漏网，形成可审计证据链 |
-| 预览交付 | 零 CDN 自包含单文件 `.html` Artifact（`build_standalone_previews.py`） | 解决远程 VM `localhost` 不可达问题，同时确保用户点击即见 100% 原汁原味 Tertia 画册美学 |
+| 预览交付 | 零 CDN 自包含单文件 `.html` Artifact（`build_standalone_previews.py`） | 解决远程 VM `localhost` 不可达问题，同时确保用户点击即见 100% 原汁原味 Tertia 画册美学（主站 + 三幕工作台 + 双语 Slides 共 3 份） |
+| 看板结构与反 AI 感 | 三幕渐进式架构（宏观总览 → 详情透视 → 社媒策略工坊）+ 温暖衬线阅读体 + 主站 WebGL/星盘动效 | 消除无尽纵向滚屏、徽章堆砌与细等线体阅读疲劳，100% 对齐期中品牌主站博物馆画册质感 |
+| 多模态图像与视频工坊 | 付费 Gemini Interactions API（`gemini-nano-banana-3` 写实摄影 + `gemini-omni-1.2-flash` 原生声效视频，省略 `Api-Revision` 即可浏览器 CORS 200 直连）+ 交互式 SVG 实拍布光图 + 可插拔 `Meta Muse Video 2` (`muse-video-2.0`) / `/v1/videos` 代理，**双开关默认关闭** | 充分利用用户现有付费 Gemini Key，同时兼顾 Meta Muse Video 2 等前沿平台与实拍指导，并严格防止自动消耗生图/视频 API 额度 |
 
 ## 关键资源与外部引用
 
