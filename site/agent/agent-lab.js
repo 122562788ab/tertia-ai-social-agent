@@ -32,494 +32,538 @@
   const CHAMBER_THEME = { overview: "stardust", deepdive: "forest", studio: "astral" };
 
   /* --------------------------------------------------------------------------
-   * Pure Single-Language UI Dictionaries (100% EN / 100% ZH)
+   * Pure Single-Language UI Dictionaries (100% EN / 100% ZH · Crisp Minimal Controls)
    * -------------------------------------------------------------------------- */
   const I18N = {
     en: {
       pageTitle: "Tertia Muse — AI Social Listening & Creative Studio | Mianhua Wei · ID 0005927",
       nav: {
-        brandHome: "Brand Monograph",
+        brandHome: "Brand Site",
         chamber1: "Overview",
-        chamber2: "Deep-Dive & Ledger",
-        chamber3: "Creative Studio",
+        chamber2: "Posts",
+        chamber3: "Studio",
         refresh: "Sync",
         syncing: "Syncing...",
         synced: "Synced"
       },
       presets: {
-        "30d": "30 Days",
-        "90d": "90 Days",
-        all: "Full Year 2026",
+        "30d": "30D",
+        "90d": "90D",
+        all: "2026 All",
         Q1: "Q1",
         Q2: "Q2",
         Q3: "Q3",
         Q4: "Q4"
       },
       fallback: {
-        eyebrow: "Local Archive Access",
-        title: "Serve Over Local HTTP or Import Corpus JSON",
-        cmdLabel: "Local Server Command",
-        importBtn: "Load JSON Manually",
-        msgFile: "Browsers block reading ../data/corpus-explorer.json directly over file://. Start the local static server below or import a JSON file manually.",
-        msgHttp: "Could not load ../data/corpus-explorer.json or ../data/latest-report.json. Start the local server below or import JSON manually."
+        eyebrow: "Local Data",
+        title: "Start Local Server or Import JSON",
+        cmdLabel: "Command",
+        importBtn: "Import JSON",
+        msgFile: "Start the local HTTP server below or import JSON manually.",
+        msgHttp: "Could not load archive JSON. Start the local server or import JSON."
       },
       c1: {
-        eyebrow: "Edition 2026 · Social Listening Observatory",
+        eyebrow: "2026 Observatory",
         headline: "Listen Across a Year of Diners.<br /><em>Craft The Third Taste.</em>",
-        lead: "An editorial listening observatory and creative studio for Tertia—distilling 1,849 public dining conversations across 2026 into grounded, appetite-first social campaigns.",
-        portalDeepdive: "Inspect Voices & Filter Ledger",
-        portalStudio: "Open AI Creative Studio",
-        horizonLabel: "Time Horizon",
-        archiveNote: (n, ver) => `${n} archived posts · Prompt ${ver}`,
-        kpi1Label: "Posts in Horizon",
-        kpi1Sub: (tot) => `of ${tot} archived in 2026`,
-        kpi2Label: "Leading Diner Signal",
-        kpi2Sub: (cnt, pct) => `${cnt} mentions · ${pct} of horizon`,
-        kpi3Label: "Median Engagement",
-        kpi3Sub: (mean, out) => `Mean ${mean} · ${out} outliers guarded`,
-        kpi4Label: "Verbatim Grounding",
-        kpi4Sub: "0 / 20 Brand Firewall passed",
-        indexEyebrow: "The Ten Diner Signals",
-        indexTitle: "Topic Index",
-        indexHint: "Click any row to inspect posts",
-        pulseEyebrow: "Voice Rhythm",
-        pulseTitle: "Temporal Pulse",
-        platformMix: "Public Platform Composition",
-        verifyLink: "4-Gate Audit →",
+        lead: "Distilling 1,849 public dining posts across 2026 into grounded, appetite-first social campaigns.",
+        portalDeepdive: "Inspect Posts",
+        portalStudio: "AI Studio",
+        horizonLabel: "Time",
+        archiveNote: (n, ver) => `${n} posts · Prompt ${ver}`,
+        kpi1Label: "Window Posts",
+        kpi1Sub: (tot) => `of ${tot} in 2026`,
+        kpi2Label: "Top Signal",
+        kpi2Sub: (cnt, pct) => `${cnt} · ${pct}`,
+        kpi3Label: "Median Eng.",
+        kpi3Sub: (mean, out) => `Mean ${mean} · ${out} outliers`,
+        kpi4Label: "Grounding",
+        kpi4Sub: "0 / 20 Firewall passed",
+        indexTitle: "Topics",
+        indexHint: "Click to filter",
+        pulseTitle: "Volume Trend",
+        platformMix: "Platforms",
+        verifyLink: "Verification →",
         granDaily: (n) => `Daily · ${n}d`,
         granMonthly: (n) => `Monthly · ${n}m`,
         tipBucket: (key, tot, mat, sh) =>
-          `<strong>${key}</strong>Window total: ${tot}<br/>Active slice: ${mat}<br/>Share: ${sh}%`
+          `<strong>${key}</strong>Posts: ${tot}<br/>Matched: ${mat} (${sh}%)`
       },
       c2: {
-        eyebrow: "Evidence & Signal Analysis",
-        title: "Deep-Dive & Post Ledger",
+        eyebrow: "Evidence",
+        title: "Posts & Filters",
         hideFilters: "Hide Filters",
         showFilters: "Show Filters",
-        resetAll: "Reset All",
-        bandTime: "01 · Time Horizon & Dates",
-        startDate: "Start",
-        endDate: "End",
-        bandPlatforms: "02 · Public Platforms",
-        bandSentiment: "03 · Sentiment & Sarcasm",
-        bandTopics: "04 · Ten Diner Topics",
-        bandKeyword: "05 · Keyword Search",
-        keywordPlaceholder: "Search full post copy, verbatim quotes, or anonymized handles...",
-        matchOr: "Match Any (OR)",
-        matchAnd: "Match All (AND)",
-        quickCombosLabel: "Quick Slices:",
-        clearTopics: "Clear Topics",
+        resetAll: "Reset",
+        bandTime: "Time",
+        startDate: "From",
+        endDate: "To",
+        bandPlatforms: "Platform",
+        bandSentiment: "Sentiment",
+        bandTopics: "Topics",
+        bandKeyword: "Search",
+        keywordPlaceholder: "Search posts or quotes...",
+        matchOr: "Any (OR)",
+        matchAnd: "All (AND)",
+        quickCombosLabel: "Presets:",
+        clearTopics: "Clear",
         sentNegative: "Negative",
         sentNeutral: "Neutral",
         sentPositive: "Positive",
-        sarcasmOnly: "Sarcasm Only",
-        handoffDesc: (winN, pct, med) => `matched of ${winN} in window (${pct}) · Median engagement ${med}`,
+        sarcasmOnly: "Sarcasm",
+        handoffDesc: (winN, pct, med) => `of ${winN} (${pct}) · Median ${med}`,
         handoffSkew: (mean, out) =>
           out > 0
-            ? `Tukey IQR note: Mean ${mean} inflated by ${out} viral outlier(s) — median prioritized`
-            : `Tukey IQR note: Engagement distribution balanced (Mean ${mean})`,
-        handoffCta: "Create Strategy for This Slice",
-        tabLedger: "Post Copy Ledger",
-        tabVerification: "Signal & 4-Gate Verification",
-        relevantOnly: "Relevant Dining Only",
+            ? `Tukey IQR: Mean ${mean} · ${out} viral outlier(s)`
+            : `Tukey IQR: Mean ${mean} (balanced)`,
+        handoffCta: "Generate Strategy",
+        tabLedger: "Posts",
+        tabVerification: "Verification",
+        relevantOnly: "Dining Only",
         sortLabel: "Sort",
-        sortEngagement: "Highest Engagement",
-        sortNewest: "Newest First",
-        sortOldest: "Oldest First",
-        ledgerHeading: (n) => `${n} Matching Voices`,
-        engagementWord: "Engagement",
+        sortEngagement: "Top Engagement",
+        sortNewest: "Newest",
+        sortOldest: "Oldest",
+        ledgerHeading: (n) => `${n} Posts`,
+        engagementWord: "Eng.",
         sarcasmWord: "Sarcasm",
-        readMore: "Read full post",
-        showLess: "Collapse",
-        emptyLedger: "No public posts match this exact filter combination. Try switching to Match Any (OR), widening the time horizon, or resetting filters.",
-        pageStatus: (shown, total) => `Showing 1–${shown} of ${total}`,
-        loadMore: (step, rem) => `Load More (+${step} of ${rem} remaining)`,
-        densityEyebrow: "Platform Signal Density",
-        densityTitle: "5× Signal Density Across Public Channels",
-        densityStamp: (rel, tot) => `${rel} dining signals / ${tot} archived`,
-        densityTotalLbl: "Archived",
+        readMore: "More",
+        showLess: "Less",
+        emptyLedger: "No matching posts. Widen time range or reset filters.",
+        pageStatus: (shown, total) => `1–${shown} / ${total}`,
+        loadMore: (step, rem) => `Load +${step} (${rem} left)`,
+        densityTitle: "Platform Signal Density",
+        densityStamp: (rel, tot) => `${rel} / ${tot}`,
+        densityTotalLbl: "Total",
         densitySignalLbl: "Dining Signal",
-        densityMedLbl: "Med Eng",
-        gatesEyebrow: "Deterministic Quality Assurance",
-        gatesTitle: "Four-Gate Analytical Verification",
-        repEyebrow: "Open Methodology & Citation",
-        repTitle: "Non-Code Replicability & APA 7th Sources",
+        densityMedLbl: "Median",
+        gatesTitle: "Four-Gate Verification",
+        repTitle: "Workflow & APA 7th",
         combos: [
-          { label: "Bland Flavor + Monotonous Menu", codes: ["BLAND_FLAVOR", "MONOTONOUS_MENU"], mode: "OR" },
-          { label: "Imitation Fatigue + Lightness", codes: ["MOCK_MEAT", "HEALTH_LIGHTNESS"], mode: "OR" },
-          { label: "Home Recipe Opportunity", codes: ["HOME_RECIPE_DIY"], mode: "OR" },
-          { label: "Date Fit + Candlelit Ambiance", codes: ["DATE_SOCIAL_FIT", "DINING_AMBIANCE"], mode: "OR" },
-          { label: "Price Value + Mushroom Craft", codes: ["PRICE_VALUE", "MUSHROOM_CRAFT"], mode: "OR" }
+          { label: "Bland + Monotonous", codes: ["BLAND_FLAVOR", "MONOTONOUS_MENU"], mode: "OR" },
+          { label: "Imitation + Lightness", codes: ["MOCK_MEAT", "HEALTH_LIGHTNESS"], mode: "OR" },
+          { label: "Home DIY", codes: ["HOME_RECIPE_DIY"], mode: "OR" },
+          { label: "Date + Ambiance", codes: ["DATE_SOCIAL_FIT", "DINING_AMBIANCE"], mode: "OR" },
+          { label: "Value + Mushrooms", codes: ["PRICE_VALUE", "MUSHROOM_CRAFT"], mode: "OR" }
         ]
       },
       c3: {
-        eyebrow: "Campaign & Visual Production",
+        eyebrow: "Strategy & Media",
         title: "AI Creative Studio",
-        editFilters: "Edit Filters",
-        apiBtn: "Gemini API & Model",
-        apiBtnProxy: "Local Proxy Active",
-        anchorEyebrow: "Active Audience Anchor",
-        anchorAll: "Leading Dining Signals in Active Horizon",
-        anchorTargeting: (names) => `Focused Slice: ${names}`,
-        anchorShare: (n, pct, logic) => `${n} matched posts · ${pct} share · ${logic}`,
-        noQuotes: "No verbatim quotes inside this empty slice — adjust filters to ground copy.",
-        apiEyebrow: "Paid Gemini Model Connection",
-        apiDescDirect: "Enter your paid Gemini API key (stored in browser sessionStorage only, never persisted to disk) to synthesize live campaigns, photorealistic Nano Banana 3 stills, and Omni 1.2 Flash reels directly from this browser.",
-        apiDescProxy: "Local Studio Server detected at /api/studio/health — zero key entry required. Strategy, Nano Banana 3 photography, and Omni 1.2 / Muse Video 2 calls route securely through your local studio proxy.",
-        apiKeyLabel: "Gemini API Key (Session Only)",
-        textModelLabel: "Text Strategy Model",
-        runLiveBtn: "Generate Live",
-        clearKeyBtn: "Clear Key",
+        editFilters: "Filters",
+        apiBtn: "API Key",
+        apiBtnProxy: "Proxy Ready",
+        anchorEyebrow: "Active Slice",
+        anchorAll: "Top Dining Signals",
+        anchorTargeting: (names) => names,
+        anchorShare: (n, pct, logic) => `${n} posts · ${pct} · ${logic}`,
+        noQuotes: "No quotes in current slice.",
+        apiEyebrow: "Gemini API",
+        apiKeyLabel: "API Key",
+        textModelLabel: "Model",
+        runLiveBtn: "Run Live",
+        clearKeyBtn: "Clear",
+        keyReady: "READY",
+        keyMissing: "KEY NEEDED",
         statusStandby: "STANDBY",
-        statusProxy: "LOCAL PROXY LIVE",
-        statusCalling: (m) => `CALLING ${m.toUpperCase()}...`,
-        statusDone: (m) => `LIVE COMPLETE · ${m}`,
-        statusNeedKey: "Enter a Gemini API key first or start local studio proxy.",
-        steerEyebrow: "A · Director’s Prompt Steering Studio",
-        steerTitle: "Guide Tone, Audience & Dish Focus",
-        steerPlaceholder: "Steer the creative direction — e.g. 'Write for an autumn Friday evening in Shanghai, win over skeptical wine-loving couples, quieter poetic cadence emphasizing smoky binchotan maitake...'",
-        refineBtn: "Iterative Refine",
-        freshBtn: "Synthesize Fresh",
-        engineOffline: (rev) => `OFFLINE STEERING · REV ${rev}`,
-        engineLive: (m, rev) => `LIVE ${m.toUpperCase()} · REV ${rev}`,
-        refinedFeedback: (note, rev) => `Revision ${rev} refined with director note: “${note}”`,
-        freshFeedback: (note) => (note ? `Fresh campaign synthesized honoring director note: “${note}”` : "Fresh campaign synthesized directly from active diner voices."),
-        tabReels: "I · Instagram Reels (15s)",
-        tabRed: "II · RED / Xiaohongshu",
-        tabThreads: "III · Threads",
-        briefTarget: "Target Diner Signal",
-        briefPersona: "Core Audience",
-        briefPlate: "Featured Signature Course",
-        reelsHook: "0–2s Visual Hook",
-        reelsAudio: "ASMR Sound Architecture",
-        reelsShots: "15-Second Shot Choreography",
-        reelsCaption: "Publish-Ready Caption",
-        redStory: "Editorial Title & Narrative",
-        redFrames: "4-Frame #DineInAPainting Storyboard",
-        threadsHead: "Test Kitchen Micro-Dispatch",
-        utmLabel: "UTM Booking Attribution",
-        fwPass: (c) => `Brand Firewall · 0 / ${c} banned terms · Passed`,
-        fwFail: (v, c, list) => `Brand Firewall · ${v} / ${c} flagged (${list})`,
-        copyBtn: "Copy Channel Copy",
-        copiedBtn: "Copied to Clipboard",
+        statusProxy: "LOCAL PROXY",
+        statusCalling: (m) => `CALLING ${m}...`,
+        statusDone: (m) => `LIVE · ${m}`,
+        statusNeedKey: "Enter Gemini API Key first.",
+        steerTitle: "Prompt Steering",
+        steerPlaceholder: "Add tone, city, audience, or dish instructions...",
+        refineBtn: "Refine",
+        freshBtn: "Regenerate",
+        engineOffline: (rev) => `REV ${rev}`,
+        engineLive: (m, rev) => `${m} · REV ${rev}`,
+        refinedFeedback: (note, rev) => `Rev ${rev} refined: “${note}”`,
+        freshFeedback: (note) => (note ? `Generated: “${note}”` : "Strategy updated."),
+        tabReels: "IG Reels",
+        tabRed: "RED",
+        tabThreads: "Threads",
+        briefTarget: "Signal",
+        briefPersona: "Audience",
+        briefPlate: "Featured Dish",
+        reelsHook: "0–2s Hook",
+        reelsAudio: "ASMR Audio",
+        reelsShots: "15s Shots",
+        reelsCaption: "Caption",
+        redStory: "Post Copy",
+        redFrames: "4-Frame Plan",
+        threadsHead: "Threads Note",
+        utmLabel: "UTM Link",
+        fwPass: (c) => `Firewall · 0 / ${c} Passed`,
+        fwFail: (v, c, list) => `Firewall · ${v} / ${c} Flagged (${list})`,
+        copyBtn: "Copy",
+        copiedBtn: "Copied",
         steerChips: [
-          { label: "Autumn Date-Night Poetic Tone", text: "Adopt a hushed, poetic autumn evening tone for Friday date-night couples seeking a two-hour sensory escape." },
-          { label: "Win Over Skeptical Steak Lovers", text: "Speak directly to skeptical steakhouse regulars: highlight deep Maillard charcoal crust, smoky aroma, and zero compromises." },
-          { label: "Chef’s Cellar Technical Depth", text: "Lean into culinary rigor: 72-hour cold aging, white binchotan embers, wild fungi foraging, and 98.5% whole-plant craft." },
-          { label: "Weekend Bistro & Pantry Angle", text: "Bridge fine dining into everyday life: spotlight take-home aged truffle glaze jars and approachable Tertia Bistro plates." }
+          { label: "Autumn Date Night", text: "Adopt a hushed, poetic autumn evening tone for Friday date-night couples seeking a two-hour sensory escape." },
+          { label: "Steak Lovers", text: "Speak directly to skeptical steakhouse regulars: highlight deep Maillard charcoal crust, smoky aroma, and zero compromises." },
+          { label: "Cellar Craft", text: "Lean into culinary rigor: 72-hour cold aging, white binchotan embers, wild fungi foraging, and 98.5% whole-plant craft." },
+          { label: "Bistro & Pantry", text: "Bridge fine dining into everyday life: spotlight take-home aged truffle glaze jars and approachable Tertia Bistro plates." }
         ]
       },
       img: {
-        eyebrow: "B · Opt-In Visual Production",
         title: "Image Studio",
-        subtitle: "Off by default — toggle on to craft Leica documentary stills via Gemini Nano Banana 3 or inspect the real-world lighting blueprint.",
-        modeAi: "Photorealistic AI Photography",
-        modeShoot: "Real-World Shoot Guide & Lighting Blueprint",
-        modelLabel: "Image Model",
-        aspectLabel: "Aspect Ratio",
-        resLabel: "Resolution",
-        promptLabel: "Anti-AI Leica Documentary Prompt",
-        syncPrompt: "Sync from Campaign",
-        editLabel: "Multi-Turn Iterative Edit (via previous_interaction_id)",
-        editPlaceholder: "e.g. Soften the beeswax candle reflection on the stoneware rim...",
-        editBtn: "Apply Edit",
-        generateBtn: "Generate Photorealistic Still",
-        sampleBtn: "Load Live-Verified Proof (gemini-nano-banana-3)",
-        stageEmptyTitle: "Editorial Plate Preview",
-        stageEmptyDesc: "Generate a photorealistic still using your Gemini key or load the live-verified Nano Banana 3 charcoal maitake proof.",
-        generating: (m) => `Rendering Leica documentary still via ${m}...`,
-        sampleCaption: "Live-verified proof · gemini-nano-banana-3 · Leica 50mm f/1.4 · 2700K candlelight",
-        liveCaption: (m, ratio, sz) => `Generated via ${m} · ${ratio} · ${sz}`,
-        needKey: "Open Gemini API & Model above to enter a paid Gemini key (or run local studio server), or preview the live-verified proof.",
-        blueprintTitle: "Overhead Lighting & Camera Schematic",
-        blueprintHint: "Click any luminous node to inspect setup notes",
-        specsHeading: "Camera & Lighting Ledger",
-        propsHeading: "Physical Tabletop & Ceramic Props",
-        platingHeading: "4-Step Tableside Plating Choreography"
+        modeAi: "AI Photo · Paid",
+        modeShoot: "Shoot Guide · Free",
+        modelLabel: "Model",
+        aspectLabel: "Ratio",
+        resLabel: "Size",
+        promptLabel: "Prompt",
+        syncPrompt: "Sync Dish",
+        editLabel: "Edit Image",
+        editPlaceholder: "Describe edit (e.g. softer candlelight, more steam)...",
+        editBtn: "Apply",
+        generateBtn: "Generate",
+        sampleBtn: "Sample",
+        stageEmptyTitle: "Preview",
+        generating: (m, sec) => `Generating (${m}) · ${sec}s...`,
+        sampleCaption: "Sample · gemini-nano-banana-3",
+        liveCaption: (m, ratio, sz) => `${m} · ${ratio} · ${sz}`,
+        needKey: "Enter Gemini API Key above first.",
+        blueprintTitle: "Lighting & Camera Plan",
+        specsHeading: "Camera Specs",
+        propsHeading: "Props",
+        platingHeading: "Plating Steps"
       },
       vid: {
-        eyebrow: "C · Opt-In Motion & ASMR Production",
         title: "Video Studio",
-        subtitle: "Off by default — toggle on to synthesize native-audio culinary reels via Gemini Omni 1.2 Flash, Meta Muse Video 2, or custom /v1/videos gateways.",
-        provOmni: "Gemini Omni 1.2 Flash",
-        provMuse: "Meta Muse Video 2",
-        provCustom: "Kling 4.5 / Seedance 2.6 / Custom",
-        noteOmni: "Native audio + 3–15s culinary motion using your existing paid Gemini API key via the Interactions API (or local studio proxy). Supports Image-to-Video when a still is loaded above.",
-        noteMuse: "Meta Muse Video 2 (muse-video-2.0 · #1 Elo · Native Audio, 4–30s). Calls async POST /v1/videos with cinematic skill presets and polls GET /v1/videos/{id}.",
-        noteCustom: "Pluggable OpenAI-style async /v1/videos gateway for Kling 4.5, Seedance 2.6, or any compatible motion provider.",
-        gatewayUrlLabel: "Gateway Base URL",
-        gatewayKeyLabel: "Bearer Token (Session Only)",
-        skillPresetLabel: "Muse Skill Preset",
-        customModelLabel: "Model ID",
+        provOmni: "Gemini Omni · Paid",
+        provMuse: "Meta Muse 2 · Paid",
+        provCustom: "Custom API",
+        modelLabel: "Model",
+        gatewayUrlLabel: "Base URL",
+        gatewayKeyLabel: "Token",
+        skillPresetLabel: "Preset",
+        customModelLabel: "Model",
         durationLabel: "Duration",
-        aspectLabel: "Aspect Ratio",
-        resLabel: "Resolution",
-        promptLabel: "Director’s Motion & ASMR Sound Prompt",
-        syncPrompt: "Sync from Reels",
-        i2vLabel: "Animate Generated Photo (Image-to-Video)",
-        i2vReady: "Animate Current Image Studio Plate (Image-to-Video Ready)",
-        generateBtn: "Generate Motion Reel",
-        sampleBtn: "Preview Live-Verified Proof (gemini-omni-1.2-flash)",
-        stageEmptyTitle: "Motion Reel Screening Room",
-        stageEmptyDesc: "Generate a native-audio culinary reel or preview the live-verified Omni 1.2 Flash charcoal maitake film.",
-        generating: (p) => `Synthesizing motion reel via ${p}...`,
-        polling: (id, step) => `Rendering job ${id} · polling frame status (${step})...`,
-        sampleCaption: "Live-verified proof · gemini-omni-1.2-flash · Native ASMR audio · 9:16",
-        liveCaption: (p, sec, res) => `Generated via ${p} · ${sec}s · ${res}`,
-        needGateway: "Provide your Gateway Base URL and Bearer token above (or run local studio proxy), or preview the live-verified Omni 1.2 film."
+        aspectLabel: "Ratio",
+        resLabel: "Size",
+        promptLabel: "Prompt",
+        syncPrompt: "Sync Reels",
+        i2vLabel: "Image-to-Video",
+        i2vReady: "Image-to-Video (Ready)",
+        generateBtn: "Generate",
+        sampleBtn: "Sample",
+        stageEmptyTitle: "Preview",
+        generating: (p, sec) => `Rendering (${p}) · ${sec}s...`,
+        polling: (id, step) => `Rendering ${id} (${step})...`,
+        sampleCaption: "Sample · gemini-omni-1.2-flash · 9:16",
+        liveCaption: (p, sec, res) => `${p} · ${sec}s · ${res}`,
+        needGateway: "Enter Base URL and Token above first."
+      },
+      tiers: {
+        free: "FREE",
+        freemium: "FREE / PAID",
+        paid: "PAID"
       },
       media: {
-        download: "Download"
+        download: "Save"
       },
       footer: {
-        colophon: "MIANHUA WEI · FOUNDER PORTFOLIO & BRAND SHOWCASE · ID 0005927  |  TERTIA MUSE EDITION 2026  |  APA 7TH",
-        backBrand: "← Brand Monograph",
+        colophon: "MIANHUA WEI · ID 0005927  |  TERTIA MUSE 2026  |  APA 7TH",
+        backBrand: "← Brand Site",
         top: "Top ↑"
       }
     },
 
     zh: {
-      pageTitle: "Tertia Muse — 社媒倾听观测台与 AI 策略工坊 | 魏绵华 · ID 0005927",
+      pageTitle: "Tertia Muse — 社媒倾听与 AI 策略工坊 | 魏绵华 · ID 0005927",
       nav: {
         brandHome: "品牌主站",
-        chamber1: "宏观总览",
-        chamber2: "详情透视",
-        chamber3: "社媒策略工坊",
-        refresh: "同步语料",
+        chamber1: "总览",
+        chamber2: "详情",
+        chamber3: "策略",
+        refresh: "刷新",
         syncing: "同步中...",
         synced: "已同步"
       },
       presets: {
         "30d": "近30天",
         "90d": "近90天",
-        all: "2026全年",
-        Q1: "一季度",
-        Q2: "二季度",
-        Q3: "三季度",
-        Q4: "四季度"
+        all: "全年",
+        Q1: "Q1",
+        Q2: "Q2",
+        Q3: "Q3",
+        Q4: "Q4"
       },
       fallback: {
-        eyebrow: "本地档案读取提示",
-        title: "请通过本地服务访问或手动导入语料 JSON",
-        cmdLabel: "本地静态服务命令",
-        importBtn: "手动导入 JSON 文件",
-        msgFile: "浏览器安全策略限制通过 file:// 直接读取 ../data/corpus-explorer.json。请启动下方本地服务，或直接手动选择 JSON 文件导入。",
-        msgHttp: "未能加载 ../data/corpus-explorer.json 或 ../data/latest-report.json，请启动本地静态服务或手动导入文件。"
+        eyebrow: "本地数据",
+        title: "启动本地服务或导入 JSON",
+        cmdLabel: "命令",
+        importBtn: "导入 JSON",
+        msgFile: "请启动下方本地服务，或手动导入 JSON 文件。",
+        msgHttp: "数据加载失败，请启动本地服务或手动导入 JSON。"
       },
       c1: {
-        eyebrow: "2026 典藏版 · 社媒倾听观测台",
+        eyebrow: "2026 观测台",
         headline: "倾听一整年的食客之声，<br /><em>凝练第三种风味。</em>",
-        lead: "专为 Tertia 打造的社媒倾听观测台与创意策略工坊——将 2026 全年 1,849 条公开食客讨论，转化为有据可查、回归纯粹食欲的社媒内容企划。",
-        portalDeepdive: "进入原帖透视与筛选台账",
-        portalStudio: "开启 AI 社媒策略工坊",
-        horizonLabel: "观测时间窗",
-        archiveNote: (n, ver) => `已归档 ${n} 条原帖 · 提示词 ${ver}`,
-        kpi1Label: "当前窗口声量",
-        kpi1Sub: (tot) => `占 2026 全年 ${tot} 条归档`,
-        kpi2Label: "核心食客信号",
-        kpi2Sub: (cnt, pct) => `提及 ${cnt} 次 · 占比 ${pct}`,
-        kpi3Label: "互动中位数",
-        kpi3Sub: (mean, out) => `均值 ${mean} · 已防护 ${out} 条离群爆款`,
-        kpi4Label: "原文逐字锚定",
-        kpi4Sub: "0 / 20 品牌语调防火墙全通过",
-        indexEyebrow: "十维食客话题索引",
-        indexTitle: "核心议题分布",
-        indexHint: "点击任意议题直达详情透视",
-        pulseEyebrow: "声量时间脉动",
-        pulseTitle: "趋势节律",
-        platformMix: "公开平台声量结构",
-        verifyLink: "四重学术验证 →",
+        lead: "将 2026 全年 1,849 条公开讨论，转化为有据可查、回归纯粹食欲的社媒内容企划。",
+        portalDeepdive: "查看原帖",
+        portalStudio: "AI 策略",
+        horizonLabel: "时间",
+        archiveNote: (n, ver) => `${n} 条原帖 · ${ver}`,
+        kpi1Label: "窗口帖量",
+        kpi1Sub: (tot) => `全年共 ${tot} 条`,
+        kpi2Label: "核心话题",
+        kpi2Sub: (cnt, pct) => `${cnt} 次 · ${pct}`,
+        kpi3Label: "互动中位",
+        kpi3Sub: (mean, out) => `均值 ${mean} · ${out} 条离群`,
+        kpi4Label: "原文锚定",
+        kpi4Sub: "0 / 20 防火墙通过",
+        indexTitle: "话题分布",
+        indexHint: "点击筛选",
+        pulseTitle: "声量趋势",
+        platformMix: "平台构成",
+        verifyLink: "数据验证 →",
         granDaily: (n) => `按日 · ${n}天`,
-        granMonthly: (n) => `按月 · ${n}个月`,
+        granMonthly: (n) => `按月 · ${n}月`,
         tipBucket: (key, tot, mat, sh) =>
-          `<strong>${key}</strong>窗口总帖量：${tot}<br/>当前切片命中：${mat}<br/>占比：${sh}%`
+          `<strong>${key}</strong>帖量：${tot}<br/>命中：${mat}（${sh}%）`
       },
       c2: {
-        eyebrow: "原帖实证与声量密度",
-        title: "详情透视与原帖台账",
-        hideFilters: "收起筛选台",
-        showFilters: "展开筛选台",
-        resetAll: "重置全部",
-        bandTime: "01 · 时间窗口与起止日期",
-        startDate: "起始",
-        endDate: "截止",
-        bandPlatforms: "02 · 公开平台信源",
-        bandSentiment: "03 · 情感倾向与反讽",
-        bandTopics: "04 · 十维食客话题多选",
-        bandKeyword: "05 · 全文关键词检索",
-        keywordPlaceholder: "检索原帖正文、逐字引语或匿名作者句柄...",
-        matchOr: "任一命中 (OR)",
-        matchAnd: "同时命中 (AND)",
-        quickCombosLabel: "快捷痛点组合：",
-        clearTopics: "清空话题",
+        eyebrow: "实证台账",
+        title: "原帖与筛选",
+        hideFilters: "收起筛选",
+        showFilters: "展开筛选",
+        resetAll: "重置",
+        bandTime: "时间",
+        startDate: "从",
+        endDate: "至",
+        bandPlatforms: "平台",
+        bandSentiment: "情感",
+        bandTopics: "话题",
+        bandKeyword: "搜索",
+        keywordPlaceholder: "输入关键词...",
+        matchOr: "任一",
+        matchAnd: "全部",
+        quickCombosLabel: "快捷：",
+        clearTopics: "清空",
         sentNegative: "负向",
         sentNeutral: "中性",
         sentPositive: "正向",
-        sarcasmOnly: "仅看反讽",
-        handoffDesc: (winN, pct, med) => `条匹配（窗口共 ${winN} 条 · 占比 ${pct}）· 互动中位数 ${med}`,
+        sarcasmOnly: "反讽",
+        handoffDesc: (winN, pct, med) => `/ ${winN} 条（${pct}）· 中位互动 ${med}`,
         handoffSkew: (mean, out) =>
           out > 0
-            ? `Tukey IQR 偏态提示：均值 ${mean} 受 ${out} 条爆款贴拉高，决策优先采用中位数与频次`
-            : `Tukey IQR 偏态提示：当前切片互动分布均衡（均值 ${mean}）`,
-        handoffCta: "基于当前筛选生成社媒策略",
-        tabLedger: "原帖全文台账",
-        tabVerification: "声量密度与四重验证",
-        relevantOnly: "仅看有效餐饮讨论",
+            ? `Tukey IQR：均值 ${mean} · ${out} 条爆款离群`
+            : `Tukey IQR：均值 ${mean}（分布均衡）`,
+        handoffCta: "生成策略",
+        tabLedger: "原帖列表",
+        tabVerification: "数据验证",
+        relevantOnly: "仅餐饮相关",
         sortLabel: "排序",
-        sortEngagement: "互动量最高",
-        sortNewest: "最新发布",
-        sortOldest: "最早发布",
-        ledgerHeading: (n) => `匹配原帖共 ${n} 条`,
+        sortEngagement: "互动最高",
+        sortNewest: "最新",
+        sortOldest: "最早",
+        ledgerHeading: (n) => `共 ${n} 条`,
         engagementWord: "互动",
-        sarcasmWord: "反讽语境",
-        readMore: "展开全文",
+        sarcasmWord: "反讽",
+        readMore: "展开",
         showLess: "收起",
-        emptyLedger: "当前筛选条件暂无匹配原帖，建议切换为“任一命中 (OR)”、放宽时间窗或重置筛选。",
-        pageStatus: (shown, total) => `当前展示第 1–${shown} 条（共 ${total} 条）`,
-        loadMore: (step, rem) => `加载更多（+${step} 条，剩余 ${rem} 条）`,
-        densityEyebrow: "公开信源信号密度",
-        densityTitle: "跨平台 5 倍有效信号密度对比",
-        densityStamp: (rel, tot) => `${rel} 条餐饮有效信号 / ${tot} 条归档`,
-        densityTotalLbl: "归档总量",
+        emptyLedger: "暂无匹配原帖，请调整筛选或重置。",
+        pageStatus: (shown, total) => `${shown} / ${total}`,
+        loadMore: (step, rem) => `加载 +${step}（余 ${rem}）`,
+        densityTitle: "平台信号密度",
+        densityStamp: (rel, tot) => `${rel} / ${tot}`,
+        densityTotalLbl: "总量",
         densitySignalLbl: "餐饮信号",
-        densityMedLbl: "中位互动",
-        gatesEyebrow: "确定性质量保障体系",
-        gatesTitle: "四重学术验证档案",
-        repEyebrow: "开放方法论与学术引文",
-        repTitle: "无代码复现架构与 APA 第七版引文",
+        densityMedLbl: "中位",
+        gatesTitle: "四重验证",
+        repTitle: "工作流与引文",
         combos: [
-          { label: "味道淡 + 菜式单一", codes: ["BLAND_FLAVOR", "MONOTONOUS_MENU"], mode: "OR" },
-          { label: "仿荤排斥 + 健康轻盈", codes: ["MOCK_MEAT", "HEALTH_LIGHTNESS"], mode: "OR" },
-          { label: "在家复刻机会", codes: ["HOME_RECIPE_DIY"], mode: "OR" },
-          { label: "约会适配 + 环境仪式感", codes: ["DATE_SOCIAL_FIT", "DINING_AMBIANCE"], mode: "OR" },
-          { label: "性价比 + 菌菇匠艺", codes: ["PRICE_VALUE", "MUSHROOM_CRAFT"], mode: "OR" }
+          { label: "味道淡 + 单一", codes: ["BLAND_FLAVOR", "MONOTONOUS_MENU"], mode: "OR" },
+          { label: "仿荤 + 轻盈", codes: ["MOCK_MEAT", "HEALTH_LIGHTNESS"], mode: "OR" },
+          { label: "在家复刻", codes: ["HOME_RECIPE_DIY"], mode: "OR" },
+          { label: "约会 + 氛围", codes: ["DATE_SOCIAL_FIT", "DINING_AMBIANCE"], mode: "OR" },
+          { label: "性价比 + 菌菇", codes: ["PRICE_VALUE", "MUSHROOM_CRAFT"], mode: "OR" }
         ]
       },
       c3: {
-        eyebrow: "文案策略与视觉工坊",
-        title: "AI 社媒策略工坊",
-        editFilters: "返回修改筛选",
-        apiBtn: "连接 Gemini 实时模型",
-        apiBtnProxy: "本地工坊代理已连接",
-        anchorEyebrow: "当前受众切片锚点",
-        anchorAll: "当前时间窗核心餐饮信号",
-        anchorTargeting: (names) => `定向回应：${names}`,
-        anchorShare: (n, pct, logic) => `基于 ${n} 条真实原帖 · 占比 ${pct} · ${logic}`,
-        noQuotes: "当前空切片暂无逐字原话，请返回详情透视调整筛选。",
-        apiEyebrow: "付费 Gemini 模型直连配置",
-        apiDescDirect: "输入您的付费 Gemini API 密钥（仅保存在当前会话 sessionStorage，绝不落盘），即可直接调用实时策略模型、Nano Banana 3 写实摄影及 Omni 1.2 Flash 原生声效视频。",
-        apiDescProxy: "已自动探测到本地工坊代理 /api/studio/health，免填密钥即可直接调用策略、图像与动态影像接口。",
-        apiKeyLabel: "Gemini API 密钥（仅限本次会话）",
-        textModelLabel: "策略文本模型",
-        runLiveBtn: "实时模型生成",
-        clearKeyBtn: "清除密钥",
+        eyebrow: "策略与制作",
+        title: "AI 策略工坊",
+        editFilters: "返回筛选",
+        apiBtn: "API 设置",
+        apiBtnProxy: "本地代理",
+        anchorEyebrow: "当前切片",
+        anchorAll: "核心餐饮信号",
+        anchorTargeting: (names) => names,
+        anchorShare: (n, pct, logic) => `${n} 条 · ${pct} · ${logic}`,
+        noQuotes: "当前切片暂无原话。",
+        apiEyebrow: "Gemini API",
+        apiKeyLabel: "API Key",
+        textModelLabel: "模型",
+        runLiveBtn: "实时生成",
+        clearKeyBtn: "清除",
+        keyReady: "已填写",
+        keyMissing: "需填 Key",
         statusStandby: "待命",
-        statusProxy: "本地代理在线",
-        statusCalling: (m) => `正在调用 ${m}...`,
-        statusDone: (m) => `实时生成完成 · ${m}`,
-        statusNeedKey: "请先输入 Gemini API 密钥，或启动本地工坊代理服务。",
-        steerEyebrow: "A · 主理人提示词微调台",
-        steerTitle: "自定义语调、城市客群与菜品切角",
-        steerPlaceholder: "输入主理人微调指令，例如：“面向上海深秋周五约会人群，打动挑剔的红酒与牛排爱好者，语气更克制诗意，重点突出白炭烤舞茸的炭火焦香与黑松露釉...”",
-        refineBtn: "基于当前文案迭代微调",
-        freshBtn: "全新生成策略",
-        engineOffline: (rev) => `离线智能微调 · 第 ${rev} 版`,
-        engineLive: (m, rev) => `实时模型 ${m} · 第 ${rev} 版`,
-        refinedFeedback: (note, rev) => `第 ${rev} 版已融合主理人指令完成迭代：“${note}”`,
-        freshFeedback: (note) => (note ? `已按主理人指令全新生成策略：“${note}”` : "已基于当前食客原话全新生成三渠道策略。"),
-        tabReels: "I · Instagram Reels (15秒)",
-        tabRed: "II · 小红书图文",
-        tabThreads: "III · Threads 手记",
-        briefTarget: "对应食客信号",
-        briefPersona: "核心目标客群",
-        briefPlate: "主打招牌菜品",
-        reelsHook: "0–2秒 黄金视觉钩子",
-        reelsAudio: "ASMR 声效编排",
-        reelsShots: "15秒 分镜节奏",
-        reelsCaption: "可直接发布配文",
-        redStory: "小红书标题与正文",
-        redFrames: "四图 #DineInAPainting 分镜",
-        threadsHead: "主厨实验厨房微手记",
-        utmLabel: "UTM 预约归因链接",
-        fwPass: (c) => `品牌语调防火墙 · 0 / ${c} 违禁词 · 合规通过`,
-        fwFail: (v, c, list) => `品牌语调防火墙 · 拦截 ${v} / ${c} 项（${list}）`,
-        copyBtn: "复制本渠道文案",
-        copiedBtn: "已复制到剪贴板",
+        statusProxy: "本地代理",
+        statusCalling: (m) => `调用 ${m}...`,
+        statusDone: (m) => `已完成 · ${m}`,
+        statusNeedKey: "请先填入 Gemini API Key。",
+        steerTitle: "提示词微调",
+        steerPlaceholder: "输入语调、城市、客群或菜品要求...",
+        refineBtn: "微调文案",
+        freshBtn: "重新生成",
+        engineOffline: (rev) => `第 ${rev} 版`,
+        engineLive: (m, rev) => `${m} · 第 ${rev} 版`,
+        refinedFeedback: (note, rev) => `第 ${rev} 版已微调：“${note}”`,
+        freshFeedback: (note) => (note ? `已生成：“${note}”` : "策略已更新。"),
+        tabReels: "IG Reels",
+        tabRed: "小红书",
+        tabThreads: "Threads",
+        briefTarget: "对应信号",
+        briefPersona: "目标客群",
+        briefPlate: "主打菜品",
+        reelsHook: "0–2秒 钩子",
+        reelsAudio: "声效",
+        reelsShots: "15秒 分镜",
+        reelsCaption: "配文",
+        redStory: "标题与正文",
+        redFrames: "四图分镜",
+        threadsHead: "Threads 手记",
+        utmLabel: "UTM 链接",
+        fwPass: (c) => `防火墙 · 0 / ${c} 通过`,
+        fwFail: (v, c, list) => `防火墙 · 拦截 ${v} / ${c}（${list}）`,
+        copyBtn: "复制文案",
+        copiedBtn: "已复制",
         steerChips: [
-          { label: "秋夜约会诗意氛围", text: "采用安静克制的深秋诗意口吻，面向周五寻找两小时都市出逃仪式感的约会情侣。" },
-          { label: "打动无肉不欢的牛排控", text: "直接对话习惯牛排馆的重口味食客，聚焦白炭梅拉德脆壳、黑蒜松露浓香与满足感。" },
-          { label: "主厨酒窖发酵工艺深度", text: "强化后厨专业匠艺：72小时冷熟成、野生山林舞茸、手工粗陶与 98.5% 全株零浪费技艺。" },
-          { label: "小酒馆与外带风味酱", text: "连接米其林正餐与日常餐桌，自然引出外带黑松露菌菇风味瓶与 Tertia Bistro 周末小馆体验。" }
+          { label: "秋夜约会", text: "采用安静克制的深秋诗意口吻，面向周五寻找两小时都市出逃仪式感的约会情侣。" },
+          { label: "打动牛排控", text: "直接对话习惯牛排馆的重口味食客，聚焦白炭梅拉德脆壳、黑蒜松露浓香与满足感。" },
+          { label: "酒窖工艺", text: "强化后厨专业匠艺：72小时冷熟成、野生山林舞茸、手工粗陶与 98.5% 全株零浪费技艺。" },
+          { label: "小馆风味瓶", text: "连接米其林正餐与日常餐桌，自然引出外带黑松露菌菇风味瓶与 Tertia Bistro 周末小馆体验。" }
         ]
       },
       img: {
-        eyebrow: "B · 按需开启视觉工坊",
-        title: "图像视觉工坊",
-        subtitle: "默认关闭且零自动调用——开启后可用 Gemini Nano Banana 3 生成徕卡纪实摄影大片，或切换实拍布光示意图。",
-        modeAi: "写实 AI 摄影 · 拒绝一眼 AI",
-        modeShoot: "实拍指导与布光示意图",
-        modelLabel: "图像模型",
-        aspectLabel: "画面比例",
-        resLabel: "分辨率",
-        promptLabel: "反 AI 感徕卡纪实摄影提示词",
-        syncPrompt: "同步当前文案菜品",
-        editLabel: "多轮细节微调（基于 previous_interaction_id）",
-        editPlaceholder: "例如：减弱粗陶盘边缘的烛光高光，增加一丝温热蒸汽...",
-        editBtn: "应用微调",
-        generateBtn: "生成写实摄影大片",
-        sampleBtn: "载入实测样片 (gemini-nano-banana-3)",
-        stageEmptyTitle: "典藏摄影画幅预览",
-        stageEmptyDesc: "使用您的 Gemini 密钥即时生成写实菜品摄影，或载入实测通过的 Nano Banana 3 炭烤舞茸样片。",
-        generating: (m) => `正在调用 ${m} 渲染徕卡纪实大片...`,
-        sampleCaption: "实测样片 · gemini-nano-banana-3 · Leica 50mm f/1.4 · 2700K 烛光",
-        liveCaption: (m, ratio, sz) => `由 ${m} 实时生成 · ${ratio} · ${sz}`,
-        needKey: "请先在上方开启「连接 Gemini 实时模型」输入密钥（或启动本地代理），也可直接载入实测样片。",
-        blueprintTitle: "俯视布光与机位建筑示意图",
-        blueprintHint: "点击图中发光节点查看实拍参数细节",
-        specsHeading: "相机与色温参数台账",
-        propsHeading: "实体餐具与道具清单",
-        platingHeading: "四步桌边摆盘与出餐动线"
+        title: "图像工坊",
+        modeAi: "AI 生图 · 付费",
+        modeShoot: "实拍布光 · 免费",
+        modelLabel: "模型",
+        aspectLabel: "比例",
+        resLabel: "画质",
+        promptLabel: "提示词",
+        syncPrompt: "同步菜品",
+        editLabel: "局部微调",
+        editPlaceholder: "输入修改指令（如减弱反光、增加热气）...",
+        editBtn: "应用",
+        generateBtn: "生成图片",
+        sampleBtn: "查看样片",
+        stageEmptyTitle: "预览",
+        generating: (m, sec) => `生成中 (${m}) · ${sec}s...`,
+        sampleCaption: "样片 · gemini-nano-banana-3",
+        liveCaption: (m, ratio, sz) => `${m} · ${ratio} · ${sz}`,
+        needKey: "请先在上方填入 Gemini API Key。",
+        blueprintTitle: "布光与机位图",
+        specsHeading: "拍摄参数",
+        propsHeading: "道具",
+        platingHeading: "摆盘步骤"
       },
       vid: {
-        eyebrow: "C · 按需开启影像工坊",
-        title: "动态影像工坊",
-        subtitle: "默认关闭且零自动调用——开启后可自由切换 Gemini Omni 1.2 Flash、Meta Muse Video 2 或自定义 /v1/videos 视频接口。",
-        provOmni: "Gemini Omni 1.2 Flash",
-        provMuse: "Meta Muse Video 2",
-        provCustom: "Kling 4.5 / Seedance 2.6 / 自定义接口",
-        noteOmni: "复用现有付费 Gemini 密钥，通过 Interactions API（或本地代理）直出带原生环境音的 3–15 秒美食短片；若上方已生成摄影图，可直接勾选图生视频。",
-        noteMuse: "Meta Muse Video 2（muse-video-2.0 · 榜首原生声效，4–30 秒）。支持异步 POST /v1/videos 与电影镜头预设，并自动轮询成片状态。",
-        noteCustom: "可插拔 /v1/videos 异步视频网关，兼容 Kling 4.5、Seedance 2.6 或任意兼容接口。",
-        gatewayUrlLabel: "网关地址 Base URL",
-        gatewayKeyLabel: "Bearer 密钥（仅限本次会话）",
-        skillPresetLabel: "Muse 运镜预设",
-        customModelLabel: "模型 ID",
+        title: "视频工坊",
+        provOmni: "Gemini Omni · 付费",
+        provMuse: "Meta Muse 2 · 付费",
+        provCustom: "自定义接口",
+        modelLabel: "模型",
+        gatewayUrlLabel: "接口地址",
+        gatewayKeyLabel: "Token",
+        skillPresetLabel: "运镜预设",
+        customModelLabel: "模型",
         durationLabel: "时长",
-        aspectLabel: "画幅比例",
-        resLabel: "清晰度",
-        promptLabel: "导演动态运镜与 ASMR 声效提示词",
-        syncPrompt: "同步 Reels 分镜",
-        i2vLabel: "以当前摄影图驱动动态（图生视频）",
-        i2vReady: "已就绪：基于上方摄影图生成图生视频",
-        generateBtn: "生成动态影像",
-        sampleBtn: "预览实测成片 (gemini-omni-1.2-flash)",
-        stageEmptyTitle: "动态影像放映窗",
-        stageEmptyDesc: "即时生成带原生炭火与浇汁声效的美食短片，或播放实测通过的 Omni 1.2 Flash 炭烤舞茸成片。",
-        generating: (p) => `正在通过 ${p} 合成动态影像...`,
-        polling: (id, step) => `任务 ${id} 渲染中 · 轮询进度（第 ${step} 次）...`,
-        sampleCaption: "实测成片 · gemini-omni-1.2-flash · 原生 ASMR 声效 · 9:16",
-        liveCaption: (p, sec, res) => `由 ${p} 实时生成 · ${sec}秒 · ${res}`,
-        needGateway: "请在上方填写网关地址与 Bearer 密钥（或启动本地代理），也可直接预览实测成片。"
+        aspectLabel: "比例",
+        resLabel: "画质",
+        promptLabel: "提示词",
+        syncPrompt: "同步分镜",
+        i2vLabel: "图生视频",
+        i2vReady: "图生视频（就绪）",
+        generateBtn: "生成视频",
+        sampleBtn: "查看样片",
+        stageEmptyTitle: "预览",
+        generating: (p, sec) => `渲染中 (${p}) · ${sec}s...`,
+        polling: (id, step) => `渲染 ${id} (${step})...`,
+        sampleCaption: "样片 · gemini-omni-1.2-flash · 9:16",
+        liveCaption: (p, sec, res) => `${p} · ${sec}秒 · ${res}`,
+        needGateway: "请先在上方填入接口地址与 Token。"
+      },
+      tiers: {
+        free: "永久免费",
+        freemium: "支持免费",
+        paid: "仅付费"
       },
       media: {
-        download: "下载保存"
+        download: "保存"
       },
       footer: {
-        colophon: "魏绵华 · 创始人作品集与品牌专著 · ID 0005927  |  TERTIA MUSE 2026 典藏版  |  APA 第七版引文标准",
-        backBrand: "← 返回品牌主站",
-        top: "返回顶部 ↑"
+        colophon: "魏绵华 · ID 0005927  |  TERTIA MUSE 2026  |  APA 7TH",
+        backBrand: "← 品牌主站",
+        top: "顶部 ↑"
       }
     }
+  };
+
+  /* --------------------------------------------------------------------------
+   * Verified Live Gemini / Gemma Model Catalog (Free, Free Tier, and Paid)
+   * -------------------------------------------------------------------------- */
+  const MODEL_CATALOG = {
+    textGroups: [
+      {
+        labelEn: "Free Always · Open ($0 even with billing)",
+        labelZh: "永久免费 · 开源托管（绑卡也 $0）",
+        models: [
+          { id: "gemma-4-31b-it", tier: "free", en: "Gemma 4 31B [Free]", zh: "Gemma 4 31B [免费]" },
+          { id: "gemma-4-26b-a4b-it", tier: "free", en: "Gemma 4 26B MoE [Free]", zh: "Gemma 4 26B MoE [免费]" }
+        ]
+      },
+      {
+        labelEn: "Free Tier Available (Free key $0 · Paid key billed)",
+        labelZh: "免费额度可用（免费 Key 免费 · 付费 Key 按量）",
+        models: [
+          { id: "gemini-helium", tier: "freemium", en: "Gemini Helium [Free / Paid]", zh: "Gemini Helium [免费/付费]" },
+          { id: "gemini-4-hydrogen", tier: "freemium", en: "Gemini 4 Hydrogen [Free / Paid]", zh: "Gemini 4 Hydrogen [免费/付费]" },
+          { id: "gemini-3.8-flash", tier: "freemium", en: "Gemini 3.8 Flash [Free / Paid]", zh: "Gemini 3.8 Flash [免费/付费]" },
+          { id: "gemini-3.7-flash", tier: "freemium", en: "Gemini 3.7 Flash [Free / Paid]", zh: "Gemini 3.7 Flash [免费/付费]" },
+          { id: "gemini-3.6-flash", tier: "freemium", en: "Gemini 3.6 Flash [Free / Paid]", zh: "Gemini 3.6 Flash [免费/付费]" },
+          { id: "gemini-3.5-flash", tier: "freemium", en: "Gemini 3.5 Flash [Free / Paid]", zh: "Gemini 3.5 Flash [免费/付费]" },
+          { id: "gemini-3.5-flash-lite", tier: "freemium", en: "Gemini 3.5 Flash-Lite [Free / Paid]", zh: "Gemini 3.5 Flash-Lite [免费/付费]" },
+          { id: "gemini-3.1-flash-lite", tier: "freemium", en: "Gemini 3.1 Flash-Lite [Free / Paid]", zh: "Gemini 3.1 Flash-Lite [免费/付费]" },
+          { id: "gemini-3-flash-preview", tier: "freemium", en: "Gemini 3 Flash [Free / Paid]", zh: "Gemini 3 Flash [免费/付费]" }
+        ]
+      },
+      {
+        labelEn: "Paid Only (Billing Required)",
+        labelZh: "仅付费版（需开通结算）",
+        models: [
+          { id: "gemini-4-carbon", tier: "paid", en: "Gemini 4 Carbon [Paid]", zh: "Gemini 4 Carbon [付费]" },
+          { id: "gemini-4-neon", tier: "paid", en: "Gemini 4 Neon [Paid]", zh: "Gemini 4 Neon [付费]" },
+          { id: "gemini-3.1-pro-preview", tier: "paid", en: "Gemini 3.1 Pro [Paid]", zh: "Gemini 3.1 Pro [付费]" }
+        ]
+      }
+    ],
+    imageGroups: [
+      {
+        labelEn: "Paid · Flagship (1K / 2K)",
+        labelZh: "仅付费 · 高清旗舰（1K / 2K）",
+        models: [
+          { id: "gemini-nano-banana-3", tier: "paid", maxSize: "2K", en: "Nano Banana 3 [Paid]", zh: "Nano Banana 3 [付费]" },
+          { id: "gemini-nano-banana-2.1", tier: "paid", maxSize: "2K", en: "Nano Banana 2.1 [Paid]", zh: "Nano Banana 2.1 [付费]" },
+          { id: "gemini-3-pro-image", tier: "paid", maxSize: "2K", en: "Nano Banana Pro [Paid]", zh: "Nano Banana Pro [付费]" },
+          { id: "gemini-3.1-flash-image", tier: "paid", maxSize: "2K", en: "Nano Banana 2 [Paid]", zh: "Nano Banana 2 [付费]" }
+        ]
+      },
+      {
+        labelEn: "Paid · Fast Low-Cost (1K)",
+        labelZh: "仅付费 · 极速低成本（1K）",
+        models: [
+          { id: "gemini-3.1-flash-lite-image", tier: "paid", maxSize: "1K", en: "Nano Banana 2 Lite [Paid · 1K]", zh: "Nano Banana 2 Lite [付费·1K]" },
+          { id: "gemini-2.5-flash-image", tier: "paid", maxSize: "1K", en: "Nano Banana 1 [Paid · 1K]", zh: "Nano Banana 1 [付费·1K]" }
+        ]
+      }
+    ],
+    videoOmni: [
+      { id: "gemini-omni-1.2-flash", tier: "paid", en: "Gemini Omni 1.2 Flash [Paid]", zh: "Gemini Omni 1.2 Flash [付费]" },
+      { id: "gemini-omni-1.1-flash", tier: "paid", en: "Gemini Omni 1.1 Flash [Paid]", zh: "Gemini Omni 1.1 Flash [付费]" }
+    ]
   };
 
   /* --------------------------------------------------------------------------
@@ -1171,503 +1215,27 @@
   };
 
   /* --------------------------------------------------------------------------
-   * Brand-Homepage Atmospheric Engine (WebGL + Ambient Particles + Astrolabe)
+   * Shared Brand-Homepage Atmospheric Engine
+   * Directly reuses window.WebGLDreamStage + window.BrandMotionEngine
+   * (AmbientRealmCanvas & CelestialInteractionLayer) with zero duplication.
    * -------------------------------------------------------------------------- */
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const lerp = (a, b, t) => a + (b - a) * t;
   const easeOutQuart = (t) => 1 - Math.pow(1 - t, 4);
   const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-  class AmbientRealmCanvas {
-    constructor(canvas) {
-      this.canvas = canvas;
-      this.ctx = canvas ? canvas.getContext("2d") : null;
-      this.theme = "stardust";
-      this.timeScale = 1.0;
-      this.targetTimeScale = 1.0;
-      this.palettes = {
-        stardust: { r: 218, g: 184, b: 122, vy: -0.22, size: 1.85 },
-        clouds: { r: 255, g: 244, b: 235, vy: -0.28, size: 2.6 },
-        forest: { r: 196, g: 245, b: 158, vy: -0.38, size: 2.2 },
-        grotto: { r: 156, g: 232, b: 232, vy: -0.18, size: 2.0 },
-        astral: { r: 222, g: 196, b: 146, vy: -0.15, size: 1.85 },
-        sky: { r: 255, g: 248, b: 214, vy: -0.24, size: 2.1 }
-      };
-      this.curColor = { r: 218, g: 184, b: 122 };
-      this.particles = [];
-      this.breeze = { x: -9999, y: -9999, vx: 0, vy: 0, until: 0 };
-      if (!this.ctx) return;
-      this.resize();
-      this.initParticles();
-      window.addEventListener("resize", () => this.resize());
-    }
-    resize() {
-      if (!this.canvas) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      this.w = window.innerWidth;
-      this.h = window.innerHeight;
-      this.canvas.width = this.w * dpr;
-      this.canvas.height = this.h * dpr;
-      this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    initParticles() {
-      const count = window.innerWidth < 768 ? 30 : 54;
-      this.particles = Array.from({ length: count }, () => ({
-        x: Math.random() * this.w,
-        y: Math.random() * this.h,
-        vx: (Math.random() - 0.5) * 0.4,
-        ivx: 0,
-        ivy: 0,
-        phase: Math.random() * Math.PI * 2,
-        scale: 0.5 + Math.random() * 1.15
-      }));
-    }
-    setTheme(theme) {
-      if (this.palettes[theme]) this.theme = theme;
-    }
-    setTimeScale(scale) {
-      this.targetTimeScale = scale;
-    }
-    setCursorBreeze(x, y, vx, vy) {
-      this.breeze.x = x;
-      this.breeze.y = y;
-      this.breeze.vx = clamp(vx, -28, 28);
-      this.breeze.vy = clamp(vy, -28, 28);
-      this.breeze.until = performance.now() + 140;
-    }
-    triggerShockwave(x, y) {
-      const radius = 210;
-      for (let i = 0; i < this.particles.length; i++) {
-        const p = this.particles[i];
-        const dx = p.x - x;
-        const dy = p.y - y;
-        const dist = Math.hypot(dx, dy) || 1;
-        if (dist < radius) {
-          const strength = (1 - dist / radius) * 3.4;
-          p.ivx += (dx / dist) * strength;
-          p.ivy += (dy / dist) * strength;
-        }
-      }
-    }
-    render(time) {
-      if (!this.ctx) return;
-      this.timeScale = lerp(this.timeScale, this.targetTimeScale, 0.08);
-      const target = this.palettes[this.theme] || this.palettes.stardust;
-      this.curColor.r = lerp(this.curColor.r, target.r, 0.05);
-      this.curColor.g = lerp(this.curColor.g, target.g, 0.05);
-      this.curColor.b = lerp(this.curColor.b, target.b, 0.05);
-
-      const ctx = this.ctx;
-      ctx.clearRect(0, 0, this.w, this.h);
-      const cr = Math.round(this.curColor.r);
-      const cg = Math.round(this.curColor.g);
-      const cb = Math.round(this.curColor.b);
-      const breezeActive = time < this.breeze.until;
-
-      for (let i = 0; i < this.particles.length; i++) {
-        const p = this.particles[i];
-        if (breezeActive) {
-          const dx = p.x - this.breeze.x;
-          const dy = p.y - this.breeze.y;
-          const dist = Math.hypot(dx, dy) || 1;
-          if (dist < 135) {
-            const falloff = (1 - dist / 135) * 0.16;
-            p.ivx += (dx / dist) * falloff * 1.6 + this.breeze.vx * falloff * 0.11;
-            p.ivy += (dy / dist) * falloff * 1.6 + this.breeze.vy * falloff * 0.11;
-          }
-        }
-        p.ivx *= 0.93;
-        p.ivy *= 0.93;
-        p.x += (p.vx + Math.sin(time * 0.0009 + p.phase) * 0.25) * this.timeScale + p.ivx;
-        p.y += target.vy * p.scale * this.timeScale + p.ivy;
-        if (p.y < -20) p.y = this.h + 20;
-        if (p.y > this.h + 20) p.y = -20;
-        if (p.x < -20) p.x = this.w + 20;
-        if (p.x > this.w + 20) p.x = -20;
-
-        const alpha = 0.24 + 0.5 * (0.5 + 0.5 * Math.sin(time * 0.002 + p.phase));
-        const r = Math.max(0.4, target.size * p.scale);
-        const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 3.6);
-        grad.addColorStop(0, `rgba(${cr}, ${cg}, ${cb}, ${alpha.toFixed(3)})`);
-        grad.addColorStop(1, `rgba(${cr}, ${cg}, ${cb}, 0)`);
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, r * 3.6, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-  }
-
-  // Exact Brand-Homepage CelestialInteractionLayer: constellation silk lines,
-  // 4-point star flash, rotating 4-cardinal vernier ticks, RA/Dec stamp & tangent reticle tether
-  class CelestialInteractionLayer {
-    constructor(canvas, ambient) {
-      this.canvas = canvas;
-      this.ctx = canvas ? canvas.getContext("2d") : null;
-      this.ambient = ambient;
-      this.coarsePointer = Boolean(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
-      this.mx = -9999;
-      this.my = -9999;
-      this.rx = -9999;
-      this.ry = -9999;
-      this.lastSpawnX = -9999;
-      this.lastSpawnY = -9999;
-      this.lastMoveX = -9999;
-      this.lastMoveY = -9999;
-      this.reticleAlpha = 0;
-      this.targetReticleAlpha = 0;
-      this.pointerDownPos = { x: 0, y: 0 };
-      this.lastClickNorm = { x: 0.5, y: 0.48 };
-      this.trail = [];
-      this.ripples = [];
-      this.sparks = [];
-      this.wasIdle = false;
-      if (!this.ctx) return;
-      this.resize();
-      this.bindEvents();
-      window.addEventListener("resize", () => this.resize());
-    }
-    resize() {
-      if (!this.canvas) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      this.w = window.innerWidth;
-      this.h = window.innerHeight;
-      this.canvas.width = this.w * dpr;
-      this.canvas.height = this.h * dpr;
-      this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      this.wasIdle = false;
-    }
-    classifyZone(target) {
-      if (!target || !(target instanceof Element)) return "blank";
-      if (target.closest("a, button, [role='button'], [role='switch'], input, textarea, select, label, video, .editorial-masthead")) {
-        return "interactive";
-      }
-      if (target.closest(".monograph-sheet, .slice-anchor-card, .handoff-ribbon, .gemini-drawer, h1, h2, h3, p, blockquote")) {
-        return "reading";
-      }
-      return "blank";
-    }
-    bindEvents() {
-      window.addEventListener(
-        "mousedown",
-        (e) => {
-          this.pointerDownPos.x = e.clientX;
-          this.pointerDownPos.y = e.clientY;
-          this.lastClickNorm.x = clamp(e.clientX / Math.max(1, this.w), 0.1, 0.9);
-          this.lastClickNorm.y = clamp(e.clientY / Math.max(1, this.h), 0.1, 0.9);
-        },
-        { passive: true }
-      );
-
-      window.addEventListener(
-        "mousemove",
-        (e) => {
-          if (this.coarsePointer) return;
-          const x = e.clientX;
-          const y = e.clientY;
-          const vx = this.lastMoveX < -900 ? 0 : x - this.lastMoveX;
-          const vy = this.lastMoveY < -900 ? 0 : y - this.lastMoveY;
-          this.lastMoveX = x;
-          this.lastMoveY = y;
-
-          if (webglStage && webglStage.state && webglStage.state.targetMouse) {
-            webglStage.state.targetMouse[0] = clamp(x / Math.max(1, this.w), 0, 1);
-            webglStage.state.targetMouse[1] = clamp(1 - y / Math.max(1, this.h), 0, 1);
-          }
-
-          if (this.rx < -900) {
-            this.rx = x;
-            this.ry = y;
-          }
-          this.mx = x;
-          this.my = y;
-
-          const zone = this.classifyZone(e.target);
-          if (zone === "interactive") {
-            this.targetReticleAlpha = 0;
-            return;
-          }
-
-          this.targetReticleAlpha = zone === "reading" ? 0.24 : 0.92;
-          if (zone === "blank") {
-            if (this.ambient) this.ambient.setCursorBreeze(x, y, vx, vy);
-            if (Math.hypot(x - this.lastSpawnX, y - this.lastSpawnY) >= 13) {
-              this.lastSpawnX = x;
-              this.lastSpawnY = y;
-              if (this.trail.length >= 42) this.trail.shift();
-              this.trail.push({
-                x,
-                y,
-                vx: vx * 0.045 + (Math.random() - 0.5) * 0.28,
-                vy: vy * 0.045 - 0.22 - Math.random() * 0.24,
-                born: performance.now(),
-                life: 620 + Math.random() * 220,
-                size: 1.15 + Math.random() * 1.35
-              });
-            }
-          }
-        },
-        { passive: true }
-      );
-
-      document.addEventListener("mouseleave", () => {
-        this.targetReticleAlpha = 0;
-      });
-
-      window.addEventListener("click", (e) => {
-        if (e.button !== 0) return;
-        if (Math.hypot(e.clientX - this.pointerDownPos.x, e.clientY - this.pointerDownPos.y) > 10) return;
-        const sel = window.getSelection ? window.getSelection() : null;
-        if (sel && sel.toString().trim().length > 0) return;
-        if (this.classifyZone(e.target) !== "blank") return;
-        this.spawnBlankPulse(e.clientX, e.clientY);
-      });
-    }
-    spawnBlankPulse(x, y) {
-      const now = performance.now();
-      const raH = Math.floor((x / Math.max(1, this.w)) * 24);
-      const raM = Math.floor(((x / Math.max(1, this.w)) * 24 - raH) * 60);
-      const dec = Math.round((0.5 - y / Math.max(1, this.h)) * 150);
-      const decStr = `${dec >= 0 ? "+" : ""}${dec}°`;
-      const coordLabel = `RA ${String(raH).padStart(2, "0")}h${String(raM).padStart(2, "0")}m · ${decStr}`;
-
-      if (this.ripples.length >= 6) this.ripples.shift();
-      this.ripples.push({
-        x,
-        y,
-        born: now,
-        duration: 940,
-        seedRot: Math.random() * Math.PI * 2,
-        coordLabel
-      });
-
-      for (let i = 0; i < 14; i++) {
-        const ang = (i / 14) * Math.PI * 2 + (Math.random() - 0.5) * 0.26;
-        const spd = 1.05 + Math.random() * 2.15;
-        this.sparks.push({
-          x,
-          y,
-          vx: Math.cos(ang) * spd,
-          vy: Math.sin(ang) * spd,
-          born: now,
-          life: 560 + Math.random() * 280,
-          size: 1.2 + Math.random() * 1.6
-        });
-      }
-      if (this.ambient) this.ambient.triggerShockwave(x, y);
-    }
-    drawFourPointStar(ctx, cx, cy, outerR, innerR, rot) {
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(rot);
-      ctx.beginPath();
-      for (let i = 0; i < 8; i++) {
-        const r = i % 2 === 0 ? outerR : innerR;
-        const a = (i * Math.PI) / 4;
-        const px = Math.cos(a) * r;
-        const py = Math.sin(a) * r;
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-      }
-      ctx.closePath();
-      ctx.restore();
-    }
-    render(time) {
-      if (!this.ctx) return;
-      this.reticleAlpha = lerp(this.reticleAlpha, this.targetReticleAlpha, 0.16);
-      const isIdle = this.reticleAlpha < 0.008 && !this.trail.length && !this.ripples.length && !this.sparks.length;
-      if (isIdle) {
-        if (!this.wasIdle) {
-          this.ctx.clearRect(0, 0, this.w, this.h);
-          this.wasIdle = true;
-        }
-        return;
-      }
-      this.wasIdle = false;
-      const ctx = this.ctx;
-      ctx.clearRect(0, 0, this.w, this.h);
-
-      const ac = this.ambient ? this.ambient.curColor : { r: 229, g: 201, b: 150 };
-      const cr = Math.round(lerp(229, ac.r, 0.32));
-      const cg = Math.round(lerp(201, ac.g, 0.32));
-      const cb = Math.round(lerp(150, ac.b, 0.32));
-
-      // 1. Cursor stardust wake & constellation silk lines (identical to Brand Homepage)
-      for (let i = this.trail.length - 1; i >= 0; i--) {
-        const m = this.trail[i];
-        const age = Math.max(0, time - m.born);
-        if (age >= m.life) {
-          this.trail.splice(i, 1);
-          continue;
-        }
-        m.x += m.vx;
-        m.y += m.vy;
-        m.vx *= 0.96;
-        m.vy *= 0.96;
-      }
-
-      if (this.trail.length > 1) {
-        ctx.lineWidth = 0.7;
-        for (let i = 1; i < this.trail.length; i++) {
-          const a = this.trail[i - 1];
-          const b = this.trail[i];
-          const d = Math.hypot(b.x - a.x, b.y - a.y);
-          if (d < 74) {
-            const lifeA = clamp(1 - (time - a.born) / a.life, 0, 1);
-            const lifeB = clamp(1 - (time - b.born) / b.life, 0, 1);
-            const lineAlpha = Math.min(lifeA, lifeB) * (1 - d / 74) * 0.34;
-            ctx.strokeStyle = `rgba(${cr}, ${cg}, ${cb}, ${lineAlpha.toFixed(3)})`;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
-          }
-        }
-      }
-
-      for (let i = 0; i < this.trail.length; i++) {
-        const m = this.trail[i];
-        const rem = clamp(1 - Math.max(0, time - m.born) / m.life, 0, 1);
-        const rad = Math.max(0.2, m.size * (0.55 + rem * 0.5));
-        ctx.fillStyle = `rgba(${cr}, ${cg}, ${cb}, ${(rem * rem * 0.72).toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(m.x, m.y, rad, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // 2. Blank-area click astrolabe ripples + 4-cardinal ticks + 4-point star flash + RA/Dec
-      for (let i = this.ripples.length - 1; i >= 0; i--) {
-        const rp = this.ripples[i];
-        const rawT = (time - rp.born) / rp.duration;
-        if (rawT >= 1) {
-          this.ripples.splice(i, 1);
-          continue;
-        }
-        const t = clamp(rawT, 0, 1);
-        const eased = easeOutQuart(t);
-        const fade = Math.pow(1 - t, 1.35);
-        const outerR = Math.max(0.5, lerp(6, 82, eased));
-        const innerR = Math.max(0.5, lerp(3, 52, easeInOutCubic(t)));
-
-        ctx.save();
-        ctx.strokeStyle = `rgba(${cr}, ${cg}, ${cb}, ${(fade * 0.78).toFixed(3)})`;
-        ctx.lineWidth = 1.1;
-        ctx.beginPath();
-        ctx.arc(rp.x, rp.y, outerR, 0, Math.PI * 2);
-        ctx.stroke();
-
-        ctx.save();
-        ctx.translate(rp.x, rp.y);
-        ctx.rotate(rp.seedRot - t * 1.45);
-        ctx.setLineDash([3, 5]);
-        ctx.strokeStyle = `rgba(255, 244, 220, ${(fade * 0.65).toFixed(3)})`;
-        ctx.lineWidth = 0.95;
-        ctx.beginPath();
-        ctx.arc(0, 0, innerR, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        const tickIn = Math.max(0, outerR - 5);
-        const tickOut = outerR + 5;
-        ctx.strokeStyle = `rgba(255, 246, 226, ${(fade * 0.82).toFixed(3)})`;
-        ctx.lineWidth = 1;
-        for (let k = 0; k < 4; k++) {
-          const a = (k * Math.PI) / 2;
-          ctx.beginPath();
-          ctx.moveTo(Math.cos(a) * tickIn, Math.sin(a) * tickIn);
-          ctx.lineTo(Math.cos(a) * tickOut, Math.sin(a) * tickOut);
-          ctx.stroke();
-        }
-        ctx.restore();
-
-        if (t < 0.52) {
-          const starFade = 1 - t / 0.52;
-          ctx.fillStyle = `rgba(255, 248, 232, ${(starFade * 0.9).toFixed(3)})`;
-          this.drawFourPointStar(ctx, rp.x, rp.y, lerp(9, 3, t / 0.52), 2.1, t * 0.8);
-          ctx.fill();
-        }
-
-        const labelAlpha = Math.sin(clamp(t / 0.88, 0, 1) * Math.PI) * 0.78;
-        if (labelAlpha > 0.03) {
-          ctx.font = '500 9.5px "JetBrains Mono", monospace';
-          ctx.textAlign = "center";
-          ctx.fillStyle = `rgba(245, 226, 188, ${labelAlpha.toFixed(3)})`;
-          ctx.fillText(rp.coordLabel, rp.x, rp.y - outerR - 10);
-        }
-        ctx.restore();
-      }
-
-      // 3. Radial luminous click sparks
-      for (let i = this.sparks.length - 1; i >= 0; i--) {
-        const sp = this.sparks[i];
-        const age = Math.max(0, time - sp.born);
-        if (age >= sp.life) {
-          this.sparks.splice(i, 1);
-          continue;
-        }
-        sp.x += sp.vx;
-        sp.y += sp.vy;
-        sp.vx *= 0.94;
-        sp.vy *= 0.94;
-        const rem = clamp(1 - age / sp.life, 0, 1);
-        const rad = Math.max(0.2, sp.size * rem);
-        ctx.fillStyle = `rgba(255, 244, 218, ${(rem * 0.85).toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(sp.x, sp.y, rad, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // 4. Astrolabe vernier reticle with tangent hairline tether
-      if (!this.coarsePointer && this.reticleAlpha > 0.012 && this.mx > -900) {
-        this.rx = lerp(this.rx, this.mx, 0.24);
-        this.ry = lerp(this.ry, this.my, 0.24);
-        const a = this.reticleAlpha;
-
-        ctx.save();
-        const lagDist = Math.hypot(this.mx - this.rx, this.my - this.ry);
-        if (lagDist > 2.5) {
-          ctx.strokeStyle = `rgba(${cr}, ${cg}, ${cb}, ${(a * 0.3).toFixed(3)})`;
-          ctx.lineWidth = 0.7;
-          ctx.beginPath();
-          ctx.moveTo(this.rx, this.ry);
-          ctx.lineTo(this.mx, this.my);
-          ctx.stroke();
-        }
-
-        ctx.translate(this.rx, this.ry);
-        ctx.rotate(time * 0.00055);
-        ctx.strokeStyle = `rgba(${cr}, ${cg}, ${cb}, ${(a * 0.52).toFixed(3)})`;
-        ctx.lineWidth = 0.9;
-        ctx.beginPath();
-        ctx.arc(0, 0, 14.5, 0, Math.PI * 2);
-        ctx.stroke();
-        for (let k = 0; k < 4; k++) {
-          const ang = (k * Math.PI) / 2;
-          ctx.beginPath();
-          ctx.moveTo(Math.cos(ang) * 11.5, Math.sin(ang) * 11.5);
-          ctx.lineTo(Math.cos(ang) * 17.5, Math.sin(ang) * 17.5);
-          ctx.stroke();
-        }
-        ctx.restore();
-
-        ctx.fillStyle = `rgba(255, 247, 228, ${(a * 0.76).toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(this.mx, this.my, 1.65, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-  }
-
   let webglStage = null;
   let ambientCanvas = null;
   let celestialLayer = null;
+  let veilTimer = null;
+  let timeScaleTimer = null;
   const stageAnim = {
     fromIdx: 0,
     toIdx: 0,
     startTime: 0,
-    duration: 1220,
+    duration: 680,
     active: false,
-    mode: 1,
+    mode: 0,
     cx: 0.5,
     cy: 0.48
   };
@@ -1680,19 +1248,18 @@
       "../assets/realm-1-stardust.jpg",
       "../assets/realm-3-forest.jpg",
       "../assets/realm-twilight-astral.jpg",
-      "../assets/realm-4-grotto.jpg"
+      "../assets/realm-4-grotto.jpg",
+      "../assets/realm-5-skymeadow.jpg"
     ];
   }
 
   function initAtmosphericEngine() {
-    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const realms = getRealmPaths();
-
     const glCanvas = document.getElementById("webgl-stage");
     if (window.WebGLDreamStage && glCanvas) {
       try {
         webglStage = new window.WebGLDreamStage(glCanvas, realms);
-        webglStage.setTransition(0, 0, 0, 1, 0.5, 0.5, 0);
+        webglStage.setTransition(0, 0, 0, 0, 0.5, 0.5, 0);
       } catch (_) {
         document.body.classList.add("webgl-fallback");
       }
@@ -1700,10 +1267,18 @@
       document.body.classList.add("webgl-fallback");
     }
 
-    ambientCanvas = new AmbientRealmCanvas(document.getElementById("ambient-canvas"));
-    celestialLayer = new CelestialInteractionLayer(document.getElementById("interaction-fx-canvas"), ambientCanvas);
+    const Engine = window.BrandMotionEngine;
+    if (Engine?.AmbientRealmCanvas) {
+      ambientCanvas = new Engine.AmbientRealmCanvas(document.getElementById("ambient-canvas"));
+    }
+    if (Engine?.CelestialInteractionLayer) {
+      celestialLayer = new Engine.CelestialInteractionLayer(
+        document.getElementById("interaction-fx-canvas"),
+        ambientCanvas
+      );
+    }
 
-    // Subtle candlelit pointer spotlight on primary sheets
+    // Subtle candlelit pointer spotlight on monograph paper sheets
     document.addEventListener(
       "mousemove",
       (e) => {
@@ -1716,29 +1291,34 @@
       { passive: true }
     );
 
-    if (reduced) {
-      if (webglStage) webglStage.render(0);
-      return;
-    }
-
     function frame(now) {
-      if (webglStage) {
-        if (stageAnim.active) {
-          const raw = clamp((now - stageAnim.startTime) / stageAnim.duration, 0, 1);
-          const eased = easeInOutCubic(raw);
-          const vel = Math.sin(raw * Math.PI) * 26;
-          webglStage.setTransition(stageAnim.fromIdx, stageAnim.toIdx, eased, stageAnim.mode, stageAnim.cx, stageAnim.cy, vel);
-          if (raw >= 1) {
-            stageAnim.active = false;
-            webglStage.setTransition(stageAnim.toIdx, stageAnim.toIdx, 0, stageAnim.mode, 0.5, 0.5, 0);
-            if (ambientCanvas) ambientCanvas.setTimeScale(1.0);
-          }
-        }
-        webglStage.render(now);
-      }
-      if (ambientCanvas) ambientCanvas.render(now);
-      if (celestialLayer) celestialLayer.render(now);
       requestAnimationFrame(frame);
+      try {
+        if (webglStage) {
+          if (stageAnim.active) {
+            const raw = clamp((now - stageAnim.startTime) / stageAnim.duration, 0, 1);
+            const eased = easeInOutCubic(raw);
+            const vel = Math.sin(raw * Math.PI) * 18;
+            webglStage.setTransition(
+              stageAnim.fromIdx,
+              stageAnim.toIdx,
+              eased,
+              stageAnim.mode,
+              stageAnim.cx,
+              stageAnim.cy,
+              vel
+            );
+            if (raw >= 1) {
+              stageAnim.active = false;
+              webglStage.setTransition(stageAnim.toIdx, stageAnim.toIdx, 0, stageAnim.mode, 0.5, 0.5, 0);
+              if (ambientCanvas) ambientCanvas.setTimeScale(1.0);
+            }
+          }
+          webglStage.render(now);
+        }
+        if (ambientCanvas) ambientCanvas.render(now);
+        if (celestialLayer) celestialLayer.render(now);
+      } catch (_) {}
     }
     requestAnimationFrame(frame);
   }
@@ -1746,19 +1326,20 @@
   function triggerRealmShaderTransition(nextIdx, theme, modeOverride) {
     if (ambientCanvas) {
       ambientCanvas.setTheme(theme || "stardust");
-      ambientCanvas.setTimeScale(2.7);
-      setTimeout(() => ambientCanvas && ambientCanvas.setTimeScale(1.0), 820);
+      ambientCanvas.setTimeScale(2.1);
+      clearTimeout(timeScaleTimer);
+      timeScaleTimer = setTimeout(() => ambientCanvas && ambientCanvas.setTimeScale(1.0), 560);
     }
 
     const realms = getRealmPaths();
-    const clickNorm = celestialLayer ? celestialLayer.lastClickNorm : { x: 0.5, y: 0.48 };
+    const clickNorm = celestialLayer?.lastClickNorm || { x: 0.5, y: 0.48 };
     const veil = document.getElementById("chamber-veil");
     if (veil) {
       veil.style.setProperty("--veil-x", `${(clickNorm.x * 100).toFixed(1)}%`);
       veil.style.setProperty("--veil-y", `${(clickNorm.y * 100).toFixed(1)}%`);
     }
 
-    if (ambientCanvas && celestialLayer) {
+    if (ambientCanvas) {
       ambientCanvas.triggerShockwave(clickNorm.x * window.innerWidth, clickNorm.y * window.innerHeight);
     }
 
@@ -1768,14 +1349,14 @@
         stageAnim.fromIdx = prevIdx;
         stageAnim.toIdx = nextIdx;
         stageAnim.startTime = performance.now();
-        stageAnim.duration = modeOverride === 4 ? 580 : 1220;
-        // Mode 1: Vertigo Vortex + Frosted Iris | Mode 2: Liquid Submersion | Mode 3: Astral Warp | Mode 4: Door Suction
+        stageAnim.duration = modeOverride === 4 ? 420 : 680;
+        // Mode 0: Pearl Iris | Mode 2: Liquid Submersion | Mode 3: Astral Warp | Mode 4: Door Suction
         if (typeof modeOverride === "number") {
           stageAnim.mode = modeOverride;
-        } else if ((prevIdx === 0 && nextIdx === 1) || (prevIdx === 1 && nextIdx === 0)) {
-          stageAnim.mode = 1;
+        } else if (nextIdx === 0 || prevIdx === 0) {
+          stageAnim.mode = 0;
         } else if (nextIdx === 2 || prevIdx === 2) {
-          stageAnim.mode = prevIdx === 0 || nextIdx === 0 ? 3 : 2;
+          stageAnim.mode = 3;
         } else {
           stageAnim.mode = 2;
         }
@@ -1807,7 +1388,7 @@
     triggerRealmShaderTransition(0, "stardust", 4);
     setTimeout(() => {
       window.location.href = targetUrl;
-    }, 480);
+    }, 360);
   }
 
   /* --------------------------------------------------------------------------
@@ -2023,6 +1604,110 @@
     return path.split(".").reduce((acc, k) => (acc && acc[k] !== undefined ? acc[k] : undefined), obj);
   }
 
+  function findModelMeta(kind, modelId) {
+    if (kind === "text") {
+      for (const g of MODEL_CATALOG.textGroups) {
+        const hit = g.models.find((m) => m.id === modelId);
+        if (hit) return hit;
+      }
+    } else if (kind === "image") {
+      for (const g of MODEL_CATALOG.imageGroups) {
+        const hit = g.models.find((m) => m.id === modelId);
+        if (hit) return hit;
+      }
+    } else if (kind === "video") {
+      return MODEL_CATALOG.videoOmni.find((m) => m.id === modelId) || null;
+    }
+    return null;
+  }
+
+  function applyTierPill(pillId, tier) {
+    const el = document.getElementById(pillId);
+    if (!el) return;
+    const t = tier || "paid";
+    const labels = dict().tiers || { free: "FREE", freemium: "FREE / PAID", paid: "PAID" };
+    el.textContent = labels[t] || labels.paid;
+    el.classList.remove("is-free", "is-freemium", "is-paid");
+    el.classList.add(t === "free" ? "is-free" : t === "freemium" ? "is-freemium" : "is-paid");
+  }
+
+  function updateModelTierPills() {
+    const textId = document.getElementById("gemini-model-select")?.value || "gemini-helium";
+    const textMeta = findModelMeta("text", textId);
+    applyTierPill("text-model-tier-pill", textMeta?.tier || "freemium");
+
+    const imgId = document.getElementById("img-model-select")?.value || "gemini-nano-banana-3";
+    const imgMeta = findModelMeta("image", imgId);
+    applyTierPill("img-model-tier-pill", imgMeta?.tier || "paid");
+
+    // Auto-clamp Size selector to 1K for 1K-only image models (Lite / 2.5 Flash Image)
+    const sizeSel = document.getElementById("img-size-select");
+    if (sizeSel) {
+      const only1k = imgMeta?.maxSize === "1K";
+      const opt2k = sizeSel.querySelector('option[value="2K"]');
+      if (opt2k) opt2k.disabled = only1k;
+      if (only1k && sizeSel.value !== "1K") sizeSel.value = "1K";
+    }
+
+    const vidId = document.getElementById("vid-model-select")?.value || "gemini-omni-1.2-flash";
+    const vidMeta = findModelMeta("video", vidId);
+    applyTierPill("vid-model-tier-pill", vidMeta?.tier || "paid");
+  }
+
+  function renderModelSelects() {
+    const isZh = state.lang === "zh";
+
+    const textSel = document.getElementById("gemini-model-select");
+    if (textSel) {
+      const prev = textSel.value || "gemini-helium";
+      textSel.innerHTML = MODEL_CATALOG.textGroups
+        .map(
+          (g) =>
+            `<optgroup label="${escapeHtml(isZh ? g.labelZh : g.labelEn)}">${g.models
+              .map((m) => `<option value="${escapeHtml(m.id)}">${escapeHtml(isZh ? m.zh : m.en)}</option>`)
+              .join("")}</optgroup>`
+        )
+        .join("");
+      textSel.value = findModelMeta("text", prev) ? prev : "gemini-helium";
+    }
+
+    const imgSel = document.getElementById("img-model-select");
+    if (imgSel) {
+      const prev = imgSel.value || "gemini-nano-banana-3";
+      imgSel.innerHTML = MODEL_CATALOG.imageGroups
+        .map(
+          (g) =>
+            `<optgroup label="${escapeHtml(isZh ? g.labelZh : g.labelEn)}">${g.models
+              .map((m) => `<option value="${escapeHtml(m.id)}">${escapeHtml(isZh ? m.zh : m.en)}</option>`)
+              .join("")}</optgroup>`
+        )
+        .join("");
+      imgSel.value = findModelMeta("image", prev) ? prev : "gemini-nano-banana-3";
+    }
+
+    const vidSel = document.getElementById("vid-model-select");
+    if (vidSel) {
+      const prev = vidSel.value || "gemini-omni-1.2-flash";
+      vidSel.innerHTML = MODEL_CATALOG.videoOmni
+        .map((m) => `<option value="${escapeHtml(m.id)}">${escapeHtml(isZh ? m.zh : m.en)}</option>`)
+        .join("");
+      vidSel.value = findModelMeta("video", prev) ? prev : "gemini-omni-1.2-flash";
+    }
+
+    updateModelTierPills();
+  }
+
+  function extractJsonPayload(rawText) {
+    let cleaned = String(rawText || "").trim();
+    cleaned = cleaned.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+    if (cleaned && !cleaned.startsWith("{")) {
+      const start = cleaned.indexOf("{");
+      const end = cleaned.lastIndexOf("}");
+      if (start !== -1 && end > start) cleaned = cleaned.slice(start, end + 1);
+    }
+    return JSON.parse(cleaned);
+  }
+
   function applyStaticTranslations() {
     const d = dict();
     document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
@@ -2066,15 +1751,16 @@
       sortSel.value = cur;
     }
 
-    // Chamber III placeholders, chips & API note
+    // Chamber III placeholders, chips, model selects & API status
     const steerTa = document.getElementById("director-steering-input");
     if (steerTa) steerTa.placeholder = d.c3.steerPlaceholder;
     const editIn = document.getElementById("img-edit-input");
     if (editIn) editIn.placeholder = d.img.editPlaceholder;
 
+    renderModelSelects();
     setText("gemini-drawer-btn-label", state.localProxyAvailable ? d.c3.apiBtnProxy : d.c3.apiBtn);
-    setText("c3-api-desc", state.localProxyAvailable ? d.c3.apiDescProxy : d.c3.apiDescDirect);
     setText("gemini-live-status", state.localProxyAvailable ? d.c3.statusProxy : d.c3.statusStandby);
+    syncAllKeyInputs();
 
     const chipsWrap = document.getElementById("steering-quick-chips");
     if (chipsWrap) {
@@ -2098,20 +1784,15 @@
   }
 
   /* --------------------------------------------------------------------------
-   * 3-Chamber Navigation & Synchronized WebGL Transition
+   * 3-Chamber Navigation & Silky 60fps Synchronized WebGL Transition
    * -------------------------------------------------------------------------- */
   function switchChamber(chamberKey, options = {}) {
     if (!CHAMBER_ORDER.includes(chamberKey)) return;
     const changed = state.activeChamber !== chamberKey;
     state.activeChamber = chamberKey;
 
-    if (changed) {
-      const veil = document.getElementById("chamber-veil");
-      if (veil) {
-        veil.classList.add("is-flashing");
-        setTimeout(() => veil.classList.remove("is-flashing"), 420);
-      }
-      transitionRealmToChamber(chamberKey);
+    if (!options.keepScroll && window.scrollY > 4) {
+      window.scrollTo(0, 0);
     }
 
     document.querySelectorAll(".chamber-tab").forEach((btn) => {
@@ -2127,19 +1808,35 @@
       panel.classList.toggle("is-active", active);
     });
 
-    if (chamberKey === "deepdive" && options.subtab) {
-      switchChamber2Subtab(options.subtab, true);
-    }
-    if (chamberKey === "studio") {
-      if (options.synthesizeFresh || !state.activeStrategy) {
-        synthesizeStrategy({ mode: "fresh" });
-      } else {
-        renderChamber3Anchor();
+    if (changed) {
+      const veil = document.getElementById("chamber-veil");
+      if (veil) {
+        veil.classList.add("is-flashing");
+        clearTimeout(veilTimer);
+        veilTimer = setTimeout(() => veil.classList.remove("is-flashing"), 260);
       }
+      transitionRealmToChamber(chamberKey);
     }
 
-    if (!options.keepScroll) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    // Defer heavy secondary DOM work to next frame so transition starts smoothly at 60fps
+    const finalizeChamber = () => {
+      if (chamberKey === "deepdive" && options.subtab) {
+        switchChamber2Subtab(options.subtab, true);
+      }
+      if (chamberKey === "studio") {
+        if (options.synthesizeFresh || !state.activeStrategy) {
+          synthesizeStrategy({ mode: "fresh" });
+        } else {
+          renderChamber3Anchor();
+        }
+        syncAllKeyInputs();
+      }
+    };
+
+    if (changed && typeof requestAnimationFrame === "function") {
+      requestAnimationFrame(finalizeChamber);
+    } else {
+      finalizeChamber();
     }
   }
 
@@ -3426,13 +3123,14 @@
   }
 
   function getSessionGeminiKey() {
-    const input = document.getElementById("gemini-api-key");
-    const typed = (input?.value || "").trim();
-    if (typed) {
-      try {
-        sessionStorage.setItem("tertia_gemini_session_key", typed);
-      } catch (_) {}
-      return typed;
+    for (const id of ["img-inline-key-input", "vid-inline-key-input", "gemini-api-key"]) {
+      const val = (document.getElementById(id)?.value || "").trim();
+      if (val) {
+        try {
+          sessionStorage.setItem("tertia_gemini_session_key", val);
+        } catch (_) {}
+        return val;
+      }
     }
     try {
       return (sessionStorage.getItem("tertia_gemini_session_key") || "").trim();
@@ -3441,10 +3139,62 @@
     }
   }
 
+  function setSessionGeminiKey(rawVal, sourceId = "") {
+    const val = String(rawVal || "").trim();
+    try {
+      if (val) sessionStorage.setItem("tertia_gemini_session_key", val);
+      else sessionStorage.removeItem("tertia_gemini_session_key");
+    } catch (_) {}
+    ["gemini-api-key", "img-inline-key-input", "vid-inline-key-input"].forEach((id) => {
+      if (id === sourceId) return;
+      const el = document.getElementById(id);
+      if (el && el.value !== val) el.value = val;
+    });
+    syncAllKeyInputs();
+  }
+
+  function syncAllKeyInputs() {
+    const d = dict();
+    const key = getSessionGeminiKey();
+    const hasKey = Boolean(key);
+    const hideBars = state.localProxyAvailable;
+
+    ["gemini-api-key", "img-inline-key-input", "vid-inline-key-input"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el && document.activeElement !== el && el.value !== key) el.value = key;
+    });
+
+    const imgBar = document.getElementById("img-inline-key-bar");
+    const imgState = document.getElementById("img-inline-key-state");
+    if (imgBar) {
+      imgBar.hidden = hideBars;
+      imgBar.classList.toggle("is-ready", hasKey);
+      if (hasKey) imgBar.classList.remove("is-missing");
+    }
+    if (imgState) {
+      imgState.textContent = hasKey ? d.c3.keyReady : d.c3.keyMissing;
+      imgState.classList.toggle("is-ready", hasKey);
+      imgState.classList.toggle("is-missing", !hasKey);
+    }
+
+    const vidBar = document.getElementById("vid-inline-key-bar");
+    const vidState = document.getElementById("vid-inline-key-state");
+    if (vidBar) {
+      vidBar.hidden = hideBars || state.videoProvider !== "omni";
+      vidBar.classList.toggle("is-ready", hasKey);
+      if (hasKey) vidBar.classList.remove("is-missing");
+    }
+    if (vidState) {
+      vidState.textContent = hasKey ? d.c3.keyReady : d.c3.keyMissing;
+      vidState.classList.toggle("is-ready", hasKey);
+      vidState.classList.toggle("is-missing", !hasKey);
+    }
+  }
+
   async function runLiveGeminiStrategy(isRefine = false) {
     const statusEl = document.getElementById("gemini-live-status");
     const modelSel = document.getElementById("gemini-model-select");
-    const model = modelSel?.value || "gemini-3-flash-preview";
+    const model = modelSel?.value || "gemini-helium";
     const apiKey = getSessionGeminiKey();
 
     if (!state.localProxyAvailable && !apiKey) {
@@ -3459,6 +3209,11 @@
     }
 
     if (statusEl) statusEl.textContent = dict().c3.statusCalling(model);
+    const fb = document.getElementById("c3-steering-feedback");
+    if (fb) {
+      fb.hidden = false;
+      fb.textContent = dict().c3.statusCalling(model);
+    }
 
     const tags = getActiveTargetTags();
     const isZh = state.lang === "zh";
@@ -3539,6 +3294,12 @@ Return ONLY valid JSON matching this schema:
         parsed = data.strategy || data;
       } else {
         const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+        const genCfg = { temperature: 0.65 };
+        if (model.startsWith("gemma-")) {
+          genCfg.thinkingConfig = { thinkingLevel: "minimal" };
+        } else {
+          genCfg.responseMimeType = "application/json";
+        }
         const resp = await fetch(endpoint, {
           method: "POST",
           headers: {
@@ -3547,17 +3308,18 @@ Return ONLY valid JSON matching this schema:
           },
           body: JSON.stringify({
             contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: { responseMimeType: "application/json", temperature: 0.65 }
+            generationConfig: genCfg
           })
         });
         if (!resp.ok) {
           const errTxt = await resp.text();
-          throw new Error(`HTTP ${resp.status}: ${errTxt.slice(0, 120)}`);
+          throw new Error(`HTTP ${resp.status}: ${errTxt.slice(0, 140)}`);
         }
         const payload = await resp.json();
-        const rawText = payload?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-        const cleaned = rawText.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
-        parsed = JSON.parse(cleaned);
+        const parts = payload?.candidates?.[0]?.content?.parts || [];
+        const nonThought = parts.filter((p) => p && typeof p.text === "string" && !p.thought);
+        const rawText = (nonThought.length ? nonThought[nonThought.length - 1].text : parts[parts.length - 1]?.text) || "";
+        parsed = extractJsonPayload(rawText);
       }
 
       // Deterministic Brand Firewall auto-repair on live LLM output
@@ -3585,11 +3347,19 @@ Return ONLY valid JSON matching this schema:
       };
 
       if (statusEl) statusEl.textContent = dict().c3.statusDone(model);
+      if (fb) {
+        fb.hidden = false;
+        fb.textContent = dict().c3.statusDone(model);
+      }
       renderStrategySheet();
       if (!state.imagePromptEdited) syncImagePromptFromCampaign();
       if (!state.videoPromptEdited) syncVideoPromptFromCampaign();
     } catch (err) {
       if (statusEl) statusEl.textContent = `ERROR: ${err.message}`;
+      if (fb) {
+        fb.hidden = false;
+        fb.textContent = `ERROR: ${err.message}`;
+      }
     }
   }
 
@@ -3861,37 +3631,105 @@ Return ONLY valid JSON matching this schema:
     if (mode === "shoot") renderShootBlueprint();
   }
 
-  function extractMediaFromInteractionsPayload(payload, mediaType) {
-    const candidates = [];
-    const visit = (node) => {
-      if (!node || typeof node !== "object") return;
-      if (Array.isArray(node)) {
-        node.forEach(visit);
-        return;
-      }
-      if (node.type === mediaType || (node.mime_type && String(node.mime_type).startsWith(`${mediaType}/`))) {
-        const b64 = node.data || node.b64_json || node.inline_data?.data || node.bytes;
-        const mime = node.mime_type || node.inline_data?.mime_type || (mediaType === "video" ? "video/mp4" : "image/jpeg");
-        if (b64) candidates.push({ b64, mime, uri: node.uri || "" });
-        else if (node.uri) candidates.push({ b64: "", mime, uri: node.uri });
-      }
-      if (node.inlineData?.data && String(node.inlineData.mimeType || "").startsWith(`${mediaType}/`)) {
-        candidates.push({ b64: node.inlineData.data, mime: node.inlineData.mimeType, uri: "" });
-      }
-      Object.values(node).forEach(visit);
-    };
-    visit(payload);
-    return candidates[0] || null;
+  let activeImageObjectUrl = "";
+  let activeVideoObjectUrl = "";
+
+  function base64ToObjectUrl(b64, mime) {
+    try {
+      const bin = atob(b64);
+      const len = bin.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+      return URL.createObjectURL(new Blob([bytes], { type: mime || "application/octet-stream" }));
+    } catch (_) {
+      return `data:${mime || "application/octet-stream"};base64,${b64}`;
+    }
   }
 
-  function showImageResult(srcUrl, captionText, rawBase64 = "", mime = "image/jpeg", interactionId = "") {
+  function extractMediaFromInteractionsPayload(payload, mediaType) {
+    const collect = (root) => {
+      const found = [];
+      const visit = (node) => {
+        if (!node || typeof node !== "object") return;
+        if (Array.isArray(node)) {
+          node.forEach(visit);
+          return;
+        }
+        if (node.type === mediaType || (node.mime_type && String(node.mime_type).startsWith(`${mediaType}/`))) {
+          const b64 = node.data || node.b64_json || node.inline_data?.data || node.bytes;
+          const mime = node.mime_type || node.inline_data?.mime_type || (mediaType === "video" ? "video/mp4" : "image/jpeg");
+          if (b64) found.push({ b64, mime, uri: node.uri || "" });
+          else if (node.uri) found.push({ b64: "", mime, uri: node.uri });
+        }
+        if (node.inlineData?.data && String(node.inlineData.mimeType || "").startsWith(`${mediaType}/`)) {
+          found.push({ b64: node.inlineData.data, mime: node.inlineData.mimeType, uri: "" });
+        }
+        Object.values(node).forEach(visit);
+      };
+      visit(root);
+      return found;
+    };
+
+    // Prioritize output steps / candidates before scanning full payload (avoids echoed input images!)
+    if (Array.isArray(payload?.steps) && payload.steps.length) {
+      const inSteps = collect(payload.steps);
+      if (inSteps.length) return inSteps[inSteps.length - 1];
+    }
+    if (Array.isArray(payload?.candidates) && payload.candidates.length) {
+      const inCand = collect(payload.candidates);
+      if (inCand.length) return inCand[inCand.length - 1];
+    }
+    if (Array.isArray(payload?.outputs) && payload.outputs.length) {
+      const inOut = collect(payload.outputs);
+      if (inOut.length) return inOut[inOut.length - 1];
+    }
+    const all = collect(payload);
+    return all[all.length - 1] || null;
+  }
+
+  function setMediaStatus(elId, msg, isError = false) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    el.textContent = msg || "";
+    el.classList.toggle("is-error", Boolean(isError));
+  }
+
+  function setImageLoading(loading, labelText = "") {
+    const ov = document.getElementById("img-loading-overlay");
+    const txt = document.getElementById("img-loading-text");
+    if (ov) ov.hidden = !loading;
+    if (txt && labelText) txt.textContent = labelText;
+  }
+
+  function setVideoLoading(loading, labelText = "") {
+    const ov = document.getElementById("vid-loading-overlay");
+    const txt = document.getElementById("vid-loading-text");
+    if (ov) ov.hidden = !loading;
+    if (txt && labelText) txt.textContent = labelText;
+  }
+
+  function showImageResult(srcUrl, captionText, rawBase64 = "", mime = "image/jpeg", interactionId = "", isObjectUrl = false) {
     const ph = document.getElementById("img-placeholder");
     const fig = document.getElementById("img-figure");
     const imgEl = document.getElementById("img-output-el");
     const capEl = document.getElementById("img-caption-text");
     const dlEl = document.getElementById("img-download-link");
+
+    if (activeImageObjectUrl && activeImageObjectUrl !== srcUrl) {
+      try {
+        URL.revokeObjectURL(activeImageObjectUrl);
+      } catch (_) {}
+      activeImageObjectUrl = "";
+    }
+    if (isObjectUrl) activeImageObjectUrl = srcUrl;
+
     if (ph) ph.hidden = true;
-    if (fig) fig.hidden = false;
+    if (fig) {
+      fig.hidden = false;
+      fig.classList.remove("is-fresh");
+      void fig.offsetWidth;
+      fig.classList.add("is-fresh");
+    }
     if (imgEl) imgEl.src = srcUrl;
     if (capEl) capEl.textContent = captionText;
     if (dlEl) dlEl.href = srcUrl;
@@ -3907,10 +3745,10 @@ Return ONLY valid JSON matching this schema:
   }
 
   async function generatePhotorealisticImage(isEdit = false) {
-    const statusEl = document.getElementById("img-status-line");
     const model = document.getElementById("img-model-select")?.value || "gemini-nano-banana-3";
     const aspect_ratio = document.getElementById("img-aspect-select")?.value || "3:4";
-    const image_size = document.getElementById("img-size-select")?.value || "1K";
+    const rawSize = document.getElementById("img-size-select")?.value || "1K";
+    const image_size = findModelMeta("image", model)?.maxSize === "1K" ? "1K" : rawSize;
     const promptText = isEdit
       ? (document.getElementById("img-edit-input")?.value || "").trim()
       : (document.getElementById("img-prompt-input")?.value || "").trim();
@@ -3918,13 +3756,30 @@ Return ONLY valid JSON matching this schema:
 
     if (!promptText) return;
     if (!state.localProxyAvailable && !apiKey) {
-      if (statusEl) statusEl.textContent = dict().img.needKey;
+      setMediaStatus("img-status-line", dict().img.needKey, true);
+      const bar = document.getElementById("img-inline-key-bar");
+      if (bar) {
+        bar.hidden = false;
+        bar.classList.add("is-missing");
+      }
+      document.getElementById("img-inline-key-input")?.focus();
       return;
     }
 
-    if (statusEl) statusEl.textContent = dict().img.generating(model);
     const btn = document.getElementById(isEdit ? "btn-edit-image" : "btn-generate-image");
     if (btn) btn.disabled = true;
+
+    let elapsed = 0;
+    const tickLabel = () => {
+      const msg = dict().img.generating(model, elapsed);
+      setMediaStatus("img-status-line", msg, false);
+      setImageLoading(true, msg);
+    };
+    tickLabel();
+    const timerId = setInterval(() => {
+      elapsed += 1;
+      tickLabel();
+    }, 1000);
 
     try {
       const bodyPayload = {
@@ -3941,7 +3796,6 @@ Return ONLY valid JSON matching this schema:
         bodyPayload.previous_interaction_id = state.lastImageInteractionId;
       }
 
-      let payload;
       if (state.localProxyAvailable) {
         const headers = { "Content-Type": "application/json" };
         if (apiKey) headers["X-Studio-Key"] = apiKey;
@@ -3957,43 +3811,91 @@ Return ONLY valid JSON matching this schema:
             previous_interaction_id: isEdit && state.lastImageInteractionId ? state.lastImageInteractionId : null
           })
         });
-        payload = await resp.json();
+        const payload = await resp.json();
         if (!resp.ok || payload.ok === false) throw new Error(payload.error || `HTTP ${resp.status}`);
         const interId = payload.interaction_id || payload.id || "";
         const dataUri = payload.data_uri || "";
         const b64 = dataUri.includes(",") ? dataUri.split(",")[1] : "";
+        const mime = payload.mime_type || "image/jpeg";
         if (!dataUri) throw new Error("No image data URI returned by studio proxy.");
-        showImageResult(dataUri, dict().img.liveCaption(model, aspect_ratio, image_size), b64, payload.mime_type || "image/jpeg", interId);
-        if (statusEl) statusEl.textContent = dict().img.liveCaption(model, aspect_ratio, image_size);
+        const displayUrl = b64 ? base64ToObjectUrl(b64, mime) : dataUri;
+        const caption = dict().img.liveCaption(model, aspect_ratio, image_size);
+        showImageResult(displayUrl, caption, b64, mime, interId, Boolean(b64));
+        setMediaStatus("img-status-line", caption, false);
         return;
-      } else {
-        // Direct browser POST to Gemini Interactions API — ONLY Content-Type and x-goog-api-key!
-        const resp = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-goog-api-key": apiKey
-          },
-          body: JSON.stringify(bodyPayload)
-        });
-        if (!resp.ok) {
-          const errTxt = await resp.text();
-          throw new Error(`HTTP ${resp.status}: ${errTxt.slice(0, 140)}`);
-        }
-        payload = await resp.json();
       }
 
-      const media = extractMediaFromInteractionsPayload(payload, "image");
-      const interId = payload.id || payload.interaction_id || "";
-      if (!media || (!media.b64 && !media.uri)) {
-        throw new Error("No image payload returned by model.");
+      // Primary route: Direct browser POST to Gemini Interactions API (verified CORS HTTP 200 across all 4 models)
+      let payload = null;
+      let media = null;
+      let interId = "";
+
+      const resp = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey
+        },
+        body: JSON.stringify(bodyPayload)
+      });
+
+      if (resp.ok) {
+        payload = await resp.json();
+        interId = payload.id || payload.interaction_id || "";
+        media = extractMediaFromInteractionsPayload(payload, "image");
+        if (!media && interId && payload.status && payload.status !== "completed" && payload.status !== "failed") {
+          for (let step = 1; step <= 16; step++) {
+            await new Promise((r) => setTimeout(r, 2000));
+            const pResp = await fetch(
+              `https://generativelanguage.googleapis.com/v1beta/interactions/${encodeURIComponent(interId)}`,
+              { headers: { "x-goog-api-key": apiKey } }
+            );
+            if (!pResp.ok) break;
+            const pData = await pResp.json();
+            media = extractMediaFromInteractionsPayload(pData, "image");
+            if (media || pData.status === "failed" || pData.status === "completed") break;
+          }
+        }
+      } else {
+        const errTxt = await resp.text();
+        // Automatic fallback to :generateContent if interactions endpoint rejects a model/option
+        const gcResp = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "x-goog-api-key": apiKey
+            },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: promptText }] }],
+              generationConfig: {
+                responseModalities: ["IMAGE"],
+                imageConfig: { aspectRatio: aspect_ratio, imageSize: image_size }
+              }
+            })
+          }
+        );
+        if (!gcResp.ok) {
+          throw new Error(`HTTP ${resp.status}: ${errTxt.slice(0, 140)}`);
+        }
+        payload = await gcResp.json();
+        media = extractMediaFromInteractionsPayload(payload, "image");
       }
-      const dataUrl = media.b64 ? `data:${media.mime};base64,${media.b64}` : media.uri;
-      showImageResult(dataUrl, dict().img.liveCaption(model, aspect_ratio, image_size), media.b64 || "", media.mime, interId);
-      if (statusEl) statusEl.textContent = dict().img.liveCaption(model, aspect_ratio, image_size);
+
+      if (!media || (!media.b64 && !media.uri)) {
+        throw new Error("Model returned no image payload.");
+      }
+
+      const displayUrl = media.b64 ? base64ToObjectUrl(media.b64, media.mime) : media.uri;
+      const caption = dict().img.liveCaption(model, aspect_ratio, image_size);
+      showImageResult(displayUrl, caption, media.b64 || "", media.mime, interId, Boolean(media.b64));
+      setMediaStatus("img-status-line", caption, false);
     } catch (err) {
-      if (statusEl) statusEl.textContent = `ERROR: ${err.message}`;
+      setMediaStatus("img-status-line", `ERROR: ${err.message}`, true);
     } finally {
+      clearInterval(timerId);
+      setImageLoading(false);
       if (btn) btn.disabled = false;
     }
   }
@@ -4004,8 +3906,8 @@ Return ONLY valid JSON matching this schema:
     if (src.startsWith("data:") && src.includes(",")) {
       b64 = src.split(",")[1];
     }
-    showImageResult(src, dict().img.sampleCaption, b64, "image/jpeg", "");
-    setText("img-status-line", dict().img.sampleCaption);
+    showImageResult(src, dict().img.sampleCaption, b64, "image/jpeg", "", false);
+    setMediaStatus("img-status-line", dict().img.sampleCaption, false);
   }
 
   function renderShootBlueprint() {
@@ -4168,7 +4070,6 @@ Return ONLY valid JSON matching this schema:
   }
 
   function updateVideoProviderUI() {
-    const d = dict();
     const prov = state.videoProvider;
     document.querySelectorAll("#video-provider-tabs [data-vid-provider]").forEach((btn) => {
       const act = btn.dataset.vidProvider === prov;
@@ -4176,17 +4077,15 @@ Return ONLY valid JSON matching this schema:
       btn.setAttribute("aria-selected", String(act));
     });
 
-    const noteEl = document.getElementById("vid-provider-note");
-    if (noteEl) {
-      noteEl.textContent = prov === "omni" ? d.vid.noteOmni : prov === "muse" ? d.vid.noteMuse : d.vid.noteCustom;
-    }
-
     const gwBox = document.getElementById("vid-gateway-box");
+    const omniModelWrap = document.getElementById("vid-omni-model-wrap");
     const musePreset = document.getElementById("vid-muse-preset-row");
     const customModelWrap = document.getElementById("vid-custom-model-wrap");
     if (gwBox) gwBox.hidden = prov === "omni";
+    if (omniModelWrap) omniModelWrap.hidden = prov !== "omni";
     if (musePreset) musePreset.hidden = prov === "omni";
     if (customModelWrap) customModelWrap.hidden = prov !== "custom";
+    syncAllKeyInputs();
   }
 
   function updateI2VAvailability() {
@@ -4202,12 +4101,21 @@ Return ONLY valid JSON matching this schema:
     if (lbl) lbl.textContent = hasImg ? dict().vid.i2vReady : dict().vid.i2vLabel;
   }
 
-  function showVideoResult(srcUrl, captionText) {
+  function showVideoResult(srcUrl, captionText, isObjectUrl = false) {
     const ph = document.getElementById("vid-placeholder");
     const fig = document.getElementById("vid-figure");
     const vidEl = document.getElementById("vid-output-el");
     const capEl = document.getElementById("vid-caption-text");
     const dlEl = document.getElementById("vid-download-link");
+
+    if (activeVideoObjectUrl && activeVideoObjectUrl !== srcUrl) {
+      try {
+        URL.revokeObjectURL(activeVideoObjectUrl);
+      } catch (_) {}
+      activeVideoObjectUrl = "";
+    }
+    if (isObjectUrl) activeVideoObjectUrl = srcUrl;
+
     if (ph) ph.hidden = true;
     if (fig) fig.hidden = false;
     if (vidEl) {
@@ -4237,7 +4145,6 @@ Return ONLY valid JSON matching this schema:
   }
 
   async function generateMotionVideo() {
-    const statusEl = document.getElementById("vid-status-line");
     const btn = document.getElementById("btn-generate-video");
     const promptText = (document.getElementById("vid-prompt-input")?.value || "").trim();
     const duration = Number(document.getElementById("vid-duration-select")?.value || 6);
@@ -4248,14 +4155,31 @@ Return ONLY valid JSON matching this schema:
 
     const prov = state.videoProvider;
     if (prov === "omni") {
+      const omniModel = document.getElementById("vid-model-select")?.value || "gemini-omni-1.2-flash";
       const apiKey = getSessionGeminiKey();
       if (!state.localProxyAvailable && !apiKey) {
-        if (statusEl) statusEl.textContent = dict().img.needKey;
+        setMediaStatus("vid-status-line", dict().img.needKey, true);
+        const bar = document.getElementById("vid-inline-key-bar");
+        if (bar) {
+          bar.hidden = false;
+          bar.classList.add("is-missing");
+        }
+        document.getElementById("vid-inline-key-input")?.focus();
         return;
       }
 
       if (btn) btn.disabled = true;
-      if (statusEl) statusEl.textContent = dict().vid.generating("gemini-omni-1.2-flash");
+      let elapsed = 0;
+      const tickLabel = () => {
+        const msg = dict().vid.generating(omniModel, elapsed);
+        setMediaStatus("vid-status-line", msg, false);
+        setVideoLoading(true, msg);
+      };
+      tickLabel();
+      const timerId = setInterval(() => {
+        elapsed += 1;
+        tickLabel();
+      }, 1000);
 
       try {
         let inputPart = promptText;
@@ -4272,7 +4196,7 @@ Return ONLY valid JSON matching this schema:
         }
 
         const bodyPayload = {
-          model: "gemini-omni-1.2-flash",
+          model: omniModel,
           input: inputPart,
           response_format: {
             type: "video",
@@ -4291,7 +4215,7 @@ Return ONLY valid JSON matching this schema:
             body: JSON.stringify({
               provider: "gemini_omni",
               prompt: promptText,
-              model: "gemini-omni-1.2-flash",
+              model: omniModel,
               aspect_ratio,
               duration_seconds: duration,
               resolution,
@@ -4302,12 +4226,18 @@ Return ONLY valid JSON matching this schema:
           if (!resp.ok || data.ok === false) throw new Error(data.error || `HTTP ${resp.status}`);
           const src = data.video_data_uri || data.video_url;
           if (!src) throw new Error("No video payload returned by studio proxy.");
-          showVideoResult(src, dict().vid.liveCaption("gemini-omni-1.2-flash", duration, resolution));
-          if (statusEl) statusEl.textContent = dict().vid.liveCaption("gemini-omni-1.2-flash", duration, resolution);
+          let displaySrc = src;
+          let isObj = false;
+          if (src.startsWith("data:") && src.includes(",")) {
+            displaySrc = base64ToObjectUrl(src.split(",")[1], data.mime_type || "video/mp4");
+            isObj = true;
+          }
+          const caption = dict().vid.liveCaption(omniModel, duration, resolution);
+          showVideoResult(displaySrc, caption, isObj);
+          setMediaStatus("vid-status-line", caption, false);
           return;
         }
 
-        // Direct browser POST to Gemini Interactions API — ONLY Content-Type & x-goog-api-key!
         const resp = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
           method: "POST",
           headers: {
@@ -4323,10 +4253,11 @@ Return ONLY valid JSON matching this schema:
         const payload = await resp.json();
 
         let media = extractMediaFromInteractionsPayload(payload, "video");
-        // Poll if interaction returned in_progress
         if (!media && payload.id) {
           for (let step = 1; step <= 24; step++) {
-            if (statusEl) statusEl.textContent = dict().vid.polling(payload.id.slice(0, 12), step);
+            const pMsg = dict().vid.polling(payload.id.slice(0, 12), step);
+            setMediaStatus("vid-status-line", pMsg, false);
+            setVideoLoading(true, pMsg);
             await new Promise((r) => setTimeout(r, 3500));
             const pollResp = await fetch(
               `https://generativelanguage.googleapis.com/v1beta/interactions/${encodeURIComponent(payload.id)}`,
@@ -4342,18 +4273,21 @@ Return ONLY valid JSON matching this schema:
         if (!media || (!media.b64 && !media.uri)) {
           throw new Error("No video payload returned.");
         }
-        const videoSrc = media.b64 ? `data:${media.mime || "video/mp4"};base64,${media.b64}` : media.uri;
-        showVideoResult(videoSrc, dict().vid.liveCaption("gemini-omni-1.2-flash", duration, resolution));
-        if (statusEl) statusEl.textContent = dict().vid.liveCaption("gemini-omni-1.2-flash", duration, resolution);
+        const videoSrc = media.b64 ? base64ToObjectUrl(media.b64, media.mime || "video/mp4") : media.uri;
+        const caption = dict().vid.liveCaption(omniModel, duration, resolution);
+        showVideoResult(videoSrc, caption, Boolean(media.b64));
+        setMediaStatus("vid-status-line", caption, false);
       } catch (err) {
-        if (statusEl) statusEl.textContent = `ERROR: ${err.message}`;
+        setMediaStatus("vid-status-line", `ERROR: ${err.message}`, true);
       } finally {
+        clearInterval(timerId);
+        setVideoLoading(false);
         if (btn) btn.disabled = false;
       }
       return;
     }
 
-    // Async /v1/videos provider (Meta Muse Video 2 or Kling 4.5 / Seedance 2.6 / Custom)
+    // Async /v1/videos provider (Meta Muse Video 2 or Custom)
     const gwUrl = (document.getElementById("vid-gateway-url")?.value || "").trim().replace(/\/+$/, "");
     const gwKey = (document.getElementById("vid-gateway-key")?.value || "").trim();
     const skillPreset = document.getElementById("vid-skill-preset")?.value || "tvc_product_hero";
@@ -4368,12 +4302,23 @@ Return ONLY valid JSON matching this schema:
     }
 
     if (!state.localProxyAvailable && (!gwUrl || !gwKey)) {
-      if (statusEl) statusEl.textContent = dict().vid.needGateway;
+      setMediaStatus("vid-status-line", dict().vid.needGateway, true);
+      document.getElementById(!gwUrl ? "vid-gateway-url" : "vid-gateway-key")?.focus();
       return;
     }
 
     if (btn) btn.disabled = true;
-    if (statusEl) statusEl.textContent = dict().vid.generating(modelId);
+    let elapsed = 0;
+    const tickLabel = () => {
+      const msg = dict().vid.generating(modelId, elapsed);
+      setMediaStatus("vid-status-line", msg, false);
+      setVideoLoading(true, msg);
+    };
+    tickLabel();
+    const timerId = setInterval(() => {
+      elapsed += 1;
+      tickLabel();
+    }, 1000);
 
     try {
       let refDataUri = null;
@@ -4406,7 +4351,9 @@ Return ONLY valid JSON matching this schema:
         let videoUrl = job.video_url || job.video_data_uri || "";
         if (!videoUrl && job.poll_endpoint) {
           for (let step = 1; step <= 30; step++) {
-            if (statusEl) statusEl.textContent = dict().vid.polling(String(job.task_id || "job").slice(0, 14), step);
+            const pMsg = dict().vid.polling(String(job.task_id || "job").slice(0, 14), step);
+            setMediaStatus("vid-status-line", pMsg, false);
+            setVideoLoading(true, pMsg);
             await new Promise((r) => setTimeout(r, 3500));
             const pResp = await fetch("/api/studio/video/poll", {
               method: "POST",
@@ -4420,8 +4367,9 @@ Return ONLY valid JSON matching this schema:
           }
         }
         if (!videoUrl) throw new Error(job.error || "Video generation did not return a playable URL.");
-        showVideoResult(videoUrl, dict().vid.liveCaption(modelId, duration, resolution));
-        if (statusEl) statusEl.textContent = dict().vid.liveCaption(modelId, duration, resolution);
+        const caption = dict().vid.liveCaption(modelId, duration, resolution);
+        showVideoResult(videoUrl, caption, false);
+        setMediaStatus("vid-status-line", caption, false);
         return;
       }
 
@@ -4448,7 +4396,9 @@ Return ONLY valid JSON matching this schema:
       if (!videoUrl && job.id) {
         const pollBase = `${gwUrl}/v1/videos/${encodeURIComponent(job.id)}`;
         for (let step = 1; step <= 30; step++) {
-          if (statusEl) statusEl.textContent = dict().vid.polling(job.id.slice(0, 14), step);
+          const pMsg = dict().vid.polling(job.id.slice(0, 14), step);
+          setMediaStatus("vid-status-line", pMsg, false);
+          setVideoLoading(true, pMsg);
           await new Promise((r) => setTimeout(r, 3500));
           const pResp = await fetch(pollBase, { headers });
           if (!pResp.ok) break;
@@ -4459,19 +4409,22 @@ Return ONLY valid JSON matching this schema:
       }
 
       if (!videoUrl) throw new Error(job.error?.message || "Video generation did not return a playable URL.");
-      showVideoResult(videoUrl, dict().vid.liveCaption(modelId, duration, resolution));
-      if (statusEl) statusEl.textContent = dict().vid.liveCaption(modelId, duration, resolution);
+      const caption = dict().vid.liveCaption(modelId, duration, resolution);
+      showVideoResult(videoUrl, caption, false);
+      setMediaStatus("vid-status-line", caption, false);
     } catch (err) {
-      if (statusEl) statusEl.textContent = `ERROR: ${err.message}`;
+      setMediaStatus("vid-status-line", `ERROR: ${err.message}`, true);
     } finally {
+      clearInterval(timerId);
+      setVideoLoading(false);
       if (btn) btn.disabled = false;
     }
   }
 
   function loadSampleVideoProof() {
     const src = window.__TERTIA_SAMPLE_VIDEO__ || DEFAULT_SAMPLE_VIDEO;
-    showVideoResult(src, dict().vid.sampleCaption);
-    setText("vid-status-line", dict().vid.sampleCaption);
+    showVideoResult(src, dict().vid.sampleCaption, false);
+    setMediaStatus("vid-status-line", dict().vid.sampleCaption, false);
   }
 
   /* --------------------------------------------------------------------------
@@ -4621,7 +4574,7 @@ Return ONLY valid JSON matching this schema:
       renderChamber2Ledger();
     });
 
-    // Chamber III Controls
+    // Chamber III Controls & Synchronized Gemini Key Inputs
     document.getElementById("btn-back-filters")?.addEventListener("click", () => {
       switchChamber("deepdive", { subtab: "ledger" });
     });
@@ -4632,30 +4585,36 @@ Return ONLY valid JSON matching this schema:
       const willOpen = drawer.hidden;
       drawer.hidden = !willOpen;
       evt.currentTarget.setAttribute("aria-expanded", String(willOpen));
-      if (willOpen) {
-        try {
-          const saved = sessionStorage.getItem("tertia_gemini_session_key");
-          const keyEl = document.getElementById("gemini-api-key");
-          if (saved && keyEl && !keyEl.value) keyEl.value = saved;
-        } catch (_) {}
-      }
+      if (willOpen) syncAllKeyInputs();
+    });
+
+    ["gemini-api-key", "img-inline-key-input", "vid-inline-key-input"].forEach((id) => {
+      document.getElementById(id)?.addEventListener("input", (evt) => {
+        setSessionGeminiKey(evt.target.value, id);
+      });
     });
 
     document.getElementById("btn-clear-api-key")?.addEventListener("click", () => {
-      try {
-        sessionStorage.removeItem("tertia_gemini_session_key");
-      } catch (_) {}
-      const keyEl = document.getElementById("gemini-api-key");
-      if (keyEl) keyEl.value = "";
+      setSessionGeminiKey("");
       setText("gemini-live-status", state.localProxyAvailable ? dict().c3.statusProxy : dict().c3.statusStandby);
     });
 
+    ["gemini-model-select", "img-model-select", "vid-model-select"].forEach((id) => {
+      document.getElementById(id)?.addEventListener("change", () => {
+        updateModelTierPills();
+      });
+    });
+
     document.getElementById("btn-synthesize-strategy")?.addEventListener("click", () => {
-      synthesizeStrategy({ mode: "fresh" });
+      if (state.localProxyAvailable || getSessionGeminiKey()) {
+        runLiveGeminiStrategy(false);
+      } else {
+        synthesizeStrategy({ mode: "fresh" });
+      }
     });
 
     document.getElementById("btn-refine-strategy")?.addEventListener("click", () => {
-      if (state.activeStrategy?.engineMode === "live_gemini" && (state.localProxyAvailable || getSessionGeminiKey())) {
+      if (state.localProxyAvailable || getSessionGeminiKey()) {
         runLiveGeminiStrategy(true);
       } else {
         synthesizeStrategy({ mode: "refine" });
@@ -4673,13 +4632,23 @@ Return ONLY valid JSON matching this schema:
     // Opt-In Image Studio Events (Defaults OFF!)
     document.getElementById("toggle-image-studio")?.addEventListener("click", () => {
       setImageStudioEnabled(!state.imageStudioEnabled);
+      if (state.imageStudioEnabled) syncAllKeyInputs();
     });
     document.getElementById("btn-img-mode-ai")?.addEventListener("click", () => setImageSubmode("ai"));
     document.getElementById("btn-img-mode-shoot")?.addEventListener("click", () => setImageSubmode("shoot"));
     document.getElementById("img-prompt-input")?.addEventListener("input", () => {
       state.imagePromptEdited = true;
+      state.lastImageInteractionId = "";
     });
-    document.getElementById("btn-sync-img-prompt")?.addEventListener("click", syncImagePromptFromCampaign);
+    ["img-model-select", "img-aspect-select", "img-size-select"].forEach((id) => {
+      document.getElementById(id)?.addEventListener("change", () => {
+        state.lastImageInteractionId = "";
+      });
+    });
+    document.getElementById("btn-sync-img-prompt")?.addEventListener("click", () => {
+      state.lastImageInteractionId = "";
+      syncImagePromptFromCampaign();
+    });
     document.getElementById("btn-generate-image")?.addEventListener("click", () => generatePhotorealisticImage(false));
     document.getElementById("btn-edit-image")?.addEventListener("click", () => generatePhotorealisticImage(true));
     document.getElementById("btn-load-sample-photo")?.addEventListener("click", loadSamplePhotoProof);
@@ -4687,6 +4656,7 @@ Return ONLY valid JSON matching this schema:
     // Opt-In Video Studio Events (Defaults OFF!)
     document.getElementById("toggle-video-studio")?.addEventListener("click", () => {
       setVideoStudioEnabled(!state.videoStudioEnabled);
+      if (state.videoStudioEnabled) syncAllKeyInputs();
     });
     document.querySelectorAll("#video-provider-tabs [data-vid-provider]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -4719,6 +4689,7 @@ Return ONLY valid JSON matching this schema:
     // Enforce OFF defaults for both opt-in media studios
     setImageStudioEnabled(false);
     setVideoStudioEnabled(false);
+    syncAllKeyInputs();
     detectLocalStudioProxy();
     loadAllData();
   });

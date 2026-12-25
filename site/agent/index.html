@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta
     name="description"
-    content="Tertia Muse — Museum-Editorial 3-Chamber AI Social Listening &amp; Creative Strategy Workbench for Tertia by Mianhua Wei (ID 0005927)."
+    content="Tertia Muse — 3-Chamber AI Social Listening &amp; Creative Studio for Tertia by Mianhua Wei (ID 0005927)."
   />
   <title>Tertia Muse — AI Social Listening &amp; Creative Studio | Mianhua Wei · ID 0005927</title>
   <link
@@ -13,25 +13,24 @@
     type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23091714'/%3E%3Crect x='5' y='5' width='54' height='54' fill='none' stroke='%23c8a46b' stroke-width='2'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='28' fill='%23e5c996'%3ET%3C/text%3E%3C/svg%3E"
   />
-  <link rel="stylesheet" href="../css/fonts.css" />
-  <link rel="stylesheet" href="agent-lab.css" />
+  <link rel="stylesheet" href="../css/fonts.css?v=20261225c" />
+  <link rel="stylesheet" href="agent-lab.css?v=20261225c" />
 </head>
 <body>
-  <!-- Full-screen WebGL GLSL dreamscape shader stage + CSS fallback -->
+  <!-- Full-screen WebGL GLSL dreamscape shader stage (exact Brand Homepage engine, zero dark fog) -->
   <canvas id="webgl-stage" aria-hidden="true"></canvas>
   <div id="webgl-fallback-bg" aria-hidden="true"></div>
-  <div class="stage-scrim" aria-hidden="true"></div>
 
-  <!-- Ambient nocturnal stardust particles -->
+  <!-- Brand Homepage ambient stardust particles -->
   <canvas id="ambient-canvas" aria-hidden="true"></canvas>
 
-  <!-- Cursor astrolabe vernier reticle & blank-area click ripples -->
+  <!-- Brand Homepage cursor astrolabe reticle & blank-area click ripples -->
   <canvas id="interaction-fx-canvas" aria-hidden="true"></canvas>
 
   <!-- Subtle archival print grain -->
   <div class="analog-grain-overlay" aria-hidden="true"></div>
 
-  <!-- Editorial silk transition veil between chambers -->
+  <!-- Ultra-lightweight GPU optical transition veil (zero backdrop-filter blur) -->
   <div class="chamber-veil" id="chamber-veil" aria-hidden="true"></div>
 
   <!-- ======================================================================
@@ -41,7 +40,7 @@
     <div class="masthead-left">
       <a href="../index.html" class="masthead-back-link" id="link-brand-home">
         <span aria-hidden="true">&larr;</span>
-        <span data-i18n="nav.brandHome">Brand Monograph</span>
+        <span data-i18n="nav.brandHome">Brand Site</span>
       </a>
       <span class="masthead-vsep" aria-hidden="true"></span>
       <button type="button" class="masthead-brand" id="btn-brand-overview">
@@ -57,22 +56,22 @@
       </button>
       <button type="button" class="chamber-tab" data-chamber="deepdive">
         <span class="chamber-roman">II.</span>
-        <span data-i18n="nav.chamber2">Deep-Dive &amp; Ledger</span>
+        <span data-i18n="nav.chamber2">Posts</span>
       </button>
       <button type="button" class="chamber-tab" data-chamber="studio">
         <span class="chamber-roman">III.</span>
-        <span data-i18n="nav.chamber3">Creative Studio</span>
+        <span data-i18n="nav.chamber3">Studio</span>
       </button>
     </nav>
 
     <div class="masthead-actions">
       <span class="masthead-stamp mono-stamp" id="masthead-id-stamp">ID 0005927</span>
-      <div class="lang-switch" role="group" aria-label="Language Switch">
+      <div class="lang-switch" role="group" aria-label="Language">
         <button type="button" class="lang-btn is-active" id="btn-lang-en" data-lang="en" aria-pressed="true">EN</button>
         <span class="lang-sep" aria-hidden="true">|</span>
         <button type="button" class="lang-btn" id="btn-lang-zh" data-lang="zh" aria-pressed="false">中文</button>
       </div>
-      <button type="button" class="hairline-btn" id="btn-refresh-data" data-i18n="nav.refresh" title="Reload archived corpus and report">
+      <button type="button" class="hairline-btn" id="btn-refresh-data" data-i18n="nav.refresh">
         Sync
       </button>
     </div>
@@ -87,16 +86,16 @@
         <span class="reg-tick bl"></span>
         <span class="reg-tick br"></span>
         <div class="sheet-pad">
-          <span class="eyebrow-ui" data-i18n="fallback.eyebrow">Local Archive Access</span>
-          <h2 class="display-serif sheet-h2" data-i18n="fallback.title">Serve Over Local HTTP or Import Corpus JSON</h2>
+          <span class="eyebrow-ui" data-i18n="fallback.eyebrow">Local Data</span>
+          <h2 class="display-serif sheet-h2" data-i18n="fallback.title">Start Local Server or Import JSON</h2>
           <p class="reading-prose" id="fallback-error-msg"></p>
           <div class="fallback-actions">
             <div class="fallback-cmd">
-              <span class="eyebrow-ui" data-i18n="fallback.cmdLabel">Local Server Command</span>
+              <span class="eyebrow-ui" data-i18n="fallback.cmdLabel">Command</span>
               <code>python3 -m http.server 8000 --directory site</code>
             </div>
             <label class="editorial-outline-btn">
-              <span data-i18n="fallback.importBtn">Load JSON Manually</span>
+              <span data-i18n="fallback.importBtn">Import JSON</span>
               <input type="file" id="manual-json-input" accept=".json,application/json" hidden />
             </label>
           </div>
@@ -106,36 +105,35 @@
 
     <div id="lab-workspace-root">
       <!-- ====================================================================
-           CHAMBER I · MACRO OVERVIEW (THE SERENE FIRST GLANCE · ~1.2 VIEWPORTS)
+           CHAMBER I · MACRO OVERVIEW
            ==================================================================== -->
-      <section class="chamber-stage is-active" id="chamber-overview" data-chamber-panel="overview" aria-label="Macro Overview">
+      <section class="chamber-stage is-active" id="chamber-overview" data-chamber-panel="overview" aria-label="Overview">
         <div class="container">
-          <!-- Opening Asymmetric Editorial Spread -->
           <div class="overview-hero">
             <div class="overview-hero-copy">
               <div class="eyebrow-row">
                 <span class="roman-index">TERTIA MUSE</span>
                 <span class="hairline-dash" aria-hidden="true"></span>
-                <span class="eyebrow-ui" data-i18n="c1.eyebrow">Edition 2026 · Social Listening Observatory</span>
+                <span class="eyebrow-ui" data-i18n="c1.eyebrow">2026 Observatory</span>
               </div>
               <h1 class="display-serif overview-headline" id="c1-headline"></h1>
               <p class="reading-prose overview-lead" id="c1-lead"></p>
 
               <div class="portal-actions">
                 <button type="button" class="portal-btn-primary" id="btn-enter-deepdive">
-                  <span data-i18n="c1.portalDeepdive">Inspect Voices &amp; Filter Ledger</span>
+                  <span data-i18n="c1.portalDeepdive">Inspect Posts</span>
                   <span class="portal-arrow" aria-hidden="true">&rarr;</span>
                 </button>
                 <button type="button" class="portal-btn-secondary" id="btn-enter-studio">
-                  <span data-i18n="c1.portalStudio">Open AI Creative Studio</span>
+                  <span data-i18n="c1.portalStudio">AI Studio</span>
                   <span class="portal-arrow" aria-hidden="true">&rarr;</span>
                 </button>
               </div>
             </div>
 
             <aside class="overview-horizon-panel">
-              <span class="eyebrow-ui" data-i18n="c1.horizonLabel">Time Horizon</span>
-              <div class="horizon-tabs" id="c1-horizon-tabs" role="group" aria-label="Overview Time Horizon">
+              <span class="eyebrow-ui" data-i18n="c1.horizonLabel">Time</span>
+              <div class="horizon-tabs" id="c1-horizon-tabs" role="group" aria-label="Time Range">
                 <button type="button" class="horizon-btn is-active" data-preset="30d"></button>
                 <button type="button" class="horizon-btn" data-preset="90d"></button>
                 <button type="button" class="horizon-btn" data-preset="all"></button>
@@ -151,10 +149,8 @@
             </aside>
           </div>
 
-          <!-- 4 Typographic KPI Figures Separated by 1px Architectural Hairlines -->
-          <div class="kpi-hairline-strip" id="c1-kpi-strip" aria-label="Key Archive Metrics"></div>
+          <div class="kpi-hairline-strip" id="c1-kpi-strip" aria-label="Key Metrics"></div>
 
-          <!-- One Calm Two-Column Art-Book Spread -->
           <article class="monograph-sheet overview-spread-sheet spotlight-sheet">
             <span class="reg-tick tl"></span>
             <span class="reg-tick tr"></span>
@@ -162,25 +158,17 @@
             <span class="reg-tick br"></span>
 
             <div class="overview-spread-grid">
-              <!-- Left: Clickable 10-Topic Editorial Index -->
               <div class="spread-col spread-col-index">
                 <div class="spread-head">
-                  <div>
-                    <span class="eyebrow-ui ink-muted" data-i18n="c1.indexEyebrow">The Ten Diner Signals</span>
-                    <h2 class="display-serif spread-title" data-i18n="c1.indexTitle">Topic Index</h2>
-                  </div>
-                  <span class="spread-hint" data-i18n="c1.indexHint">Click any row to inspect posts</span>
+                  <h2 class="display-serif spread-title" data-i18n="c1.indexTitle">Topics</h2>
+                  <span class="spread-hint" data-i18n="c1.indexHint">Click to filter</span>
                 </div>
                 <div class="topic-index-list" id="c1-topic-index" role="list"></div>
               </div>
 
-              <!-- Right: Clean Minimal Temporal Pulse SVG -->
               <div class="spread-col spread-col-pulse">
                 <div class="spread-head">
-                  <div>
-                    <span class="eyebrow-ui ink-muted" data-i18n="c1.pulseEyebrow">Voice Rhythm</span>
-                    <h2 class="display-serif spread-title" data-i18n="c1.pulseTitle">Temporal Pulse</h2>
-                  </div>
+                  <h2 class="display-serif spread-title" data-i18n="c1.pulseTitle">Volume Trend</h2>
                   <span class="mono-stamp ink-stamp" id="c1-pulse-granularity">—</span>
                 </div>
 
@@ -188,9 +176,9 @@
 
                 <div class="pulse-platform-footer">
                   <div class="pulse-platform-head">
-                    <span class="eyebrow-ui ink-muted" data-i18n="c1.platformMix">Public Platform Composition</span>
+                    <span class="eyebrow-ui ink-muted" data-i18n="c1.platformMix">Platforms</span>
                     <button type="button" class="inline-text-link" id="btn-jump-verification" data-i18n="c1.verifyLink">
-                      4-Gate Audit &rarr;
+                      Verification &rarr;
                     </button>
                   </div>
                   <div class="platform-ribbon-track" id="c1-platform-track"></div>
@@ -203,19 +191,18 @@
       </section>
 
       <!-- ====================================================================
-           CHAMBER II · DEEP-DIVE & LEDGER (DRILL-DOWN WORKSPACE)
+           CHAMBER II · POSTS & FILTERS
            ==================================================================== -->
-      <section class="chamber-stage" id="chamber-deepdive" data-chamber-panel="deepdive" aria-label="Deep-Dive and Ledger" hidden>
+      <section class="chamber-stage" id="chamber-deepdive" data-chamber-panel="deepdive" aria-label="Posts" hidden>
         <div class="container">
-          <!-- Quiet Chamber Header -->
           <div class="chamber-header-row">
             <div>
               <div class="eyebrow-row">
-                <span class="roman-index">CHAMBER II</span>
+                <span class="roman-index">II</span>
                 <span class="hairline-dash" aria-hidden="true"></span>
-                <span class="eyebrow-ui" data-i18n="c2.eyebrow">Evidence &amp; Signal Analysis</span>
+                <span class="eyebrow-ui" data-i18n="c2.eyebrow">Evidence</span>
               </div>
-              <h1 class="display-serif chamber-title" data-i18n="c2.title">Deep-Dive &amp; Post Ledger</h1>
+              <h1 class="display-serif chamber-title" data-i18n="c2.title">Posts &amp; Filters</h1>
             </div>
             <div class="chamber-header-controls">
               <button
@@ -228,26 +215,25 @@
                 <span id="filter-toggle-label">Hide Filters</span>
               </button>
               <button type="button" class="hairline-btn" id="btn-reset-all" data-i18n="c2.resetAll">
-                Reset All
+                Reset
               </button>
             </div>
           </div>
 
-          <!-- Collapsible Filter Studio Sheet -->
           <div class="monograph-sheet filter-studio-sheet" id="filter-studio-drawer">
             <span class="reg-tick tl"></span>
             <span class="reg-tick tr"></span>
             <span class="reg-tick bl"></span>
             <span class="reg-tick br"></span>
 
-            <!-- Band 1: Time Presets & Exact Pickers -->
+            <!-- Time -->
             <div class="filter-band">
               <div class="filter-band-head">
-                <span class="eyebrow-ui ink-muted" data-i18n="c2.bandTime">01 · Time Horizon &amp; Dates</span>
+                <span class="eyebrow-ui ink-muted" data-i18n="c2.bandTime">Time</span>
                 <span class="mono-stamp ink-stamp" id="c2-date-readout">—</span>
               </div>
               <div class="time-controls-row">
-                <div class="preset-strip" id="c2-time-presets" role="group" aria-label="Filter Time Presets">
+                <div class="preset-strip" id="c2-time-presets" role="group" aria-label="Time Presets">
                   <button type="button" class="filter-chip" data-preset="30d"></button>
                   <button type="button" class="filter-chip" data-preset="90d"></button>
                   <button type="button" class="filter-chip" data-preset="all"></button>
@@ -258,39 +244,39 @@
                 </div>
                 <div class="date-pickers-pair">
                   <label class="date-field">
-                    <span class="field-caption" data-i18n="c2.startDate">Start</span>
+                    <span class="field-caption" data-i18n="c2.startDate">From</span>
                     <input type="date" id="filter-date-start" class="editorial-input" />
                   </label>
                   <span class="date-sep" aria-hidden="true">&mdash;</span>
                   <label class="date-field">
-                    <span class="field-caption" data-i18n="c2.endDate">End</span>
+                    <span class="field-caption" data-i18n="c2.endDate">To</span>
                     <input type="date" id="filter-date-end" class="editorial-input" />
                   </label>
                 </div>
               </div>
             </div>
 
-            <!-- Band 2: Platforms & Sentiment / Sarcasm -->
+            <!-- Platforms & Sentiment -->
             <div class="filter-band filter-band-split">
               <div class="filter-subcol">
                 <div class="filter-band-head">
-                  <span class="eyebrow-ui ink-muted" data-i18n="c2.bandPlatforms">02 · Public Platforms</span>
+                  <span class="eyebrow-ui ink-muted" data-i18n="c2.bandPlatforms">Platform</span>
                 </div>
                 <div class="inline-check-row" id="source-checkbox-group"></div>
               </div>
               <div class="filter-subcol">
                 <div class="filter-band-head">
-                  <span class="eyebrow-ui ink-muted" data-i18n="c2.bandSentiment">03 · Sentiment &amp; Sarcasm</span>
+                  <span class="eyebrow-ui ink-muted" data-i18n="c2.bandSentiment">Sentiment</span>
                 </div>
                 <div class="inline-check-row" id="sentiment-checkbox-group"></div>
               </div>
             </div>
 
-            <!-- Band 3: 10-Topic Multi-Select + OR/AND + Quick Combos -->
+            <!-- Topics -->
             <div class="filter-band">
               <div class="filter-band-head">
-                <span class="eyebrow-ui ink-muted" data-i18n="c2.bandTopics">04 · Ten Diner Topics</span>
-                <div class="match-logic-group" role="group" aria-label="Topic Match Logic">
+                <span class="eyebrow-ui ink-muted" data-i18n="c2.bandTopics">Topics</span>
+                <div class="match-logic-group" role="group" aria-label="Match Mode">
                   <button type="button" class="logic-btn is-active" id="btn-mode-or" data-match-mode="OR"></button>
                   <button type="button" class="logic-btn" id="btn-mode-and" data-match-mode="AND"></button>
                 </div>
@@ -300,9 +286,9 @@
               <div class="topic-filter-grid" id="tag-matrix-grid"></div>
             </div>
 
-            <!-- Band 4: Keyword Search -->
+            <!-- Search -->
             <div class="filter-band filter-band-search">
-              <label for="filter-keyword" class="eyebrow-ui ink-muted" data-i18n="c2.bandKeyword">05 · Keyword Search</label>
+              <label for="filter-keyword" class="eyebrow-ui ink-muted" data-i18n="c2.bandKeyword">Search</label>
               <input
                 type="search"
                 id="filter-keyword"
@@ -312,7 +298,7 @@
             </div>
           </div>
 
-          <!-- Action Handoff Ribbon (Dark Obsidian × Brass CTA into Chamber III) -->
+          <!-- Action Handoff Ribbon -->
           <div class="handoff-ribbon" id="c2-handoff-ribbon">
             <div class="handoff-metrics">
               <div class="handoff-primary-stat">
@@ -324,12 +310,11 @@
               </div>
             </div>
             <button type="button" class="brass-cta-btn" id="btn-handoff-studio">
-              <span data-i18n="c2.handoffCta">Create Strategy for This Slice</span>
+              <span data-i18n="c2.handoffCta">Generate Strategy</span>
               <span aria-hidden="true">&rarr;</span>
             </button>
           </div>
 
-          <!-- 2 Clean Sub-Tabs inside Chamber II -->
           <div class="monograph-sheet deepdive-sheet spotlight-sheet">
             <span class="reg-tick tl"></span>
             <span class="reg-tick tr"></span>
@@ -338,23 +323,21 @@
 
             <div class="sheet-tabs" id="c2-subtabs" role="tablist">
               <button type="button" class="ed-tab is-active" role="tab" aria-selected="true" data-c2-tab="ledger" data-i18n="c2.tabLedger">
-                Post Copy Ledger
+                Posts
               </button>
               <button type="button" class="ed-tab" role="tab" aria-selected="false" data-c2-tab="verification" data-i18n="c2.tabVerification">
-                Signal &amp; 4-Gate Verification
+                Verification
               </button>
             </div>
 
-            <!-- Sub-Tab 1: Post Copy Ledger -->
+            <!-- Posts -->
             <div class="sheet-pad" id="c2-panel-ledger" role="tabpanel">
               <div class="ledger-toolbar">
-                <div>
-                  <h2 class="display-serif sheet-h2" id="ledger-count-heading">—</h2>
-                </div>
+                <h2 class="display-serif sheet-h2" id="ledger-count-heading">—</h2>
                 <div class="ledger-toolbar-controls">
                   <label class="clean-toggle-label">
                     <input type="checkbox" id="toggle-relevant-only" />
-                    <span data-i18n="c2.relevantOnly">Relevant Dining Only</span>
+                    <span data-i18n="c2.relevantOnly">Dining Only</span>
                   </label>
                   <label class="sort-field">
                     <span class="field-caption" data-i18n="c2.sortLabel">Sort</span>
@@ -371,14 +354,11 @@
               </div>
             </div>
 
-            <!-- Sub-Tab 2: Signal & 4-Gate Verification -->
+            <!-- Verification -->
             <div class="sheet-pad" id="c2-panel-verification" role="tabpanel" hidden>
               <div class="verify-section">
                 <div class="spread-head">
-                  <div>
-                    <span class="eyebrow-ui ink-muted" data-i18n="c2.densityEyebrow">Platform Signal Density</span>
-                    <h2 class="display-serif sheet-h2" data-i18n="c2.densityTitle">5× Signal Density Across Public Channels</h2>
-                  </div>
+                  <h2 class="display-serif sheet-h2" data-i18n="c2.densityTitle">Platform Signal Density</h2>
                   <span class="mono-stamp ink-stamp" id="c2-density-stamp">—</span>
                 </div>
                 <div class="density-svg-wrap" id="c2-density-chart"></div>
@@ -386,10 +366,7 @@
 
               <div class="verify-section">
                 <div class="spread-head">
-                  <div>
-                    <span class="eyebrow-ui ink-muted" data-i18n="c2.gatesEyebrow">Deterministic Quality Assurance</span>
-                    <h2 class="display-serif sheet-h2" data-i18n="c2.gatesTitle">Four-Gate Analytical Verification</h2>
-                  </div>
+                  <h2 class="display-serif sheet-h2" data-i18n="c2.gatesTitle">Four-Gate Verification</h2>
                   <span class="mono-stamp ink-stamp">v1 &rarr; v2.1 &rarr; v3.0</span>
                 </div>
                 <div class="four-gates-ledger" id="four-gates-grid"></div>
@@ -398,10 +375,7 @@
 
               <div class="verify-section verify-replicability">
                 <div class="spread-head">
-                  <div>
-                    <span class="eyebrow-ui ink-muted" data-i18n="c2.repEyebrow">Open Methodology &amp; Citation</span>
-                    <h2 class="display-serif sheet-h2" data-i18n="c2.repTitle">Non-Code Replicability &amp; APA 7th Sources</h2>
-                  </div>
+                  <h2 class="display-serif sheet-h2" data-i18n="c2.repTitle">Workflow &amp; APA 7th</h2>
                   <span class="mono-stamp ink-stamp">SHA-256 · APA 7th</span>
                 </div>
                 <div class="rep-four-grid" id="rep-four-grid"></div>
@@ -413,24 +387,23 @@
       </section>
 
       <!-- ====================================================================
-           CHAMBER III · AI CREATIVE STUDIO (COPY + STEERING + OPT-IN MEDIA)
+           CHAMBER III · AI CREATIVE STUDIO
            ==================================================================== -->
-      <section class="chamber-stage" id="chamber-studio" data-chamber-panel="studio" aria-label="AI Creative Studio" hidden>
+      <section class="chamber-stage" id="chamber-studio" data-chamber-panel="studio" aria-label="Studio" hidden>
         <div class="container">
-          <!-- Quiet Chamber Header -->
           <div class="chamber-header-row">
             <div>
               <div class="eyebrow-row">
-                <span class="roman-index">CHAMBER III</span>
+                <span class="roman-index">III</span>
                 <span class="hairline-dash" aria-hidden="true"></span>
-                <span class="eyebrow-ui" data-i18n="c3.eyebrow">Campaign &amp; Visual Production</span>
+                <span class="eyebrow-ui" data-i18n="c3.eyebrow">Strategy &amp; Media</span>
               </div>
               <h1 class="display-serif chamber-title" data-i18n="c3.title">AI Creative Studio</h1>
             </div>
             <div class="chamber-header-controls">
               <button type="button" class="hairline-btn" id="btn-back-filters">
                 <span aria-hidden="true">&larr;</span>
-                <span data-i18n="c3.editFilters">Edit Filters</span>
+                <span data-i18n="c3.editFilters">Filters</span>
               </button>
               <button
                 type="button"
@@ -439,16 +412,16 @@
                 aria-expanded="false"
                 aria-controls="gemini-live-drawer"
               >
-                <span id="gemini-drawer-btn-label">Gemini API &amp; Model</span>
+                <span id="gemini-drawer-btn-label">API Key</span>
               </button>
             </div>
           </div>
 
-          <!-- Active Slice Anchor Ribbon + Top 3 Real Quotes -->
+          <!-- Active Slice Anchor -->
           <div class="slice-anchor-card" id="c3-slice-anchor">
             <div class="slice-anchor-top">
               <div>
-                <span class="eyebrow-ui brass-text" data-i18n="c3.anchorEyebrow">Active Audience Anchor</span>
+                <span class="eyebrow-ui brass-text" data-i18n="c3.anchorEyebrow">Active Slice</span>
                 <h2 class="display-serif slice-anchor-heading" id="c3-anchor-heading">—</h2>
               </div>
               <div class="slice-anchor-meta">
@@ -459,92 +432,102 @@
             <div class="anchor-quotes-row" id="c3-anchor-quotes"></div>
           </div>
 
-          <!-- Collapsible Paid Gemini Model Selector & API Connection Drawer -->
+          <!-- Collapsible Gemini API Drawer -->
           <div class="gemini-drawer" id="gemini-live-drawer" hidden>
             <div class="gemini-drawer-inner">
               <div class="gemini-drawer-head">
-                <div>
-                  <span class="eyebrow-ui brass-text" data-i18n="c3.apiEyebrow">Paid Gemini Model Connection</span>
-                  <p class="gemini-drawer-desc" id="c3-api-desc"></p>
-                </div>
+                <span class="eyebrow-ui brass-text" data-i18n="c3.apiEyebrow">Gemini API</span>
                 <span class="mono-stamp brass-stamp" id="gemini-live-status">STANDBY</span>
               </div>
               <div class="gemini-form-grid">
                 <label class="dark-field">
-                  <span class="field-caption-dark" data-i18n="c3.apiKeyLabel">Gemini API Key (Session Only)</span>
+                  <span class="field-caption-dark" data-i18n="c3.apiKeyLabel">API Key</span>
                   <input type="password" id="gemini-api-key" class="dark-input" placeholder="AIza..." autocomplete="off" />
                 </label>
                 <label class="dark-field">
-                  <span class="field-caption-dark" data-i18n="c3.textModelLabel">Text Strategy Model</span>
+                  <span class="field-label-row">
+                    <span class="field-caption-dark" data-i18n="c3.textModelLabel">Model</span>
+                    <span class="model-tier-pill is-freemium" id="text-model-tier-pill">FREE / PAID</span>
+                  </span>
                   <select id="gemini-model-select" class="dark-input">
-                    <option value="gemini-4-carbon">gemini-4-carbon (Flagship Reasoning)</option>
-                    <option value="gemini-4-neon">gemini-4-neon</option>
-                    <option value="gemini-3.8-flash">gemini-3.8-flash</option>
-                    <option value="gemini-3-flash-preview" selected>gemini-3-flash-preview</option>
-                    <option value="gemini-3.1-pro-preview">gemini-3.1-pro-preview</option>
+                    <optgroup label="Free Always · Open">
+                      <option value="gemma-4-31b-it">Gemma 4 31B [Free]</option>
+                      <option value="gemma-4-26b-a4b-it">Gemma 4 26B MoE [Free]</option>
+                    </optgroup>
+                    <optgroup label="Free Tier / Paid">
+                      <option value="gemini-helium" selected>Gemini Helium [Free / Paid]</option>
+                      <option value="gemini-4-hydrogen">Gemini 4 Hydrogen [Free / Paid]</option>
+                      <option value="gemini-3.8-flash">Gemini 3.8 Flash [Free / Paid]</option>
+                      <option value="gemini-3.7-flash">Gemini 3.7 Flash [Free / Paid]</option>
+                      <option value="gemini-3.6-flash">Gemini 3.6 Flash [Free / Paid]</option>
+                      <option value="gemini-3.5-flash">Gemini 3.5 Flash [Free / Paid]</option>
+                      <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite [Free / Paid]</option>
+                      <option value="gemini-3.1-flash-lite">Gemini 3.1 Flash-Lite [Free / Paid]</option>
+                      <option value="gemini-3-flash-preview">Gemini 3 Flash [Free / Paid]</option>
+                    </optgroup>
+                    <optgroup label="Paid Only">
+                      <option value="gemini-4-carbon">Gemini 4 Carbon [Paid]</option>
+                      <option value="gemini-4-neon">Gemini 4 Neon [Paid]</option>
+                      <option value="gemini-3.1-pro-preview">Gemini 3.1 Pro [Paid]</option>
+                    </optgroup>
                   </select>
                 </label>
                 <div class="gemini-drawer-btns">
                   <button type="button" class="brass-cta-btn brass-cta-sm" id="btn-run-live-gemini" data-i18n="c3.runLiveBtn">
-                    Generate Live
+                    Run Live
                   </button>
                   <button type="button" class="hairline-btn" id="btn-clear-api-key" data-i18n="c3.clearKeyBtn">
-                    Clear Key
+                    Clear
                   </button>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- A. DIRECTOR'S CUSTOM PROMPT STEERING STUDIO + 3-CHANNEL SPREAD -->
+          <!-- A. PROMPT STEERING + 3-CHANNEL SPREAD -->
           <article class="monograph-sheet studio-primary-sheet spotlight-sheet">
             <span class="reg-tick tl"></span>
             <span class="reg-tick tr"></span>
             <span class="reg-tick bl"></span>
             <span class="reg-tick br"></span>
 
-            <!-- Director's Custom Prompt Steering Desk -->
             <div class="steering-desk">
               <div class="spread-head">
-                <div>
-                  <span class="eyebrow-ui ink-muted" data-i18n="c3.steerEyebrow">A · Director’s Prompt Steering Studio</span>
-                  <h2 class="display-serif sheet-h2" data-i18n="c3.steerTitle">Guide Tone, Audience &amp; Dish Focus</h2>
-                </div>
-                <span class="mono-stamp ink-stamp" id="c3-engine-stamp">OFFLINE ENGINE</span>
+                <h2 class="display-serif sheet-h2" data-i18n="c3.steerTitle">Prompt Steering</h2>
+                <span class="mono-stamp ink-stamp" id="c3-engine-stamp">REV 1</span>
               </div>
 
               <textarea
                 id="director-steering-input"
                 class="editorial-textarea"
-                rows="3"
+                rows="2"
               ></textarea>
 
               <div class="steering-controls-row">
                 <div class="steering-chips" id="steering-quick-chips"></div>
                 <div class="steering-cta-pair">
                   <button type="button" class="editorial-outline-btn" id="btn-refine-strategy" data-i18n="c3.refineBtn">
-                    Iterative Refine
+                    Refine
                   </button>
                   <button type="button" class="ink-primary-btn" id="btn-synthesize-strategy" data-i18n="c3.freshBtn">
-                    Synthesize Fresh
+                    Regenerate
                   </button>
                 </div>
               </div>
               <div class="steering-feedback-line" id="c3-steering-feedback" hidden></div>
             </div>
 
-            <!-- Synthesized Campaign Thesis + 3-Channel Editorial Spread -->
             <div class="campaign-thesis-band" id="strategy-thesis-header"></div>
 
             <div class="sheet-tabs" id="strategy-channel-tabs" role="tablist">
               <button type="button" class="ed-tab is-active" role="tab" aria-selected="true" data-channel="ig_reels" data-i18n="c3.tabReels">
-                I · Instagram Reels (15s)
+                IG Reels
               </button>
               <button type="button" class="ed-tab" role="tab" aria-selected="false" data-channel="red_xiaohongshu" data-i18n="c3.tabRed">
-                II · RED / Xiaohongshu
+                RED
               </button>
               <button type="button" class="ed-tab" role="tab" aria-selected="false" data-channel="threads" data-i18n="c3.tabThreads">
-                III · Threads
+                Threads
               </button>
             </div>
 
@@ -559,13 +542,7 @@
             <span class="reg-tick br"></span>
 
             <div class="optin-header">
-              <div class="optin-title-block">
-                <span class="eyebrow-ui ink-muted" data-i18n="img.eyebrow">B · Opt-In Visual Production</span>
-                <h2 class="display-serif sheet-h2" data-i18n="img.title">Image Studio</h2>
-                <p class="optin-subtitle" data-i18n="img.subtitle">
-                  Off by default — toggle on to craft Leica documentary stills via Gemini Nano Banana 3 or inspect the real-world lighting blueprint.
-                </p>
-              </div>
+              <h2 class="display-serif sheet-h2" data-i18n="img.title">Image Studio</h2>
               <button
                 type="button"
                 class="brass-switch"
@@ -580,41 +557,56 @@
             </div>
 
             <div class="optin-body" id="image-studio-body" hidden>
-              <!-- 2 Selectable Sub-Modes -->
               <div class="submode-tabs" role="tablist">
                 <button type="button" class="submode-btn is-active" id="btn-img-mode-ai" data-img-mode="ai" role="tab" aria-selected="true" data-i18n="img.modeAi">
-                  Photorealistic AI Photography
+                  AI Photo · Paid
                 </button>
                 <button type="button" class="submode-btn" id="btn-img-mode-shoot" data-img-mode="shoot" role="tab" aria-selected="false" data-i18n="img.modeShoot">
-                  Real-World Shoot Guide &amp; Lighting Blueprint
+                  Shoot Guide · Free
                 </button>
               </div>
 
-              <!-- Mode A: Photorealistic AI Photography -->
+              <!-- Mode A: AI Photo -->
               <div class="img-mode-panel" id="img-panel-ai">
                 <div class="media-workbench-grid">
                   <div class="media-controls-col">
+                    <!-- Compact inline Gemini Key bar (synced with sessionStorage; hidden when local proxy active) -->
+                    <div class="inline-key-bar" id="img-inline-key-bar">
+                      <label for="img-inline-key-input" class="field-caption" data-i18n="c3.apiKeyLabel">API Key</label>
+                      <input type="password" id="img-inline-key-input" class="editorial-input inline-key-input" placeholder="AIza..." autocomplete="off" />
+                      <span class="inline-key-state mono-stamp ink-stamp" id="img-inline-key-state">—</span>
+                    </div>
+
                     <div class="control-triple-row">
                       <label class="light-field">
-                        <span class="field-caption" data-i18n="img.modelLabel">Image Model</span>
+                        <span class="field-label-row">
+                          <span class="field-caption" data-i18n="img.modelLabel">Model</span>
+                          <span class="model-tier-pill is-paid" id="img-model-tier-pill">PAID</span>
+                        </span>
                         <select id="img-model-select" class="editorial-input editorial-select">
-                          <option value="gemini-nano-banana-3" selected>gemini-nano-banana-3</option>
-                          <option value="gemini-nano-banana-2.1">gemini-nano-banana-2.1</option>
-                          <option value="gemini-3-pro-image">gemini-3-pro-image</option>
-                          <option value="gemini-3.1-flash-image">gemini-3.1-flash-image</option>
+                          <optgroup label="Paid · Flagship (1K / 2K)">
+                            <option value="gemini-nano-banana-3" selected>Nano Banana 3 [Paid]</option>
+                            <option value="gemini-nano-banana-2.1">Nano Banana 2.1 [Paid]</option>
+                            <option value="gemini-3-pro-image">Nano Banana Pro [Paid]</option>
+                            <option value="gemini-3.1-flash-image">Nano Banana 2 [Paid]</option>
+                          </optgroup>
+                          <optgroup label="Paid · Fast Low-Cost (1K)">
+                            <option value="gemini-3.1-flash-lite-image">Nano Banana 2 Lite [Paid · 1K]</option>
+                            <option value="gemini-2.5-flash-image">Nano Banana 1 [Paid · 1K]</option>
+                          </optgroup>
                         </select>
                       </label>
                       <label class="light-field">
-                        <span class="field-caption" data-i18n="img.aspectLabel">Aspect Ratio</span>
+                        <span class="field-caption" data-i18n="img.aspectLabel">Ratio</span>
                         <select id="img-aspect-select" class="editorial-input editorial-select">
                           <option value="3:4" selected>3:4</option>
-                          <option value="9:16">9:16</option>
                           <option value="4:5">4:5</option>
+                          <option value="9:16">9:16</option>
                           <option value="16:9">16:9</option>
                         </select>
                       </label>
                       <label class="light-field">
-                        <span class="field-caption" data-i18n="img.resLabel">Resolution</span>
+                        <span class="field-caption" data-i18n="img.resLabel">Size</span>
                         <select id="img-size-select" class="editorial-input editorial-select">
                           <option value="1K" selected>1K</option>
                           <option value="2K">2K</option>
@@ -623,26 +615,25 @@
                     </div>
 
                     <div class="prompt-field-head">
-                      <label for="img-prompt-input" class="field-caption" data-i18n="img.promptLabel">Anti-AI Leica Documentary Prompt</label>
-                      <button type="button" class="inline-text-link" id="btn-sync-img-prompt" data-i18n="img.syncPrompt">Sync from Campaign</button>
+                      <label for="img-prompt-input" class="field-caption" data-i18n="img.promptLabel">Prompt</label>
+                      <button type="button" class="inline-text-link" id="btn-sync-img-prompt" data-i18n="img.syncPrompt">Sync Dish</button>
                     </div>
-                    <textarea id="img-prompt-input" class="editorial-textarea editorial-textarea-sm" rows="5"></textarea>
+                    <textarea id="img-prompt-input" class="editorial-textarea editorial-textarea-sm" rows="4"></textarea>
 
-                    <!-- Multi-turn follow-up edit box (shown after live interaction_id is returned) -->
                     <div class="iterative-edit-box" id="img-iterative-edit-box" hidden>
-                      <label for="img-edit-input" class="field-caption" data-i18n="img.editLabel">Multi-Turn Edit Instruction</label>
+                      <label for="img-edit-input" class="field-caption" data-i18n="img.editLabel">Edit Image</label>
                       <div class="iterative-edit-row">
                         <input type="text" id="img-edit-input" class="editorial-input" />
-                        <button type="button" class="editorial-outline-btn" id="btn-edit-image" data-i18n="img.editBtn">Apply Edit</button>
+                        <button type="button" class="editorial-outline-btn" id="btn-edit-image" data-i18n="img.editBtn">Apply</button>
                       </div>
                     </div>
 
                     <div class="media-action-row">
                       <button type="button" class="ink-primary-btn" id="btn-generate-image" data-i18n="img.generateBtn">
-                        Generate Still
+                        Generate
                       </button>
                       <button type="button" class="editorial-outline-btn" id="btn-load-sample-photo" data-i18n="img.sampleBtn">
-                        Load Live-Verified Proof (gemini-nano-banana-3)
+                        Sample
                       </button>
                     </div>
                     <p class="media-status-line" id="img-status-line"></p>
@@ -650,17 +641,18 @@
 
                   <div class="media-stage-col">
                     <div class="media-frame" id="img-output-frame">
+                      <div class="media-loading-overlay" id="img-loading-overlay" hidden>
+                        <span class="loading-ring" aria-hidden="true"></span>
+                        <span class="mono-stamp brass-stamp" id="img-loading-text">...</span>
+                      </div>
                       <div class="media-placeholder" id="img-placeholder">
-                        <span class="eyebrow-ui ink-muted" data-i18n="img.stageEmptyTitle">Editorial Plate Preview</span>
-                        <p class="reading-prose-sm" data-i18n="img.stageEmptyDesc">
-                          Generate a photorealistic still with your Gemini key or load the live-verified Nano Banana 3 Maitake proof.
-                        </p>
+                        <span class="eyebrow-ui" data-i18n="img.stageEmptyTitle">Preview</span>
                       </div>
                       <figure class="media-figure" id="img-figure" hidden>
                         <img id="img-output-el" alt="Tertia culinary photography plate" />
                         <figcaption class="media-caption">
                           <span id="img-caption-text"></span>
-                          <a id="img-download-link" class="inline-text-link" download="tertia_still.jpg" data-i18n="media.download">Download</a>
+                          <a id="img-download-link" class="inline-text-link" download="tertia_still.jpg" data-i18n="media.download">Save</a>
                         </figcaption>
                       </figure>
                     </div>
@@ -668,7 +660,7 @@
                 </div>
               </div>
 
-              <!-- Mode B: Real-World Shoot Guide & Visual Shot Blueprint -->
+              <!-- Mode B: Shoot Guide -->
               <div class="img-mode-panel" id="img-panel-shoot" hidden>
                 <div class="shoot-blueprint-grid" id="shoot-blueprint-container"></div>
               </div>
@@ -683,13 +675,7 @@
             <span class="reg-tick br"></span>
 
             <div class="optin-header">
-              <div class="optin-title-block">
-                <span class="eyebrow-ui ink-muted" data-i18n="vid.eyebrow">C · Opt-In Motion &amp; ASMR Production</span>
-                <h2 class="display-serif sheet-h2" data-i18n="vid.title">Video Studio</h2>
-                <p class="optin-subtitle" data-i18n="vid.subtitle">
-                  Off by default — toggle on to synthesize native-audio culinary reels via Gemini Omni 1.2 Flash, Meta Muse Video 2, or custom /v1/videos gateways.
-                </p>
-              </div>
+              <h2 class="display-serif sheet-h2" data-i18n="vid.title">Video Studio</h2>
               <button
                 type="button"
                 class="brass-switch"
@@ -704,38 +690,56 @@
             </div>
 
             <div class="optin-body" id="video-studio-body" hidden>
-              <!-- Pluggable Video Platform Selector -->
               <div class="submode-tabs" id="video-provider-tabs" role="tablist">
                 <button type="button" class="submode-btn is-active" data-vid-provider="omni" role="tab" aria-selected="true" data-i18n="vid.provOmni">
-                  Gemini Omni 1.2 Flash
+                  Gemini Omni · Paid
                 </button>
                 <button type="button" class="submode-btn" data-vid-provider="muse" role="tab" aria-selected="false" data-i18n="vid.provMuse">
-                  Meta Muse Video 2
+                  Meta Muse 2 · Paid
                 </button>
                 <button type="button" class="submode-btn" data-vid-provider="custom" role="tab" aria-selected="false" data-i18n="vid.provCustom">
-                  Kling 4.5 / Seedance 2.6 / Custom
+                  Custom API
                 </button>
               </div>
 
               <div class="media-workbench-grid">
                 <div class="media-controls-col">
-                  <p class="provider-note" id="vid-provider-note"></p>
+                  <!-- Compact inline Gemini Key bar for Omni -->
+                  <div class="inline-key-bar" id="vid-inline-key-bar">
+                    <label for="vid-inline-key-input" class="field-caption" data-i18n="c3.apiKeyLabel">API Key</label>
+                    <input type="password" id="vid-inline-key-input" class="editorial-input inline-key-input" placeholder="AIza..." autocomplete="off" />
+                    <span class="inline-key-state mono-stamp ink-stamp" id="vid-inline-key-state">—</span>
+                  </div>
 
-                  <!-- External Gateway Settings (shown for Muse Video 2 & Custom) -->
+                  <!-- Gemini Omni Model Picker -->
+                  <div class="omni-model-row" id="vid-omni-model-wrap">
+                    <label class="light-field">
+                      <span class="field-label-row">
+                        <span class="field-caption" data-i18n="vid.modelLabel">Model</span>
+                        <span class="model-tier-pill is-paid" id="vid-model-tier-pill">PAID</span>
+                      </span>
+                      <select id="vid-model-select" class="editorial-input editorial-select">
+                        <option value="gemini-omni-1.2-flash" selected>Gemini Omni 1.2 Flash [Paid]</option>
+                        <option value="gemini-omni-1.1-flash">Gemini Omni 1.1 Flash [Paid]</option>
+                      </select>
+                    </label>
+                  </div>
+
+                  <!-- External Gateway Settings (Muse 2 & Custom) -->
                   <div class="gateway-config-box" id="vid-gateway-box" hidden>
                     <div class="control-double-row">
                       <label class="light-field">
-                        <span class="field-caption" data-i18n="vid.gatewayUrlLabel">Gateway Base URL</span>
-                        <input type="url" id="vid-gateway-url" class="editorial-input" placeholder="https://api.your-gateway.com" />
+                        <span class="field-caption" data-i18n="vid.gatewayUrlLabel">Base URL</span>
+                        <input type="url" id="vid-gateway-url" class="editorial-input" placeholder="https://api.meta.ai" />
                       </label>
                       <label class="light-field">
-                        <span class="field-caption" data-i18n="vid.gatewayKeyLabel">Bearer Token (Session Only)</span>
+                        <span class="field-caption" data-i18n="vid.gatewayKeyLabel">Token</span>
                         <input type="password" id="vid-gateway-key" class="editorial-input" placeholder="sk-..." autocomplete="off" />
                       </label>
                     </div>
                     <div class="control-double-row" id="vid-muse-preset-row">
                       <label class="light-field">
-                        <span class="field-caption" data-i18n="vid.skillPresetLabel">Muse Skill Preset</span>
+                        <span class="field-caption" data-i18n="vid.skillPresetLabel">Preset</span>
                         <select id="vid-skill-preset" class="editorial-input editorial-select">
                           <option value="tvc_product_hero">tvc_product_hero</option>
                           <option value="dolly_zoom_oner">dolly_zoom_oner</option>
@@ -744,7 +748,7 @@
                         </select>
                       </label>
                       <label class="light-field" id="vid-custom-model-wrap" hidden>
-                        <span class="field-caption" data-i18n="vid.customModelLabel">Model ID</span>
+                        <span class="field-caption" data-i18n="vid.customModelLabel">Model</span>
                         <input type="text" id="vid-custom-model" class="editorial-input" value="kling-4.5" />
                       </label>
                     </div>
@@ -761,14 +765,14 @@
                       </select>
                     </label>
                     <label class="light-field">
-                      <span class="field-caption" data-i18n="vid.aspectLabel">Aspect Ratio</span>
+                      <span class="field-caption" data-i18n="vid.aspectLabel">Ratio</span>
                       <select id="vid-aspect-select" class="editorial-input editorial-select">
                         <option value="9:16" selected>9:16</option>
                         <option value="16:9">16:9</option>
                       </select>
                     </label>
                     <label class="light-field">
-                      <span class="field-caption" data-i18n="vid.resLabel">Resolution</span>
+                      <span class="field-caption" data-i18n="vid.resLabel">Size</span>
                       <select id="vid-res-select" class="editorial-input editorial-select">
                         <option value="360p">360p</option>
                         <option value="720p" selected>720p</option>
@@ -778,22 +782,22 @@
                   </div>
 
                   <div class="prompt-field-head">
-                    <label for="vid-prompt-input" class="field-caption" data-i18n="vid.promptLabel">Director’s Motion &amp; ASMR Sound Prompt</label>
-                    <button type="button" class="inline-text-link" id="btn-sync-vid-prompt" data-i18n="vid.syncPrompt">Sync from Reels</button>
+                    <label for="vid-prompt-input" class="field-caption" data-i18n="vid.promptLabel">Prompt</label>
+                    <button type="button" class="inline-text-link" id="btn-sync-vid-prompt" data-i18n="vid.syncPrompt">Sync Reels</button>
                   </div>
                   <textarea id="vid-prompt-input" class="editorial-textarea editorial-textarea-sm" rows="4"></textarea>
 
                   <label class="clean-toggle-label i2v-toggle" id="vid-i2v-wrap">
                     <input type="checkbox" id="vid-use-image-ref" disabled />
-                    <span id="vid-i2v-label" data-i18n="vid.i2vLabel">Animate Generated Photo (Image-to-Video)</span>
+                    <span id="vid-i2v-label" data-i18n="vid.i2vLabel">Image-to-Video</span>
                   </label>
 
                   <div class="media-action-row">
                     <button type="button" class="ink-primary-btn" id="btn-generate-video" data-i18n="vid.generateBtn">
-                      Generate Motion Reel
+                      Generate
                     </button>
                     <button type="button" class="editorial-outline-btn" id="btn-load-sample-video" data-i18n="vid.sampleBtn">
-                      Preview Live-Verified Proof (gemini-omni-1.2-flash)
+                      Sample
                     </button>
                   </div>
                   <p class="media-status-line" id="vid-status-line"></p>
@@ -801,17 +805,18 @@
 
                 <div class="media-stage-col">
                   <div class="media-frame media-frame-video" id="vid-output-frame">
+                    <div class="media-loading-overlay" id="vid-loading-overlay" hidden>
+                      <span class="loading-ring" aria-hidden="true"></span>
+                      <span class="mono-stamp brass-stamp" id="vid-loading-text">...</span>
+                    </div>
                     <div class="media-placeholder" id="vid-placeholder">
-                      <span class="eyebrow-ui ink-muted" data-i18n="vid.stageEmptyTitle">Motion Reel Screening Room</span>
-                      <p class="reading-prose-sm" data-i18n="vid.stageEmptyDesc">
-                        Generate a native-audio culinary reel or preview the live-verified Omni 1.2 Flash Maitake film.
-                      </p>
+                      <span class="eyebrow-ui" data-i18n="vid.stageEmptyTitle">Preview</span>
                     </div>
                     <figure class="media-figure" id="vid-figure" hidden>
                       <video id="vid-output-el" controls playsinline loop></video>
                       <figcaption class="media-caption">
                         <span id="vid-caption-text"></span>
-                        <a id="vid-download-link" class="inline-text-link" download="tertia_reel.mp4" data-i18n="media.download">Download</a>
+                        <a id="vid-download-link" class="inline-text-link" download="tertia_reel.mp4" data-i18n="media.download">Save</a>
                       </figcaption>
                     </figure>
                   </div>
@@ -826,7 +831,7 @@
       <footer class="container colophon-footer">
         <p id="footer-colophon-text"></p>
         <div class="footer-links">
-          <a href="../index.html" class="footer-link-brass" data-i18n="footer.backBrand">&larr; Brand Monograph</a>
+          <a href="../index.html" class="footer-link-brass" data-i18n="footer.backBrand">&larr; Brand Site</a>
           <button type="button" class="footer-link-ivory" id="btn-scroll-top" data-i18n="footer.top">Top &uarr;</button>
         </div>
       </footer>
@@ -836,7 +841,8 @@
   <!-- Crisp Editorial Tooltip -->
   <div class="editorial-tooltip" id="editorial-tooltip" role="tooltip" hidden></div>
 
-  <script src="../js/webgl-shader-stage.js"></script>
-  <script src="agent-lab.js"></script>
+  <script src="../js/webgl-shader-stage.js?v=20261225c"></script>
+  <script src="../js/motion-engine.js?v=20261225c"></script>
+  <script src="agent-lab.js?v=20261225c"></script>
 </body>
 </html>

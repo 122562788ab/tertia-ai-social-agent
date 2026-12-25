@@ -746,42 +746,42 @@ window.BRAND_BOOK_DATA_EN = {
       ctaPrimary: "Enter the Painting",
       ctaSecondary: "Brand Craft & Resources",
       orbAria: "Interactive 3D Third Taste Concept Sphere",
-      orbHint: "DRAG TO ORBIT  /  SCROLL TO ENTER THE PAINTING"
+      orbHint: "DRAG TO ORBIT  /  SCROLL"
     },
     dna: {
       actRoman: "ACT I",
-      convKicker: "MARKET INSIGHT · SCROLL DOWN TO CONNECT PAIN POINTS & REAL DATA",
-      positioningTag: "THE THIRD TASTE · CORE POSITIONING",
-      highlightPeakBtn: "Highlight Peak Metric",
-      vortexKicker: "SCENE TRANSITION · INTO THE FOREST KITCHEN",
+      convKicker: "MARKET INSIGHT",
+      positioningTag: "THE THIRD TASTE",
+      highlightPeakBtn: "Highlight Peak",
+      vortexKicker: "INTO THE FOREST KITCHEN",
       vortexHeading: "Into the Forest Kitchen",
-      vortexSubHint: "Keep scrolling · Focus through the frosted lens into our flavor world",
-      clarityEyebrow: "ACT II · BRAND IDENTITY & SOCIAL CHANNELS",
+      vortexSubHint: "Scroll to enter",
+      clarityEyebrow: "ACT II · BRAND IDENTITY",
       clarityHeading: "The Third Taste Awakens."
     },
     identity: {
       actRoman: "ACT II",
       tabs: {
-        palettes: "I · Color Palette",
-        typography: "II · Menu & Social Fonts",
-        voice: "III · Brand Voice Rules"
+        palettes: "I · Colors",
+        typography: "II · Type",
+        voice: "III · Voice"
       },
-      paletteHint: "Click any color swatch below to copy its brand HEX code:",
-      copyPrompt: "CLICK A COLOR TO COPY HEX",
-      copiedFmt: "COPIED · {name} ({hex})",
-      voiceDoLabel: "DO · WHAT WE SAY",
-      voiceDontLabel: "AVOID · WHAT WE SKIP",
-      bubbleEyebrow: "SOCIAL MEDIA CHANNEL ECOSYSTEM",
-      bubbleArenaAria: "Interactive Social Media Channel Bubbles",
+      paletteHint: "Click swatch to copy HEX:",
+      copyPrompt: "CLICK TO COPY HEX",
+      copiedFmt: "COPIED · {hex}",
+      voiceDoLabel: "DO",
+      voiceDontLabel: "AVOID",
+      bubbleEyebrow: "SOCIAL CHANNELS",
+      bubbleArenaAria: "Social Media Channels",
       inspectorIndexLabel: "INDEX",
-      liquidEyebrow: "DIVING INTO ACT III · CULINARY GALLERY",
-      liquidHeading: "Dishes, Campaigns & Benchmark"
+      liquidEyebrow: "ACT III · DISHES",
+      liquidHeading: "Dishes & Campaigns"
     },
     works: {
       actRoman: "ACT III",
-      inspectLink: "VIEW FULL CASE STUDY →",
+      inspectLink: "VIEW CASE →",
       viewDetailsAria: "View details: ",
-      astralEyebrow: "ENTERING ACT IV · KITCHEN & SPATIAL CRAFT",
+      astralEyebrow: "ACT IV · CRAFT",
       astralHeading: "From Flavor to Sanctuary"
     },
     process: {

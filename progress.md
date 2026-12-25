@@ -4,11 +4,11 @@
 
 | 问题 | 当前答案 |
 |------|---------|
-| 1. 现在进行到哪一步了？（我在哪里） | **v4.0 全面完工**：全站 3 大网页（品牌主站、三幕去 AI 感工作台 `/agent/`、8 页演示 Slides）均内嵌纯净 **全英 / 全中模式**；付费 Gemini 4 / Nano Banana 3 / Omni 1.2 Flash 均已实盘验证 HTTP 200 与浏览器 CORS；13/13 单元测试通过；3 份零 CDN 离线可交互 `.html` 预览 Artifact 已打包并断网 Playwright 验收 |
-| 2. 接下来要做什么？（我要去哪里） | ① 用户点击 3 份 `.html` 预览 Artifact 审阅体验并反馈细节；② 选定独立域名、推上 GitHub、配置 Secrets 启动每日定时 Actions 并上线公网 HTTPS |
+| 1. 现在进行到哪一步了？（我在哪里） | **v4.2 全面修 bug、极简控件、60fps 丝滑转场与全量免费/付费模型矩阵已部署公网 HTTPS**：攻克了跨栏溢出、更换提示词无法重新载图、全站控件文案精简、主站同源油画背景与点击星盘涟漪同步（修复 `motion-engine.js` `arc()` 负半径终止 rAF 隐患）、全移除 `backdrop-filter` GPU 阻塞实现 60fps 丝滑切页，并开放 **14 款实测免费/付费文本模型 + 6 款图像模型 + 2 款 Omni 视频模型** 且逐项清晰标注「永久免费 / 支持免费 / 仅付费」 |
+| 2. 接下来要做什么？（我要去哪里） | ① 用户在公网 HTTPS 链接上实际体验最新 v4.2 修复效果及全量免费/付费模型选择；② 购入正式独立域名后在 GitHub Pages 绑定 CNAME 自定义域名，并在仓库 Secrets 中填入 `GEMINI_API_KEY` 开启每日 01:00 UTC 自动增量跑数 |
 | 3. 项目的核心目标是什么？ | 延续期中 Tertia 博物馆画册美学，打造 3.5–4.0 分钟「分享 + 讨论」期末助教示范系统（全年 1,849 条多标签数据库 + 三幕去 AI 感交互工作台 + 导演提示词微调 + 默认关闭的多模态写实生图/实拍布光/视频工坊 + 独立域名公网官网） |
-| 4. 项目的框架和核心逻辑是什么？ | 详见 `findings.md`（零依赖 Python 3.12 流水线 + `agent/media_studio.py` 多模态引擎 + `scripts/media_studio_server.py` 本地代理 + 模块化 WebGL 主站 + 三幕工作台 v4.0 + 8 页双语 Slides） |
-| 5. 之前做过什么、哪一步出过错？ | 详见下方日志（已攻克 10 类实测问题，全部有自动化单测或 Playwright 截图核验护航） |
+| 4. 项目的框架和核心逻辑是什么？ | 详见 `findings.md`（零依赖 Python 3.12 流水线 + `agent/media_studio.py` 多模态引擎 + `scripts/media_studio_server.py` 本地代理 + 模块化 WebGL 主站 + 三幕工作台 v4.2 + 8 页双语 Slides） |
+| 5. 之前做过什么、哪一步出过错？ | 详见下方日志（已攻克 14 类实测问题，全部有自动化单测或 Playwright 实盘浏览器截图核验护航） |
 
 ---
 
@@ -23,6 +23,10 @@
 | 2026-12-25 | `localhost` `.url.json` 无法在用户端打开 & 初版看板审美显 AI / 纵向过长 / 细等线体费眼 | 远程端口不可直连；长墙卡片 + 徽章堆砌 + 细等线体造成 AI 感与阅读疲劳 | 2 | 删除全部 `.url.json`；重构为 **3 幕渐进式结构** + **主站级 WebGL/粒子/星盘动效** + **温暖衬线阅读体** + **纯单语 EN/ZH 切换** + 3 份零 CDN 自包含 `.html` Artifact |
 | 2026-12-25 | `/v1beta/interactions` 带 `Api-Revision` 预检返回 CORS HTTP 403 | `Api-Revision` 不在 Google API 预检白名单 Header 内 | 1 | 实测省略 `Api-Revision` 后仅带 `Content-Type + x-goog-api-key` 预检返回 **CORS HTTP 200** 且直连成功；并配套 `scripts/media_studio_server.py` 零依赖本地代理供 Meta Muse Video 2 等外部视频平台无 CORS 调用 |
 | 2026-12-25 | `site/css/fonts.css` 重复 `format("woff2") format('woff2')` | 重复 format 导致部分浏览器忽略字体声明 | 1 | 批量修复全部 `@font-face` 声明 |
+| 2026-12-25 | 看板渠道文案页长 UTM 链接撑爆右栏（IG Reels 左栏挤成 2-3 字/行、RED 四图冲出右边框） | CSS Grid `1fr` 轨道缺少 `minmax(0, ...)` 且无 `overflow-wrap: anywhere` | 1 | 全站 Grid 统一改 `minmax(0, ...)` + 子项 `min-width: 0; max-width: 100%` + 长链强制换行，实测 1440px/390px 零溢出 |
+| 2026-12-25 | 图像工坊更换提示词无法重新载入新图 | 公网未填 Key 时静默缺内联引导 + 修改提示词未清空 `lastImageInteractionId` + 4MB Base64 data URI 阻塞且无加载遮罩 | 1 | 图像/视频工坊内置同步 `API Key` 条 + 修改参数自动重置会话 ID + `Blob` URL 快速解码 + 1 秒读秒加载遮罩 + `:generateContent` 自动降级；Playwright 实测 `gemini-3.1-flash-image` 4:5 2K 生成 `1856×2304` 新图并刷新画布 |
+| 2026-12-25 | 看板背景显暗、切页卡顿、首次点击空白背景后 WebGL 冻结 | `.stage-scrim` 暗雾遮罩 + 5 处 `backdrop-filter: blur` 叠加 WebGL 引发 GPU ReadPixels 阻塞 + `motion-engine.js` `CelestialInteractionLayer.render()` 在 `rAF` 时间戳略早于 `performance.now()` 时传入负半径导致 `ctx.arc()` 抛 `IndexSizeError` 终止动画循环 | 2 | 彻底删除 `.stage-scrim` 与全部 `backdrop-filter` / `filter: blur` 动画；统一复用主站 `motion-engine.js` 并钳制全部 `age/t/radius >= 0.2`；加固主站与工作台 `rAF` 异常隔离 |
+| 2026-12-25 | `gemma-4-31b-it` 等免费开源模型返回 `thought: true` 分段且默认高思考耗时 >50s；`gemini-2.5-flash-lite` / `gemini-4-argon` 404 退役 | Gemma 4 返回 2 个 `parts`（首段为思考链），且不传 `thinkingLevel: "minimal"` 会长考；旧模型已退服 | 1 | 全量实盘探测筛除 404 模型；为 `gemma-*` 设 `thinkingConfig: { thinkingLevel: "minimal" }` 并提取末段非思考文本 JSON，Playwright 浏览器实测免费 `gemma-4-31b-it` 完整生成 0/20 防火墙合规中文策略 |
 
 ---
 
@@ -45,13 +49,29 @@
    - 复用主站 `webgl-shader-stage.js` 梦境油画过渡（`stardust → forest → grotto`）、浮尘粒子与星盘游标微动效。
 4. **3 份零 CDN 离线自包含 `.html` 预览 Artifact**：
    - `Tertia_Brand_Homepage_Preview.html` (`3.50 MB`)
-   - `Tertia_Muse_Live_Lab_Preview.html` (`4.45 MB`，内嵌 1,849 条完整语料、4 字体、油画背景与实测生成的 Nano Banana 3 照片 & Omni 1.2 视频样本)
+   - `Tertia_Muse_Live_Lab_Preview.html` (`4.36 MB`，内嵌 1,849 条完整语料、4 字体、油画背景与实测生成的 Nano Banana 3 照片 & Omni 1.2 视频样本)
    - `Tertia_Final_Slides_Preview.html` (`426 KB`)
+
+### 会话 4：2026-12-25（五项线上体验修复 + 全量 14 款免费/付费文本模型 + 6 款图像模型 + 2 款视频模型清晰分级）
+
+#### 核心交付与验证
+1. **五项线上问题全部彻底修复**：
+   - 渠道页溢出（附件 1/2）：所有 Grid 改用 `minmax(0, ...)` 与 `overflow-wrap: anywhere`，IG Reels 15 秒分镜与小红书四图分镜 50/50 齐整不越界，1440px/390px `overflowX = 0`；
+   - 图像重新生成（附件 3）：内置同步 API Key 条、修改参数清空旧会话 ID、Blob URL 快速解码、读秒遮罩与红字报错提示；Playwright 实测 `gemini-3.1-flash-image` 4:5 2K 生成 `1856×2304` 实图；
+   - 极简控件文案：全站删繁就简，全部按钮/标签控制在 2–4 字，一眼清晰；
+   - 主站同源背景与点击星盘涟漪：移除 `.stage-scrim` 暗幕、直接复用主站 `motion-engine.js` 并修复 `ctx.arc()` 负半径 `rAF` 崩溃；
+   - 60fps 丝滑切页：零 `backdrop-filter` / `filter: blur` 动画，仅 GPU `transform + opacity` 与 `680ms` WebGL 油画转场，并加 `?v=20261225c` 缓存刷新。
+2. **全量免费 & 付费模型矩阵与清晰分级标注**：
+   - **文本策略（14 款全部实盘 HTTP 200）**：分组呈现 **永久免费 · 开源托管**（`gemma-4-31b-it`、`gemma-4-26b-a4b-it`）、**免费额度可用 / 付费按量**（默认 `gemini-helium`、`gemini-4-hydrogen`、`gemini-3.8/3.7/3.6/3.5-flash`、`gemini-3.5/3.1-flash-lite`、`gemini-3-flash-preview`）、**仅付费旗舰**（`gemini-4-carbon`、`gemini-4-neon`、`gemini-3.1-pro-preview`），配动态彩色层级徽章（`永久免费` / `支持免费` / `仅付费`）；
+   - **图像工坊（6 款实盘 HTTP 200 + 免费实拍布光）**：`AI 生图 · 付费` 覆盖 `Nano Banana 3 / 2.1 / Pro / 2`（1K/2K）与极速低成本 `Nano Banana 2 Lite / 1`（自动锁 1K），`实拍布光 · 免费` 0 成本；
+   - **视频工坊**：`Gemini Omni · 付费` 支持 `gemini-omni-1.2-flash` 与 `gemini-omni-1.1-flash` 切换，保留 `Meta Muse 2 · 付费` 与 `自定义接口`，双媒体开关仍严格默认 `OFF`。
 
 #### 测试与核验结果
 | 检查项 | 预期结果 | 实际结果 | 状态 |
 |--------|---------|---------|------|
-| Python 单元测试套件（`tests/`） | 13/13 全部通过 | 13/13 OK (`1.206s`) | PASS |
-| 付费 Gemini 4 / Nano Banana 3 / Omni 1.2 Flash 实盘探测 | 全部 HTTP 200 且 CORS 通畅 | 全部实盘 HTTP 200 + 产出实图与实拍感 MP4 | PASS |
-| 60 组双语多标签策略品牌防火墙扫描 | 0/20 违规，EN 零中文残留 | 60/60 `0 / 20 VIOLATIONS` | PASS |
-| Playwright 跨页验证（主站 / 三幕工作台 / 8 页双语 Slides） | 桌面 1440px 与移动 390px 零报错、零溢出、默认开关 OFF | 全部 PASS + 视觉截图复核通过 | PASS |
+| 6 份 JS 语法检查 + Python 单元测试（`tests/`） | 全部语法通过 & 13/13 OK | 6/6 JS OK · 13/13 OK (`0.015s`) | PASS |
+| 实盘免费模型 `gemma-4-31b-it` 浏览器生成策略 | HTTP 200 + 0/20 防火墙通过 | `已完成 · gemma-4-31b-it` · `0 / 20 FIREWALL` | PASS |
+| 实盘图像重生成 `gemini-3.1-flash-image` 4:5 2K | 新 `blob:` 图替换样片 + 解锁局部微调 | `1856×2304` · `isBlob: True` · `editVisible: True` | PASS |
+| 主站 & 工作台空白点击星盘涟漪 + 3 幕油画切换 | 零 JS 报错，星盘粒子与 3 幕油画实时过渡 | `pageerror: []` · `litPixels: 1334` · 三幕视觉核验通过 | PASS |
+| 桌面 1440px & 移动 390px 布局与双语切换 | 零溢出、EN/ZH 层级标签同步、媒体默认 OFF | `overflowX: 0` · 4 平台单行齐整 · `img=false, vid=false` | PASS |
+

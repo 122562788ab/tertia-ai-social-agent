@@ -35,35 +35,56 @@ DEFAULT_MUSE_BASE = os.environ.get("MUSE_VIDEO_BASE_URL", "https://api.meta.ai")
 
 VERIFIED_PAID_CATALOG = {
     "text": [
-        {"id": "gemini-4-carbon", "label": "Gemini 4 Carbon (Flagship Reasoning)", "tier": "paid_flagship"},
-        {"id": "gemini-4-neon", "label": "Gemini 4 Neon (Creative Precision)", "tier": "paid_flagship"},
-        {"id": "gemini-3.8-flash", "label": "Gemini 3.8 Flash (Fast Paid)", "tier": "paid_fast"},
-        {"id": "gemini-3-flash-preview", "label": "Gemini 3 Flash Preview", "tier": "standard"},
-        {"id": "gemini-3.1-pro-preview", "label": "Gemini 3.1 Pro Preview", "tier": "paid_flagship"},
+        {"id": "gemma-4-31b-it", "label": "Gemma 4 31B [Free]", "tier": "free"},
+        {"id": "gemma-4-26b-a4b-it", "label": "Gemma 4 26B MoE [Free]", "tier": "free"},
+        {"id": "gemini-helium", "label": "Gemini Helium [Free / Paid]", "tier": "freemium"},
+        {"id": "gemini-4-hydrogen", "label": "Gemini 4 Hydrogen [Free / Paid]", "tier": "freemium"},
+        {"id": "gemini-3.8-flash", "label": "Gemini 3.8 Flash [Free / Paid]", "tier": "freemium"},
+        {"id": "gemini-3.7-flash", "label": "Gemini 3.7 Flash [Free / Paid]", "tier": "freemium"},
+        {"id": "gemini-3.6-flash", "label": "Gemini 3.6 Flash [Free / Paid]", "tier": "freemium"},
+        {"id": "gemini-3.5-flash", "label": "Gemini 3.5 Flash [Free / Paid]", "tier": "freemium"},
+        {"id": "gemini-3.5-flash-lite", "label": "Gemini 3.5 Flash-Lite [Free / Paid]", "tier": "freemium"},
+        {"id": "gemini-3.1-flash-lite", "label": "Gemini 3.1 Flash-Lite [Free / Paid]", "tier": "freemium"},
+        {"id": "gemini-3-flash-preview", "label": "Gemini 3 Flash [Free / Paid]", "tier": "freemium"},
+        {"id": "gemini-4-carbon", "label": "Gemini 4 Carbon [Paid]", "tier": "paid"},
+        {"id": "gemini-4-neon", "label": "Gemini 4 Neon [Paid]", "tier": "paid"},
+        {"id": "gemini-3.1-pro-preview", "label": "Gemini 3.1 Pro [Paid]", "tier": "paid"},
     ],
     "image": [
-        {"id": "gemini-nano-banana-3", "label": "Nano Banana 3 (Flagship 1K-8K)", "tier": "paid_flagship"},
-        {"id": "gemini-nano-banana-2.1", "label": "Nano Banana 2.1 (Fast Editorial)", "tier": "paid_fast"},
-        {"id": "gemini-3-pro-image", "label": "Gemini 3 Pro Image (Thinking)", "tier": "paid_flagship"},
-        {"id": "gemini-3.1-flash-image", "label": "Gemini 3.1 Flash Image", "tier": "standard"},
+        {"id": "gemini-nano-banana-3", "label": "Nano Banana 3 [Paid]", "tier": "paid", "max_size": "2K"},
+        {"id": "gemini-nano-banana-2.1", "label": "Nano Banana 2.1 [Paid]", "tier": "paid", "max_size": "2K"},
+        {"id": "gemini-3-pro-image", "label": "Nano Banana Pro [Paid]", "tier": "paid", "max_size": "2K"},
+        {"id": "gemini-3.1-flash-image", "label": "Nano Banana 2 [Paid]", "tier": "paid", "max_size": "2K"},
+        {"id": "gemini-3.1-flash-lite-image", "label": "Nano Banana 2 Lite [Paid · 1K]", "tier": "paid", "max_size": "1K"},
+        {"id": "gemini-2.5-flash-image", "label": "Nano Banana 1 [Paid · 1K]", "tier": "paid", "max_size": "1K"},
     ],
     "video": [
         {
             "provider": "gemini_omni",
             "id": "gemini-omni-1.2-flash",
-            "label": "Gemini Omni 1.2 Flash (3-15s · Native Audio · Paid Gemini Key)",
+            "label": "Gemini Omni 1.2 Flash [Paid]",
+            "tier": "paid",
+            "requires_key": "GEMINI_RAW_API_KEY",
+        },
+        {
+            "provider": "gemini_omni",
+            "id": "gemini-omni-1.1-flash",
+            "label": "Gemini Omni 1.1 Flash [Paid]",
+            "tier": "paid",
             "requires_key": "GEMINI_RAW_API_KEY",
         },
         {
             "provider": "meta_muse",
             "id": "muse-video-2.0",
-            "label": "Meta Muse Video 2 (4-30s · Native Audio · #1 Elo)",
+            "label": "Meta Muse Video 2 [Paid]",
+            "tier": "paid",
             "requires_key": "META_API_KEY",
         },
         {
             "provider": "custom_v1_videos",
             "id": "kling-4.5",
-            "label": "Kling 4.5 / Seedance 2.6 / Custom /v1/videos Gateway",
+            "label": "Custom /v1/videos Gateway",
+            "tier": "custom",
             "requires_key": "VIDEO_GATEWAY_API_KEY",
         },
     ],
@@ -127,7 +148,13 @@ def _strip_json_fences(raw: str) -> str:
     cleaned = raw.strip()
     cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(r"\s*```$", "", cleaned)
-    return cleaned.strip()
+    cleaned = cleaned.strip()
+    if cleaned and not cleaned.startswith("{"):
+        start = cleaned.find("{")
+        end = cleaned.rfind("}")
+        if start != -1 and end > start:
+            cleaned = cleaned[start : end + 1]
+    return cleaned
 
 
 def load_banned_terms() -> list[str]:
@@ -144,7 +171,7 @@ def synthesize_steered_strategy(
     top_quotes: list[dict[str, Any]],
     user_prompt: str = "",
     language: str = "en",
-    model: str = "gemini-4-carbon",
+    model: str = "gemini-helium",
     previous_strategy: dict[str, Any] | None = None,
     site_domain: str = "https://tertia-dining.example.com",
     api_key: str | None = None,
@@ -215,11 +242,17 @@ Return ONLY valid JSON with this exact schema:
 }}"""
 
     url = f"{GEMINI_API_BASE}/models/{model}:generateContent"
+    gen_cfg: dict[str, Any] = {"maxOutputTokens": 8192}
+    if model.startswith("gemma-"):
+        gen_cfg["thinkingConfig"] = {"thinkingLevel": "minimal"}
+    else:
+        gen_cfg["responseMimeType"] = "application/json"
+
     resp = _http_json(
         url,
         payload={
             "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"responseMimeType": "application/json", "maxOutputTokens": 8192},
+            "generationConfig": gen_cfg,
         },
         headers={"x-goog-api-key": key},
         timeout=60,
@@ -240,7 +273,7 @@ Return ONLY valid JSON with this exact schema:
             url,
             payload={
                 "contents": [{"parts": [{"text": repair_prompt}]}],
-                "generationConfig": {"responseMimeType": "application/json", "maxOutputTokens": 8192},
+                "generationConfig": gen_cfg,
             },
             headers={"x-goog-api-key": key},
             timeout=60,
@@ -282,8 +315,9 @@ def generate_editorial_photo(
     previous_interaction_id: str | None = None,
     api_key: str | None = None,
 ) -> dict[str, Any]:
-    """Generate photorealistic editorial photography via Gemini Interactions API (Nano Banana 3)."""
+    """Generate photorealistic editorial photography via Gemini Interactions API (Nano Banana family)."""
     key = _resolve_gemini_key(api_key)
+    effective_size = "1K" if model in ("gemini-3.1-flash-lite-image", "gemini-2.5-flash-image") else image_size
     payload: dict[str, Any] = {
         "model": model,
         "input": [{"type": "text", "text": prompt}],
@@ -291,7 +325,7 @@ def generate_editorial_photo(
             "type": "image",
             "mime_type": "image/jpeg",
             "aspect_ratio": aspect_ratio,
-            "image_size": image_size,
+            "image_size": effective_size,
         },
     }
     if previous_interaction_id:

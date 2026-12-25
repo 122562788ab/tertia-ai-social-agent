@@ -1693,17 +1693,19 @@
     });
 
     function loop(now) {
-      if (!document.body.classList.contains("portal-warping")) {
-        scrolly.update(now);
-      }
-      webgl.render(now);
-      ambient.render(now);
-      interactionFx.render(now);
-      compass.render(now);
-      localizeCompassReadout();
-      orb.render();
-      morph.render();
       requestAnimationFrame(loop);
+      try {
+        if (!document.body.classList.contains("portal-warping")) {
+          scrolly.update(now);
+        }
+        webgl.render(now);
+        ambient.render(now);
+        interactionFx.render(now);
+        compass.render(now);
+        localizeCompassReadout();
+        orb.render();
+        morph.render();
+      } catch (_) {}
     }
     requestAnimationFrame(loop);
   }

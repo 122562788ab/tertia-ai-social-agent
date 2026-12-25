@@ -117,16 +117,16 @@ def build_brand_homepage_preview(out_path: Path, asset_map: dict[str, str], font
     js_app = replace_asset_paths(js_app, asset_map)
 
     combined_style = f"<style>\n{fonts_css}\n\n{css_inlined}\n</style>"
-    html = re.sub(r'<link\s+rel="stylesheet"\s+href="css/fonts\.css"\s*/?>', "", html)
-    html = re.sub(r'<link\s+rel="stylesheet"\s+href="css/styles\.css"\s*/?>', lambda _: combined_style, html, count=1)
+    html = re.sub(r'<link\s+rel="stylesheet"\s+href="css/fonts\.css(?:\?[^"]*)?"\s*/?>', "", html)
+    html = re.sub(r'<link\s+rel="stylesheet"\s+href="css/styles\.css(?:\?[^"]*)?"\s*/?>', lambda _: combined_style, html, count=1)
 
     # Inline all scripts in exact execution order
     script_replacements = [
-        (r'<script\s+src="data/brand-content\.js"\s*></script>', f"<script>\n{safe_inline_js(js_en)}\n</script>"),
-        (r'<script\s+src="data/brand-content-zh\.js"\s*></script>', f"<script>\n{safe_inline_js(js_zh)}\n</script>"),
-        (r'<script\s+src="js/webgl-shader-stage\.js"\s*></script>', f"<script>\n{safe_inline_js(js_webgl)}\n</script>"),
-        (r'<script\s+src="js/motion-engine\.js"\s*></script>', f"<script>\n{safe_inline_js(js_motion)}\n</script>"),
-        (r'<script\s+src="js/app\.js"\s*></script>', f"<script>\n{safe_inline_js(js_app)}\n</script>"),
+        (r'<script\s+src="data/brand-content\.js(?:\?[^"]*)?"\s*></script>', f"<script>\n{safe_inline_js(js_en)}\n</script>"),
+        (r'<script\s+src="data/brand-content-zh\.js(?:\?[^"]*)?"\s*></script>', f"<script>\n{safe_inline_js(js_zh)}\n</script>"),
+        (r'<script\s+src="js/webgl-shader-stage\.js(?:\?[^"]*)?"\s*></script>', f"<script>\n{safe_inline_js(js_webgl)}\n</script>"),
+        (r'<script\s+src="js/motion-engine\.js(?:\?[^"]*)?"\s*></script>', f"<script>\n{safe_inline_js(js_motion)}\n</script>"),
+        (r'<script\s+src="js/app\.js(?:\?[^"]*)?"\s*></script>', f"<script>\n{safe_inline_js(js_app)}\n</script>"),
     ]
     for pattern, repl in script_replacements:
         html = re.sub(pattern, lambda _, r=repl: r, html, count=1)
@@ -140,6 +140,7 @@ def build_lab_preview(out_path: Path, asset_map: dict[str, str], fonts_css: str)
     css = (REPO_ROOT / "site" / "agent" / "agent-lab.css").read_text(encoding="utf-8")
     js = (REPO_ROOT / "site" / "agent" / "agent-lab.js").read_text(encoding="utf-8")
     js_webgl = (REPO_ROOT / "site" / "js" / "webgl-shader-stage.js").read_text(encoding="utf-8")
+    js_motion = (REPO_ROOT / "site" / "js" / "motion-engine.js").read_text(encoding="utf-8")
 
     explorer = json.loads((REPO_ROOT / "site" / "data" / "corpus-explorer.json").read_text(encoding="utf-8"))
     report = json.loads((REPO_ROOT / "site" / "data" / "latest-report.json").read_text(encoding="utf-8"))
@@ -167,13 +168,18 @@ def build_lab_preview(out_path: Path, asset_map: dict[str, str], fonts_css: str)
     )
 
     combined_style = f"<style>\n{fonts_css}\n\n{css_inlined}\n</style>"
-    html = re.sub(r'<link\s+rel="stylesheet"\s+href="\.\./css/fonts\.css"\s*/?>', "", html)
-    html = re.sub(r'<link\s+rel="stylesheet"\s+href="agent-lab\.css"\s*/?>', lambda _: combined_style, html, count=1)
+    html = re.sub(r'<link\s+rel="stylesheet"\s+href="\.\./css/fonts\.css(?:\?[^"]*)?"\s*/?>', "", html)
+    html = re.sub(r'<link\s+rel="stylesheet"\s+href="agent-lab\.css(?:\?[^"]*)?"\s*/?>', lambda _: combined_style, html, count=1)
 
-    # Replace relative webgl-shader-stage.js if referenced
+    # Inline shared Brand Homepage WebGL + Motion Engine scripts
     html = re.sub(
-        r'<script\s+src="\.\./js/webgl-shader-stage\.js"\s*></script>',
+        r'<script\s+src="\.\./js/webgl-shader-stage\.js(?:\?[^"]*)?"\s*></script>',
         lambda _: f"<script>\n{safe_inline_js(js_webgl)}\n</script>",
+        html,
+    )
+    html = re.sub(
+        r'<script\s+src="\.\./js/motion-engine\.js(?:\?[^"]*)?"\s*></script>',
+        lambda _: f"<script>\n{safe_inline_js(js_motion)}\n</script>",
         html,
     )
 
@@ -190,7 +196,7 @@ def build_lab_preview(out_path: Path, asset_map: dict[str, str], fonts_css: str)
         f"<script>\n{safe_inline_js(js_inlined)}\n</script>"
     )
     html = re.sub(
-        r'<script\s+src="agent-lab\.js"\s*></script>',
+        r'<script\s+src="agent-lab\.js(?:\?[^"]*)?"\s*></script>',
         lambda _: inline_data_script,
         html,
         count=1,

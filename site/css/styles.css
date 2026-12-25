@@ -3649,16 +3649,16 @@ html[lang="zh-CN"] .mind-bubble strong {
   }
 }
 
-/* Seamless cross-page WebGL portal warp transition */
+/* Seamless cross-page WebGL portal warp transition (pure GPU-composited, zero blur stall) */
 body.portal-warping #smooth-content,
 body.portal-warping .editorial-masthead,
 body.portal-warping .scrolly-hud,
 body.portal-warping .snap-toggle-dock,
 body.portal-warping .constellation-rail {
   opacity: 0;
-  transform: scale(1.022);
-  filter: blur(6px);
-  transition: opacity 0.44s ease, transform 0.48s ease, filter 0.44s ease;
+  transform: scale3d(1.018, 1.018, 1);
+  transition: opacity 0.36s cubic-bezier(0.19, 1, 0.22, 1), transform 0.38s cubic-bezier(0.19, 1, 0.22, 1);
+  will-change: opacity, transform;
 }
 
 

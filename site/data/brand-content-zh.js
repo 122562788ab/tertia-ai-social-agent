@@ -739,42 +739,42 @@ window.BRAND_BOOK_DATA_ZH = {
       ctaPrimary: "步入油画之境",
       ctaSecondary: "匠艺哲学与资源配置",
       orbAria: "交互式 3D 第三种风味理念星体",
-      orbHint: "拖拽旋转星体  /  向下滚动步入油画之境"
+      orbHint: "拖拽旋转  /  下滑进入"
     },
     dna: {
       actRoman: "第一幕",
-      convKicker: "市场洞察 · 向下滚动聚合行业痛点与实证数据",
-      positioningTag: "第三种风味 · 核心品牌定位",
-      highlightPeakBtn: "高亮核心峰值指标",
-      vortexKicker: "场景转场 · 潜入森境厨房",
+      convKicker: "市场洞察",
+      positioningTag: "第三种风味",
+      highlightPeakBtn: "高亮峰值",
+      vortexKicker: "潜入森境厨房",
       vortexHeading: "潜入森境厨房",
-      vortexSubHint: "继续滚动 · 穿过柔焦光圈步入风味秘境",
-      clarityEyebrow: "第二幕 · 品牌识别与社媒矩阵",
+      vortexSubHint: "继续下滑",
+      clarityEyebrow: "第二幕 · 品牌识别",
       clarityHeading: "第三种风味，由此苏醒。"
     },
     identity: {
       actRoman: "第二幕",
       tabs: {
-        palettes: "I · 品牌色彩体系",
-        typography: "II · 菜单与社媒字体",
-        voice: "III · 品牌语调准则"
+        palettes: "I · 色彩",
+        typography: "II · 字体",
+        voice: "III · 语调"
       },
-      paletteHint: "点击下方任意品牌色卡，即可复制对应 HEX 色值：",
-      copyPrompt: "点击色卡复制色值",
-      copiedFmt: "已复制 · {name} ({hex})",
-      voiceDoLabel: "倡导 · 我们如何表达",
-      voiceDontLabel: "忌讳 · 我们绝不触碰",
-      bubbleEyebrow: "社交媒体渠道生态矩阵",
-      bubbleArenaAria: "交互式社交媒体渠道气泡引力场",
-      inspectorIndexLabel: "权重指数",
-      liquidEyebrow: "潜入第三幕 · 风味典藏图鉴",
-      liquidHeading: "招牌菜品、战役与行业对标"
+      paletteHint: "点击复制色值：",
+      copyPrompt: "点击复制色值",
+      copiedFmt: "已复制 · {hex}",
+      voiceDoLabel: "倡导",
+      voiceDontLabel: "忌讳",
+      bubbleEyebrow: "社媒渠道",
+      bubbleArenaAria: "社媒渠道矩阵",
+      inspectorIndexLabel: "权重",
+      liquidEyebrow: "第三幕 · 招牌菜品",
+      liquidHeading: "菜品与破圈战役"
     },
     works: {
       actRoman: "第三幕",
-      inspectLink: "查看完整策展剖析 →",
+      inspectLink: "查看详情 →",
       viewDetailsAria: "查看详情：",
-      astralEyebrow: "步入第四幕 · 厨艺研发与空间美学",
+      astralEyebrow: "第四幕 · 厨艺与空间",
       astralHeading: "从风味本源到餐桌秘境"
     },
     process: {

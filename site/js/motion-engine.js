@@ -139,7 +139,7 @@
         if (p.x > this.w + 20) p.x = -20;
 
         const alpha = 0.24 + 0.5 * (0.5 + 0.5 * Math.sin(time * 0.002 + p.phase));
-        const r = target.size * p.scale;
+        const r = Math.max(0.3, target.size * p.scale);
 
         const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 3.6);
         grad.addColorStop(0, `rgba(${cr}, ${cg}, ${cb}, ${alpha})`);
@@ -2297,6 +2297,7 @@
       this.reticleAlpha = 0;
       this.targetReticleAlpha = 0;
       this.pointerDownPos = { x: 0, y: 0 };
+      this.lastClickNorm = { x: 0.5, y: 0.48 };
 
       this.trail = [];
       this.ripples = [];
@@ -2333,7 +2334,7 @@
 
       if (
         target.closest(
-          "a, button, [role='button'], input, textarea, select, label, summary, .editorial-masthead, .scrolly-hud, .snap-toggle-dock, .constellation-rail, .orb-canvas-box, .exhibition-plate-card, .mind-bubble, .swatch-card, .roadmap-compass-dial"
+          "a, button, [role='button'], [role='switch'], input, textarea, select, label, summary, video, .editorial-masthead, .scrolly-hud, .snap-toggle-dock, .constellation-rail, .orb-canvas-box, .exhibition-plate-card, .mind-bubble, .swatch-card, .roadmap-compass-dial"
         )
       ) {
         return "interactive";
@@ -2356,6 +2357,8 @@
         (e) => {
           this.pointerDownPos.x = e.clientX;
           this.pointerDownPos.y = e.clientY;
+          this.lastClickNorm.x = clamp(e.clientX / Math.max(1, this.w), 0.1, 0.9);
+          this.lastClickNorm.y = clamp(e.clientY / Math.max(1, this.h), 0.1, 0.9);
         },
         { passive: true }
       );
@@ -2514,7 +2517,7 @@
       // 1. 游標星塵尾跡與星座連絲
       for (let i = this.trail.length - 1; i >= 0; i--) {
         const m = this.trail[i];
-        const age = time - m.born;
+        const age = Math.max(0, time - m.born);
         if (age >= m.life) {
           this.trail.splice(i, 1);
           continue;
@@ -2532,8 +2535,8 @@
           const b = this.trail[i];
           const d = Math.hypot(b.x - a.x, b.y - a.y);
           if (d < 74) {
-            const lifeA = 1 - (time - a.born) / a.life;
-            const lifeB = 1 - (time - b.born) / b.life;
+            const lifeA = clamp(1 - Math.max(0, time - a.born) / a.life, 0, 1);
+            const lifeB = clamp(1 - Math.max(0, time - b.born) / b.life, 0, 1);
             const lineAlpha = Math.min(lifeA, lifeB) * (1 - d / 74) * 0.34;
             ctx.strokeStyle = `rgba(${cr}, ${cg}, ${cb}, ${lineAlpha.toFixed(3)})`;
             ctx.beginPath();
@@ -2546,26 +2549,27 @@
 
       for (let i = 0; i < this.trail.length; i++) {
         const m = this.trail[i];
-        const remain = 1 - (time - m.born) / m.life;
+        const remain = clamp(1 - Math.max(0, time - m.born) / m.life, 0, 1);
         const alpha = remain * remain * 0.72;
         ctx.fillStyle = `rgba(${cr}, ${cg}, ${cb}, ${alpha.toFixed(3)})`;
         ctx.beginPath();
-        ctx.arc(m.x, m.y, m.size * (0.55 + remain * 0.5), 0, Math.PI * 2);
+        ctx.arc(m.x, m.y, Math.max(0.2, m.size * (0.55 + remain * 0.5)), 0, Math.PI * 2);
         ctx.fill();
       }
 
       // 2. 空白區點擊星盤漣漪與天文赤經赤緯座標銘刻
       for (let i = this.ripples.length - 1; i >= 0; i--) {
         const rp = this.ripples[i];
-        const t = (time - rp.born) / rp.duration;
-        if (t >= 1) {
+        const rawT = (time - rp.born) / rp.duration;
+        if (rawT >= 1) {
           this.ripples.splice(i, 1);
           continue;
         }
+        const t = clamp(rawT, 0, 1);
         const eased = easeOutQuart(t);
         const fade = Math.pow(1 - t, 1.35);
-        const outerR = lerp(6, 82, eased);
-        const innerR = lerp(3, 52, easeInOutCubic(t));
+        const outerR = Math.max(0.5, lerp(6, 82, eased));
+        const innerR = Math.max(0.5, lerp(3, 52, easeInOutCubic(t)));
 
         ctx.save();
         // 外層 1px 建築細線擴散波前
@@ -2623,7 +2627,7 @@
       // 3. 點擊迸發的星塵微粒
       for (let i = this.sparks.length - 1; i >= 0; i--) {
         const sp = this.sparks[i];
-        const age = time - sp.born;
+        const age = Math.max(0, time - sp.born);
         if (age >= sp.life) {
           this.sparks.splice(i, 1);
           continue;
@@ -2632,10 +2636,10 @@
         sp.y += sp.vy;
         sp.vx *= 0.94;
         sp.vy *= 0.94;
-        const remain = 1 - age / sp.life;
+        const remain = clamp(1 - age / sp.life, 0, 1);
         ctx.fillStyle = `rgba(255, 244, 218, ${(remain * 0.85).toFixed(3)})`;
         ctx.beginPath();
-        ctx.arc(sp.x, sp.y, sp.size * remain, 0, Math.PI * 2);
+        ctx.arc(sp.x, sp.y, Math.max(0.2, sp.size * remain), 0, Math.PI * 2);
         ctx.fill();
       }
 
