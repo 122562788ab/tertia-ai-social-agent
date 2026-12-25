@@ -173,7 +173,7 @@ def synthesize_steered_strategy(
     language: str = "en",
     model: str = "gemini-helium",
     previous_strategy: dict[str, Any] | None = None,
-    site_domain: str = "https://122562788ab.github.io/tertia-ai-social-agent",
+    site_domain: str = "https://tertia-dining.github.io",
     api_key: str | None = None,
 ) -> dict[str, Any]:
     """Generate or iteratively refine a 3-channel Tertia campaign steered by user prompt."""

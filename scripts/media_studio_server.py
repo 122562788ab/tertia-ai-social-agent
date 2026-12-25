@@ -97,7 +97,7 @@ class TertiaStudioHandler(SimpleHTTPRequestHandler):
                     language=body.get("language", "en"),
                     model=body.get("model", "gemini-4-carbon"),
                     previous_strategy=body.get("previous_strategy"),
-                    site_domain=body.get("site_domain", "https://122562788ab.github.io/tertia-ai-social-agent"),
+                    site_domain=body.get("site_domain", "https://tertia-dining.github.io"),
                     api_key=gemini_key,
                 )
                 self._send_json({"ok": True, **res})

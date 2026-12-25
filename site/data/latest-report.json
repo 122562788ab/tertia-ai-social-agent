@@ -4,7 +4,7 @@
   "agent_name": "Tertia Muse",
   "run_date": "2026-12-25",
   "generated_at_utc": "2026-12-25T10:41:22.891663+00:00",
-  "site_domain": "https://122562788ab.github.io/tertia-ai-social-agent",
+  "site_domain": "https://tertia-dining.github.io",
   "cadence": "daily",
   "ingest_mode": "30d_window",
   "is_mock_run": false,
@@ -5735,7 +5735,7 @@
           "#WildMushrooms",
           "#MichelinCraft"
         ],
-        "cta_url": "https://122562788ab.github.io/tertia-ai-social-agent/?utm_source=ig_reels&utm_medium=social&utm_campaign=tertia_muse_20261225"
+        "cta_url": "https://tertia-dining.github.io/?utm_source=ig_reels&utm_medium=social&utm_campaign=tertia_muse_20261225"
       },
       "red_xiaohongshu": {
         "target_pain_point": "PRICE_VALUE_CONCERN",
@@ -5756,7 +5756,7 @@
           "#TastingMenu",
           "#MichelinCraft"
         ],
-        "cta_url": "https://122562788ab.github.io/tertia-ai-social-agent/?utm_source=red_lifestyle&utm_medium=social&utm_campaign=tertia_muse_20261225"
+        "cta_url": "https://tertia-dining.github.io/?utm_source=red_lifestyle&utm_medium=social&utm_campaign=tertia_muse_20261225"
       },
       "threads": {
         "target_pain_point": "PREACHY_LABEL_BACKLASH",
@@ -5768,7 +5768,7 @@
           "#CulinaryCraft",
           "#MichelinCraft"
         ],
-        "cta_url": "https://122562788ab.github.io/tertia-ai-social-agent/?utm_source=threads&utm_medium=social&utm_campaign=tertia_muse_20261225"
+        "cta_url": "https://tertia-dining.github.io/?utm_source=threads&utm_medium=social&utm_campaign=tertia_muse_20261225"
       }
     },
     "self_audit": {
