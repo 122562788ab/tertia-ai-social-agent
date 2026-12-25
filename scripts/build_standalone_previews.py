@@ -131,6 +131,9 @@ def build_brand_homepage_preview(out_path: Path, asset_map: dict[str, str], font
     for pattern, repl in script_replacements:
         html = re.sub(pattern, lambda _, r=repl: r, html, count=1)
 
+    # Link Brand Homepage standalone build directly to the live /agent/ dashboard on tertia-dining.github.io
+    html = html.replace('href="./agent/"', 'href="https://tertia-dining.github.io/agent/"')
+
     out_path.write_text(html, encoding="utf-8")
     return {"path": str(out_path), "bytes": out_path.stat().st_size}
 
@@ -183,8 +186,8 @@ def build_lab_preview(out_path: Path, asset_map: dict[str, str], fonts_css: str)
         html,
     )
 
-    # Prevent broken relative ../index.html jump inside standalone artifact viewer
-    html = html.replace('href="../index.html"', 'href="#lab-top" data-standalone-note="brand-monograph"')
+    # Link AI Dashboard back to the live Brand Homepage on tertia-dining.github.io
+    html = html.replace('href="../index.html"', 'href="https://tertia-dining.github.io/"')
 
     inline_data_script = (
         "<script>\n"
@@ -240,6 +243,7 @@ def build_slides_preview(out_path: Path, fonts_css: str) -> dict:
     inline_report = f"<script>window.__TERTIA_INLINE_REPORT__ = {safe_inline_json(report_compact)};</script>\n"
     html = html.replace("</head>", inline_report + "</head>", 1)
 
+    html = html.replace('href="../agent/"', 'href="https://tertia-dining.github.io/agent/"')
     out_path.write_text(html, encoding="utf-8")
     return {"path": str(out_path), "bytes": out_path.stat().st_size}
 
