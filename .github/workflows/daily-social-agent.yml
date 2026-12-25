@@ -72,7 +72,7 @@ jobs:
         run: |
           git config user.name "Tertia Muse Bot"
           git config user.email "bot@tertia-muse.local"
-          git add data/archive data/raw data/processed data/audit site/data/latest-report.json
+          git add data/archive data/raw data/processed data/audit site/data/latest-report.json site/data/corpus-explorer.json
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else

@@ -241,6 +241,7 @@ class PluggableLLMRouter:
         }
         gen_config: dict[str, Any] = {
             "temperature": self.config.temperature,
+            "maxOutputTokens": 32768,
         }
         if expect_json:
             gen_config["responseMimeType"] = "application/json"

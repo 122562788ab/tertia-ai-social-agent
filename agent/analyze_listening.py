@@ -36,6 +36,18 @@ PAIN_POINT_ONLY_TAGS = {
     "DATE_NIGHT_DOUBT",
     "PRICE_VALUE_CONCERN",
 }
+VALID_TOPIC_TAGS = {
+    "MOCK_MEAT",
+    "BLAND_FLAVOR",
+    "MONOTONOUS_MENU",
+    "HEALTH_LIGHTNESS",
+    "HOME_RECIPE_DIY",
+    "PRICE_VALUE",
+    "DATE_SOCIAL_FIT",
+    "PREACHY_LABELS",
+    "MUSHROOM_CRAFT",
+    "DINING_AMBIANCE",
+}
 
 
 def analyze_posts_in_batches(
@@ -43,7 +55,7 @@ def analyze_posts_in_batches(
     *,
     router: PluggableLLMRouter,
     system_prompt: str,
-    prompt_version: str = "v2.1",
+    prompt_version: str = "v3.0",
     batch_size: int = 30,
     on_batch_complete: Callable[[list[dict[str, Any]], str, str], None] | None = None,
     pace_delay_sec: float = 1.0,
@@ -104,6 +116,14 @@ def analyze_posts_in_batches(
             tag = str(item.get("pain_point_tag", "OTHER_IRRELEVANT")).strip().upper()
             if tag not in VALID_TAGS:
                 tag = "OTHER_IRRELEVANT"
+            raw_topics = item.get("topic_tags") or []
+            if isinstance(raw_topics, str):
+                raw_topics = [x.strip() for x in raw_topics.split(",") if x.strip()]
+            topic_tags: list[str] = []
+            for t in raw_topics:
+                clean_t = str(t).strip().upper()
+                if clean_t in VALID_TOPIC_TAGS and clean_t not in topic_tags:
+                    topic_tags.append(clean_t)
             is_sarcasm = bool(item.get("is_sarcasm", False))
             quote = str(item.get("evidence_quote") or "").strip()
             try:
@@ -124,6 +144,7 @@ def analyze_posts_in_batches(
                 "permalink": by_id[pid].get("permalink", ""),
                 "sentiment": sentiment,
                 "pain_point_tag": tag,
+                "topic_tags": topic_tags[:3],
                 "is_sarcasm": is_sarcasm,
                 "evidence_quote": quote,
                 "confidence": round(conf, 3),

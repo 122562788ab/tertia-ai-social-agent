@@ -43,6 +43,7 @@ CSV_FIELDNAMES = [
     "engagement_total",
     "sentiment",
     "pain_point_tag",
+    "topic_tags",
     "is_sarcasm",
     "evidence_quote",
     "evidence_grounded",
@@ -137,7 +138,10 @@ class CorpusStore:
             writer = csv.DictWriter(fh, fieldnames=CSV_FIELDNAMES, extrasaction="ignore")
             writer.writeheader()
             for rec in ordered:
-                writer.writerow({k: rec.get(k, "") for k in CSV_FIELDNAMES})
+                row = {k: rec.get(k, "") for k in CSV_FIELDNAMES}
+                if isinstance(row.get("topic_tags"), list):
+                    row["topic_tags"] = "|".join(row["topic_tags"])
+                writer.writerow(row)
         tmp_csv.replace(self.csv_path)
 
         self._write_state(ordered)
@@ -149,6 +153,9 @@ class CorpusStore:
         dates = [r["published_date"] for r in ordered if r.get("published_date")]
         sources = Counter(r.get("source", "unknown") for r in ordered)
         tags = Counter(r.get("pain_point_tag", "") for r in analyzed if r.get("pain_point_tag"))
+        topic_tags = Counter(
+            t for r in analyzed for t in (r.get("topic_tags") or []) if isinstance(t, str) and t
+        )
         prompts = Counter(r.get("prompt_version", "") for r in analyzed if r.get("prompt_version"))
         modes = Counter(r.get("ingest_mode", "") for r in ordered if r.get("ingest_mode"))
 
@@ -165,6 +172,7 @@ class CorpusStore:
             "ingest_mode_counts": dict(modes),
             "prompt_version_counts": dict(prompts),
             "tag_counts_all_analyzed": dict(tags),
+            "topic_tag_counts": dict(topic_tags),
         }
         self.state_path.write_text(json.dumps(state, indent=2, ensure_ascii=False), encoding="utf-8")
 
@@ -216,6 +224,7 @@ class CorpusStore:
                 "permalink": p.get("permalink", ""),
                 "sentiment": "",
                 "pain_point_tag": "",
+                "topic_tags": [],
                 "is_sarcasm": False,
                 "evidence_quote": "",
                 "evidence_grounded": True,
@@ -267,6 +276,7 @@ class CorpusStore:
             rec["status"] = "analyzed"
             rec["sentiment"] = item.get("sentiment", "neutral")
             rec["pain_point_tag"] = item.get("pain_point_tag", "OTHER_IRRELEVANT")
+            rec["topic_tags"] = list(item.get("topic_tags") or [])
             rec["is_sarcasm"] = bool(item.get("is_sarcasm", False))
             rec["evidence_quote"] = quote
             rec["evidence_grounded"] = check_quote_verbatim(rec.get("text", ""), quote)

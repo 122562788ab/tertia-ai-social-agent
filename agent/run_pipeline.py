@@ -48,7 +48,7 @@ from agent.generate_marketing import generate_targeted_campaign
 from agent.llm_router import ModelConfig, PluggableLLMRouter
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-ACTIVE_PROMPT_VERSION = "v2.1"
+ACTIVE_PROMPT_VERSION = "v3.0"
 
 
 def _resolve_model_config(
@@ -205,7 +205,7 @@ def run_pipeline(args: argparse.Namespace) -> int:
         "ANALYST", args.analyst_provider, args.analyst_model, args.mock, default_temp=0.1
     )
     analyst_router = PluggableLLMRouter(analyst_cfg)
-    prompt_v2 = load_prompt_text(REPO_ROOT / "agent" / "prompts" / "analyst_v2_refined.md")
+    prompt_v2 = load_prompt_text(REPO_ROOT / "agent" / "prompts" / "analyst_v3_multitag.md")
 
     print(
         f"[2/4] Tagging pending archive rows ({ACTIVE_PROMPT_VERSION}) via {analyst_cfg.provider}/{analyst_cfg.model} ...",
@@ -409,7 +409,43 @@ def run_pipeline(args: argparse.Namespace) -> int:
 
     latest_report_path.parent.mkdir(parents=True, exist_ok=True)
     latest_report_path.write_text(json.dumps(dashboard_payload, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"DONE -> Live dashboard JSON updated at {latest_report_path}", flush=True)
+
+    # Also refresh compact client-side corpus explorer JSON for multi-tag Workbench filtering
+    explorer_path = REPO_ROOT / "site" / "data" / "corpus-explorer.json"
+    compact_rows = [
+        {
+            "id": r["post_id"],
+            "src": r.get("source", ""),
+            "q": r.get("query_or_channel", ""),
+            "d": r.get("published_date", ""),
+            "m": r.get("published_month", ""),
+            "anon": r.get("author_anon", "anon"),
+            "s": r.get("sentiment", "neutral"),
+            "p": r.get("pain_point_tag", "OTHER_IRRELEVANT"),
+            "t": list(r.get("topic_tags") or []),
+            "sarc": bool(r.get("is_sarcasm", False)),
+            "ev": r.get("evidence_quote", ""),
+            "g": bool(r.get("evidence_grounded", True)),
+            "e": int(r.get("engagement_total") or 0),
+            "txt": (r.get("text") or "")[:360],
+            "pv": r.get("prompt_version", ""),
+        }
+        for r in all_analyzed
+    ]
+    explorer_path.write_text(
+        json.dumps(
+            {
+                "schema_version": "3.0",
+                "total_records": len(compact_rows),
+                "state": db_state,
+                "records": compact_rows,
+            },
+            ensure_ascii=False,
+            separators=(",", ":"),
+        ),
+        encoding="utf-8",
+    )
+    print(f"DONE -> Live dashboard JSON updated at {latest_report_path} (+ {len(compact_rows)} rows in {explorer_path})", flush=True)
     return 0
 
 

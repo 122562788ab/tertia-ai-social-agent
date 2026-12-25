@@ -1,91 +1,95 @@
 # 架构框架、核心逻辑与发现记录 (Findings & Architecture)
 
-本文件是跨会话、跨 AI 交接的「持久知识库」，记录 **Tertia Muse** 期末助教示范项目的技术框架、模块数据流、调研发现与核心技术决策。
+本文件是跨会话、跨 AI 交接的「持久知识库」，记录 **Tertia Muse** 期末助教示范项目的技术框架、模块数据流、全年实证发现与核心技术决策。
 
 ## 项目框架与目录架构
 
-- **核心技术栈**：Python 3.12（零第三方运行时依赖，纯标准库 `urllib.request` / `json` / `csv` / `xml.etree.ElementTree` / `statistics` / `hashlib`）+ GitHub Actions Daily Cron + Vanilla HTML/CSS/JS（延续期中 Tertia 新古典油画 × 瑞士期刊美学）。
+- **核心技术栈**：Python 3.12（零第三方运行时依赖，纯标准库 `urllib.request` / `json` / `csv` / `xml.etree.ElementTree` / `statistics` / `hashlib`）+ GitHub Actions Daily Cron + Vanilla HTML/CSS/JS（100% 延续期中 **Tertia 新古典油画 × 瑞士艺术期刊** 视觉体系）。
 
 ```text
 tertia-ai-social-agent/
-├── AGENTS.md                        # 跨 AI 协作规范（强制先读三份持久日志）
+├── AGENTS.md                        # 跨 AI 协作规范（含中英双语汇报规范与持久化日志纪律）
 ├── task_plan.md                     # 阶段路线图与进度锚点
 ├── findings.md                      # 架构框架、模块数据流与决策台账（本文件）
 ├── progress.md                      # 会话工作日志、测试结果与错误踩坑台账
 ├── .env.example                     # 可插拔模型与开放 API 环境变量模板
 ├── config/
-│   ├── tertia_brand_bible.json      # 结构化 Tertia 品牌圣经（供 Python Agent 加载）
+│   ├── tertia_brand_bible.json      # 结构化 Tertia 品牌圣经（20 项禁用词、4 道招牌菜、3 类客群）
 │   ├── tertia_brand_bible.md        # 可读版品牌手册（兼供网页版 Gemini Gem 一键导入）
-│   └── sources.json                 # 开放抓取源配置（Bluesky 关键词、YouTube 评测视频、餐饮 RSS、可选 Reddit）
+│   └── sources.json                 # 开放抓取源配置（HN Algolia / Mastodon / Lemmy / Food RSS + 可选扩展）
 ├── agent/
-│   ├── llm_router.py                # 模型可插拔多供应商 REST 路由（Gemini / OpenAI 兼容 / Anthropic / Dry-Run）
-│   ├── fetch_social.py              # 合规开放社媒文本抓取、去重与用户脱敏模块
-│   ├── analyze_listening.py         # Stage 1 社媒倾听分析师 + 确定性 Python 统计引擎
-│   ├── confirm_audit.py             # Analytical Confirmation 验证关口（引证防幻觉、均值/中位数、人工抽检对比、禁用词扫描）
+│   ├── llm_router.py                # 模型可插拔多供应商 REST 路由（含自动故障转移链与原生 x-goog-api-key）
+│   ├── corpus_store.py              # 持久化去重总库引擎（双时间戳、v3.0 topic_tags 数组、原子断点落盘）
+│   ├── fetch_social.py              # 合规开放社媒分页抓取、餐饮过滤、去重与 SHA-256 匿名脱敏
+│   ├── analyze_listening.py         # Stage 1 社媒倾听分析师（v1 / v2.1 / v3.0）+ 确定性 Python 统计引擎
+│   ├── confirm_audit.py             # 4 重 Analytical Confirmation 验证关口
 │   ├── generate_marketing.py        # Stage 2 Tertia Muse 定向社媒内容生成器（IG Reels / RED / Threads + UTM）
-│   ├── run_pipeline.py              # 一键端到端流水线编排入口（CLI 支持 --dry-run / --compare-prompts / --apply-audit）
+│   ├── run_pipeline.py              # 一键端到端流水线编排入口（同步导出 latest-report.json 与 corpus-explorer.json）
 │   └── prompts/
 │       ├── analyst_v1_baseline.md   # Agent 1 基线零样本 Prompt（对照实验用）
-│       ├── analyst_v2_refined.md    # Agent 1 精调版 Prompt（6 类痛点 + 反讽 Few-Shot + 强制原文引证）
-│       └── creative_tertia_muse.md  # Agent 2 Tertia Muse 定向营销 Prompt + 品牌防火墙
+│       ├── analyst_v2_refined.md    # Agent 1 v2.1 精调版 Prompt（加入 Shuba 沙拉家常食谱排噪规则）
+│       ├── analyst_v3_multitag.md   # Agent 1 v3.0 生产版 Prompt（7 宏观痛点 + 10 细粒度双语多标签）
+│       └── creative_tertia_muse.md  # Agent 2 Tertia Muse 定向营销 Prompt + 20 词品牌防火墙
+├── scripts/
+│   ├── backfill_historical.py       # 2026 年 1–11 月高纯度历史语料回溯脚本（HN + Lemmy）
+│   ├── tag_all_1849_parallel.py     # 分模型独立并发通道 v3.0 全库打标脚本（零 429 冲突）
+│   └── build_standalone_previews.py # 100% 自包含零 CDN 单文件 HTML 预览打包器
 ├── data/
-│   ├── raw/                         # 每日抓取并脱敏后的原始公开语料 CSV/JSON
-│   ├── processed/                   # Stage 1 分析标注结果与统计汇总
-│   └── audit/                       # 30 条人工抽检表（audit_sample.csv）与 v1/v2 验证报告
-├── site/                            # Phase 4 公网部署静态站点（Tertia 升级主站 + /agent 实时看板）
-│   ├── data/latest-report.json      # 每日流水线自动刷新的前端数据接口文件
-│   └── agent/                       # Live AI Marketing Lab 实时看板页面
-├── tests/                           # 单元测试（路由、确定性统计、验证关口与防火墙）
+│   ├── archive/                     # 统一持久化总库（corpus.jsonl / corpus_export.csv / db_state.json）
+│   ├── backfill/                    # 1–11 月历史回溯存档与 BACKFILL_README.md
+│   ├── processed/                   # Stage 1 汇总 JSON
+│   └── audit/                       # 30 条分层人工抽检表（audit_sample_2026-12-25.csv）
+├── site/                            # 公网部署静态站点（Tertia 模块化主站 + /agent/ 多维交互工作台）
+│   ├── index.html                   # 轻量化模块化主站（37.9 KB，含 Founder Portfolio 与 AI Lab 入口）
+│   ├── css/fonts.css                # 本地去重 .woff2 字体声明（Cormorant Garamond / Plus Jakarta Sans / JetBrains Mono）
+│   ├── assets/                      # 优化后油画背景与字体文件
+│   ├── data/
+│   │   ├── latest-report.json       # 全量统计、4 重验证与 Stage 2 生成方案接口
+│   │   └── corpus-explorer.json     # 供 /agent/ 前端即时多维切片的 1,849 条紧凑全库数据
+│   └── agent/                       # Tertia Editorial Monograph 4 卷宗多维交互工作台
+│       ├── index.html
+│       ├── agent-lab.css
+│       └── agent-lab.js
+├── presentation/                    # 3.5–4.0 分钟「分享 + 讨论」8 页博物馆期刊风 Slides 与中英脱稿提纲
+├── tests/                           # 8 项确定性单元测试（路由、去重、统计、验证关口与防火墙）
 └── .github/workflows/
-    └── daily-social-agent.yml       # 每日定时抓取分析生成并同步更新看板的 GitHub Actions
+    └── daily-social-agent.yml       # 每日 01:00 UTC 自动抓取、增量打标、核验并更新站点 JSON 的 GitHub Actions
 ```
 
 ## 核心逻辑与模块数据流
 
-1. **配置与品牌知识解耦（`config/` + `agent/prompts/`）**：
-   - 所有品牌定位、4 道招牌菜、3 类 Persona、硬性禁用词表（`banned_terms`）与平台规范均集中于 `config/tertia_brand_bible.json`，Prompt 模板全部以独立 `.md` 文件维护，方便 PPT 展示与后续零代码迁移到 Gemini Gem / Custom GPT。
-2. **模型可插拔分级路由（`agent/llm_router.py`）**：
-   - 支持通过环境变量独立配置两阶段模型：
-     - `ANALYST_PROVIDER` / `ANALYST_MODEL`（默认 `gemini` / `gemini-4-hydrogen`，亦支持 `openai` / `anthropic` / `openai_compatible` / `mock`）
-     - `CREATIVE_PROVIDER` / `CREATIVE_MODEL`（默认与 Analyst 相同，或按需切换至旗舰 `gemini-4-neon` / `gemini-4-carbon` / GPT / Claude）
-   - 统一封装 JSON 抽取、重试退避（429/5xx 自动指数退避）、Token 统计与成本估算，屏蔽底层 API 协议差异。
-3. **四步端到端数据流（`agent/run_pipeline.py`）**：
-   - `fetch_social.py` → 抓回多源公开文本 → 清洗 HTML/URL → 按 `source + post_id` 去重 → SHA-256 匿名化用户名 → 输出 `data/raw/posts_<date>.json` 与 `.csv`。
-   - `analyze_listening.py` → 将语料分批（默认每批 15 条，节省 RPM 适配免费层）喂给 Agent 1 → 获取逐条 `{post_id, sentiment, pain_point_tag, is_sarcasm, evidence_quote, confidence}` → **确定性 Python 统计模块**计算精确计数、百分比、互动均值/中位数、Top 痛点排名。
-   - `confirm_audit.py` → 执行 **4 重 Analytical Confirmation 检查**：
-     1. *Evidence Grounding*：验证 LLM 返回的 `evidence_quote` 是否真实逐字存在于原帖（识别引证幻觉率）；
-     2. *Engagement Skew Check*：对比互动量 Mean vs. Median，识别高赞离群贴造成的统计误导；
-     3. *Human Audit & Prompt v1/v2 Comparison*：导出 30 条待核验样本 CSV，支持回填人工真值标签并自动计算 v1 与 v2 准确率、反讽召回率；
-     4. *Brand Guardrail Linter*：正则扫描 Agent 2 所有生成文案与标签，校验是否 0 触碰 `banned_terms`（如 `vegan`、`fake meat`、`mock meat`、`cruelty-free` 等）。
-   - `generate_marketing.py` → 读取通过核验的 Top 2 痛点 + 典型真实食客引证 + `Tertia Brand Bible` → 调用 Agent 2 定向生成 3 平台传播方案（IG Reels 15s 脚本 / RED `#DineInAPainting` 图文 / Threads 实验室手记），自动附加官网 UTM 追踪参数，并经防火墙检查（若触碰禁用词则自动触发重写修复）→ 打包输出 `site/data/latest-report.json`。
-
-## 需求与约束条件
-
-- **期末公告硬性红线**：5 分钟报告、Cover Page（Topic / Full Name `Mianhua Wei` / Student ID `0005927`）、必含 3 模块（AI Prompts / Data Analysis Generated by the Agent / Personal Implications）、Effective Prompting + Analytical Confirmation、Creativity、No Script、APA 7th Edition、Personal Website 购买独立域名并公网可访问。
-- **期中资产衔接**：期中原始站点 `Tertia_Brand_Book_Mianhua_Wei_0005927.html` 与 `personal-brand-book` 已位于用户 Google Drive，Phase 4 将以轻量化多文件形式重构入 `site/`。
+1. **三代提示词演进（`v1 → v2.1 → v3.0`）**：
+   - `v1`（零样本基线）：0 条反讽识别、家常食谱与餐厅评价混杂；
+   - `v2.1`（人工审计迭代）：因人工复核发现圣诞 *Shuba Salad* 家常食谱（`mstdn_117832982765413130`）被误判为餐厅 `COLD_SALAD_STEREOTYPE`，增设明确家常菜排噪规则；
+   - `v3.0`（生产双层多标签架构）：同时输出 7 个宏观互斥 `pain_point_tag` 与 **10 个细粒度双语可叠加 `topic_tags`**：`MOCK_MEAT`（素肉排斥 401）、`HEALTH_LIGHTNESS`（健康轻盈 229）、`HOME_RECIPE_DIY`（在家复刻 203）、`PRICE_VALUE`（高价性价比 169）、`DINING_AMBIANCE`（氛围仪式感 126）、`PREACHY_LABELS`（标签说教 122）、`MUSHROOM_CRAFT`（菌菇匠艺 102）、`DATE_SOCIAL_FIT`（约会聚餐 68）、`BLAND_FLAVOR`（味道淡 66）、`MONOTONOUS_MENU`（菜式单一 39）。
+2. **模型可插拔分级路由与故障转移（`agent/llm_router.py`）**：
+   - 支持 Stage 1 / Stage 2 独立换模型（Gemini / OpenAI / Anthropic / OpenAI-Compatible / Mock），原生 `x-goog-api-key` 认证，自动故障转移链（2026 年 12 月免费层实测稳定主力：`gemini-3-flash-preview`、`gemini-3.1-flash-lite`、`gemini-3.5-flash-lite`），`maxOutputTokens: 32768`。
+3. **2026 全年实证发现（`n = 1,849`，`2026-01-01` → `2026-12-25`，334 活跃日）**：
+   - **5× 平台信噪比差距**：近 30 天实测 HN (`15.9%`) 与 Lemmy (`13.4%`) 有效餐饮信号约为 Mastodon 标签流 (`3.0%`) 的 5 倍；定向聚焦 HN + Lemmy 回填后，全年有效餐饮占比跃升至 **`47.7%` (`882 / 1,849`)**。
+   - **宏观痛点排序（`n = 882` 有效讨论；负向 `39.0%` / 正向 `32.4%` / 中性 `28.6%`；21 条反讽）**：`FLAVOR_WONDER_PRAISE 263 (29.8%)`、`#1 FAKE_MEAT_FATIGUE 252 (28.6%)`、`#2 PRICE_VALUE_CONCERN 133 (15.1%，均值 15.62 vs 中位数 2)`、`PREACHY_LABEL_BACKLASH 120 (13.6%)`、`COLD_SALAD_STEREOTYPE 71 (8.0%)`、`DATE_NIGHT_DOUBT 43 (4.9%)`。
+   - **4 重 Analytical Confirmation 全年审计结果**：
+     1. *Evidence Grounding*：**`98.0%` (`1,121 / 1,144`)** 原文精准匹配（`2.0%` 仅系 hashtag 空格或省略号微差，已透明披露）；
+     2. *Tukey IQR Engagement Skew*：捕获 **`76` 条爆款离群贴**（Mean `9.24` vs Median `2.0`，`4.62×` 偏态，最高单帖互动 `881` 位于 `PRICE_VALUE_CONCERN`）；
+     3. *Human Audit CSV*：已导出 30 条分层人工复核样本 `data/audit/audit_sample_2026-12-25.csv`；
+     4. *Brand Guardrail Firewall*：Stage 2 生成方案（*The Art of the Real: Beyond Imitation*）与前端 **30 套交互多标签模板全部 `0 / 20` 违规通过**。
+4. **前端多维交互工作台与单文件离线预览机制**：
+   - `site/agent/` 通过 `window.__TERTIA_INLINE_EXPLORER__` 与 `window.__TERTIA_INLINE_REPORT__` 钩子实现代码零分叉，既可在公网域名下动态拉取每日刷新的 JSON，也可由 `scripts/build_standalone_previews.py` 一键内嵌全部字体、油画背景与 1,849 条完整语料为单文件离线可交互 `.html` 预览。
 
 ## 技术决策台账
 
 | 决策项 | 选定方案 | 为什么这样设计（理由与取舍） |
 |--------|---------|-----------------------------|
-| 模型调用层 | 自研零依赖 `llm_router.py`（REST API） | 避免 `google-genai`/`openai`/`anthropic` 多 SDK 依赖冲突，支持 Stage 1 与 Stage 2 独立换模型（如免费 `gemini-4-hydrogen` + 旗舰 `gemini-4-neon`） |
-| 抓取默认主源 | HN Algolia API + Mastodon 公开标签 API + Food Media RSS（预留 YouTube / Bluesky 认证 / Reddit OAuth） | 实测 Bluesky 匿名 `searchPosts` 在云端返回 HTTP 403；改为三路实测 HTTP 200 免 Key 官方公开源（单次可抓 90 条均衡脱敏语料），同时支持配置免费 `YOUTUBE_API_KEY` / `BLUESKY_APP_PASSWORD` 即插即用扩展 |
-| 离群偏态检测 | Tukey 稳健 IQR 栅栏 (`Q3 + 1.5*IQR`) 与 `3×Median` | 防止传统 `mean + 2*stdev` 在高赞爆款贴存在时被自身拉高导致漏检（统计掩蔽效应） |
-| 批处理大小 | Stage 1 按 15 条/批打包分析 | 适配 Google AI Studio 免费层每分钟请求数（RPM）限制，每日运行仅需 ~6 次 API 调用 |
-| 统计与验证分离 | LLM 只做语义分类与引证提取，所有计数/占比/均值/中位数一律由 Python 计算 | 彻底杜绝大模型算术幻觉，并形成可审计的 Analytical Confirmation 证据链 |
-
-## 已知问题与风险提示
-
-| 问题 / 边界点 | 影响范围 | 规避方式或解决方案 |
-|--------------|---------|-------------------|
-| Bluesky 匿名 `searchPosts` 对云端 IP 返回 HTTP 403 | Bluesky 源 | 已升级为官方 `createSession` 认证调用（提供免费 `BLUESKY_HANDLE` + `BLUESKY_APP_PASSWORD` 自动启用），主力免 Key 源改由 HN Algolia + Mastodon + Food RSS 稳定承担 |
-| 云端 Runner 外网偶发超时 | 抓取阶段 | 每个源独立 `try/except` 容错、超时控制，单源失败不阻断其余数据源 |
-| Google AI Studio 免费层存在 RPM 速率限制（429） | LLM 分析阶段 | 采用 15 条/批打包请求 + 429 自动退避重试（含 `Retry-After` 等待） |
-| API Key 泄露风险 | 账号安全 | 严格仅从环境变量读取，`.env` 加入 `.gitignore`，云端全部走 GitHub Secrets |
+| 模型调用层 | 零依赖 `llm_router.py` + 分模型并发通道 + 自动故障转移 | 无第三方 SDK 冲突，单条流水线与大样本批处理可分别匹配最优免费/付费模型 |
+| 抓取主力源 | HN Algolia + Lemmy + Mastodon + Food/Google News RSS | 全程免 Key HTTP 200 合规开放源；预留 YouTube / Bluesky / Reddit 认证扩展 |
+| 标签体系 | Prompt v3.0（7 宏观痛点 + 10 细粒度双语多标签） | 满足用户任意组合勾选（如 `味道淡 + 菜式单一`）即时查看声量、占比、文案并定向生成社媒策略 |
+| 离群偏态检测 | Tukey IQR 栅栏 (`Q3 + 1.5*IQR`) + `3×Median` | 避免高赞爆款贴（如单帖 881 互动）扭曲均值排序 |
+| 统计与验证分离 | LLM 仅做语义标注与原文摘引，所有计数/占比/趋势/防火墙一律由确定性 Python/JS 计算 | 彻底杜绝大模型算术幻觉与禁用词漏网，形成可审计证据链 |
+| 预览交付 | 零 CDN 自包含单文件 `.html` Artifact（`build_standalone_previews.py`） | 解决远程 VM `localhost` 不可达问题，同时确保用户点击即见 100% 原汁原味 Tertia 画册美学 |
 
 ## 关键资源与外部引用
 
 - 期中项目 Drive 目录：[个人网页项目 (Personal Brand Book)](https://drive.google.com/drive/folders/1XU8bHZ3nzSuGX13DcQACq11gY6jDw4C6)
-- Google AI Studio Gemini API 定价与模型文档：https://aistudio.google.com/docs/models
-- Bluesky Public API (`app.bsky.feed.searchPosts`)：https://public.api.bsky.app
-- YouTube Data API v3：https://developers.google.com/youtube/v3
+- Google AI Studio Gemini API：https://aistudio.google.com/docs/models
+- Hacker News Algolia Search API：https://hn.algolia.com/api
+- Lemmy Public HTTP API：https://join-lemmy.org/api/
+- Mastodon Public Tag Timeline API：https://docs.joinmastodon.org/methods/timelines/
