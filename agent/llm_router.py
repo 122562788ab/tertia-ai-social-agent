@@ -32,7 +32,8 @@ class ModelConfig:
     temperature: float = 0.2
     thinking_level: str | None = None
     timeout_sec: int = 90
-    max_retries: int = 4
+    max_retries: int = 2
+    fallback_models: tuple[str, ...] = ()
 
     @classmethod
     def for_stage(cls, stage: str, *, default_temp: float = 0.2) -> "ModelConfig":
@@ -43,11 +44,21 @@ class ModelConfig:
         thinking = os.environ.get(f"{prefix}_THINKING_LEVEL") or os.environ.get("LLM_THINKING_LEVEL") or None
         temp_raw = os.environ.get(f"{prefix}_TEMPERATURE")
         temperature = float(temp_raw) if temp_raw else default_temp
+        fb_raw = os.environ.get(f"{prefix}_FALLBACK_MODELS") or os.environ.get("LLM_FALLBACK_MODELS") or ""
+        if fb_raw.strip():
+            fallbacks = tuple(m.strip() for m in fb_raw.split(",") if m.strip() and m.strip() != model.strip())
+        elif provider.strip().lower() == "gemini":
+            # Built-in resilient failover chain for Google AI Studio free-tier demand spikes
+            default_chain = ("gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash")
+            fallbacks = tuple(m for m in default_chain if m != model.strip())
+        else:
+            fallbacks = ()
         return cls(
             provider=provider.strip().lower(),
             model=model.strip(),
             temperature=temperature,
             thinking_level=thinking.strip().lower() if thinking else None,
+            fallback_models=fallbacks,
         )
 
 
@@ -110,14 +121,17 @@ def _http_post_json(
             last_err = LLMRouterError(f"HTTP {exc.code} from {url}: {err_body[:500]}")
             if exc.code in (429, 500, 502, 503, 504) and attempt < max_retries:
                 retry_after = exc.headers.get("Retry-After") if exc.headers else None
-                wait_sec = float(retry_after) if retry_after and retry_after.isdigit() else min(2 ** (attempt + 1) * 2.5, 45.0)
+                wait_sec = float(retry_after) if retry_after and retry_after.isdigit() else min(2 ** (attempt + 1) * 2.0, 20.0)
+                print(f"        [retry {attempt + 1}/{max_retries}] HTTP {exc.code}, waiting {wait_sec:.1f}s...", flush=True)
                 time.sleep(wait_sec)
                 continue
             raise last_err from exc
         except (urllib.error.URLError, TimeoutError) as exc:
             last_err = LLMRouterError(f"Network error calling {url}: {exc}")
             if attempt < max_retries:
-                time.sleep(min(2 ** (attempt + 1), 20.0))
+                wait_sec = min(2 ** (attempt + 1), 12.0)
+                print(f"        [retry {attempt + 1}/{max_retries}] {exc}, waiting {wait_sec:.1f}s...", flush=True)
+                time.sleep(wait_sec)
                 continue
             raise last_err from exc
 
@@ -129,6 +143,7 @@ class PluggableLLMRouter:
 
     def __init__(self, config: ModelConfig) -> None:
         self.config = config
+        self.active_model = config.model
 
     def generate(
         self,
@@ -141,18 +156,42 @@ class PluggableLLMRouter:
         t0 = time.monotonic()
         provider = self.config.provider
 
-        if provider == "mock":
-            resp = self._call_mock(system_prompt=system_prompt, user_prompt=user_prompt, mock_context=mock_context or {})
-        elif provider == "gemini":
-            resp = self._call_gemini(system_prompt=system_prompt, user_prompt=user_prompt, expect_json=expect_json)
-        elif provider in ("openai", "openai_compatible"):
-            resp = self._call_openai(system_prompt=system_prompt, user_prompt=user_prompt, expect_json=expect_json)
-        elif provider == "anthropic":
-            resp = self._call_anthropic(system_prompt=system_prompt, user_prompt=user_prompt)
-        else:
-            raise LLMRouterError(
-                f"Unsupported provider '{provider}'. Use one of: gemini, openai, openai_compatible, anthropic, mock."
-            )
+        candidate_models = [self.active_model] + [
+            m for m in self.config.fallback_models if m != self.active_model
+        ]
+        last_err: Exception | None = None
+        resp: LLMResponse | None = None
+
+        for idx, model_name in enumerate(candidate_models):
+            try:
+                if provider == "mock":
+                    resp = self._call_mock(system_prompt=system_prompt, user_prompt=user_prompt, mock_context=mock_context or {})
+                elif provider == "gemini":
+                    resp = self._call_gemini(model=model_name, system_prompt=system_prompt, user_prompt=user_prompt, expect_json=expect_json)
+                elif provider in ("openai", "openai_compatible"):
+                    resp = self._call_openai(model=model_name, system_prompt=system_prompt, user_prompt=user_prompt, expect_json=expect_json)
+                elif provider == "anthropic":
+                    resp = self._call_anthropic(model=model_name, system_prompt=system_prompt, user_prompt=user_prompt)
+                else:
+                    raise LLMRouterError(
+                        f"Unsupported provider '{provider}'. Use one of: gemini, openai, openai_compatible, anthropic, mock."
+                    )
+                if model_name != self.active_model:
+                    print(f"        [failover] Switched active model to {provider}/{model_name}", flush=True)
+                    self.active_model = model_name
+                break
+            except LLMRouterError as exc:
+                last_err = exc
+                err_txt = str(exc)
+                transient = any(tok in err_txt for tok in ("HTTP 503", "HTTP 429", "HTTP 500", "HTTP 404", "timed out", "Network error"))
+                if transient and idx + 1 < len(candidate_models):
+                    next_m = candidate_models[idx + 1]
+                    print(f"        [failover] {provider}/{model_name} unavailable -> falling back to {provider}/{next_m}", flush=True)
+                    continue
+                raise
+
+        if resp is None:
+            raise last_err or LLMRouterError("All candidate models failed.")
 
         resp.latency_ms = int((time.monotonic() - t0) * 1000)
         if expect_json:
@@ -164,14 +203,37 @@ class PluggableLLMRouter:
                 ) from exc
         return resp
 
-    def _call_gemini(self, *, system_prompt: str, user_prompt: str, expect_json: bool) -> LLMResponse:
-        api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    def _call_gemini(self, *, model: str, system_prompt: str, user_prompt: str, expect_json: bool) -> LLMResponse:
+        api_key = (os.environ.get("GEMINI_RAW_API_KEY") or os.environ.get("GEMINI_API_KEY") or "").strip()
         if not api_key:
             raise LLMRouterError(
                 "GEMINI_API_KEY is missing. Get a free key at https://aistudio.google.com/apikey "
                 "or run with --mock for an offline dry-run."
             )
-        model = self.config.model
+
+        # Try native endpoint (x-goog-api-key) first; if auth/proxy is configured for Bearer mode,
+        # automatically fall back to Google's official OpenAI-compatible Gemini endpoint (Authorization: Bearer).
+        try:
+            return self._call_gemini_native(model=model, api_key=api_key, system_prompt=system_prompt, user_prompt=user_prompt, expect_json=expect_json)
+        except LLMRouterError as native_err:
+            err_str = str(native_err)
+            if any(code in err_str for code in ("API_KEY_INVALID", "HTTP 401")):
+                try:
+                    return self._call_gemini_bearer_compat(
+                        model=model,
+                        api_key=api_key,
+                        system_prompt=system_prompt,
+                        user_prompt=user_prompt,
+                        expect_json=expect_json,
+                    )
+                except LLMRouterError as bearer_err:
+                    raise LLMRouterError(
+                        f"Gemini failed on both native (x-goog-api-key) and Bearer (/v1beta/openai) endpoints.\n"
+                        f"Native: {native_err}\nBearer: {bearer_err}"
+                    ) from bearer_err
+            raise
+
+    def _call_gemini_native(self, *, model: str, api_key: str, system_prompt: str, user_prompt: str, expect_json: bool) -> LLMResponse:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
         headers = {
             "Content-Type": "application/json",
@@ -189,7 +251,6 @@ class PluggableLLMRouter:
             "generationConfig": gen_config,
         }
 
-        # Apply thinkingConfig when explicitly requested; retry without it if a specific model rejects the field.
         if self.config.thinking_level and self.config.thinking_level != "none":
             payload["generationConfig"]["thinkingConfig"] = {
                 "thinkingLevel": self.config.thinking_level.upper()
@@ -229,10 +290,66 @@ class PluggableLLMRouter:
             text=text,
             input_tokens=int(usage.get("promptTokenCount", 0)),
             output_tokens=int(usage.get("candidatesTokenCount", 0)),
-            metadata={"finish_reason": candidates[0].get("finishReason")},
+            metadata={"finish_reason": candidates[0].get("finishReason"), "auth_mode": "x-goog-api-key"},
         )
 
-    def _call_openai(self, *, system_prompt: str, user_prompt: str, expect_json: bool) -> LLMResponse:
+    def _call_gemini_bearer_compat(self, *, model: str, api_key: str, system_prompt: str, user_prompt: str, expect_json: bool) -> LLMResponse:
+        """Official Gemini OpenAI-compatible endpoint using Authorization: Bearer."""
+        url = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+        headers = {
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {api_key}",
+        }
+        payload: dict[str, Any] = {
+            "model": model,
+            "temperature": self.config.temperature,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+        }
+        if expect_json:
+            payload["response_format"] = {"type": "json_object"}
+        if self.config.thinking_level and self.config.thinking_level in ("low", "medium", "high"):
+            payload["reasoning_effort"] = self.config.thinking_level
+
+        try:
+            data = _http_post_json(
+                url,
+                headers,
+                payload,
+                timeout_sec=self.config.timeout_sec,
+                max_retries=self.config.max_retries,
+            )
+        except LLMRouterError as exc:
+            if "reasoning_effort" in str(exc):
+                payload.pop("reasoning_effort", None)
+                data = _http_post_json(
+                    url,
+                    headers,
+                    payload,
+                    timeout_sec=self.config.timeout_sec,
+                    max_retries=self.config.max_retries,
+                )
+            else:
+                raise
+
+        choices = data.get("choices") or []
+        if not choices:
+            raise LLMRouterError(f"Gemini Bearer compat API returned no choices: {json.dumps(data)[:400]}")
+        text = choices[0].get("message", {}).get("content", "")
+        usage = data.get("usage") or {}
+
+        return LLMResponse(
+            provider="gemini",
+            model=model,
+            text=text,
+            input_tokens=int(usage.get("prompt_tokens", 0)),
+            output_tokens=int(usage.get("completion_tokens", 0)),
+            metadata={"auth_mode": "bearer-openai-compat"},
+        )
+
+    def _call_openai(self, *, model: str, system_prompt: str, user_prompt: str, expect_json: bool) -> LLMResponse:
         api_key = os.environ.get("OPENAI_API_KEY", "").strip()
         base_url = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/")
         if not api_key and "localhost" not in base_url and "127.0.0.1" not in base_url:
@@ -244,7 +361,7 @@ class PluggableLLMRouter:
             "Authorization": f"Bearer {api_key or 'local'}",
         }
         payload: dict[str, Any] = {
-            "model": self.config.model,
+            "model": model,
             "temperature": self.config.temperature,
             "messages": [
                 {"role": "system", "content": system_prompt},
@@ -269,14 +386,14 @@ class PluggableLLMRouter:
 
         return LLMResponse(
             provider=self.config.provider,
-            model=self.config.model,
+            model=model,
             text=text,
             input_tokens=int(usage.get("prompt_tokens", 0)),
             output_tokens=int(usage.get("completion_tokens", 0)),
             metadata={"base_url": base_url},
         )
 
-    def _call_anthropic(self, *, system_prompt: str, user_prompt: str) -> LLMResponse:
+    def _call_anthropic(self, *, model: str, system_prompt: str, user_prompt: str) -> LLMResponse:
         api_key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
         if not api_key:
             raise LLMRouterError("ANTHROPIC_API_KEY is missing for anthropic provider.")
@@ -288,7 +405,7 @@ class PluggableLLMRouter:
             "anthropic-version": "2023-06-01",
         }
         payload = {
-            "model": self.config.model,
+            "model": model,
             "max_tokens": 4096,
             "temperature": self.config.temperature,
             "system": system_prompt,
@@ -307,7 +424,7 @@ class PluggableLLMRouter:
 
         return LLMResponse(
             provider="anthropic",
-            model=self.config.model,
+            model=model,
             text=text,
             input_tokens=int(usage.get("input_tokens", 0)),
             output_tokens=int(usage.get("output_tokens", 0)),

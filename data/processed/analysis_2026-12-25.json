@@ -2,33 +2,33 @@
   "run_date": "2026-12-25",
   "analyst_telemetry": {
     "prompt_version": "v2",
-    "provider": "mock",
-    "model": "deterministic-simulator",
-    "batches": 6,
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "batches": 3,
     "posts_processed": 90,
-    "input_tokens": 12915,
-    "output_tokens": 4050,
-    "latency_ms": 0
+    "input_tokens": 17504,
+    "output_tokens": 8110,
+    "latency_ms": 77522
   },
   "stats": {
     "total_posts_fetched": 90,
-    "relevant_posts": 43,
-    "irrelevant_filtered": 47,
-    "noise_ratio_pct": 52.2,
+    "relevant_posts": 27,
+    "irrelevant_filtered": 63,
+    "noise_ratio_pct": 70.0,
     "sarcasm_detected_count": 0,
     "sarcasm_rate_pct": 0.0,
     "sentiment_distribution": {
       "positive": {
-        "count": 25,
-        "pct": 58.1
+        "count": 14,
+        "pct": 51.9
       },
       "neutral": {
-        "count": 0,
-        "pct": 0.0
+        "count": 3,
+        "pct": 11.1
       },
       "negative": {
-        "count": 18,
-        "pct": 41.9
+        "count": 10,
+        "pct": 37.0
       }
     },
     "source_distribution": {
@@ -37,60 +37,60 @@
       "food_rss": 18
     },
     "engagement_summary": {
-      "mean": 6.3,
+      "mean": 1.89,
       "median": 1,
-      "max": 110,
-      "mean_to_median_ratio": 6.3
+      "max": 9,
+      "mean_to_median_ratio": 1.89
     },
     "tag_breakdown": [
       {
         "tag": "FLAVOR_WONDER_PRAISE",
-        "count": 25,
-        "share_of_relevant_pct": 58.1,
-        "mean_engagement": 9.68,
-        "median_engagement": 2,
+        "count": 13,
+        "share_of_relevant_pct": 48.1,
+        "mean_engagement": 1.85,
+        "median_engagement": 1,
         "top_quotes": [
           {
-            "post_id": "mstdn_117841613529523588",
+            "post_id": "mstdn_117842512275419593",
             "source": "mastodon",
-            "author_anon": "mstdn_4d782801",
-            "quote": "A few interesting mushrooms. These first two are giving me wildly different",
+            "author_anon": "mstdn_ee47b09c",
+            "quote": "mashed potato snowmen with veggies. Plenty of sautéed chestnuts and sprouts",
             "sentiment": "positive",
             "is_sarcasm": false,
-            "engagement_total": 110
+            "engagement_total": 6
           },
           {
-            "post_id": "mstdn_117730603063716848",
+            "post_id": "mstdn_117838106123019452",
             "source": "mastodon",
-            "author_anon": "mstdn_485539df",
-            "quote": "Alcuni giorni fa ho avuto la fortuna di pranzare al ristorante Demo",
+            "author_anon": "mstdn_39de321e",
+            "quote": "Sweet and sour Chinese inspired tofu in a yummy lemon sauce",
             "sentiment": "positive",
             "is_sarcasm": false,
-            "engagement_total": 36
+            "engagement_total": 6
           },
           {
-            "post_id": "mstdn_117842231233650181",
+            "post_id": "mstdn_117827391266459451",
             "source": "mastodon",
-            "author_anon": "mstdn_8e00e37d",
-            "quote": "Lilac Bonnet (Mycena pura) # Fungi # Mushtodon # ArtWithOpenSource # Fungus",
+            "author_anon": "mstdn_c71692ff",
+            "quote": "It was our first time trying it, and it was very good",
             "sentiment": "positive",
             "is_sarcasm": false,
-            "engagement_total": 21
+            "engagement_total": 6
           }
         ]
       },
       {
         "tag": "FAKE_MEAT_FATIGUE",
-        "count": 13,
-        "share_of_relevant_pct": 30.2,
-        "mean_engagement": 1.54,
-        "median_engagement": 1,
+        "count": 8,
+        "share_of_relevant_pct": 29.6,
+        "mean_engagement": 2.0,
+        "median_engagement": 0.5,
         "top_quotes": [
           {
             "post_id": "hn_44621229",
             "source": "hn_algolia",
             "author_anon": "hn_a01bd16b",
-            "quote": "I've been vegetarian for about 8 years and won't buy them and",
+            "quote": "won't buy them and try to avoid them in restaurants because they're too meat-like",
             "sentiment": "negative",
             "is_sarcasm": false,
             "engagement_total": 8
@@ -99,62 +99,26 @@
             "post_id": "hn_4330420",
             "source": "hn_algolia",
             "author_anon": "hn_49b25bc2",
-            "quote": "People who don't eat meat say it's indistinguishable from meat. I've never",
+            "quote": "rarely do I find the imitation dishes to be anywhere near as good as the originals",
             "sentiment": "negative",
             "is_sarcasm": false,
             "engagement_total": 4
           },
           {
-            "post_id": "hn_47322997",
-            "source": "hn_algolia",
-            "author_anon": "hn_6f58b010",
-            "quote": "Beans, lentils etc. may be inexpensive but you skip over the fact",
+            "post_id": "mstdn_117841333495149862",
+            "source": "mastodon",
+            "author_anon": "mstdn_a57b6d49",
+            "quote": "Why are people buying “Garden Gourmet” branded vegan burgers",
             "sentiment": "negative",
             "is_sarcasm": false,
-            "engagement_total": 2
-          }
-        ]
-      },
-      {
-        "tag": "PRICE_VALUE_CONCERN",
-        "count": 3,
-        "share_of_relevant_pct": 7.0,
-        "mean_engagement": 0.0,
-        "median_engagement": 0,
-        "top_quotes": [
-          {
-            "post_id": "rss_ed4aa3401a",
-            "source": "food_rss",
-            "author_anon": "media_the_guardian_food",
-            "quote": "Blacklock, Birmingham B3: ‘A very, very cool version of an Angus Steakhouse’",
-            "sentiment": "negative",
-            "is_sarcasm": false,
-            "engagement_total": 0
-          },
-          {
-            "post_id": "hn_47314860",
-            "source": "hn_algolia",
-            "author_anon": "hn_f327a455",
-            "quote": "> being a vegetarian/vegan is more expensive than being omnivore. I read",
-            "sentiment": "negative",
-            "is_sarcasm": false,
-            "engagement_total": 0
-          },
-          {
-            "post_id": "hn_4106626",
-            "source": "hn_algolia",
-            "author_anon": "hn_4743e7c1",
-            "quote": "As a matter of fact, it already sometimes does. For example, Texas",
-            "sentiment": "negative",
-            "is_sarcasm": false,
-            "engagement_total": 0
+            "engagement_total": 3
           }
         ]
       },
       {
         "tag": "COLD_SALAD_STEREOTYPE",
         "count": 2,
-        "share_of_relevant_pct": 4.7,
+        "share_of_relevant_pct": 7.4,
         "mean_engagement": 4.5,
         "median_engagement": 4.5,
         "top_quotes": [
@@ -162,16 +126,79 @@
             "post_id": "mstdn_117832982765413130",
             "source": "mastodon",
             "author_anon": "mstdn_227c6323",
-            "quote": "VEGAN SHUBA SALAD for Christmas and the New Year🌱 Traditionally made with",
-            "sentiment": "negative",
+            "quote": "potato, carrot, beetroot, pickles, and vegan mayonnaise",
+            "sentiment": "neutral",
             "is_sarcasm": false,
             "engagement_total": 9
           },
           {
-            "post_id": "hn_38589437",
+            "post_id": "hn_47314860",
             "source": "hn_algolia",
-            "author_anon": "hn_0d23b641",
-            "quote": "Never noticed that. My guess is that restaurants in general don't use",
+            "author_anon": "hn_f327a455",
+            "quote": "The veg options are often the cheapest in the non-vegan restaurants (although not the tastiest)",
+            "sentiment": "negative",
+            "is_sarcasm": false,
+            "engagement_total": 0
+          }
+        ]
+      },
+      {
+        "tag": "DATE_NIGHT_DOUBT",
+        "count": 2,
+        "share_of_relevant_pct": 7.4,
+        "mean_engagement": 0.5,
+        "median_engagement": 0.5,
+        "top_quotes": [
+          {
+            "post_id": "hn_20820439",
+            "source": "hn_algolia",
+            "author_anon": "hn_9db9b675",
+            "quote": "gladly caters to vegan preferences. With the exception of steak houses",
+            "sentiment": "positive",
+            "is_sarcasm": false,
+            "engagement_total": 1
+          },
+          {
+            "post_id": "hn_20820720",
+            "source": "hn_algolia",
+            "author_anon": "hn_9db9b675",
+            "quote": "in a fine-dining experience, omnivores will lean toward meat",
+            "sentiment": "neutral",
+            "is_sarcasm": false,
+            "engagement_total": 0
+          }
+        ]
+      },
+      {
+        "tag": "PRICE_VALUE_CONCERN",
+        "count": 1,
+        "share_of_relevant_pct": 3.7,
+        "mean_engagement": 1.0,
+        "median_engagement": 1,
+        "top_quotes": [
+          {
+            "post_id": "hn_47745511",
+            "source": "hn_algolia",
+            "author_anon": "hn_4b17cfb5",
+            "quote": "it's always the most expensive option, without quality to justify it",
+            "sentiment": "negative",
+            "is_sarcasm": false,
+            "engagement_total": 1
+          }
+        ]
+      },
+      {
+        "tag": "PREACHY_LABEL_BACKLASH",
+        "count": 1,
+        "share_of_relevant_pct": 3.7,
+        "mean_engagement": 0.0,
+        "median_engagement": 0,
+        "top_quotes": [
+          {
+            "post_id": "hn_11162912",
+            "source": "hn_algolia",
+            "author_anon": "hn_c143db50",
+            "quote": "if we're dining together and they begin dictating to me",
             "sentiment": "negative",
             "is_sarcasm": false,
             "engagement_total": 0
@@ -181,21 +208,21 @@
     ],
     "top_pain_points": [
       "FAKE_MEAT_FATIGUE",
-      "PRICE_VALUE_CONCERN"
+      "COLD_SALAD_STEREOTYPE"
     ],
     "pain_point_ranking": [
       {
         "tag": "FAKE_MEAT_FATIGUE",
-        "count": 13,
-        "share_of_relevant_pct": 30.2,
-        "mean_engagement": 1.54,
-        "median_engagement": 1,
+        "count": 8,
+        "share_of_relevant_pct": 29.6,
+        "mean_engagement": 2.0,
+        "median_engagement": 0.5,
         "top_quotes": [
           {
             "post_id": "hn_44621229",
             "source": "hn_algolia",
             "author_anon": "hn_a01bd16b",
-            "quote": "I've been vegetarian for about 8 years and won't buy them and",
+            "quote": "won't buy them and try to avoid them in restaurants because they're too meat-like",
             "sentiment": "negative",
             "is_sarcasm": false,
             "engagement_total": 8
@@ -204,62 +231,26 @@
             "post_id": "hn_4330420",
             "source": "hn_algolia",
             "author_anon": "hn_49b25bc2",
-            "quote": "People who don't eat meat say it's indistinguishable from meat. I've never",
+            "quote": "rarely do I find the imitation dishes to be anywhere near as good as the originals",
             "sentiment": "negative",
             "is_sarcasm": false,
             "engagement_total": 4
           },
           {
-            "post_id": "hn_47322997",
-            "source": "hn_algolia",
-            "author_anon": "hn_6f58b010",
-            "quote": "Beans, lentils etc. may be inexpensive but you skip over the fact",
+            "post_id": "mstdn_117841333495149862",
+            "source": "mastodon",
+            "author_anon": "mstdn_a57b6d49",
+            "quote": "Why are people buying “Garden Gourmet” branded vegan burgers",
             "sentiment": "negative",
             "is_sarcasm": false,
-            "engagement_total": 2
-          }
-        ]
-      },
-      {
-        "tag": "PRICE_VALUE_CONCERN",
-        "count": 3,
-        "share_of_relevant_pct": 7.0,
-        "mean_engagement": 0.0,
-        "median_engagement": 0,
-        "top_quotes": [
-          {
-            "post_id": "rss_ed4aa3401a",
-            "source": "food_rss",
-            "author_anon": "media_the_guardian_food",
-            "quote": "Blacklock, Birmingham B3: ‘A very, very cool version of an Angus Steakhouse’",
-            "sentiment": "negative",
-            "is_sarcasm": false,
-            "engagement_total": 0
-          },
-          {
-            "post_id": "hn_47314860",
-            "source": "hn_algolia",
-            "author_anon": "hn_f327a455",
-            "quote": "> being a vegetarian/vegan is more expensive than being omnivore. I read",
-            "sentiment": "negative",
-            "is_sarcasm": false,
-            "engagement_total": 0
-          },
-          {
-            "post_id": "hn_4106626",
-            "source": "hn_algolia",
-            "author_anon": "hn_4743e7c1",
-            "quote": "As a matter of fact, it already sometimes does. For example, Texas",
-            "sentiment": "negative",
-            "is_sarcasm": false,
-            "engagement_total": 0
+            "engagement_total": 3
           }
         ]
       },
       {
         "tag": "COLD_SALAD_STEREOTYPE",
         "count": 2,
-        "share_of_relevant_pct": 4.7,
+        "share_of_relevant_pct": 7.4,
         "mean_engagement": 4.5,
         "median_engagement": 4.5,
         "top_quotes": [
@@ -267,16 +258,79 @@
             "post_id": "mstdn_117832982765413130",
             "source": "mastodon",
             "author_anon": "mstdn_227c6323",
-            "quote": "VEGAN SHUBA SALAD for Christmas and the New Year🌱 Traditionally made with",
-            "sentiment": "negative",
+            "quote": "potato, carrot, beetroot, pickles, and vegan mayonnaise",
+            "sentiment": "neutral",
             "is_sarcasm": false,
             "engagement_total": 9
           },
           {
-            "post_id": "hn_38589437",
+            "post_id": "hn_47314860",
             "source": "hn_algolia",
-            "author_anon": "hn_0d23b641",
-            "quote": "Never noticed that. My guess is that restaurants in general don't use",
+            "author_anon": "hn_f327a455",
+            "quote": "The veg options are often the cheapest in the non-vegan restaurants (although not the tastiest)",
+            "sentiment": "negative",
+            "is_sarcasm": false,
+            "engagement_total": 0
+          }
+        ]
+      },
+      {
+        "tag": "DATE_NIGHT_DOUBT",
+        "count": 2,
+        "share_of_relevant_pct": 7.4,
+        "mean_engagement": 0.5,
+        "median_engagement": 0.5,
+        "top_quotes": [
+          {
+            "post_id": "hn_20820439",
+            "source": "hn_algolia",
+            "author_anon": "hn_9db9b675",
+            "quote": "gladly caters to vegan preferences. With the exception of steak houses",
+            "sentiment": "positive",
+            "is_sarcasm": false,
+            "engagement_total": 1
+          },
+          {
+            "post_id": "hn_20820720",
+            "source": "hn_algolia",
+            "author_anon": "hn_9db9b675",
+            "quote": "in a fine-dining experience, omnivores will lean toward meat",
+            "sentiment": "neutral",
+            "is_sarcasm": false,
+            "engagement_total": 0
+          }
+        ]
+      },
+      {
+        "tag": "PRICE_VALUE_CONCERN",
+        "count": 1,
+        "share_of_relevant_pct": 3.7,
+        "mean_engagement": 1.0,
+        "median_engagement": 1,
+        "top_quotes": [
+          {
+            "post_id": "hn_47745511",
+            "source": "hn_algolia",
+            "author_anon": "hn_4b17cfb5",
+            "quote": "it's always the most expensive option, without quality to justify it",
+            "sentiment": "negative",
+            "is_sarcasm": false,
+            "engagement_total": 1
+          }
+        ]
+      },
+      {
+        "tag": "PREACHY_LABEL_BACKLASH",
+        "count": 1,
+        "share_of_relevant_pct": 3.7,
+        "mean_engagement": 0.0,
+        "median_engagement": 0,
+        "top_quotes": [
+          {
+            "post_id": "hn_11162912",
+            "source": "hn_algolia",
+            "author_anon": "hn_c143db50",
+            "quote": "if we're dining together and they begin dictating to me",
             "sentiment": "negative",
             "is_sarcasm": false,
             "engagement_total": 0
@@ -295,11 +349,11 @@
       "text": "This might be off topic but I just don't know what else to do. I don't understand why we're not in full-on panic mode yet. It makes me scared. Really scared. As in I've never been so scared in my life. We knew about climate change for decades. Scientists keep producing report after report after report. Every one grimmer then the preceding. Yet the global GHG emissions just keep going up. Governments and politicians have failed to act. I am tired of waiting for systemic change. I am tired of waiting for technological breakthrough. While we should keep fighting for systemic change, I begin to believe individual action is paramount and a prerequ",
       "engagement_total": 18,
       "permalink": "https://news.ycombinator.com/item?id=19897374",
-      "sentiment": "neutral",
+      "sentiment": "negative",
       "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
       "evidence_quote": "",
-      "confidence": 0.86
+      "confidence": 0.98
     },
     {
       "post_id": "mstdn_117841613529523588",
@@ -310,11 +364,11 @@
       "text": "A few interesting mushrooms. These first two are giving me wildly different IDs from different apps, but I think they’re different growth stages of the same thing, since they’re right next to each other on the same tree trunk. The yellow fairy cups made me laugh because they matched the badly-designed trail markers at this park, which had a light yellow trail and a dark yellow trail right next to each other. Really not easy to distinguish, even for the non color blind. # mushrooms",
       "engagement_total": 110,
       "permalink": "https://turtleisland.social/@dillyd/117841613123378617",
-      "sentiment": "positive",
-      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "sentiment": "neutral",
+      "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
-      "evidence_quote": "A few interesting mushrooms. These first two are giving me wildly different",
-      "confidence": 0.86
+      "evidence_quote": "",
+      "confidence": 0.98
     },
     {
       "post_id": "rss_dd56b877c1",
@@ -325,11 +379,11 @@
       "text": "Britain’s top chefs reveal their tips for cooking the perfect Christmas turkey. How to avoid common pitfalls such as overcooking your festive bird, according to Michelin-starred chefs As everyone begins to prepare their Christmas dinner, one of the great annual debates rages on: how to cook a turkey without it becoming dry. John Williams, the executive chef of the Ritz London , has said that everyone in Britain overcooks their turkey. He is charged with overseeing the Christmas lunch and dinner at the five-star hotel – but keeps a keen eye on what his daughter is doing for his own dinner when he returns from the kitchen. Continue reading...",
       "engagement_total": 0,
       "permalink": "https://www.theguardian.com/food/2026/dec/23/britains-top-chefs-tips-cooking-perfect-christmas-turkey-michelin",
-      "sentiment": "positive",
-      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "sentiment": "neutral",
+      "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
-      "evidence_quote": "Britain’s top chefs reveal their tips for cooking the perfect Christmas turkey.",
-      "confidence": 0.86
+      "evidence_quote": "",
+      "confidence": 0.99
     },
     {
       "post_id": "hn_44621229",
@@ -343,8 +397,8 @@
       "sentiment": "negative",
       "pain_point_tag": "FAKE_MEAT_FATIGUE",
       "is_sarcasm": false,
-      "evidence_quote": "I've been vegetarian for about 8 years and won't buy them and",
-      "confidence": 0.86
+      "evidence_quote": "won't buy them and try to avoid them in restaurants because they're too meat-like",
+      "confidence": 0.96
     },
     {
       "post_id": "mstdn_117730603063716848",
@@ -356,10 +410,10 @@
       "engagement_total": 36,
       "permalink": "https://punk.kitchen/posts/01a2435c-1845-70a9-bf9c-5804bb98cbf8",
       "sentiment": "positive",
-      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
-      "evidence_quote": "Alcuni giorni fa ho avuto la fortuna di pranzare al ristorante Demo",
-      "confidence": 0.86
+      "evidence_quote": "",
+      "confidence": 0.95
     },
     {
       "post_id": "rss_ad9a0b21e5",
@@ -370,11 +424,11 @@
       "text": "Mince pie tart and chocolate roulade: Thomasina Miers’ recipes for Christmas desserts. An outrageous frangipane tart with clementine pastry, and a showstopping flourless roulade laced with boozy prunes I can’t help loving Christmas. I don’t mean the festive schmaltz that starts appearing mid-November, but the proper glory of time seeing friends, hanging out, cooking, eating and making merry. Mince pies (my specialist subject) are not to be taken lightly. Done well, they’re a thing of wonder; hot from the oven, oozing rum butter and with lashings of cream. Great ones cost the earth or are fiendishly fiddly to make, so simply doctor a good jar ",
       "engagement_total": 0,
       "permalink": "https://www.theguardian.com/food/2026/dec/15/mince-pie-tart-and-chocolate-roulade-recipes-christmas-desserts-thomasina-miers",
-      "sentiment": "neutral",
+      "sentiment": "positive",
       "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
       "evidence_quote": "",
-      "confidence": 0.86
+      "confidence": 0.99
     },
     {
       "post_id": "hn_3708813",
@@ -385,11 +439,11 @@
       "text": "Just one anecdote on that point. I'm pre-med and I recently shadowed the director of cardiac research (a cardiac surgeon) at the big hospital/medical school in this area. He was asked point-blank by a patient, \"I've been reading that with diet and exercise I might be able to reverse my heart disease. What do you think?\" The doctor's answer was, \"Absolutely not.\" This is one data point, so it's hardly conclusive, but coming from a doctor who (a) teaches doctors and therefore plants seeds for the next generation and (b) should be an expert on new medical treatments with his position as the director of research, it's troubling. Meanwhile, there ",
       "engagement_total": 5,
       "permalink": "https://news.ycombinator.com/item?id=3708813",
-      "sentiment": "neutral",
+      "sentiment": "negative",
       "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
       "evidence_quote": "",
-      "confidence": 0.86
+      "confidence": 0.98
     },
     {
       "post_id": "mstdn_117842231233650181",
@@ -400,11 +454,11 @@
       "text": "Lilac Bonnet (Mycena pura) # Fungi # Mushtodon # ArtWithOpenSource # Fungus # Mushrooms # Darktable # CCBYSA # Nature # NaturePhotography # Photo # Photography",
       "engagement_total": 21,
       "permalink": "https://mastodon.world/@ryanhodnett/117842231137170523",
-      "sentiment": "positive",
-      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "sentiment": "neutral",
+      "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
-      "evidence_quote": "Lilac Bonnet (Mycena pura) # Fungi # Mushtodon # ArtWithOpenSource # Fungus",
-      "confidence": 0.86
+      "evidence_quote": "",
+      "confidence": 0.99
     },
     {
       "post_id": "rss_7a74a0855f",
@@ -415,11 +469,11 @@
       "text": "Outlier, Glasgow G1: ‘This kind of carefully orchestrated can’t-be-arsedness is really quite magical’ – restaurant review | Grace Dent on restaurants. You cannot fake fabulous by simply buying in cool crockery and a freezer full of someone else’s pastry In my misspent youth, I’d head to Glasgow to watch the likes of Fields of the Nephilim and Hawkwind at the Barrowland Ballroom , drink snakebite and buy posters from the touts on Gallowgate to Blu-Tack to my bedroom wall and tear holes in my mother’s woodchip wallpaper. Today, however, I’m here to visit Outlier , a bakery/restaurant/art space that serves warm bread, sticky treats and porchetta",
       "engagement_total": 0,
       "permalink": "https://www.theguardian.com/food/2026/oct/25/outlier-glasgow-g1-grace-dent-restaurant-review",
-      "sentiment": "neutral",
+      "sentiment": "positive",
       "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
       "evidence_quote": "",
-      "confidence": 0.86
+      "confidence": 0.97
     },
     {
       "post_id": "hn_4330420",
@@ -433,8 +487,8 @@
       "sentiment": "negative",
       "pain_point_tag": "FAKE_MEAT_FATIGUE",
       "is_sarcasm": false,
-      "evidence_quote": "People who don't eat meat say it's indistinguishable from meat. I've never",
-      "confidence": 0.86
+      "evidence_quote": "rarely do I find the imitation dishes to be anywhere near as good as the originals",
+      "confidence": 0.95
     },
     {
       "post_id": "mstdn_117841391442230431",
@@ -446,10 +500,10 @@
       "engagement_total": 14,
       "permalink": "https://mastodon.social/@NiagaraDoyle/117841391442230431",
       "sentiment": "positive",
-      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
-      "evidence_quote": "A pair of fine # mushrooms from a late September hike. #",
-      "confidence": 0.86
+      "evidence_quote": "",
+      "confidence": 0.99
     },
     {
       "post_id": "rss_de7da2edbc",
@@ -460,11 +514,11 @@
       "text": "Cassette, London WC2: ‘One of the greatest dishes I’ve eaten all year’ – restaurant review | Grace Dent on restaurants. A discombobulating brew of the seemingly casual with the deadly bloody serious I booked my lunch table at Cassette , a new French restaurant in Covent Garden, central London, while watching a viral video of a blasé Parisian couple , mid-riot, sipping wine and smoking Gauloises near the Arc de Triomphe. Yes, fiery flames of mass anarchy, but also, yes, finishing one’s glass is important, too. The Brits keep opening Parisian-style restaurants as a quiet admission that these people are really bloody cool, and this new one from ",
       "engagement_total": 0,
       "permalink": "https://www.theguardian.com/food/2026/nov/22/cassette-london-wc2-restaurant-review-grace-dent",
-      "sentiment": "neutral",
+      "sentiment": "positive",
       "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
       "evidence_quote": "",
-      "confidence": 0.86
+      "confidence": 0.98
     },
     {
       "post_id": "hn_18372725",
@@ -475,11 +529,11 @@
       "text": "We don't. It will be bypassed. Remember those happy times when you could mine crypto at home? We know how that story unfolded and ended. Remember those happy times of a year ago when the greater fool game was being played out? We know how that story unfolded and ended. The shape-shifting blockchain moved on. There will be plenty of people that pursue their blockchain ideas with promises of revolution with people able to get kidney transplants extra betterly due to blockchain, promises of freeing people from the slavery of the 'fiat' printed money, promises of helping remote farmers in Africa have title to their land, promises of vegans able t",
       "engagement_total": 3,
       "permalink": "https://news.ycombinator.com/item?id=18372725",
-      "sentiment": "neutral",
+      "sentiment": "negative",
       "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
       "evidence_quote": "",
-      "confidence": 0.86
+      "confidence": 0.98
     },
     {
       "post_id": "mstdn_117826115991075141",
@@ -491,10 +545,10 @@
       "engagement_total": 12,
       "permalink": "https://mastodon.social/@2003MugishaPhocit/117826115991075141",
       "sentiment": "positive",
-      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
-      "evidence_quote": "🍈🌿 HAVE YOU EVER SEEN THE INSIDE OF A SOURSOP FRUIT? 😍",
-      "confidence": 0.86
+      "evidence_quote": "",
+      "confidence": 0.97
     },
     {
       "post_id": "rss_ed4aa3401a",
@@ -505,11 +559,11 @@
       "text": "Blacklock, Birmingham B3: ‘A very, very cool version of an Angus Steakhouse’ – restaurant review. Ever-open, eminently relatable, sensibly priced spots of this sort will always have an audience A London chophouse has taken up residence on St Philip’s Place, Birmingham, on the edge of Cathedral Square, or “Pigeon Park”, as the locals call it. This particular nook of Brum city centre is a magnet to those feathered blighters, although Blacklock ’s smoulderingly macho menu is ironically pigeon-meat free, revolving instead around heaps of chops and steaks cooked over charcoal. There’s porterhouse, bone-in sirloin, lamb rump and pig’s head on toast",
       "engagement_total": 0,
       "permalink": "https://www.theguardian.com/food/2026/nov/15/blacklock-birmingham-b3-grace-dent-restaurant-review",
-      "sentiment": "negative",
-      "pain_point_tag": "PRICE_VALUE_CONCERN",
+      "sentiment": "positive",
+      "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
-      "evidence_quote": "Blacklock, Birmingham B3: ‘A very, very cool version of an Angus Steakhouse’",
-      "confidence": 0.86
+      "evidence_quote": "",
+      "confidence": 0.98
     },
     {
       "post_id": "hn_49058654",
@@ -524,7 +578,7 @@
       "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
       "evidence_quote": "",
-      "confidence": 0.86
+      "confidence": 0.99
     },
     {
       "post_id": "mstdn_117832982765413130",
@@ -535,11 +589,11 @@
       "text": "VEGAN SHUBA SALAD for Christmas and the New Year🌱 Traditionally made with herring, this veganized version uses nori seaweed, along with staple ingredients - potato, carrot, beetroot, pickles, and vegan mayonnaise. Shuba is traditionally served in Eastern European & former USSR countries during the end of year holiday season. Full recipe: veganeasy.org/recipes/shuba-tr aditional-new-years-russian-salad/ Or, see below 👇 INGREDIENTS (makes 4 to 5 serves) 🌱 1 large beetroot 🌱 4 medium potatoes 🌱 2 carrots 🌱 200ml / 7oz vegannaise (vegan mayonnaise) 🌱 2 nori sheets 🌱 3 pickles 🌱 Salt to taste METHOD 1. Prepare the vegetables. Wash all vegetables t",
       "engagement_total": 9,
       "permalink": "https://veganism.social/@veganeasy/117832982567579327",
-      "sentiment": "negative",
+      "sentiment": "neutral",
       "pain_point_tag": "COLD_SALAD_STEREOTYPE",
       "is_sarcasm": false,
-      "evidence_quote": "VEGAN SHUBA SALAD for Christmas and the New Year🌱 Traditionally made with",
-      "confidence": 0.86
+      "evidence_quote": "potato, carrot, beetroot, pickles, and vegan mayonnaise",
+      "confidence": 0.7
     },
     {
       "post_id": "rss_87fb7dbad7",
@@ -550,11 +604,11 @@
       "text": "Moods, Leeds LS2: ‘Puzzling, if not quite a car crash’ – restaurant review. The crumpet has the texture of a damp Always Ultra I’ve done some fairly rash things in my time, but I’ve never popped into anywhere for king scallops with ’nduja and come out with a swallow tattoo on my neck, though what is this life without adventure? Which is where Moods comes in: the space is an all-day restaurant, bar, tattoo parlour and hair salon in Leeds, offering violetta potato with ox cheek, a short back and sides, and the chance to tattoo “Mum” on your lower left arm, all in one Grade II-listed building. It occupies the former First White Cloth Hall on Kir",
       "engagement_total": 0,
       "permalink": "https://www.theguardian.com/food/2026/nov/01/moods-leeds-ls2-grace-dent-restaurant-review",
-      "sentiment": "neutral",
+      "sentiment": "negative",
       "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
       "evidence_quote": "",
-      "confidence": 0.86
+      "confidence": 0.96
     },
     {
       "post_id": "hn_47322997",
@@ -566,10 +620,10 @@
       "engagement_total": 2,
       "permalink": "https://news.ycombinator.com/item?id=47322997",
       "sentiment": "negative",
-      "pain_point_tag": "FAKE_MEAT_FATIGUE",
+      "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
-      "evidence_quote": "Beans, lentils etc. may be inexpensive but you skip over the fact",
-      "confidence": 0.86
+      "evidence_quote": "",
+      "confidence": 0.93
     },
     {
       "post_id": "mstdn_117839006770796001",
@@ -580,11 +634,11 @@
       "text": "Amanita rubescens mushroomexpert.com/Amanita_rub escens.html Ecology: Mycorrhizal, primarily with oaks, but versions are found under pines and other conifers, as well; growing alone, scattered, or gregariously; summer and fall, or over winter along the Gulf Coast; widely distributed, as a species group, east of the Rocky Mountains. The illustrated and described collections are from Illinois, Qu&#233;bec, and Florida. Cap: 4-15 cm; convex, becoming broadly convex or flat; dry or slightly sticky; adorned with with numerous felty warts that are bright yellow and densely packed at first, but soon spread and fade, becoming pinkish, grayish or dull",
       "engagement_total": 8,
       "permalink": "https://regenerate.social/@MushroomBot/117839006542413803",
-      "sentiment": "positive",
-      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "sentiment": "neutral",
+      "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
-      "evidence_quote": "Amanita rubescens mushroomexpert.com/Amanita_rub escens.html Ecology: Mycorrhizal, primarily with oaks, but versions are",
-      "confidence": 0.86
+      "evidence_quote": "",
+      "confidence": 0.99
     },
     {
       "post_id": "rss_dfb847b7e6",
@@ -595,11 +649,11 @@
       "text": "Meera Sodha’s vegan recipe for squash and fennel agrodolce | The new vegan. The sweetness of roast vegetables and raisins contrasts with balsamic, pine nuts and capers in a vibrant dish that you’ll want to eat on repeat Being in the business of recipe writing means I am always seeking the new, always moving on and rarely resting on a single dish. Until summer starts knocking, that is. The sun makes me want to slow down, and I find myself wanting a variation of vegetables agrodolce on repeat. Agrodolce is Italian for sour ( agro ) and sweet ( dolce ), which in my kitchen translates to a pile of meltingly soft vegetables, all slick with olive o",
       "engagement_total": 0,
       "permalink": "https://www.theguardian.com/food/2025/may/31/squash-fennel-agrodolce-meera-sodha-vegan-recipe",
-      "sentiment": "neutral",
-      "pain_point_tag": "OTHER_IRRELEVANT",
+      "sentiment": "positive",
+      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
       "is_sarcasm": false,
-      "evidence_quote": "",
-      "confidence": 0.86
+      "evidence_quote": "vibrant dish that you’ll want to eat on repeat",
+      "confidence": 0.91
     },
     {
       "post_id": "hn_30650000",
@@ -610,11 +664,11 @@
       "text": "... alcohol as being a significant part of the problem. There's a startup working on this. \"Seriously, isn’t it time we came up with something beyond ethanol?\"[1] They've developed something called \"Alcarelle\"[2] which has alcohol-like effects, but the effects max out around the 3 drink level. They are trying to get this through clinical testing. They're looking for high net worth investors. The amusing thing is that they have something that works, but it's a synthetic. They're trying to make it \"natural\", for marketing reasons, so they're trying to find some plant-based product they can bash into doing the same thing. They have a product out",
       "engagement_total": 2,
       "permalink": "https://news.ycombinator.com/item?id=30650000",
-      "sentiment": "negative",
-      "pain_point_tag": "FAKE_MEAT_FATIGUE",
+      "sentiment": "neutral",
+      "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
-      "evidence_quote": "... alcohol as being a significant part of the problem. There's a",
-      "confidence": 0.86
+      "evidence_quote": "",
+      "confidence": 0.98
     },
     {
       "post_id": "mstdn_117841838014195451",
@@ -625,11 +679,11 @@
       "text": "Gomphus clavatus mushroomexpert.com/Gomphus_cla vatus.html Ecology: Mycorrhizal with conifers (especially spruces and firs); growing alone, scattered, or gregariously; summer and fall&mdash;or over winter on the West Coast; originally described from Bavaria; widespread in Europe; in North America distributed in northern and montane areas, and in the Pacific Northwest. The illustrated and described collections are from California and Oregon. Fruiting Body: By maturity with one, two, or more caps arising from a shared stem and often fusing together at their edges; up to 15 cm high and 20 cm across. Cap: Lobed and irregular in outline; broadly c",
       "engagement_total": 7,
       "permalink": "https://regenerate.social/@MushroomBot/117841837745242120",
-      "sentiment": "positive",
-      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "sentiment": "neutral",
+      "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
-      "evidence_quote": "Gomphus clavatus mushroomexpert.com/Gomphus_cla vatus.html Ecology: Mycorrhizal with conifers (especially spruces and firs);",
-      "confidence": 0.86
+      "evidence_quote": "",
+      "confidence": 0.99
     },
     {
       "post_id": "rss_0de6042c2e",
@@ -640,11 +694,11 @@
       "text": "Meera Sodha’s vegan recipe for soy, sake and sesame oil-braised aubergines | The new vegan. Savoury, nutty, salty-sweet – and delicious with rice Here are two things about aubergines that you may not know: first, they are giant berries (!) and, second, they’re roughly 92% water. The latter is important, because to get this mighty berry to reach its delicious potential, we need to dehydrate it (that is, remove as much water as possible and then hit it with lots of flavour). You could fry it, but, when the weather is lovely, I prefer hands-free cooking, which means roasting it. In this recipe, after roasting, I’ve used one of my favourite brais",
       "engagement_total": 0,
       "permalink": "https://www.theguardian.com/food/2025/may/24/vegan-recipe-aubergine-braised-soy-sauce-sake-sesame-oil-meera-sodha",
-      "sentiment": "neutral",
-      "pain_point_tag": "OTHER_IRRELEVANT",
+      "sentiment": "positive",
+      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
       "is_sarcasm": false,
-      "evidence_quote": "",
-      "confidence": 0.86
+      "evidence_quote": "Savoury, nutty, salty-sweet – and delicious with rice",
+      "confidence": 0.92
     },
     {
       "post_id": "hn_20076428",
@@ -659,7 +713,7 @@
       "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
       "evidence_quote": "",
-      "confidence": 0.86
+      "confidence": 0.98
     },
     {
       "post_id": "mstdn_117842512275419593",
@@ -673,8 +727,8 @@
       "sentiment": "positive",
       "pain_point_tag": "FLAVOR_WONDER_PRAISE",
       "is_sarcasm": false,
-      "evidence_quote": "Xmas dinner family tradition on Xmas eve since the kids were little",
-      "confidence": 0.86
+      "evidence_quote": "mashed potato snowmen with veggies. Plenty of sautéed chestnuts and sprouts",
+      "confidence": 0.85
     },
     {
       "post_id": "rss_f3dae5e20f",
@@ -685,11 +739,11 @@
       "text": "Meera Sodha’s vegan recipe for crispy black bean burgers | The new vegan. These vegan burgers are child’s play and fun to make, too This is exactly my kind of recipe. It’s easy, flavourful and, as a bonus, it’s crispy, too. In fact, it’s so simple, you could make the mixture with your eyes closed or, better still, give it to a six-year-old to do (they could also make it with their eyes closed). The key is the black beans, because they crisp up perfectly, and the condiments, which supercharge the flavour. There is one small catch, though: the onions need caramelising until they’re jammy, and ready to top the patty. You don’t have to do this, b",
       "engagement_total": 0,
       "permalink": "https://www.theguardian.com/food/2025/may/17/meera-sodha-vegan-recipe-crispy-black-bean-burgers",
-      "sentiment": "neutral",
-      "pain_point_tag": "OTHER_IRRELEVANT",
+      "sentiment": "positive",
+      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
       "is_sarcasm": false,
-      "evidence_quote": "",
-      "confidence": 0.86
+      "evidence_quote": "It’s easy, flavourful and, as a bonus, it’s crispy, too",
+      "confidence": 0.88
     },
     {
       "post_id": "hn_51030211",
@@ -701,10 +755,10 @@
       "engagement_total": 1,
       "permalink": "https://news.ycombinator.com/item?id=51030211",
       "sentiment": "positive",
-      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
-      "evidence_quote": "Here's a prior thread about this question that I posted in at",
-      "confidence": 0.86
+      "evidence_quote": "",
+      "confidence": 0.99
     },
     {
       "post_id": "mstdn_117838106123019452",
@@ -715,11 +769,11 @@
       "text": "Sticky Lemon Tofu Sweet and sour Chinese inspired tofu in a yummy lemon sauce. It's plate licking good and ready in 30 mins! https:// veganonboard.com/sticky-lemon- tofu/ # VeganFood # VeganRecipes # Vegan",
       "engagement_total": 6,
       "permalink": "https://veganism.social/@veganchefbot/117838106004065470",
-      "sentiment": "neutral",
-      "pain_point_tag": "OTHER_IRRELEVANT",
+      "sentiment": "positive",
+      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
       "is_sarcasm": false,
-      "evidence_quote": "",
-      "confidence": 0.86
+      "evidence_quote": "Sweet and sour Chinese inspired tofu in a yummy lemon sauce",
+      "confidence": 0.89
     },
     {
       "post_id": "rss_4952615773",
@@ -730,11 +784,11 @@
       "text": "My adventures in fat-washed booze: ‘It’s the best martini I’ve had – and I don’t like martinis’. Would your bourbon be better blended with beef fat? How about gin with coconut oil? I tried the mixologists’ favourite technique and made six cocktails, of varying quality, at home At Hokus Pokus, an apothecary-like bar in the basement of the Megaro hotel in King’s Cross, London, they make a drink called an Old Rusty Monkey. The main ingredient, alongside Bénédictine, banana liqueur and chocolate bitters, is a “beef tallow washed bourbon”. It’s not necessarily a phrase guaranteed to tempt the uninitiated, but “fat-washing” – once a fringe bartendi",
       "engagement_total": 0,
       "permalink": "https://www.theguardian.com/food/2026/dec/12/my-adventures-in-fat-washed-booze-its-the-best-martini-ive-had-and-i-dont-like-martinis",
-      "sentiment": "neutral",
+      "sentiment": "positive",
       "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
       "evidence_quote": "",
-      "confidence": 0.86
+      "confidence": 0.96
     },
     {
       "post_id": "hn_47745511",
@@ -746,10 +800,10 @@
       "engagement_total": 1,
       "permalink": "https://news.ycombinator.com/item?id=47745511",
       "sentiment": "negative",
-      "pain_point_tag": "FAKE_MEAT_FATIGUE",
+      "pain_point_tag": "PRICE_VALUE_CONCERN",
       "is_sarcasm": false,
-      "evidence_quote": ">not really appealing to vegetarians or meat eaters Why not? I'm a",
-      "confidence": 0.86
+      "evidence_quote": "it's always the most expensive option, without quality to justify it",
+      "confidence": 0.92
     },
     {
       "post_id": "mstdn_117827391266459451",
@@ -760,11 +814,11 @@
       "text": "I made 김밥※ for the second time today! I'm getting better at the rolling process-- only the pieces cut from the edge of the roll were kind of wonky. I used Plantspired Korean BBQ Style Plant-Based Steak for the \"meaty\" bit. It was our first time trying it, and it was very good. (※Gimbap [or kimbap] = Korean food made by rolling rice and fillings in seaweed, kind of like sushi) # DomesticGoddess # KoreanFood # VeganFood # FoodPhotography",
       "engagement_total": 6,
       "permalink": "https://lgbtqia.space/@wplalonde/117827390981563481",
-      "sentiment": "neutral",
-      "pain_point_tag": "OTHER_IRRELEVANT",
+      "sentiment": "positive",
+      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
       "is_sarcasm": false,
-      "evidence_quote": "",
-      "confidence": 0.86
+      "evidence_quote": "It was our first time trying it, and it was very good",
+      "confidence": 0.9
     },
     {
       "post_id": "rss_49be0848d2",
@@ -775,11 +829,11 @@
       "text": "Rukmini Iyer’s quick and easy recipe for fig and feta tart with honey and pine nuts | Quick and easy. A full-flavoured, last-minute savoury vegetarian centrepiece This is such a lovely, festive main to pull together for vegetarian guests, especially because you may well have almost all of the ingredients in the fridge already. A quick unroll of the pastry, a scattering of this and that, and the result tastes incredible. Use all-butter puff pastry, if you can find it, because its flavour is so much nicer. You can use fresh basil, mint or lemon thyme for the topping – I’ve been overwintering my lemon verbena, and that works beautifully, too. Co",
       "engagement_total": 0,
       "permalink": "https://www.theguardian.com/food/2026/dec/21/quick-easy-fig-feta-tart-recipe-honey-pine-nuts-rukmini-iyer",
-      "sentiment": "positive",
-      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "sentiment": "neutral",
+      "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
-      "evidence_quote": "Rukmini Iyer’s quick and easy recipe for fig and feta tart with",
-      "confidence": 0.86
+      "evidence_quote": "",
+      "confidence": 0.95
     },
     {
       "post_id": "hn_47405544",
@@ -790,11 +844,11 @@
       "text": "It is the latter. For a few of them they swear off impossible and tolerate beyond or vice versa. And of course some restaurants with their own bean burger formulations are sometimes whiffs but also other times completely blow any fake meat option out of the water.",
       "engagement_total": 1,
       "permalink": "https://news.ycombinator.com/item?id=47405544",
-      "sentiment": "negative",
-      "pain_point_tag": "FAKE_MEAT_FATIGUE",
+      "sentiment": "positive",
+      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
       "is_sarcasm": false,
-      "evidence_quote": "It is the latter. For a few of them they swear off",
-      "confidence": 0.86
+      "evidence_quote": "completely blow any fake meat option out of the water",
+      "confidence": 0.93
     },
     {
       "post_id": "mstdn_117823006622471638",
@@ -805,11 +859,11 @@
       "text": "Easy Vegan Meatballs (Baked, Oil-free) These Easy Vegan Meatballs and Spaghetti are infused with amazing Italian dried herb and flavor. These are oil-free, dairy-free and made with chickpeas and couscous for amazing texture. https:// thevegan8.com/easy-vegan-meatb alls/ # VeganFood # VeganRecipes # Vegan",
       "engagement_total": 6,
       "permalink": "https://veganism.social/@veganchefbot/117823006496545455",
-      "sentiment": "positive",
-      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "sentiment": "neutral",
+      "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
-      "evidence_quote": "Easy Vegan Meatballs (Baked, Oil-free) These Easy Vegan Meatballs and Spaghetti are",
-      "confidence": 0.86
+      "evidence_quote": "",
+      "confidence": 0.95
     },
     {
       "post_id": "rss_5199bb8da6",
@@ -824,7 +878,7 @@
       "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
       "evidence_quote": "",
-      "confidence": 0.86
+      "confidence": 0.98
     },
     {
       "post_id": "hn_40945946",
@@ -838,8 +892,8 @@
       "sentiment": "negative",
       "pain_point_tag": "FAKE_MEAT_FATIGUE",
       "is_sarcasm": false,
-      "evidence_quote": "They were novel at first but kinda sickening after a while (they're",
-      "confidence": 0.86
+      "evidence_quote": "kinda sickening after a while (they're rather unhealthy and unbalanced)",
+      "confidence": 0.94
     },
     {
       "post_id": "mstdn_117842971130665366",
@@ -850,11 +904,11 @@
       "text": "Mushrooms quarter the size of your fingernail! # mosstadon # mushrooms",
       "engagement_total": 5,
       "permalink": "https://mastodonapp.uk/@londondreamtime/117842971021768199",
-      "sentiment": "positive",
-      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "sentiment": "neutral",
+      "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
-      "evidence_quote": "Mushrooms quarter the size of your fingernail! # mosstadon # mushrooms",
-      "confidence": 0.86
+      "evidence_quote": "",
+      "confidence": 0.98
     },
     {
       "post_id": "rss_68296d78fe",
@@ -869,7 +923,7 @@
       "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
       "evidence_quote": "",
-      "confidence": 0.86
+      "confidence": 0.98
     },
     {
       "post_id": "hn_37301187",
@@ -884,7 +938,7 @@
       "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
       "evidence_quote": "",
-      "confidence": 0.86
+      "confidence": 0.99
     },
     {
       "post_id": "mstdn_117841241844594243",
@@ -899,7 +953,7 @@
       "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
       "evidence_quote": "",
-      "confidence": 0.86
+      "confidence": 0.96
     },
     {
       "post_id": "rss_9cf47d7473",
@@ -914,7 +968,7 @@
       "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
       "evidence_quote": "",
-      "confidence": 0.86
+      "confidence": 0.98
     },
     {
       "post_id": "hn_24095405",
@@ -929,7 +983,7 @@
       "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
       "evidence_quote": "",
-      "confidence": 0.86
+      "confidence": 0.95
     },
     {
       "post_id": "mstdn_117841130207559918",
@@ -940,11 +994,11 @@
       "text": "Rickenella fibula mushroomexpert.com/Rickenella_ fibula.html Ecology: Probably saprobic but apparently involved in some sort of mutualism with moss; growing alone, scattered, or gregariously in moss beds; spring through fall, or over winter in warm climates; widely distributed in North America. The illustrated and described collections are from Illinois. Cap: 2-10 mm across; blocky or squarish at first, becoming convex, then broadly convex, with or without a shallow central depression; tacky when fresh but soon dry; bald or, with a hand lens, very finely hairy; the margin translucent-lined by maturity; orange with a whitish margin when fresh ",
       "engagement_total": 4,
       "permalink": "https://regenerate.social/@MushroomBot/117841129917678309",
-      "sentiment": "positive",
-      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "sentiment": "neutral",
+      "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
-      "evidence_quote": "Rickenella fibula mushroomexpert.com/Rickenella_ fibula.html Ecology: Probably saprobic but apparently involved in some",
-      "confidence": 0.86
+      "evidence_quote": "",
+      "confidence": 0.99
     },
     {
       "post_id": "rss_ac732a0496",
@@ -959,7 +1013,7 @@
       "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
       "evidence_quote": "",
-      "confidence": 0.86
+      "confidence": 0.99
     },
     {
       "post_id": "hn_20820439",
@@ -970,11 +1024,11 @@
       "text": "Not sure what what city you're in, but even the high-end restaurant where I live (Alinea in Chicago, about $800-1200 for two people) gladly caters to vegan preferences. With the exception of steak houses (not fine dining IMO) there are always vegan options in my experience.",
       "engagement_total": 1,
       "permalink": "https://news.ycombinator.com/item?id=20820439",
-      "sentiment": "neutral",
-      "pain_point_tag": "OTHER_IRRELEVANT",
+      "sentiment": "positive",
+      "pain_point_tag": "DATE_NIGHT_DOUBT",
       "is_sarcasm": false,
-      "evidence_quote": "",
-      "confidence": 0.86
+      "evidence_quote": "gladly caters to vegan preferences. With the exception of steak houses",
+      "confidence": 0.88
     },
     {
       "post_id": "mstdn_117842545802739632",
@@ -985,11 +1039,11 @@
       "text": "Lactarius montanus mushroomexpert.com/Lactarius_m ontanus.html Ecology: Mycorrhizal with conifers and with willows, in wet montane ecosystems; summer and fall; Rocky Mountains, Cascade Mountains, and the Sierra Nevada. Cap: 3-11 cm; convex with an incurved margin when young, becoming flat or shallowly depressed; sticky when very fresh but soon dry; bald; finely rugged; brownish lilac to lilac brown or brownish purple or purplish gray; without concentric zones of color, or occasionally with faint zones. Gills: Broadly attached to the stem or beginning to run down it; close; whitish to creamy; stained lilac to purple (eventually brownish) by th",
       "engagement_total": 3,
       "permalink": "https://regenerate.social/@MushroomBot/117842545512111252",
-      "sentiment": "positive",
-      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "sentiment": "neutral",
+      "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
-      "evidence_quote": "Lactarius montanus mushroomexpert.com/Lactarius_m ontanus.html Ecology: Mycorrhizal with conifers and with willows, in",
-      "confidence": 0.86
+      "evidence_quote": "",
+      "confidence": 0.99
     },
     {
       "post_id": "rss_6af4f68d24",
@@ -1004,7 +1058,7 @@
       "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
       "evidence_quote": "",
-      "confidence": 0.86
+      "confidence": 0.98
     },
     {
       "post_id": "hn_10625141",
@@ -1015,11 +1069,11 @@
       "text": "I was cooking, fish of all things, in the Picasso restaurant at the Bellagio Hotel, Las Vegas the day it opened. On my third interview the chef, Julian Serrano, said he would hire me but there was a catch, we were in San Francisco and he said that the job would be in Las Vegas. He just signed a 5 year $2M contract. Steve Wynn made clear the purpose of us being there, to make the list of Mobil's 5 star travel guide restaurants which there were only 25 or so at the time and none in Las Vegas -- it will still be years before the Michelin Guide came to the United States. The Mobil guide is now Forbes Travel Guide. It might have been AAA Five-Diam",
       "engagement_total": 1,
       "permalink": "https://news.ycombinator.com/item?id=10625141",
-      "sentiment": "positive",
-      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "sentiment": "neutral",
+      "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
-      "evidence_quote": "I was cooking, fish of all things, in the Picasso restaurant at",
-      "confidence": 0.86
+      "evidence_quote": "",
+      "confidence": 0.99
     },
     {
       "post_id": "mstdn_117842108266252327",
@@ -1034,7 +1088,7 @@
       "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
       "evidence_quote": "",
-      "confidence": 0.86
+      "confidence": 0.97
     },
     {
       "post_id": "rss_afee93273c",
@@ -1049,7 +1103,7 @@
       "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
       "evidence_quote": "",
-      "confidence": 0.86
+      "confidence": 0.99
     },
     {
       "post_id": "hn_4979223",
@@ -1064,7 +1118,7 @@
       "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
       "evidence_quote": "",
-      "confidence": 0.86
+      "confidence": 0.97
     },
     {
       "post_id": "mstdn_117841333495149862",
@@ -1075,11 +1129,11 @@
       "text": "Why are people buying “Garden Gourmet” branded vegan burgers, falafel, etc? Nestlé.. Hellloooo people.. https:// lemmy.sdf.org/post/63666081",
       "engagement_total": 3,
       "permalink": "https://lemmy.sdf.org/post/63666081",
-      "sentiment": "neutral",
-      "pain_point_tag": "OTHER_IRRELEVANT",
+      "sentiment": "negative",
+      "pain_point_tag": "FAKE_MEAT_FATIGUE",
       "is_sarcasm": false,
-      "evidence_quote": "",
-      "confidence": 0.86
+      "evidence_quote": "Why are people buying “Garden Gourmet” branded vegan burgers",
+      "confidence": 0.89
     },
     {
       "post_id": "rss_09948bb35b",
@@ -1094,7 +1148,7 @@
       "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
       "evidence_quote": "",
-      "confidence": 0.86
+      "confidence": 0.99
     },
     {
       "post_id": "hn_4301340",
@@ -1105,11 +1159,11 @@
       "text": "We went to a Chinese restaurant the other day that is known for having vegetarian versions of almost every regular American Chinese restaurant dish. They used some kind of fibrous fake meat for the General Tsaos chicken that was very convincing. Maybe seaweed based?",
       "engagement_total": 1,
       "permalink": "https://news.ycombinator.com/item?id=4301340",
-      "sentiment": "negative",
-      "pain_point_tag": "FAKE_MEAT_FATIGUE",
+      "sentiment": "positive",
+      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
       "is_sarcasm": false,
-      "evidence_quote": "We went to a Chinese restaurant the other day that is known",
-      "confidence": 0.86
+      "evidence_quote": "fake meat for the General Tsaos chicken that was very convincing",
+      "confidence": 0.91
     },
     {
       "post_id": "mstdn_117841226652551297",
@@ -1124,7 +1178,7 @@
       "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
       "evidence_quote": "",
-      "confidence": 0.86
+      "confidence": 0.97
     },
     {
       "post_id": "hn_47314860",
@@ -1136,10 +1190,10 @@
       "engagement_total": 0,
       "permalink": "https://news.ycombinator.com/item?id=47314860",
       "sentiment": "negative",
-      "pain_point_tag": "PRICE_VALUE_CONCERN",
+      "pain_point_tag": "COLD_SALAD_STEREOTYPE",
       "is_sarcasm": false,
-      "evidence_quote": "> being a vegetarian/vegan is more expensive than being omnivore. I read",
-      "confidence": 0.86
+      "evidence_quote": "The veg options are often the cheapest in the non-vegan restaurants (although not the tastiest)",
+      "confidence": 0.85
     },
     {
       "post_id": "mstdn_117806510024928556",
@@ -1154,7 +1208,7 @@
       "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
       "evidence_quote": "",
-      "confidence": 0.86
+      "confidence": 0.99
     },
     {
       "post_id": "hn_45114225",
@@ -1168,8 +1222,8 @@
       "sentiment": "negative",
       "pain_point_tag": "FAKE_MEAT_FATIGUE",
       "is_sarcasm": false,
-      "evidence_quote": "I don’t get the trend of vegan restaurants etc selling fake meat",
-      "confidence": 0.86
+      "evidence_quote": "I don’t get the trend of vegan restaurants etc selling fake meat products",
+      "confidence": 0.96
     },
     {
       "post_id": "mstdn_117840957143003631",
@@ -1180,11 +1234,11 @@
       "text": "Field notes on Brain Puffball: Look for a large fruit body growing from soil, often with a broad, irregularly lobed head that resembles a brain or skull. Never eat a wild mushroom based on a photo or a post. Photo: eml23 (iNaturalist), CC BY 4.0. Read more: https:// themushroomy.com/go/3QJXHuRG # Calvatia # Mushrooms # Foraging # Mycology",
       "engagement_total": 2,
       "permalink": "https://mastodon.social/@themushroomy/117840957143003631",
-      "sentiment": "positive",
-      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "sentiment": "neutral",
+      "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
-      "evidence_quote": "Field notes on Brain Puffball: Look for a large fruit body growing",
-      "confidence": 0.86
+      "evidence_quote": "",
+      "confidence": 0.99
     },
     {
       "post_id": "hn_44626849",
@@ -1198,8 +1252,8 @@
       "sentiment": "negative",
       "pain_point_tag": "FAKE_MEAT_FATIGUE",
       "is_sarcasm": false,
-      "evidence_quote": "There are lots of high end vegetarian restaurants in Beijing that focus",
-      "confidence": 0.86
+      "evidence_quote": "I would rather have more vegetarian-honest dishes at a veg place",
+      "confidence": 0.95
     },
     {
       "post_id": "mstdn_117840583176528934",
@@ -1214,7 +1268,7 @@
       "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
       "evidence_quote": "",
-      "confidence": 0.86
+      "confidence": 0.98
     },
     {
       "post_id": "hn_41768590",
@@ -1225,11 +1279,11 @@
       "text": "Funny thing is, despite being an avid reader, I can't really say what my \"best\" book is. But I can easily describe the best meal I've ever had: we were on a tour in Chengdu, and they took us to a restaurant without any introduction. The meal was good but nothing special, until halfway through, when that nagging feeling that the flavor wasn't quite right made me realize that this is the Buddhist fake meat I'd heard about. And I only realized because I'd lived in China and eaten lots of meals so I knew what things were supposed to taste like. I have to say, the fish soup was incredible, the fish even flaked properly. To be so good that it took ",
       "engagement_total": 0,
       "permalink": "https://news.ycombinator.com/item?id=41768590",
-      "sentiment": "negative",
-      "pain_point_tag": "FAKE_MEAT_FATIGUE",
+      "sentiment": "positive",
+      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
       "is_sarcasm": false,
-      "evidence_quote": "Funny thing is, despite being an avid reader, I can't really say",
-      "confidence": 0.86
+      "evidence_quote": "the fish soup was incredible, the fish even flaked properly",
+      "confidence": 0.93
     },
     {
       "post_id": "mstdn_117839714581087570",
@@ -1240,11 +1294,11 @@
       "text": "Chlorophyllum brunneum mushroomexpert.com/Chlorophyll um_brunneum.html Ecology: Saprobic; growing alone, scattered, or gregariously in gardens, waste places, and lawns, or in greenhouses; sometimes forming fairy rings; summer and fall, or over winter in coastal California; common on the West Coast and in the Denver area; rare in northeastern North America (see discussion above). The illustrated and described collections are from California. Cap: 7-12 cm; convex to blocky-convex when young, expanding to broadly convex or nearly flat; dry; bald and dull grayish brown when in the button stage, but soon becoming scaly with brown to gray-brown sca",
       "engagement_total": 2,
       "permalink": "https://regenerate.social/@MushroomBot/117839714323809494",
-      "sentiment": "positive",
-      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "sentiment": "neutral",
+      "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
-      "evidence_quote": "Chlorophyllum brunneum mushroomexpert.com/Chlorophyll um_brunneum.html Ecology: Saprobic; growing alone, scattered, or gregariously in",
-      "confidence": 0.86
+      "evidence_quote": "",
+      "confidence": 0.99
     },
     {
       "post_id": "hn_38589437",
@@ -1255,11 +1309,11 @@
       "text": "Never noticed that. My guess is that restaurants in general don't use olive oil very often because it's several times more expensive than vegetable oil. Saying that, fine dining vegan restaurants do use olive oil e.g. in salads.",
       "engagement_total": 0,
       "permalink": "https://news.ycombinator.com/item?id=38589437",
-      "sentiment": "negative",
-      "pain_point_tag": "COLD_SALAD_STEREOTYPE",
+      "sentiment": "neutral",
+      "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
-      "evidence_quote": "Never noticed that. My guess is that restaurants in general don't use",
-      "confidence": 0.86
+      "evidence_quote": "",
+      "confidence": 0.9
     },
     {
       "post_id": "mstdn_117832706272233318",
@@ -1274,7 +1328,7 @@
       "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
       "evidence_quote": "",
-      "confidence": 0.86
+      "confidence": 0.99
     },
     {
       "post_id": "hn_35444237",
@@ -1289,7 +1343,7 @@
       "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
       "evidence_quote": "",
-      "confidence": 0.86
+      "confidence": 0.99
     },
     {
       "post_id": "mstdn_117831719606723933",
@@ -1300,11 +1354,11 @@
       "text": "What was on the # vegan plate tonight? Stir fried homemade Seitan, Pak Choi, Beansprouts & Vegetables, w/ Five Spice & Gochujang Sauce, on Spinach noodles, topped w/ black sesame seeds, roasted cashews & fresh cucumber. # VeganForTheAnimals # ItsEasy2bVegan # VeganFood # Vegan4Life # SvenskaVeganer # KeepDeathOffThePlate # HomeCooking # Vegaani # veganhour",
       "engagement_total": 2,
       "permalink": "https://social.vivaldi.net/@veganhead/117831719293982494",
-      "sentiment": "neutral",
-      "pain_point_tag": "OTHER_IRRELEVANT",
+      "sentiment": "positive",
+      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
       "is_sarcasm": false,
-      "evidence_quote": "",
-      "confidence": 0.86
+      "evidence_quote": "topped w/ black sesame seeds, roasted cashews & fresh cucumber",
+      "confidence": 0.88
     },
     {
       "post_id": "hn_34440832",
@@ -1318,8 +1372,8 @@
       "sentiment": "negative",
       "pain_point_tag": "FAKE_MEAT_FATIGUE",
       "is_sarcasm": false,
-      "evidence_quote": "I hate these fake meats. It has led to the death of",
-      "confidence": 0.86
+      "evidence_quote": "I hate these fake meats. It has led to the death of legitimately good alternatives",
+      "confidence": 0.97
     },
     {
       "post_id": "mstdn_117795681816195404",
@@ -1334,7 +1388,7 @@
       "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
       "evidence_quote": "",
-      "confidence": 0.86
+      "confidence": 0.99
     },
     {
       "post_id": "hn_23662055",
@@ -1345,11 +1399,11 @@
       "text": "One of the worst articles I've ever read. 1. Blood levels of DHA vary by a 30 micromole difference between fish eaters and other diet groups suggesting ALA conversion is higher when DHA and EPA intake is lower.(if you are that concerned you can also take a supplement) 2. Jack fruit is low in protein. Ok eat something else than if you are looking for protein lmao. Every food contains every essential amino acid just in varying levels. They are completely wrong on that pointNo evidence you can't get enough of each on a vegan diet just eat a varied diet and you will be fine. No one gets there protein from a 1 or 2 sources anyways. 3. They are spr",
       "engagement_total": 0,
       "permalink": "https://news.ycombinator.com/item?id=23662055",
-      "sentiment": "neutral",
+      "sentiment": "negative",
       "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
       "evidence_quote": "",
-      "confidence": 0.86
+      "confidence": 0.95
     },
     {
       "post_id": "mstdn_117795601201581867",
@@ -1360,11 +1414,11 @@
       "text": "Washington's Rye Bunny earns a rare honor among the takeaways from the newest guide. # food # michelin # finedining bonappetit.com/story/michelin- stars-northeast-nyc-dc-chicago?utm_source=flipboard&utm_medium=activitypub Posted into FLIPBOARD EXCHANGE FEED 🗞️ @ flipboard-exchange-feed-Econopass",
       "engagement_total": 2,
       "permalink": "https://flipboard.com/@econopass/flipboard-exchange-feed-%F0%9F%97%9E%EF%B8%8F-a2ri49sqz/-/a-VRJK-f-VRqSl1O0bQQu59A%3Aa%3A4091604380-%2F0",
-      "sentiment": "positive",
-      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "sentiment": "neutral",
+      "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
-      "evidence_quote": "Washington's Rye Bunny earns a rare honor among the takeaways from the",
-      "confidence": 0.86
+      "evidence_quote": "",
+      "confidence": 0.99
     },
     {
       "post_id": "hn_20820720",
@@ -1375,11 +1429,11 @@
       "text": "Complete vegan meals? Sure, I believe that. Overall percentage of people who are vegan is very small. And in a fine-dining experience, omnivores will lean toward meat. I have an acquaintance who is vegetarian, with one exception: Michelin-starred restaurants.",
       "engagement_total": 0,
       "permalink": "https://news.ycombinator.com/item?id=20820720",
-      "sentiment": "positive",
-      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "sentiment": "neutral",
+      "pain_point_tag": "DATE_NIGHT_DOUBT",
       "is_sarcasm": false,
-      "evidence_quote": "Complete vegan meals? Sure, I believe that. Overall percentage of people who",
-      "confidence": 0.86
+      "evidence_quote": "in a fine-dining experience, omnivores will lean toward meat",
+      "confidence": 0.92
     },
     {
       "post_id": "mstdn_117841731319337740",
@@ -1393,8 +1447,8 @@
       "sentiment": "positive",
       "pain_point_tag": "FLAVOR_WONDER_PRAISE",
       "is_sarcasm": false,
-      "evidence_quote": "Golden, garlicky air fryer mushrooms that turn juicy and tender in about",
-      "confidence": 0.86
+      "evidence_quote": "Golden, garlicky air fryer mushrooms that turn juicy and tender",
+      "confidence": 0.91
     },
     {
       "post_id": "hn_17889443",
@@ -1405,11 +1459,11 @@
       "text": "Last week, I went to my childhood home in France and found a perfectly preserved 40 year old set of Lego Technic from my childhood, and gave them to my daughter to play with. It's going to be well-nigh impossible for Lego to test the longevity of a plant-based replacement, accelerated simulated testing only provides an upper bound. The only viable option for them would be to find a process to produce ABS using plant-based feedstocks, a process that will likely be an order of magnitude more expensive than petroleum-based ABS, at least to start with. The article mentions PLA (shudder). It's well known filament material for low-end 3D printing h",
       "engagement_total": 0,
       "permalink": "https://news.ycombinator.com/item?id=17889443",
-      "sentiment": "negative",
-      "pain_point_tag": "FAKE_MEAT_FATIGUE",
+      "sentiment": "neutral",
+      "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
-      "evidence_quote": "Last week, I went to my childhood home in France and found",
-      "confidence": 0.86
+      "evidence_quote": "",
+      "confidence": 0.99
     },
     {
       "post_id": "mstdn_117840288559486519",
@@ -1420,11 +1474,11 @@
       "text": "🌿 10-Minute Best Vegan Tzatziki Sauce (Thick, Creamy & Easy!) Thick, ultra-creamy, cool, and bursting with the bright Mediterranean flavors of crisp grated cucumber, punchy garlic, zesty lemon juice, fruity extra-virgin olive oil, fresh dill, and cooling mint, this Vegan Tzatziki Sauce tastes just... 👉 Full printable recipe: https:// healthylivingenthusiast.com/ve gan-tzatziki-sauce/?ref=mastodon # VeganRecipes # PlantBased # HealthyCooking # WholeFoods # EasyRecipes",
       "engagement_total": 1,
       "permalink": "https://mastodon.social/@hle24/117840288559486519",
-      "sentiment": "neutral",
-      "pain_point_tag": "OTHER_IRRELEVANT",
+      "sentiment": "positive",
+      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
       "is_sarcasm": false,
-      "evidence_quote": "",
-      "confidence": 0.86
+      "evidence_quote": "Thick, ultra-creamy, cool, and bursting with the bright Mediterranean flavors",
+      "confidence": 0.93
     },
     {
       "post_id": "hn_17170697",
@@ -1439,7 +1493,7 @@
       "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
       "evidence_quote": "",
-      "confidence": 0.86
+      "confidence": 0.99
     },
     {
       "post_id": "mstdn_117826824322843442",
@@ -1450,11 +1504,11 @@
       "text": "How Can Michelin Rate Restaurants with So Few Inspectors? nytimes.com · 8 points · 3 comments · HN thread The article could not be read, so this summary is based on the title and the discussion. TL;DR The article could not be read, so this digest relies on the title, URL and three comments. The NYT piece (dated December 18, 2026) asks how Michelin rates restaurants with so few inspectors. Commenters shared an archived copy and a discussion link and quoted figures they attribute to the article: about 100 inspectors covering roughly 20,000 restaurants. Article content was not accessible, so no claims from the piece itself can be confirmed here.",
       "engagement_total": 1,
       "permalink": "https://welley.social/g/hndigest/@best/posts/pt_01maddynhve4ktbgcwcg822bv3",
-      "sentiment": "positive",
-      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "sentiment": "neutral",
+      "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
-      "evidence_quote": "How Can Michelin Rate Restaurants with So Few Inspectors? nytimes.com · 8",
-      "confidence": 0.86
+      "evidence_quote": "",
+      "confidence": 0.99
     },
     {
       "post_id": "hn_11162912",
@@ -1465,11 +1519,11 @@
       "text": "My approach to answering this comes down to a very simple phrase that explains my political beliefs succinctly \"my rights begin where your rights end.\" I don't think anyone has any problem with people wanting to adhere to their faith. The problem they have is with people of faith demand that someone else, who is otherwise \"following the rules\" do something that inconveniences them because of beliefs they don't share and probably don't agree with. I've had vegan friends who choose not to eat meals with me because I am a meat enthusiast. I'm fine with that and with their life choices. But if we're dining together and they begin dictating to me ",
       "engagement_total": 0,
       "permalink": "https://news.ycombinator.com/item?id=11162912",
-      "sentiment": "neutral",
-      "pain_point_tag": "OTHER_IRRELEVANT",
+      "sentiment": "negative",
+      "pain_point_tag": "PREACHY_LABEL_BACKLASH",
       "is_sarcasm": false,
-      "evidence_quote": "",
-      "confidence": 0.86
+      "evidence_quote": "if we're dining together and they begin dictating to me",
+      "confidence": 0.91
     },
     {
       "post_id": "mstdn_117676877865159803",
@@ -1484,7 +1538,7 @@
       "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
       "evidence_quote": "",
-      "confidence": 0.86
+      "confidence": 0.99
     },
     {
       "post_id": "hn_4106626",
@@ -1495,11 +1549,11 @@
       "text": "As a matter of fact, it already sometimes does. For example, Texas Pete canned chili sauce contains soy grits instead of meat, yet makes no attempt on its packaging to advertise that it is vegetarian. I also wouldn't be surprised, given the incredibly low cost of textured gluten, if there were a fair number of Chinese restaurants out there passing it off as \"duck\" in their dishes. So far, vegetarian meat substitutes have been treated as a niche luxury good and made very expensive for western markets, but this is an artificial effect caused by demographics on the demand side, not a matter of supply costs. You can see proof of this by shopping ",
       "engagement_total": 0,
       "permalink": "https://news.ycombinator.com/item?id=4106626",
-      "sentiment": "negative",
-      "pain_point_tag": "PRICE_VALUE_CONCERN",
+      "sentiment": "neutral",
+      "pain_point_tag": "FAKE_MEAT_FATIGUE",
       "is_sarcasm": false,
-      "evidence_quote": "As a matter of fact, it already sometimes does. For example, Texas",
-      "confidence": 0.86
+      "evidence_quote": "passing it off as \"duck\" in their dishes",
+      "confidence": 0.85
     },
     {
       "post_id": "mstdn_117844306677960496",
@@ -1514,7 +1568,7 @@
       "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
       "evidence_quote": "",
-      "confidence": 0.86
+      "confidence": 0.98
     },
     {
       "post_id": "mstdn_117844188626369210",
@@ -1529,7 +1583,7 @@
       "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
       "evidence_quote": "",
-      "confidence": 0.86
+      "confidence": 0.99
     },
     {
       "post_id": "mstdn_117844070652052947",
@@ -1544,7 +1598,7 @@
       "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
       "evidence_quote": "",
-      "confidence": 0.86
+      "confidence": 0.99
     },
     {
       "post_id": "mstdn_117843961330061138",
@@ -1555,11 +1609,11 @@
       "text": "Phaeolus schweinitzii mushroomexpert.com/Phaeolus_sc hweinitzii.html Ecology: Parasitic on the roots and heartwood of living conifers and saprobic on deadwood; causing a brown to reddish brown cubical rot; annual; \"especially common in old-growth timber with basal fire scars\" (Gilbertson & Ryvarden, 1987); originally described from Sweden; widely distributed in Europe, North America, Central America, Asia, and Oceania. In the United States, common on Douglas-fir in the West, white pine in eastern North America, and loblolly pine in the South. The illustrated and described collections are from California, Illinois, Michigan, Oregon, and Pennsy",
       "engagement_total": 0,
       "permalink": "https://regenerate.social/@MushroomBot/117843961068589610",
-      "sentiment": "positive",
-      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "sentiment": "neutral",
+      "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
-      "evidence_quote": "Phaeolus schweinitzii mushroomexpert.com/Phaeolus_sc hweinitzii.html Ecology: Parasitic on the roots and heartwood of",
-      "confidence": 0.86
+      "evidence_quote": "",
+      "confidence": 0.99
     },
     {
       "post_id": "mstdn_117843253533698165",
@@ -1570,11 +1624,11 @@
       "text": "Helvella costifera mushroomexpert.com/Helvella_co stifera.html Ecology: Probably mycorrhizal; growing alone or gregariously, under hardwoods or conifers, often in disturbed ground settings; spring through fall; widely distributed in northern and eastern North America. Cap: 1.5-4.5 cm across; cup-shaped, sometimes becoming more or less flat in age; the margin initially somewhat inrolled; upper surface medium to dark gray-brown or gray, bald, and smooth; undersurface grayish, or sometimes whitish near the stem, finely fuzzy, with forked whitish, blunt, round-edged ribs that extend from the stem, sometimes almost to the margin. Stem: 1-2 cm long",
       "engagement_total": 0,
       "permalink": "https://regenerate.social/@MushroomBot/117843253274503640",
-      "sentiment": "positive",
-      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "sentiment": "neutral",
+      "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
-      "evidence_quote": "Helvella costifera mushroomexpert.com/Helvella_co stifera.html Ecology: Probably mycorrhizal; growing alone or gregariously, under",
-      "confidence": 0.86
+      "evidence_quote": "",
+      "confidence": 0.99
     },
     {
       "post_id": "mstdn_117842184964967239",
@@ -1585,11 +1639,11 @@
       "text": "Colorful mushrooms are loading—your own world with a growing mushroom. Virtual reality is loading. In this version of the program, the central symbol is a mushroom—situated on a square platform, surrounded by an ocean. You can put on your VR headset and gloves right now—a long, triangular visor and black, wired gloves—and use your fingers to rotate the scene while it loads. # mushrooms # growing # vr # virtualreality # location # players # glove # helmet # reality # loading # loadingscreen # 3dview",
       "engagement_total": 0,
       "permalink": "https://mastodon.social/@DimaLink/117842184964967239",
-      "sentiment": "positive",
-      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "sentiment": "neutral",
+      "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
-      "evidence_quote": "Colorful mushrooms are loading—your own world with a growing mushroom. Virtual reality",
-      "confidence": 0.86
+      "evidence_quote": "",
+      "confidence": 0.99
     },
     {
       "post_id": "mstdn_117842156383996833",
@@ -1600,11 +1654,11 @@
       "text": "🌿 Easy Creamy Broccoli Potato Soup (Dairy-Free & Velvety) Silky, bright green, and completely dairy-free, this Broccoli Potato Soup turns three humble potatoes and one whole head of broccoli (stems included) into a cozy stovetop dinner in about 35 to 40 minutes. 👉 Full printable recipe: https:// healthylivingenthusiast.com/br occoli-potato-soup/?ref=mastodon # VeganRecipes # PlantBased # HealthyCooking # WholeFoods # EasyRecipes",
       "engagement_total": 0,
       "permalink": "https://mastodon.social/@hle24/117842156383996833",
-      "sentiment": "neutral",
-      "pain_point_tag": "OTHER_IRRELEVANT",
+      "sentiment": "positive",
+      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
       "is_sarcasm": false,
-      "evidence_quote": "",
-      "confidence": 0.86
+      "evidence_quote": "Silky, bright green, and completely dairy-free, this Broccoli Potato Soup turns",
+      "confidence": 0.94
     },
     {
       "post_id": "mstdn_117840737264891792",
@@ -1619,7 +1673,7 @@
       "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
       "evidence_quote": "",
-      "confidence": 0.86
+      "confidence": 0.99
     },
     {
       "post_id": "mstdn_117838644156718656",
@@ -1634,7 +1688,7 @@
       "pain_point_tag": "OTHER_IRRELEVANT",
       "is_sarcasm": false,
       "evidence_quote": "",
-      "confidence": 0.86
+      "confidence": 0.99
     }
   ]
 }

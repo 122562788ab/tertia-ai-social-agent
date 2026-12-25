@@ -3,24 +3,26 @@
   "brand": "Tertia",
   "agent_name": "Tertia Muse",
   "run_date": "2026-12-25",
-  "generated_at_utc": "2026-12-25T02:28:55.172168+00:00",
+  "generated_at_utc": "2026-12-25T03:05:23.058903+00:00",
   "site_domain": "https://tertia-dining.example.com",
   "cadence": "daily",
-  "is_mock_run": true,
+  "is_mock_run": false,
   "model_routing": {
     "stage_1_analyst": {
-      "provider": "mock",
-      "model": "deterministic-simulator",
-      "input_tokens": 12915,
-      "output_tokens": 4050,
-      "latency_ms": 0
+      "provider": "gemini",
+      "configured_model": "gemini-3.6-flash",
+      "model": "gemini-3.6-flash",
+      "input_tokens": 17504,
+      "output_tokens": 8110,
+      "latency_ms": 77522
     },
     "stage_2_creative": {
-      "provider": "mock",
-      "model": "deterministic-simulator",
-      "input_tokens": 2605,
-      "output_tokens": 620,
-      "latency_ms": 0
+      "provider": "gemini",
+      "configured_model": "gemini-4-hydrogen",
+      "model": "gemini-3.6-flash",
+      "input_tokens": 4401,
+      "output_tokens": 1472,
+      "latency_ms": 345150
     }
   },
   "data_sources": [
@@ -63,23 +65,23 @@
   ],
   "listening_analytics": {
     "total_posts_fetched": 90,
-    "relevant_posts": 43,
-    "irrelevant_filtered": 47,
-    "noise_ratio_pct": 52.2,
+    "relevant_posts": 27,
+    "irrelevant_filtered": 63,
+    "noise_ratio_pct": 70.0,
     "sarcasm_detected_count": 0,
     "sarcasm_rate_pct": 0.0,
     "sentiment_distribution": {
       "positive": {
-        "count": 25,
-        "pct": 58.1
+        "count": 14,
+        "pct": 51.9
       },
       "neutral": {
-        "count": 0,
-        "pct": 0.0
+        "count": 3,
+        "pct": 11.1
       },
       "negative": {
-        "count": 18,
-        "pct": 41.9
+        "count": 10,
+        "pct": 37.0
       }
     },
     "source_distribution": {
@@ -88,60 +90,60 @@
       "food_rss": 18
     },
     "engagement_summary": {
-      "mean": 6.3,
+      "mean": 1.89,
       "median": 1,
-      "max": 110,
-      "mean_to_median_ratio": 6.3
+      "max": 9,
+      "mean_to_median_ratio": 1.89
     },
     "tag_breakdown": [
       {
         "tag": "FLAVOR_WONDER_PRAISE",
-        "count": 25,
-        "share_of_relevant_pct": 58.1,
-        "mean_engagement": 9.68,
-        "median_engagement": 2,
+        "count": 13,
+        "share_of_relevant_pct": 48.1,
+        "mean_engagement": 1.85,
+        "median_engagement": 1,
         "top_quotes": [
           {
-            "post_id": "mstdn_117841613529523588",
+            "post_id": "mstdn_117842512275419593",
             "source": "mastodon",
-            "author_anon": "mstdn_4d782801",
-            "quote": "A few interesting mushrooms. These first two are giving me wildly different",
+            "author_anon": "mstdn_ee47b09c",
+            "quote": "mashed potato snowmen with veggies. Plenty of sautéed chestnuts and sprouts",
             "sentiment": "positive",
             "is_sarcasm": false,
-            "engagement_total": 110
+            "engagement_total": 6
           },
           {
-            "post_id": "mstdn_117730603063716848",
+            "post_id": "mstdn_117838106123019452",
             "source": "mastodon",
-            "author_anon": "mstdn_485539df",
-            "quote": "Alcuni giorni fa ho avuto la fortuna di pranzare al ristorante Demo",
+            "author_anon": "mstdn_39de321e",
+            "quote": "Sweet and sour Chinese inspired tofu in a yummy lemon sauce",
             "sentiment": "positive",
             "is_sarcasm": false,
-            "engagement_total": 36
+            "engagement_total": 6
           },
           {
-            "post_id": "mstdn_117842231233650181",
+            "post_id": "mstdn_117827391266459451",
             "source": "mastodon",
-            "author_anon": "mstdn_8e00e37d",
-            "quote": "Lilac Bonnet (Mycena pura) # Fungi # Mushtodon # ArtWithOpenSource # Fungus",
+            "author_anon": "mstdn_c71692ff",
+            "quote": "It was our first time trying it, and it was very good",
             "sentiment": "positive",
             "is_sarcasm": false,
-            "engagement_total": 21
+            "engagement_total": 6
           }
         ]
       },
       {
         "tag": "FAKE_MEAT_FATIGUE",
-        "count": 13,
-        "share_of_relevant_pct": 30.2,
-        "mean_engagement": 1.54,
-        "median_engagement": 1,
+        "count": 8,
+        "share_of_relevant_pct": 29.6,
+        "mean_engagement": 2.0,
+        "median_engagement": 0.5,
         "top_quotes": [
           {
             "post_id": "hn_44621229",
             "source": "hn_algolia",
             "author_anon": "hn_a01bd16b",
-            "quote": "I've been vegetarian for about 8 years and won't buy them and",
+            "quote": "won't buy them and try to avoid them in restaurants because they're too meat-like",
             "sentiment": "negative",
             "is_sarcasm": false,
             "engagement_total": 8
@@ -150,62 +152,26 @@
             "post_id": "hn_4330420",
             "source": "hn_algolia",
             "author_anon": "hn_49b25bc2",
-            "quote": "People who don't eat meat say it's indistinguishable from meat. I've never",
+            "quote": "rarely do I find the imitation dishes to be anywhere near as good as the originals",
             "sentiment": "negative",
             "is_sarcasm": false,
             "engagement_total": 4
           },
           {
-            "post_id": "hn_47322997",
-            "source": "hn_algolia",
-            "author_anon": "hn_6f58b010",
-            "quote": "Beans, lentils etc. may be inexpensive but you skip over the fact",
+            "post_id": "mstdn_117841333495149862",
+            "source": "mastodon",
+            "author_anon": "mstdn_a57b6d49",
+            "quote": "Why are people buying “Garden Gourmet” branded vegan burgers",
             "sentiment": "negative",
             "is_sarcasm": false,
-            "engagement_total": 2
-          }
-        ]
-      },
-      {
-        "tag": "PRICE_VALUE_CONCERN",
-        "count": 3,
-        "share_of_relevant_pct": 7.0,
-        "mean_engagement": 0.0,
-        "median_engagement": 0,
-        "top_quotes": [
-          {
-            "post_id": "rss_ed4aa3401a",
-            "source": "food_rss",
-            "author_anon": "media_the_guardian_food",
-            "quote": "Blacklock, Birmingham B3: ‘A very, very cool version of an Angus Steakhouse’",
-            "sentiment": "negative",
-            "is_sarcasm": false,
-            "engagement_total": 0
-          },
-          {
-            "post_id": "hn_47314860",
-            "source": "hn_algolia",
-            "author_anon": "hn_f327a455",
-            "quote": "> being a vegetarian/vegan is more expensive than being omnivore. I read",
-            "sentiment": "negative",
-            "is_sarcasm": false,
-            "engagement_total": 0
-          },
-          {
-            "post_id": "hn_4106626",
-            "source": "hn_algolia",
-            "author_anon": "hn_4743e7c1",
-            "quote": "As a matter of fact, it already sometimes does. For example, Texas",
-            "sentiment": "negative",
-            "is_sarcasm": false,
-            "engagement_total": 0
+            "engagement_total": 3
           }
         ]
       },
       {
         "tag": "COLD_SALAD_STEREOTYPE",
         "count": 2,
-        "share_of_relevant_pct": 4.7,
+        "share_of_relevant_pct": 7.4,
         "mean_engagement": 4.5,
         "median_engagement": 4.5,
         "top_quotes": [
@@ -213,16 +179,79 @@
             "post_id": "mstdn_117832982765413130",
             "source": "mastodon",
             "author_anon": "mstdn_227c6323",
-            "quote": "VEGAN SHUBA SALAD for Christmas and the New Year🌱 Traditionally made with",
-            "sentiment": "negative",
+            "quote": "potato, carrot, beetroot, pickles, and vegan mayonnaise",
+            "sentiment": "neutral",
             "is_sarcasm": false,
             "engagement_total": 9
           },
           {
-            "post_id": "hn_38589437",
+            "post_id": "hn_47314860",
             "source": "hn_algolia",
-            "author_anon": "hn_0d23b641",
-            "quote": "Never noticed that. My guess is that restaurants in general don't use",
+            "author_anon": "hn_f327a455",
+            "quote": "The veg options are often the cheapest in the non-vegan restaurants (although not the tastiest)",
+            "sentiment": "negative",
+            "is_sarcasm": false,
+            "engagement_total": 0
+          }
+        ]
+      },
+      {
+        "tag": "DATE_NIGHT_DOUBT",
+        "count": 2,
+        "share_of_relevant_pct": 7.4,
+        "mean_engagement": 0.5,
+        "median_engagement": 0.5,
+        "top_quotes": [
+          {
+            "post_id": "hn_20820439",
+            "source": "hn_algolia",
+            "author_anon": "hn_9db9b675",
+            "quote": "gladly caters to vegan preferences. With the exception of steak houses",
+            "sentiment": "positive",
+            "is_sarcasm": false,
+            "engagement_total": 1
+          },
+          {
+            "post_id": "hn_20820720",
+            "source": "hn_algolia",
+            "author_anon": "hn_9db9b675",
+            "quote": "in a fine-dining experience, omnivores will lean toward meat",
+            "sentiment": "neutral",
+            "is_sarcasm": false,
+            "engagement_total": 0
+          }
+        ]
+      },
+      {
+        "tag": "PRICE_VALUE_CONCERN",
+        "count": 1,
+        "share_of_relevant_pct": 3.7,
+        "mean_engagement": 1.0,
+        "median_engagement": 1,
+        "top_quotes": [
+          {
+            "post_id": "hn_47745511",
+            "source": "hn_algolia",
+            "author_anon": "hn_4b17cfb5",
+            "quote": "it's always the most expensive option, without quality to justify it",
+            "sentiment": "negative",
+            "is_sarcasm": false,
+            "engagement_total": 1
+          }
+        ]
+      },
+      {
+        "tag": "PREACHY_LABEL_BACKLASH",
+        "count": 1,
+        "share_of_relevant_pct": 3.7,
+        "mean_engagement": 0.0,
+        "median_engagement": 0,
+        "top_quotes": [
+          {
+            "post_id": "hn_11162912",
+            "source": "hn_algolia",
+            "author_anon": "hn_c143db50",
+            "quote": "if we're dining together and they begin dictating to me",
             "sentiment": "negative",
             "is_sarcasm": false,
             "engagement_total": 0
@@ -232,21 +261,21 @@
     ],
     "top_pain_points": [
       "FAKE_MEAT_FATIGUE",
-      "PRICE_VALUE_CONCERN"
+      "COLD_SALAD_STEREOTYPE"
     ],
     "pain_point_ranking": [
       {
         "tag": "FAKE_MEAT_FATIGUE",
-        "count": 13,
-        "share_of_relevant_pct": 30.2,
-        "mean_engagement": 1.54,
-        "median_engagement": 1,
+        "count": 8,
+        "share_of_relevant_pct": 29.6,
+        "mean_engagement": 2.0,
+        "median_engagement": 0.5,
         "top_quotes": [
           {
             "post_id": "hn_44621229",
             "source": "hn_algolia",
             "author_anon": "hn_a01bd16b",
-            "quote": "I've been vegetarian for about 8 years and won't buy them and",
+            "quote": "won't buy them and try to avoid them in restaurants because they're too meat-like",
             "sentiment": "negative",
             "is_sarcasm": false,
             "engagement_total": 8
@@ -255,62 +284,26 @@
             "post_id": "hn_4330420",
             "source": "hn_algolia",
             "author_anon": "hn_49b25bc2",
-            "quote": "People who don't eat meat say it's indistinguishable from meat. I've never",
+            "quote": "rarely do I find the imitation dishes to be anywhere near as good as the originals",
             "sentiment": "negative",
             "is_sarcasm": false,
             "engagement_total": 4
           },
           {
-            "post_id": "hn_47322997",
-            "source": "hn_algolia",
-            "author_anon": "hn_6f58b010",
-            "quote": "Beans, lentils etc. may be inexpensive but you skip over the fact",
+            "post_id": "mstdn_117841333495149862",
+            "source": "mastodon",
+            "author_anon": "mstdn_a57b6d49",
+            "quote": "Why are people buying “Garden Gourmet” branded vegan burgers",
             "sentiment": "negative",
             "is_sarcasm": false,
-            "engagement_total": 2
-          }
-        ]
-      },
-      {
-        "tag": "PRICE_VALUE_CONCERN",
-        "count": 3,
-        "share_of_relevant_pct": 7.0,
-        "mean_engagement": 0.0,
-        "median_engagement": 0,
-        "top_quotes": [
-          {
-            "post_id": "rss_ed4aa3401a",
-            "source": "food_rss",
-            "author_anon": "media_the_guardian_food",
-            "quote": "Blacklock, Birmingham B3: ‘A very, very cool version of an Angus Steakhouse’",
-            "sentiment": "negative",
-            "is_sarcasm": false,
-            "engagement_total": 0
-          },
-          {
-            "post_id": "hn_47314860",
-            "source": "hn_algolia",
-            "author_anon": "hn_f327a455",
-            "quote": "> being a vegetarian/vegan is more expensive than being omnivore. I read",
-            "sentiment": "negative",
-            "is_sarcasm": false,
-            "engagement_total": 0
-          },
-          {
-            "post_id": "hn_4106626",
-            "source": "hn_algolia",
-            "author_anon": "hn_4743e7c1",
-            "quote": "As a matter of fact, it already sometimes does. For example, Texas",
-            "sentiment": "negative",
-            "is_sarcasm": false,
-            "engagement_total": 0
+            "engagement_total": 3
           }
         ]
       },
       {
         "tag": "COLD_SALAD_STEREOTYPE",
         "count": 2,
-        "share_of_relevant_pct": 4.7,
+        "share_of_relevant_pct": 7.4,
         "mean_engagement": 4.5,
         "median_engagement": 4.5,
         "top_quotes": [
@@ -318,16 +311,79 @@
             "post_id": "mstdn_117832982765413130",
             "source": "mastodon",
             "author_anon": "mstdn_227c6323",
-            "quote": "VEGAN SHUBA SALAD for Christmas and the New Year🌱 Traditionally made with",
-            "sentiment": "negative",
+            "quote": "potato, carrot, beetroot, pickles, and vegan mayonnaise",
+            "sentiment": "neutral",
             "is_sarcasm": false,
             "engagement_total": 9
           },
           {
-            "post_id": "hn_38589437",
+            "post_id": "hn_47314860",
             "source": "hn_algolia",
-            "author_anon": "hn_0d23b641",
-            "quote": "Never noticed that. My guess is that restaurants in general don't use",
+            "author_anon": "hn_f327a455",
+            "quote": "The veg options are often the cheapest in the non-vegan restaurants (although not the tastiest)",
+            "sentiment": "negative",
+            "is_sarcasm": false,
+            "engagement_total": 0
+          }
+        ]
+      },
+      {
+        "tag": "DATE_NIGHT_DOUBT",
+        "count": 2,
+        "share_of_relevant_pct": 7.4,
+        "mean_engagement": 0.5,
+        "median_engagement": 0.5,
+        "top_quotes": [
+          {
+            "post_id": "hn_20820439",
+            "source": "hn_algolia",
+            "author_anon": "hn_9db9b675",
+            "quote": "gladly caters to vegan preferences. With the exception of steak houses",
+            "sentiment": "positive",
+            "is_sarcasm": false,
+            "engagement_total": 1
+          },
+          {
+            "post_id": "hn_20820720",
+            "source": "hn_algolia",
+            "author_anon": "hn_9db9b675",
+            "quote": "in a fine-dining experience, omnivores will lean toward meat",
+            "sentiment": "neutral",
+            "is_sarcasm": false,
+            "engagement_total": 0
+          }
+        ]
+      },
+      {
+        "tag": "PRICE_VALUE_CONCERN",
+        "count": 1,
+        "share_of_relevant_pct": 3.7,
+        "mean_engagement": 1.0,
+        "median_engagement": 1,
+        "top_quotes": [
+          {
+            "post_id": "hn_47745511",
+            "source": "hn_algolia",
+            "author_anon": "hn_4b17cfb5",
+            "quote": "it's always the most expensive option, without quality to justify it",
+            "sentiment": "negative",
+            "is_sarcasm": false,
+            "engagement_total": 1
+          }
+        ]
+      },
+      {
+        "tag": "PREACHY_LABEL_BACKLASH",
+        "count": 1,
+        "share_of_relevant_pct": 3.7,
+        "mean_engagement": 0.0,
+        "median_engagement": 0,
+        "top_quotes": [
+          {
+            "post_id": "hn_11162912",
+            "source": "hn_algolia",
+            "author_anon": "hn_c143db50",
+            "quote": "if we're dining together and they begin dictating to me",
             "sentiment": "negative",
             "is_sarcasm": false,
             "engagement_total": 0
@@ -338,39 +394,20 @@
   },
   "analytical_confirmation": {
     "evidence_grounding": {
-      "quotes_checked": 43,
-      "quotes_grounded_verbatim": 43,
+      "quotes_checked": 27,
+      "quotes_grounded_verbatim": 27,
       "grounding_rate_pct": 100.0,
       "hallucination_rate_pct": 0.0,
       "passed": true,
       "ungrounded_examples": []
     },
     "engagement_skew": {
-      "mean": 6.3,
+      "mean": 1.89,
       "median": 1,
-      "skew_detected": true,
-      "outlier_count": 3,
-      "outliers": [
-        {
-          "post_id": "mstdn_117841613529523588",
-          "source": "mastodon",
-          "pain_point_tag": "FLAVOR_WONDER_PRAISE",
-          "engagement_total": 110
-        },
-        {
-          "post_id": "mstdn_117730603063716848",
-          "source": "mastodon",
-          "pain_point_tag": "FLAVOR_WONDER_PRAISE",
-          "engagement_total": 36
-        },
-        {
-          "post_id": "mstdn_117842231233650181",
-          "source": "mastodon",
-          "pain_point_tag": "FLAVOR_WONDER_PRAISE",
-          "engagement_total": 21
-        }
-      ],
-      "recommendation": "Outlier skew detected (3 viral post(s); mean=6.3 vs median=1.0). Use post frequency + median engagement rather than raw average to select target pain points."
+      "skew_detected": false,
+      "outlier_count": 0,
+      "outliers": [],
+      "recommendation": "Engagement distribution is balanced (mean=1.9, median=1.0)."
     },
     "brand_firewall": {
       "initial_passed": true,
@@ -383,18 +420,18 @@
     "prompt_comparison_v1_vs_v2": {
       "telemetry": {
         "prompt_version": "v1",
-        "provider": "mock",
-        "model": "deterministic-simulator",
-        "batches": 6,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "batches": 3,
         "posts_processed": 90,
-        "input_tokens": 12915,
-        "output_tokens": 4050,
-        "latency_ms": 2
+        "input_tokens": 14813,
+        "output_tokens": 8676,
+        "latency_ms": 81749
       },
       "sarcasm_detected_count": 0,
-      "irrelevant_filtered": 47,
-      "grounding_rate_pct": 100.0,
-      "v1_vs_v2_disagreements": 0
+      "irrelevant_filtered": 51,
+      "grounding_rate_pct": 96.7,
+      "v1_vs_v2_disagreements": 30
     },
     "human_audit": {
       "status": "pending_human_review",
@@ -403,26 +440,26 @@
     }
   },
   "targeted_marketing_campaign": {
-    "campaign_theme": "Fire, Wild Mushrooms & Candlelight — Zero Imitation",
-    "strategic_rationale": "Today's verified social listening highlighted FAKE_MEAT_FATIGUE and PRICE_VALUE_CONCERN as top diner barriers. Tertia Muse responds with warm charcoal-roasted botanical craft and candlelit date-night storytelling.",
+    "campaign_theme": "The Third Taste: Uncompromising Craft Over Processed Fillers",
+    "strategic_rationale": "Directly countering recent listener complaints regarding processed meat imitations and cold salad misconceptions. By spotlighting our Charcoal-Roasted Maitake and Roasted Beetroot Rose, we demonstrate that Tertia elevates whole, wild ingredients into warm, Michelin-grade culinary art.",
     "targeted_pain_points": [
       "FAKE_MEAT_FATIGUE",
-      "PRICE_VALUE_CONCERN"
+      "COLD_SALAD_STEREOTYPE"
     ],
     "channels": {
       "ig_reels": {
         "target_pain_point": "FAKE_MEAT_FATIGUE",
-        "target_persona": "Persona A · Curious Food & Art Lovers (Ages 22–35)",
+        "target_persona": "Persona C - Food Critics & Mindful Tastemakers",
         "featured_plate": "Charcoal-Roasted Maitake & Black Truffle Glaze",
-        "hook_first_2s": "Close-up knife slicing crisp charcoal-roasted wild maitake petals under warm candlelight.",
+        "hook_first_2s": "Sizzling white charcoal embers close-up, revealing a heavy brass spoon dripping amber black truffle glaze.",
         "shot_list_15s": [
-          "00-03s: Macro shot of crispy maitake crust crackling under brass knife.",
-          "03-08s: Slow pour of warm black-garlic pine-truffle glaze from an aged brass spoon.",
-          "08-12s: Steam rising against deep forest walls and glowing candlelight.",
-          "12-15s: Linen tasting card reveal: '72-Hour Aged Maitake — The Third Taste.'"
+          "00-03s: Close-up of white charcoal crackling with heat as a brass spoon coats crisp maitake in amber truffle glaze.",
+          "03-08s: Chef Mianhua Wei carving 72-hour aged wild mountain maitake, releasing aromatic pine truffle steam.",
+          "08-12s: Tableside pour of warm black-garlic glaze over crisp charcoal edges in a hand-thrown ceramic bowl.",
+          "12-15s: Guest taking a bite in candlelit warmth, text overlaying: Discover The Third Taste."
         ],
-        "audio_cue": "Pure kitchen ASMR—white-charcoal crackle, warm glaze drip, soft glass clink.",
-        "caption": "No imitation. Just 72-hour aged mountain maitake roasted crisp over white charcoal and finished tableside with warm black-truffle glaze. Built for Friday nights when you crave deep savory richness—and want to walk out feeling light. Reserve your table inside the painting.",
+        "audio_cue": "Crisp charcoal sizzle and rich pour ASMR transitioning into a warm acoustic cello melody.",
+        "caption": "No processed shortcuts. No lab-made substitutes. Just 72-hour aged wild mountain maitake roasted over white charcoal until crackling crisp, finished tableside with rich black-garlic truffle glaze. Experience true culinary craft in our candlelit sanctuary.\n\nReserve your table: https://tertia-dining.example.com/?utm_source=ig_reels&utm_medium=social&utm_campaign=tertia_muse_20261225",
         "hashtags": [
           "#TheThirdTaste",
           "#DineInAPainting",
@@ -430,19 +467,19 @@
           "#FineDining",
           "#WildMushrooms"
         ],
-        "cta_url": "https://tertia-dining.example.com/?utm_source=ig_reels&utm_medium=social&utm_campaign=tertia_muse_daily"
+        "cta_url": "https://tertia-dining.example.com/?utm_source=ig_reels&utm_medium=social&utm_campaign=tertia_muse_20261225"
       },
       "red_xiaohongshu": {
-        "target_pain_point": "PRICE_VALUE_CONCERN",
-        "target_persona": "Persona A · Curious Food & Art Lovers (Ages 22–35)",
+        "target_pain_point": "COLD_SALAD_STEREOTYPE",
+        "target_persona": "Persona A - Curious Food & Art Lovers (Ages 22–35)",
         "featured_plate": "Roasted Beetroot Rose over Toasted-Hazelnut Cream",
-        "title": "Friday Date Night Beyond Steakhouses: Stepping Into a Candlelit Oil Painting",
-        "body": "Tired of choosing between the same steakhouse or an uninspiring cold salad bowl for Friday night? At Tertia, we treat dinner as a two-hour escape inside a warm Renaissance painting. Start with slow-roasted ruby beetroot ribbons over toasted-hazelnut cream, follow with 72-hour aged charcoal maitake, and toast with sparkling pear-skin kombucha. 76% of our first-time guests are everyday meat-eaters—and they leave talking about flavors they have never tasted before.",
+        "title": "Step Into a Candlelit Oil Painting: A Warm Friday Date Night Beyond Ordinary Expectations",
+        "body": "Forget the misconception that dining without meat means cold, uninspiring raw salads. At Tertia, Friday night is a two-hour sensory escape inside a candlelit oil-painting sanctuary. Our signature dish, the Roasted Beetroot Rose, showcases ruby and golden beetroot ribbons slow-roasted until velvet soft, elegantly folded over warm toasted-hazelnut cream. Rich, earthy, and deeply comforting, every plate honors authentic whole ingredients transformed through Michelin-grade zero-waste technique. Pair your tasting menu with custom fermented tea infusions, and finish your evening feeling effortlessly light, nourished, and deeply energized. Reserve your romantic table here: https://tertia-dining.example.com/?utm_source=red_lifestyle&utm_medium=social&utm_campaign=tertia_muse_20261225",
         "carousel_frames": [
-          "Frame 1 (Cover): Candlelit carved walnut doors opening to a warm golden table setting.",
-          "Frame 2 (Hero Plate): Roasted Beetroot Rose glowing over velvety toasted-hazelnut cream.",
-          "Frame 3 (Craft Detail): Tableside pour of glowing saffron broth over crispy artichoke heart.",
-          "Frame 4 (Light After-Dinner Feel & Booking): Cotton menu card + link to weekend reservations."
+          "Frame 1 (Cover): Candlelit walnut dining table with glowing ceramics against an oil-painting wall backdrop.",
+          "Frame 2 (Hero Plate): Warm Roasted Beetroot Rose artfully layered over smooth toasted-hazelnut cream.",
+          "Frame 3 (Craft Detail): Chef Mianhua Wei arranging golden beetroot ribbons under warm pass lights.",
+          "Frame 4 (Light After-Dinner Feel & Booking): Guests enjoying sparkling fermented pear tea, light and satisfied, with booking link overlay."
         ],
         "hashtags": [
           "#DineInAPainting",
@@ -450,25 +487,25 @@
           "#DateNightDining",
           "#TastingMenu"
         ],
-        "cta_url": "https://tertia-dining.example.com/?utm_source=red_lifestyle&utm_medium=social&utm_campaign=tertia_muse_daily"
+        "cta_url": "https://tertia-dining.example.com/?utm_source=red_lifestyle&utm_medium=social&utm_campaign=tertia_muse_20261225"
       },
       "threads": {
         "target_pain_point": "FAKE_MEAT_FATIGUE",
-        "target_persona": "Persona C · Food Critics & Mindful Tastemakers",
-        "featured_plate": "Roasted Fig & Pear Tart with Upcycled Sparkling Kombucha",
-        "post_text": "Test-kitchen note — Batch #24 of our roasted pear-skin sparkling kombucha just hit the exact smoky amber finish we wanted to pair with 72-hour aged maitake. Humans rely on a handful of cuts, yet 30,000+ real plants and mushrooms sit waiting to be roasted and fermented properly. What wild ingredient surprised you most this year?",
+        "target_persona": "Persona C - Food Critics & Mindful Tastemakers",
+        "featured_plate": "Charcoal-Roasted Maitake & Black Truffle Glaze",
+        "post_text": "Why spend effort engineering processed substitutes when nature gives us 72-hour aged wild maitake? We roast it over white charcoal until crisp, then finish with warm black-garlic truffle glaze tableside. Authentic craft over shortcuts, every single time. Reserve your table: https://tertia-dining.example.com/?utm_source=threads&utm_medium=social&utm_campaign=tertia_muse_20261225 What is your favorite wild mushroom dish?",
         "hashtags": [
           "#TheThirdTaste",
           "#CulinaryCraft"
         ],
-        "cta_url": "https://tertia-dining.example.com/?utm_source=threads&utm_medium=social&utm_campaign=tertia_muse_daily"
+        "cta_url": "https://tertia-dining.example.com/?utm_source=threads&utm_medium=social&utm_campaign=tertia_muse_20261225"
       }
     },
     "self_audit": {
-      "appetite_first_score_1_to_10": 9,
-      "non_vegan_appeal_score_1_to_10": 9,
+      "appetite_first_score_1_to_10": 10,
+      "non_vegan_appeal_score_1_to_10": 10,
       "banned_terms_detected": [],
-      "confirmation_note": "Verified zero banned terms; all three platform posts directly address today's top verified pain points."
+      "confirmation_note": "All outputs explicitly counter FAKE_MEAT_FATIGUE and COLD_SALAD_STEREOTYPE using warm culinary storytelling, exact required UTM URLs, and 100% compliance with Tertia's brand firewall."
     }
   }
 }

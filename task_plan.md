@@ -33,9 +33,9 @@
 - **状态：** complete
 
 ### 阶段 3：真实数据实测与 Analytical Confirmation 实证验证
-- [ ] 接入用户提供的免费 Gemini API Key（及可选 YouTube API Key，或测试分级路由旗舰模型）
-- [ ] 运行真实数据 Prompt v1 vs. v2 对比实验，检验真实模型输出质量
-- [ ] 完成 30 条样本人工抽检确认，产出真实可溯源的准确率提升与反讽纠偏案例
+- [x] 接入用户提供的免费 Gemini API Key 并为可插拔路由增加自动故障转移链（应对免费层高峰 503）
+- [x] 运行真实 90 条语料 Prompt v1 vs. v2 对比实验，完成 Stage 2 `Tertia Muse` 三平台成片生成与 0 违规防火墙验证
+- [ ] 完成 30 条样本人工抽检确认回填，固化最终 v1 vs. v2 人工准确度评分
 - **状态：** in_progress
 
 ### 阶段 4：Tertia 官网轻量化升级、Live AI 看板与独立域名上线

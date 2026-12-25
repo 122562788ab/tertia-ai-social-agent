@@ -48,11 +48,15 @@ def _resolve_model_config(stage: str, provider_override: str | None, model_overr
     if force_mock:
         return ModelConfig(provider="mock", model="deterministic-simulator", temperature=default_temp)
     cfg = ModelConfig.for_stage(stage, default_temp=default_temp)
+    provider = (provider_override or cfg.provider).strip().lower()
+    model = (model_override or cfg.model).strip()
+    fallbacks = tuple(m for m in cfg.fallback_models if m != model)
     return ModelConfig(
-        provider=(provider_override or cfg.provider).strip().lower(),
-        model=(model_override or cfg.model).strip(),
+        provider=provider,
+        model=model,
         temperature=cfg.temperature,
         thinking_level=cfg.thinking_level,
+        fallback_models=fallbacks,
     )
 
 
@@ -242,14 +246,16 @@ def run_pipeline(args: argparse.Namespace) -> int:
         "model_routing": {
             "stage_1_analyst": {
                 "provider": analyst_cfg.provider,
-                "model": analyst_cfg.model,
+                "configured_model": analyst_cfg.model,
+                "model": analyst_router.active_model,
                 "input_tokens": v2_telemetry["input_tokens"],
                 "output_tokens": v2_telemetry["output_tokens"],
                 "latency_ms": v2_telemetry["latency_ms"],
             },
             "stage_2_creative": {
                 "provider": creative_cfg.provider,
-                "model": creative_cfg.model,
+                "configured_model": creative_cfg.model,
+                "model": creative_router.active_model,
                 "input_tokens": creative_telemetry["input_tokens"],
                 "output_tokens": creative_telemetry["output_tokens"],
                 "latency_ms": creative_telemetry["latency_ms"],

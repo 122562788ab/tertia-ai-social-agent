@@ -72,6 +72,11 @@ def analyze_posts_in_batches(
             expect_json=True,
             mock_context={"mode": "analyst", "posts": chunk, "prompt_version": prompt_version},
         )
+        print(
+            f"        batch {batch_count}: {len(chunk)} posts | {resp.latency_ms}ms | "
+            f"in={resp.input_tokens} out={resp.output_tokens}",
+            flush=True,
+        )
         total_in_tokens += resp.input_tokens
         total_out_tokens += resp.output_tokens
         total_latency_ms += resp.latency_ms
