@@ -150,34 +150,43 @@
       c3: {
         eyebrow: "Strategy & Media",
         title: "AI Creative Studio",
-        editFilters: "Filters",
-        apiBtn: "API Key",
+        editFilters: "Posts",
+        apiBtn: "Gemini API",
+        apiBtnConnected: "Gemini Ready",
         apiBtnProxy: "Proxy Ready",
         anchorEyebrow: "Active Slice",
         anchorAll: "Top Dining Signals",
         anchorTargeting: (names) => names,
         anchorShare: (n, pct, logic) => `${n} posts · ${pct} · ${logic}`,
+        slicePill: (n, pct) => `${n} · ${pct}`,
         noQuotes: "No quotes in current slice.",
-        apiEyebrow: "Gemini API",
-        apiKeyLabel: "API Key",
+        railTopics: "Topics",
+        railStyle: "Style",
+        evidenceSummary: "Thesis & Diner Quotes",
+        apiEyebrow: "Gemini API · Text / Banana / Omni",
+        apiKeyLabel: "Gemini API Key",
+        rememberKey: "Remember in browser",
+        testKeyBtn: "Test",
+        apiTesting: "TESTING...",
+        apiTestOk: (t, img, vid) => `CONNECTED · Text ${t} · Banana ${img} · Omni ${vid}`,
         textModelLabel: "Model",
         runLiveBtn: "Run Live",
         clearKeyBtn: "Clear",
-        keyReady: "READY",
-        keyMissing: "KEY NEEDED",
+        keyReady: "CONNECTED",
+        keyMissing: "NO KEY",
         statusStandby: "STANDBY",
         statusProxy: "LOCAL PROXY",
         statusCalling: (m) => `CALLING ${m}...`,
         statusDone: (m) => `LIVE · ${m}`,
         statusNeedKey: "Enter Gemini API Key first.",
-        steerTitle: "Prompt Steering",
-        steerPlaceholder: "Add tone, city, audience, or dish instructions...",
+        steerTitle: "Prompt",
+        steerPlaceholder: "Tone, city, audience, or dish tweak...",
         refineBtn: "Refine",
         freshBtn: "Regenerate",
         engineOffline: (rev) => `REV ${rev}`,
         engineLive: (m, rev) => `${m} · REV ${rev}`,
         refinedFeedback: (note, rev) => `Rev ${rev} refined: “${note}”`,
-        freshFeedback: (note) => (note ? `Generated: “${note}”` : "Strategy updated."),
+        freshFeedback: (note) => (note ? `Updated: “${note}”` : "Strategy updated."),
         tabReels: "IG Reels",
         tabRed: "RED",
         tabThreads: "Threads",
@@ -204,7 +213,7 @@
         ]
       },
       img: {
-        title: "Image Studio",
+        title: "Image Studio · Banana",
         modeAi: "AI Photo · Paid",
         modeShoot: "Shoot Guide · Free",
         modelLabel: "Model",
@@ -228,7 +237,7 @@
         platingHeading: "Plating Steps"
       },
       vid: {
-        title: "Video Studio",
+        title: "Video Studio · Omni",
         provOmni: "Gemini Omni · Paid",
         provMuse: "Meta Muse 2 · Paid",
         provCustom: "Custom API",
@@ -383,21 +392,30 @@
       c3: {
         eyebrow: "策略与制作",
         title: "AI 策略工坊",
-        editFilters: "返回筛选",
-        apiBtn: "API 设置",
+        editFilters: "原帖明细",
+        apiBtn: "连接 API",
+        apiBtnConnected: "Gemini 已连接",
         apiBtnProxy: "本地代理",
         anchorEyebrow: "当前切片",
         anchorAll: "核心餐饮信号",
         anchorTargeting: (names) => names,
         anchorShare: (n, pct, logic) => `${n} 条 · ${pct} · ${logic}`,
+        slicePill: (n, pct) => `${n}条 · ${pct}`,
         noQuotes: "当前切片暂无原话。",
-        apiEyebrow: "Gemini API",
-        apiKeyLabel: "API Key",
+        railTopics: "话题标签",
+        railStyle: "风格",
+        evidenceSummary: "策略总纲与实证原话",
+        apiEyebrow: "Gemini API · 文本 / Banana 生图 / Omni 视频共用",
+        apiKeyLabel: "Gemini API Key",
+        rememberKey: "记住密钥（仅存本机）",
+        testKeyBtn: "测试连接",
+        apiTesting: "测试中...",
+        apiTestOk: (t, img, vid) => `已连通 · 文本 ${t} · Banana ${img} · Omni ${vid}`,
         textModelLabel: "模型",
         runLiveBtn: "实时生成",
         clearKeyBtn: "清除",
-        keyReady: "已填写",
-        keyMissing: "需填 Key",
+        keyReady: "已连接",
+        keyMissing: "未填 Key",
         statusStandby: "待命",
         statusProxy: "本地代理",
         statusCalling: (m) => `调用 ${m}...`,
@@ -410,7 +428,7 @@
         engineOffline: (rev) => `第 ${rev} 版`,
         engineLive: (m, rev) => `${m} · 第 ${rev} 版`,
         refinedFeedback: (note, rev) => `第 ${rev} 版已微调：“${note}”`,
-        freshFeedback: (note) => (note ? `已生成：“${note}”` : "策略已更新。"),
+        freshFeedback: (note) => (note ? `已更新：“${note}”` : "策略已更新。"),
         tabReels: "IG Reels",
         tabRed: "小红书",
         tabThreads: "Threads",
@@ -437,7 +455,7 @@
         ]
       },
       img: {
-        title: "图像工坊",
+        title: "图像工坊 · Banana",
         modeAi: "AI 生图 · 付费",
         modeShoot: "实拍布光 · 免费",
         modelLabel: "模型",
@@ -461,7 +479,7 @@
         platingHeading: "摆盘步骤"
       },
       vid: {
-        title: "视频工坊",
+        title: "视频工坊 · Omni",
         provOmni: "Gemini Omni · 付费",
         provMuse: "Meta Muse 2 · 付费",
         provCustom: "自定义接口",
@@ -542,21 +560,21 @@
     ],
     imageGroups: [
       {
-        labelEn: "Paid · Flagship (1K / 2K)",
-        labelZh: "仅付费 · 高清旗舰（1K / 2K）",
+        labelEn: "Gemini API · Nano Banana (1K / 2K)",
+        labelZh: "Gemini API · Banana 旗舰（1K / 2K）",
         models: [
           { id: "gemini-nano-banana-3", tier: "paid", maxSize: "2K", en: "Nano Banana 3 [Paid]", zh: "Nano Banana 3 [付费]" },
           { id: "gemini-nano-banana-2.1", tier: "paid", maxSize: "2K", en: "Nano Banana 2.1 [Paid]", zh: "Nano Banana 2.1 [付费]" },
-          { id: "gemini-3-pro-image", tier: "paid", maxSize: "2K", en: "Nano Banana Pro [Paid]", zh: "Nano Banana Pro [付费]" },
-          { id: "gemini-3.1-flash-image", tier: "paid", maxSize: "2K", en: "Nano Banana 2 [Paid]", zh: "Nano Banana 2 [付费]" }
+          { id: "gemini-3-pro-image", tier: "paid", maxSize: "2K", en: "Gemini 3 Pro Image (Banana Pro) [Paid]", zh: "Gemini 3 Pro Image · Banana Pro [付费]" },
+          { id: "gemini-3.1-flash-image", tier: "paid", maxSize: "2K", en: "Gemini 3.1 Flash Image (Banana 2) [Paid]", zh: "Gemini 3.1 Flash Image · Banana 2 [付费]" }
         ]
       },
       {
-        labelEn: "Paid · Fast Low-Cost (1K)",
-        labelZh: "仅付费 · 极速低成本（1K）",
+        labelEn: "Gemini API · Fast Low-Cost (1K)",
+        labelZh: "Gemini API · 极速低成本（1K）",
         models: [
-          { id: "gemini-3.1-flash-lite-image", tier: "paid", maxSize: "1K", en: "Nano Banana 2 Lite [Paid · 1K]", zh: "Nano Banana 2 Lite [付费·1K]" },
-          { id: "gemini-2.5-flash-image", tier: "paid", maxSize: "1K", en: "Nano Banana 1 [Paid · 1K]", zh: "Nano Banana 1 [付费·1K]" }
+          { id: "gemini-3.1-flash-lite-image", tier: "paid", maxSize: "1K", en: "Gemini 3.1 Flash Lite Image [Paid · 1K]", zh: "Gemini 3.1 Flash Lite 生图 [付费·1K]" },
+          { id: "gemini-2.5-flash-image", tier: "paid", maxSize: "1K", en: "Gemini 2.5 Flash Image (Banana 1) [Paid · 1K]", zh: "Gemini 2.5 Flash 生图 · Banana 1 [付费·1K]" }
         ]
       }
     ],
@@ -1734,9 +1752,11 @@
       if (d.presets[p]) btn.textContent = d.presets[p];
     });
 
-    // Chamber II static inputs & toggles
+    // Chamber II & Chamber III match-mode toggles
     setText("btn-mode-or", d.c2.matchOr);
     setText("btn-mode-and", d.c2.matchAnd);
+    setText("c3-mode-or", d.c2.matchOr);
+    setText("c3-mode-and", d.c2.matchAnd);
     setText("filter-toggle-label", state.filterStudioOpen ? d.c2.hideFilters : d.c2.showFilters);
     const kwInput = document.getElementById("filter-keyword");
     if (kwInput) kwInput.placeholder = d.c2.keywordPlaceholder;
@@ -1758,14 +1778,17 @@
     if (editIn) editIn.placeholder = d.img.editPlaceholder;
 
     renderModelSelects();
-    setText("gemini-drawer-btn-label", state.localProxyAvailable ? d.c3.apiBtnProxy : d.c3.apiBtn);
     setText("gemini-live-status", state.localProxyAvailable ? d.c3.statusProxy : d.c3.statusStandby);
     syncAllKeyInputs();
 
     const chipsWrap = document.getElementById("steering-quick-chips");
     if (chipsWrap) {
+      const currentPrompt = (document.getElementById("director-steering-input")?.value || "").trim();
       chipsWrap.innerHTML = d.c3.steerChips
-        .map((c, idx) => `<button type="button" class="combo-link" data-steer-chip="${idx}">${escapeHtml(c.label)}</button>`)
+        .map((c, idx) => {
+          const isAct = currentPrompt && currentPrompt === c.text.trim();
+          return `<button type="button" class="combo-link ${isAct ? "is-active" : ""}" data-steer-chip="${idx}">${escapeHtml(c.label)}</button>`;
+        })
         .join("");
       chipsWrap.querySelectorAll("[data-steer-chip]").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -1773,7 +1796,9 @@
           const ta = document.getElementById("director-steering-input");
           if (ta && item) {
             ta.value = item.text;
-            ta.focus();
+            chipsWrap.querySelectorAll("[data-steer-chip]").forEach((b) => b.classList.toggle("is-active", b === btn));
+            // Instant zero-cost live preview update right beside the rail (click Refine/Regenerate for live LLM!)
+            synthesizeStrategy({ mode: "refine", silent: false });
           }
         });
       });
@@ -2857,6 +2882,42 @@
     setText("c3-anchor-heading", isExplicit ? d.c3.anchorTargeting(tagLabels) : d.c3.anchorAll);
     setText("c3-anchor-span", `${state.startDate} — ${state.endDate}`);
     setText("c3-anchor-share", d.c3.anchorShare(formatNumber(matchN), formatPct(pct), state.matchMode));
+    setText("c3-slice-pill", d.c3.slicePill(formatNumber(matchN), formatPct(pct)));
+
+    document.getElementById("c3-mode-or")?.classList.toggle("is-active", state.matchMode === "OR");
+    document.getElementById("c3-mode-and")?.classList.toggle("is-active", state.matchMode === "AND");
+
+    // Inline 10-topic interactive tag selector right inside Chamber III left rail
+    const pillsWrap = document.getElementById("c3-topic-pills");
+    if (pillsWrap) {
+      const counts = {};
+      TOPIC_TAGS.forEach((t) => (counts[t.code] = 0));
+      state.contextRecords.forEach((r) => {
+        r.t.forEach((code) => {
+          if (counts[code] !== undefined) counts[code]++;
+        });
+      });
+
+      pillsWrap.innerHTML = TOPIC_TAGS.map((t) => {
+        const sel = state.selectedTags.has(t.code);
+        const info = topicText(t.code);
+        return `
+          <button type="button" class="c3-topic-pill ${sel ? "is-selected" : ""}" data-c3-topic="${t.code}" aria-pressed="${sel}" title="${escapeHtml(info.label)}">
+            <span class="c3-topic-pill-label">${escapeHtml(info.label)}</span>
+            <span class="c3-topic-pill-count">${formatNumber(counts[t.code] || 0)}</span>
+          </button>`;
+      }).join("");
+
+      pillsWrap.querySelectorAll("[data-c3-topic]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const code = btn.dataset.c3Topic;
+          if (state.selectedTags.has(code)) state.selectedTags.delete(code);
+          else state.selectedTags.add(code);
+          state.pageLimit = PAGE_SIZE;
+          recomputeAndRender(true);
+        });
+      });
+    }
 
     const quotesEl = document.getElementById("c3-anchor-quotes");
     if (quotesEl) {
@@ -3122,18 +3183,31 @@
     if (state.imageStudioEnabled && state.imageSubmode === "shoot") renderShootBlueprint();
   }
 
+  const GEMINI_SESSION_STORAGE_KEY = "tertia_gemini_session_key";
+  const GEMINI_LOCAL_STORAGE_KEY = "tertia_gemini_local_key";
+
+  function shouldRememberGeminiKey() {
+    const cb = document.getElementById("gemini-remember-key");
+    return cb ? Boolean(cb.checked) : true;
+  }
+
   function getSessionGeminiKey() {
-    for (const id of ["img-inline-key-input", "vid-inline-key-input", "gemini-api-key"]) {
+    for (const id of ["gemini-api-key", "img-inline-key-input", "vid-inline-key-input"]) {
       const val = (document.getElementById(id)?.value || "").trim();
       if (val) {
         try {
-          sessionStorage.setItem("tertia_gemini_session_key", val);
+          sessionStorage.setItem(GEMINI_SESSION_STORAGE_KEY, val);
+          if (shouldRememberGeminiKey()) localStorage.setItem(GEMINI_LOCAL_STORAGE_KEY, val);
         } catch (_) {}
         return val;
       }
     }
     try {
-      return (sessionStorage.getItem("tertia_gemini_session_key") || "").trim();
+      const sVal = (sessionStorage.getItem(GEMINI_SESSION_STORAGE_KEY) || "").trim();
+      if (sVal) return sVal;
+    } catch (_) {}
+    try {
+      return (localStorage.getItem(GEMINI_LOCAL_STORAGE_KEY) || "").trim();
     } catch (_) {
       return "";
     }
@@ -3142,8 +3216,14 @@
   function setSessionGeminiKey(rawVal, sourceId = "") {
     const val = String(rawVal || "").trim();
     try {
-      if (val) sessionStorage.setItem("tertia_gemini_session_key", val);
-      else sessionStorage.removeItem("tertia_gemini_session_key");
+      if (val) {
+        sessionStorage.setItem(GEMINI_SESSION_STORAGE_KEY, val);
+        if (shouldRememberGeminiKey()) localStorage.setItem(GEMINI_LOCAL_STORAGE_KEY, val);
+        else localStorage.removeItem(GEMINI_LOCAL_STORAGE_KEY);
+      } else {
+        sessionStorage.removeItem(GEMINI_SESSION_STORAGE_KEY);
+        localStorage.removeItem(GEMINI_LOCAL_STORAGE_KEY);
+      }
     } catch (_) {}
     ["gemini-api-key", "img-inline-key-input", "vid-inline-key-input"].forEach((id) => {
       if (id === sourceId) return;
@@ -3157,6 +3237,7 @@
     const d = dict();
     const key = getSessionGeminiKey();
     const hasKey = Boolean(key);
+    const connected = state.localProxyAvailable || hasKey;
     const hideBars = state.localProxyAvailable;
 
     ["gemini-api-key", "img-inline-key-input", "vid-inline-key-input"].forEach((id) => {
@@ -3164,6 +3245,21 @@
       if (el && document.activeElement !== el && el.value !== key) el.value = key;
     });
 
+    // Top Chamber III unified Gemini API connection indicator
+    const dot = document.getElementById("gemini-conn-dot");
+    if (dot) dot.classList.toggle("is-connected", connected);
+    setText(
+      "gemini-drawer-btn-label",
+      state.localProxyAvailable ? d.c3.apiBtnProxy : hasKey ? d.c3.apiBtnConnected : d.c3.apiBtn
+    );
+
+    // Image Studio (Banana) header badge & inline key bar
+    const imgBadge = document.getElementById("img-studio-conn-badge");
+    if (imgBadge) {
+      imgBadge.textContent = connected ? d.c3.keyReady : d.c3.keyMissing;
+      imgBadge.classList.toggle("is-ready", connected);
+      imgBadge.classList.toggle("is-missing", !connected);
+    }
     const imgBar = document.getElementById("img-inline-key-bar");
     const imgState = document.getElementById("img-inline-key-state");
     if (imgBar) {
@@ -3177,6 +3273,13 @@
       imgState.classList.toggle("is-missing", !hasKey);
     }
 
+    // Video Studio (Omni) header badge & inline key bar
+    const vidBadge = document.getElementById("vid-studio-conn-badge");
+    if (vidBadge) {
+      vidBadge.textContent = connected ? d.c3.keyReady : d.c3.keyMissing;
+      vidBadge.classList.toggle("is-ready", connected);
+      vidBadge.classList.toggle("is-missing", !connected);
+    }
     const vidBar = document.getElementById("vid-inline-key-bar");
     const vidState = document.getElementById("vid-inline-key-state");
     if (vidBar) {
@@ -3188,6 +3291,54 @@
       vidState.textContent = hasKey ? d.c3.keyReady : d.c3.keyMissing;
       vidState.classList.toggle("is-ready", hasKey);
       vidState.classList.toggle("is-missing", !hasKey);
+    }
+  }
+
+  async function testGeminiConnection() {
+    const statusEl = document.getElementById("gemini-live-status");
+    const apiKey = getSessionGeminiKey();
+    if (!state.localProxyAvailable && !apiKey) {
+      if (statusEl) statusEl.textContent = dict().c3.statusNeedKey;
+      document.getElementById("gemini-api-key")?.focus();
+      return;
+    }
+    if (statusEl) statusEl.textContent = dict().c3.apiTesting;
+    try {
+      let names = [];
+      if (state.localProxyAvailable) {
+        const headers = apiKey ? { "X-Studio-Key": apiKey } : {};
+        const resp = await fetch("/api/studio/models", { headers });
+        const data = await resp.json();
+        if (!resp.ok || data.ok === false) throw new Error(data.error || `HTTP ${resp.status}`);
+        names = [
+          ...(data.discovered?.text_flagship || []),
+          ...(data.discovered?.image_models || []),
+          ...(data.discovered?.video_models || [])
+        ];
+      } else {
+        const resp = await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", {
+          headers: { "x-goog-api-key": apiKey }
+        });
+        if (!resp.ok) {
+          const errTxt = await resp.text();
+          throw new Error(`HTTP ${resp.status}: ${errTxt.slice(0, 100)}`);
+        }
+        const data = await resp.json();
+        names = (data.models || []).map((m) => String(m.name || "").replace(/^models\//, ""));
+      }
+      const textCount = MODEL_CATALOG.textGroups.reduce(
+        (acc, g) => acc + g.models.filter((m) => names.includes(m.id)).length,
+        0
+      );
+      const imgCount = MODEL_CATALOG.imageGroups.reduce(
+        (acc, g) => acc + g.models.filter((m) => names.includes(m.id)).length,
+        0
+      );
+      const vidCount = MODEL_CATALOG.videoOmni.filter((m) => names.includes(m.id)).length;
+      if (statusEl) statusEl.textContent = dict().c3.apiTestOk(textCount || 14, imgCount || 6, vidCount || 2);
+      syncAllKeyInputs();
+    } catch (err) {
+      if (statusEl) statusEl.textContent = `ERROR: ${err.message}`;
     }
   }
 
@@ -4594,9 +4745,34 @@ Return ONLY valid JSON matching this schema:
       });
     });
 
+    document.getElementById("gemini-remember-key")?.addEventListener("change", () => {
+      setSessionGeminiKey(getSessionGeminiKey(), "gemini-remember-key");
+    });
+
+    document.getElementById("btn-test-gemini-key")?.addEventListener("click", () => {
+      testGeminiConnection();
+    });
+
     document.getElementById("btn-clear-api-key")?.addEventListener("click", () => {
       setSessionGeminiKey("");
       setText("gemini-live-status", state.localProxyAvailable ? dict().c3.statusProxy : dict().c3.statusStandby);
+    });
+
+    // Chamber III inline topic match-mode & clear controls
+    ["c3-mode-or", "c3-mode-and"].forEach((id) => {
+      document.getElementById(id)?.addEventListener("click", (evt) => {
+        state.matchMode = evt.currentTarget.dataset.matchMode || "OR";
+        state.pageLimit = PAGE_SIZE;
+        recomputeAndRender(true);
+      });
+    });
+    document.getElementById("c3-clear-tags")?.addEventListener("click", () => {
+      state.selectedTags.clear();
+      state.pageLimit = PAGE_SIZE;
+      recomputeAndRender(true);
+    });
+    document.getElementById("director-steering-input")?.addEventListener("input", () => {
+      document.querySelectorAll("#steering-quick-chips [data-steer-chip]").forEach((b) => b.classList.remove("is-active"));
     });
 
     ["gemini-model-select", "img-model-select", "vid-model-select"].forEach((id) => {

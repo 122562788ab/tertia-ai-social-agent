@@ -4,11 +4,11 @@
 
 | 问题 | 当前答案 |
 |------|---------|
-| 1. 现在进行到哪一步了？（我在哪里） | **v4.2 全面修 bug、极简控件、60fps 丝滑转场与全量免费/付费模型矩阵已部署公网 HTTPS**：攻克了跨栏溢出、更换提示词无法重新载图、全站控件文案精简、主站同源油画背景与点击星盘涟漪同步（修复 `motion-engine.js` `arc()` 负半径终止 rAF 隐患）、全移除 `backdrop-filter` GPU 阻塞实现 60fps 丝滑切页，并开放 **14 款实测免费/付费文本模型 + 6 款图像模型 + 2 款 Omni 视频模型** 且逐项清晰标注「永久免费 / 支持免费 / 仅付费」 |
-| 2. 接下来要做什么？（我要去哪里） | ① 用户在公网 HTTPS 链接上实际体验最新 v4.2 修复效果及全量免费/付费模型选择；② 购入正式独立域名后在 GitHub Pages 绑定 CNAME 自定义域名，并在仓库 Secrets 中填入 `GEMINI_API_KEY` 开启每日 01:00 UTC 自动增量跑数 |
-| 3. 项目的核心目标是什么？ | 延续期中 Tertia 博物馆画册美学，打造 3.5–4.0 分钟「分享 + 讨论」期末助教示范系统（全年 1,849 条多标签数据库 + 三幕去 AI 感交互工作台 + 导演提示词微调 + 默认关闭的多模态写实生图/实拍布光/视频工坊 + 独立域名公网官网） |
-| 4. 项目的框架和核心逻辑是什么？ | 详见 `findings.md`（零依赖 Python 3.12 流水线 + `agent/media_studio.py` 多模态引擎 + `scripts/media_studio_server.py` 本地代理 + 模块化 WebGL 主站 + 三幕工作台 v4.2 + 8 页双语 Slides） |
-| 5. 之前做过什么、哪一步出过错？ | 详见下方日志（已攻克 14 类实测问题，全部有自动化单测或 Playwright 实盘浏览器截图核验护航） |
+| 1. 现在进行到哪一步了？（我在哪里） | **v4.3 单屏分栏策略工坊 + 统一 Gemini API（文本 14 · Banana 6 · Omni 2）已部署公网 HTTPS**：第三幕重构为「左控制条（10 话题标签 + 风格预设 + 提示词微调 + 模型选择）+ 右实时预览（标题/正文/四图或15秒分镜）」单屏零滚动同屏工作台；统一一套 Gemini API Key（支持本机 `localStorage` 记住密钥 + 一键「测试连接」），实测 Nano Banana 写实生图与 Gemini Omni 1.2 原生音视频在浏览器直连均 HTTP 200 |
+| 2. 接下来要做什么？（我要去哪里） | ① 用户在公网 HTTPS 链接上直接体验单屏「选 Tag + 微调 + 预览」及一站式 Gemini Key 连接（文本/Banana/Omni）；② 购入正式独立域名后在 GitHub Pages 绑定 CNAME 自定义域名，并在仓库 Secrets 中填入 `GEMINI_API_KEY` 开启每日 01:00 UTC 自动增量跑数 |
+| 3. 项目的核心目标是什么？ | 延续期中 Tertia 博物馆画册美学，打造 3.5–4.0 分钟「分享 + 讨论」期末助教示范系统（全年 1,849 条多标签数据库 + 三幕去 AI 感交互工作台 + 单屏分栏策略与多模态工坊 + 独立域名公网官网） |
+| 4. 项目的框架和核心逻辑是什么？ | 详见 `findings.md`（零依赖 Python 3.12 流水线 + `agent/media_studio.py` 多模态引擎 + `scripts/media_studio_server.py` 本地代理 + 模块化 WebGL 主站 + 三幕工作台 v4.3 + 8 页双语 Slides） |
+| 5. 之前做过什么、哪一步出过错？ | 详见下方日志（已攻克 15 类实测问题，全部有自动化单测或 Playwright 实盘浏览器截图核验护航） |
 
 ---
 
@@ -27,6 +27,7 @@
 | 2026-12-25 | 图像工坊更换提示词无法重新载入新图 | 公网未填 Key 时静默缺内联引导 + 修改提示词未清空 `lastImageInteractionId` + 4MB Base64 data URI 阻塞且无加载遮罩 | 1 | 图像/视频工坊内置同步 `API Key` 条 + 修改参数自动重置会话 ID + `Blob` URL 快速解码 + 1 秒读秒加载遮罩 + `:generateContent` 自动降级；Playwright 实测 `gemini-3.1-flash-image` 4:5 2K 生成 `1856×2304` 新图并刷新画布 |
 | 2026-12-25 | 看板背景显暗、切页卡顿、首次点击空白背景后 WebGL 冻结 | `.stage-scrim` 暗雾遮罩 + 5 处 `backdrop-filter: blur` 叠加 WebGL 引发 GPU ReadPixels 阻塞 + `motion-engine.js` `CelestialInteractionLayer.render()` 在 `rAF` 时间戳略早于 `performance.now()` 时传入负半径导致 `ctx.arc()` 抛 `IndexSizeError` 终止动画循环 | 2 | 彻底删除 `.stage-scrim` 与全部 `backdrop-filter` / `filter: blur` 动画；统一复用主站 `motion-engine.js` 并钳制全部 `age/t/radius >= 0.2`；加固主站与工作台 `rAF` 异常隔离 |
 | 2026-12-25 | `gemma-4-31b-it` 等免费开源模型返回 `thought: true` 分段且默认高思考耗时 >50s；`gemini-2.5-flash-lite` / `gemini-4-argon` 404 退役 | Gemma 4 返回 2 个 `parts`（首段为思考链），且不传 `thinkingLevel: "minimal"` 会长考；旧模型已退服 | 1 | 全量实盘探测筛除 404 模型；为 `gemma-*` 设 `thinkingConfig: { thinkingLevel: "minimal" }` 并提取末段非思考文本 JSON，Playwright 浏览器实测免费 `gemma-4-31b-it` 完整生成 0/20 防火墙合规中文策略 |
+| 2026-12-25 | 第三幕单屏左控制栏 `position: sticky; top: 72px` 被父级 `.monograph-sheet` `overflow: hidden` 下推产生顶部留白，且清空按钮键名误绑 `c2.comboClear` | 父容器 `overflow: hidden` 创建独立滚动框导致 sticky 元素在 `scrollY=0` 时偏移 `72px`；中文模式下空键回落 `Clear` | 1 | `.studio-workbench-sheet` 显式设 `overflow: visible` 并修正 `#c3-clear-tags` 为 `data-i18n="c2.clearTopics"`，Playwright 核验 `railTop=148 / sheetTop=147` 齐平且显示「清空」 |
 
 ---
 
@@ -74,4 +75,25 @@
 | 实盘图像重生成 `gemini-3.1-flash-image` 4:5 2K | 新 `blob:` 图替换样片 + 解锁局部微调 | `1856×2304` · `isBlob: True` · `editVisible: True` | PASS |
 | 主站 & 工作台空白点击星盘涟漪 + 3 幕油画切换 | 零 JS 报错，星盘粒子与 3 幕油画实时过渡 | `pageerror: []` · `litPixels: 1334` · 三幕视觉核验通过 | PASS |
 | 桌面 1440px & 移动 390px 布局与双语切换 | 零溢出、EN/ZH 层级标签同步、媒体默认 OFF | `overflowX: 0` · 4 平台单行齐整 · `img=false, vid=false` | PASS |
+
+### 会话 5：2026-12-25（第三幕单屏「选 Tag + 微调 + 预览」分栏重构 + 统一 Gemini API 密钥连接文本 / Banana 生图 / Omni 视频）
+
+#### 核心交付与实证
+1. **单屏分栏策略工作台（`v4.3`, `?v=20261225d`）**：
+   - 将第三幕重构为 **`332px` 左吸顶控制栏 + 右侧实时渠道预览**（`.studio-workbench-grid`），在一屏（`1440×900`, `scrollY = 0`）内完整并排呈现：**10 话题标签内联多选（含 `任一 / 全部 / 清空` 与实时占比）+ 4 风格预设胶囊 + 提示词微调框 + 模型与免费/付费分级 + `[微调文案 / 重新生成]`** 与右侧 **IG Reels / 小红书 / Threads 标题、正文、四图或 15 秒分镜、UTM**；
+   - 点击左侧任意标签或风格胶囊即刻刷新右侧预览（且与第二幕筛选状态双向同步），原声佐证与策略主线折叠收纳至预览下方 `<details class="preview-anchor-details">`，彻底解决“微调控件离标题正文展示太远”的痛点；
+   - 移动端（`≤ 1120px` / `≤ 760px`）自动收敛为单栏排布且零横向溢出。
+2. **统一 Gemini API 接入（一套 Key 打通 Text 14 · Banana 6 · Omni 2）**：
+   - 实盘核验当前 Gemini Developer API 下全部原生图像模型即为 **Nano Banana 家族（6 款）**、全部原生视频模型即为 **Gemini Omni 家族（`gemini-omni-1.2-flash` / `gemini-omni-1.1-flash`）**，无需额外平台账号，浏览器直连 `POST /v1beta/interactions` 预检返回 `CORS HTTP 200`；
+   - 升级统一连接抽屉与本机持久化开关「记住密钥（仅存本机）」（`localStorage("tertia_gemini_local_key")`）及「测试连接」按钮（实时探测并回报 `已连通 · 文本 14 · Banana 6 · Omni 2`），同步点亮顶栏绿点与 **图像工坊 · Banana [GEMINI API]** / **视频工坊 · Omni [GEMINI API]** 连接状态（两项重资产开关仍严格默认 `OFF`）。
+
+#### 测试与核验结果
+| 检查项 | 预期结果 | 实际结果 | 状态 |
+|--------|---------|---------|------|
+| `node --check` + Python 单元测试（`tests/`） | 语法无错 & 13/13 OK | JS OK · 13/13 OK (`0.029s`) | PASS |
+| 单屏布局与齐平核验（`1440×900`） | `scrollY=0` 同屏可见全部控件与标题/正文/分镜，左栏齐平 | `railTop=148 / sheetTop=147`, `refineBottom=744`, `clearText='清空'`, `overflowX=0` | PASS |
+| 一键测试连接 + 本机刷新持久记忆 | 实测返回文本 14 / Banana 6 / Omni 2，刷新后三处连接灯仍为绿 | `已连通 · 文本 14 · Banana 6 · Omni 2`，`reload()` 后保持已连接 | PASS |
+| 实盘浏览器直连 Omni 1.2 原生音视频生成 | `POST /v1beta/interactions` HTTP 200 并解码播放 MP4 | `19.2s` 生成 `1.73 MB` `360×640` MP4，`isBlob=True`, `readyState=4` | PASS |
+| 3 份独立自包含预览包重编译 + 密钥扫描 | 3 份预览更新完毕，仓库零密钥残留 | `Lab 4.37 MB / Brand 3.50 MB / Slides 426 KB` · `SECRET_SCAN_CLEAN` | PASS |
+
 

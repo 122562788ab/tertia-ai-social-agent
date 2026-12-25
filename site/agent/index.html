@@ -13,8 +13,8 @@
     type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23091714'/%3E%3Crect x='5' y='5' width='54' height='54' fill='none' stroke='%23c8a46b' stroke-width='2'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='28' fill='%23e5c996'%3ET%3C/text%3E%3C/svg%3E"
   />
-  <link rel="stylesheet" href="../css/fonts.css?v=20261225c" />
-  <link rel="stylesheet" href="agent-lab.css?v=20261225c" />
+  <link rel="stylesheet" href="../css/fonts.css?v=20261225d" />
+  <link rel="stylesheet" href="agent-lab.css?v=20261225d" />
 </head>
 <body>
   <!-- Full-screen WebGL GLSL dreamscape shader stage (exact Brand Homepage engine, zero dark fog) -->
@@ -387,23 +387,20 @@
       </section>
 
       <!-- ====================================================================
-           CHAMBER III · AI CREATIVE STUDIO
+           CHAMBER III · SINGLE-SCREEN AI CREATIVE WORKBENCH
            ==================================================================== -->
       <section class="chamber-stage" id="chamber-studio" data-chamber-panel="studio" aria-label="Studio" hidden>
-        <div class="container">
-          <div class="chamber-header-row">
-            <div>
-              <div class="eyebrow-row">
-                <span class="roman-index">III</span>
-                <span class="hairline-dash" aria-hidden="true"></span>
-                <span class="eyebrow-ui" data-i18n="c3.eyebrow">Strategy &amp; Media</span>
-              </div>
-              <h1 class="display-serif chamber-title" data-i18n="c3.title">AI Creative Studio</h1>
+        <div class="container studio-container">
+          <div class="chamber-header-row chamber-header-compact">
+            <div class="studio-compact-heading">
+              <span class="roman-index">III</span>
+              <span class="hairline-dash" aria-hidden="true"></span>
+              <h1 class="display-serif studio-h1-compact" data-i18n="c3.title">AI Creative Studio</h1>
             </div>
             <div class="chamber-header-controls">
               <button type="button" class="hairline-btn" id="btn-back-filters">
                 <span aria-hidden="true">&larr;</span>
-                <span data-i18n="c3.editFilters">Filters</span>
+                <span data-i18n="c3.editFilters">Posts</span>
               </button>
               <button
                 type="button"
@@ -412,67 +409,32 @@
                 aria-expanded="false"
                 aria-controls="gemini-live-drawer"
               >
-                <span id="gemini-drawer-btn-label">API Key</span>
+                <span class="api-status-dot" id="gemini-conn-dot" aria-hidden="true"></span>
+                <span id="gemini-drawer-btn-label">Gemini API</span>
               </button>
             </div>
           </div>
 
-          <!-- Active Slice Anchor -->
-          <div class="slice-anchor-card" id="c3-slice-anchor">
-            <div class="slice-anchor-top">
-              <div>
-                <span class="eyebrow-ui brass-text" data-i18n="c3.anchorEyebrow">Active Slice</span>
-                <h2 class="display-serif slice-anchor-heading" id="c3-anchor-heading">—</h2>
-              </div>
-              <div class="slice-anchor-meta">
-                <span class="mono-stamp" id="c3-anchor-span">—</span>
-                <span class="slice-anchor-share" id="c3-anchor-share">—</span>
-              </div>
-            </div>
-            <div class="anchor-quotes-row" id="c3-anchor-quotes"></div>
-          </div>
-
-          <!-- Collapsible Gemini API Drawer -->
+          <!-- Unified Gemini API Key Drawer (Shared across Text · Banana Image · Omni Video) -->
           <div class="gemini-drawer" id="gemini-live-drawer" hidden>
             <div class="gemini-drawer-inner">
               <div class="gemini-drawer-head">
-                <span class="eyebrow-ui brass-text" data-i18n="c3.apiEyebrow">Gemini API</span>
+                <span class="eyebrow-ui brass-text" data-i18n="c3.apiEyebrow">Gemini API · Text / Banana / Omni</span>
                 <span class="mono-stamp brass-stamp" id="gemini-live-status">STANDBY</span>
               </div>
-              <div class="gemini-form-grid">
+              <div class="gemini-unified-row">
                 <label class="dark-field">
-                  <span class="field-caption-dark" data-i18n="c3.apiKeyLabel">API Key</span>
+                  <span class="field-caption-dark" data-i18n="c3.apiKeyLabel">Gemini API Key</span>
                   <input type="password" id="gemini-api-key" class="dark-input" placeholder="AIza..." autocomplete="off" />
                 </label>
-                <label class="dark-field">
-                  <span class="field-label-row">
-                    <span class="field-caption-dark" data-i18n="c3.textModelLabel">Model</span>
-                    <span class="model-tier-pill is-freemium" id="text-model-tier-pill">FREE / PAID</span>
-                  </span>
-                  <select id="gemini-model-select" class="dark-input">
-                    <optgroup label="Free Always · Open">
-                      <option value="gemma-4-31b-it">Gemma 4 31B [Free]</option>
-                      <option value="gemma-4-26b-a4b-it">Gemma 4 26B MoE [Free]</option>
-                    </optgroup>
-                    <optgroup label="Free Tier / Paid">
-                      <option value="gemini-helium" selected>Gemini Helium [Free / Paid]</option>
-                      <option value="gemini-4-hydrogen">Gemini 4 Hydrogen [Free / Paid]</option>
-                      <option value="gemini-3.8-flash">Gemini 3.8 Flash [Free / Paid]</option>
-                      <option value="gemini-3.7-flash">Gemini 3.7 Flash [Free / Paid]</option>
-                      <option value="gemini-3.6-flash">Gemini 3.6 Flash [Free / Paid]</option>
-                      <option value="gemini-3.5-flash">Gemini 3.5 Flash [Free / Paid]</option>
-                      <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite [Free / Paid]</option>
-                      <option value="gemini-3.1-flash-lite">Gemini 3.1 Flash-Lite [Free / Paid]</option>
-                      <option value="gemini-3-flash-preview">Gemini 3 Flash [Free / Paid]</option>
-                    </optgroup>
-                    <optgroup label="Paid Only">
-                      <option value="gemini-4-carbon">Gemini 4 Carbon [Paid]</option>
-                      <option value="gemini-4-neon">Gemini 4 Neon [Paid]</option>
-                      <option value="gemini-3.1-pro-preview">Gemini 3.1 Pro [Paid]</option>
-                    </optgroup>
-                  </select>
+                <label class="remember-key-toggle">
+                  <input type="checkbox" id="gemini-remember-key" checked />
+                  <span data-i18n="c3.rememberKey">Remember in browser</span>
                 </label>
                 <div class="gemini-drawer-btns">
+                  <button type="button" class="hairline-btn hairline-btn-brass" id="btn-test-gemini-key" data-i18n="c3.testKeyBtn">
+                    Test
+                  </button>
                   <button type="button" class="brass-cta-btn brass-cta-sm" id="btn-run-live-gemini" data-i18n="c3.runLiveBtn">
                     Run Live
                   </button>
@@ -484,57 +446,134 @@
             </div>
           </div>
 
-          <!-- A. PROMPT STEERING + 3-CHANNEL SPREAD -->
-          <article class="monograph-sheet studio-primary-sheet spotlight-sheet">
+          <!-- A. SINGLE-SCREEN SPLIT WORKBENCH: LEFT TAG/STYLE/PROMPT/MODEL RAIL + RIGHT LIVE PREVIEW -->
+          <article class="monograph-sheet studio-primary-sheet studio-workbench-sheet spotlight-sheet">
             <span class="reg-tick tl"></span>
             <span class="reg-tick tr"></span>
             <span class="reg-tick bl"></span>
             <span class="reg-tick br"></span>
 
-            <div class="steering-desk">
-              <div class="spread-head">
-                <h2 class="display-serif sheet-h2" data-i18n="c3.steerTitle">Prompt Steering</h2>
-                <span class="mono-stamp ink-stamp" id="c3-engine-stamp">REV 1</span>
-              </div>
-
-              <textarea
-                id="director-steering-input"
-                class="editorial-textarea"
-                rows="2"
-              ></textarea>
-
-              <div class="steering-controls-row">
-                <div class="steering-chips" id="steering-quick-chips"></div>
-                <div class="steering-cta-pair">
-                  <button type="button" class="editorial-outline-btn" id="btn-refine-strategy" data-i18n="c3.refineBtn">
-                    Refine
-                  </button>
-                  <button type="button" class="ink-primary-btn" id="btn-synthesize-strategy" data-i18n="c3.freshBtn">
-                    Regenerate
-                  </button>
+            <div class="studio-workbench-grid">
+              <!-- LEFT STICKY CONTROL RAIL: Tags + Style + Prompt Steering + Model + Generate -->
+              <aside class="studio-control-rail" aria-label="Strategy Controls">
+                <!-- 1. Inline Tag Picker -->
+                <div class="rail-block">
+                  <div class="rail-block-head">
+                    <span class="eyebrow-ui ink-muted" data-i18n="c3.railTopics">Topics</span>
+                    <div class="rail-head-right">
+                      <span class="mono-stamp ink-stamp" id="c3-slice-pill">—</span>
+                      <div class="match-logic-group match-logic-xs" role="group" aria-label="Match Mode">
+                        <button type="button" class="logic-btn is-active" id="c3-mode-or" data-match-mode="OR"></button>
+                        <button type="button" class="logic-btn" id="c3-mode-and" data-match-mode="AND"></button>
+                      </div>
+                      <button type="button" class="inline-text-link rail-clear-link" id="c3-clear-tags" data-i18n="c2.clearTopics">Clear</button>
+                    </div>
+                  </div>
+                  <div class="c3-topic-pills" id="c3-topic-pills"></div>
                 </div>
+
+                <!-- 2. Style Presets -->
+                <div class="rail-block">
+                  <div class="rail-block-head">
+                    <span class="eyebrow-ui ink-muted" data-i18n="c3.railStyle">Style</span>
+                  </div>
+                  <div class="steering-chips rail-style-chips" id="steering-quick-chips"></div>
+                </div>
+
+                <!-- 3. Prompt Steering -->
+                <div class="rail-block">
+                  <div class="rail-block-head">
+                    <label for="director-steering-input" class="eyebrow-ui ink-muted" data-i18n="c3.steerTitle">Prompt</label>
+                  </div>
+                  <textarea
+                    id="director-steering-input"
+                    class="editorial-textarea rail-textarea"
+                    rows="2"
+                  ></textarea>
+                </div>
+
+                <!-- 4. Model Picker + Action Buttons -->
+                <div class="rail-block rail-block-actions">
+                  <label class="light-field">
+                    <span class="field-label-row">
+                      <span class="field-caption" data-i18n="c3.textModelLabel">Model</span>
+                      <span class="model-tier-pill is-freemium" id="text-model-tier-pill">FREE / PAID</span>
+                    </span>
+                    <select id="gemini-model-select" class="editorial-input editorial-select">
+                      <optgroup label="Free Always · Open">
+                        <option value="gemma-4-31b-it">Gemma 4 31B [Free]</option>
+                        <option value="gemma-4-26b-a4b-it">Gemma 4 26B MoE [Free]</option>
+                      </optgroup>
+                      <optgroup label="Free Tier / Paid">
+                        <option value="gemini-helium" selected>Gemini Helium [Free / Paid]</option>
+                        <option value="gemini-4-hydrogen">Gemini 4 Hydrogen [Free / Paid]</option>
+                        <option value="gemini-3.8-flash">Gemini 3.8 Flash [Free / Paid]</option>
+                        <option value="gemini-3.7-flash">Gemini 3.7 Flash [Free / Paid]</option>
+                        <option value="gemini-3.6-flash">Gemini 3.6 Flash [Free / Paid]</option>
+                        <option value="gemini-3.5-flash">Gemini 3.5 Flash [Free / Paid]</option>
+                        <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite [Free / Paid]</option>
+                        <option value="gemini-3.1-flash-lite">Gemini 3.1 Flash-Lite [Free / Paid]</option>
+                        <option value="gemini-3-flash-preview">Gemini 3 Flash [Free / Paid]</option>
+                      </optgroup>
+                      <optgroup label="Paid Only">
+                        <option value="gemini-4-carbon">Gemini 4 Carbon [Paid]</option>
+                        <option value="gemini-4-neon">Gemini 4 Neon [Paid]</option>
+                        <option value="gemini-3.1-pro-preview">Gemini 3.1 Pro [Paid]</option>
+                      </optgroup>
+                    </select>
+                  </label>
+
+                  <div class="rail-cta-pair">
+                    <button type="button" class="editorial-outline-btn" id="btn-refine-strategy" data-i18n="c3.refineBtn">
+                      Refine
+                    </button>
+                    <button type="button" class="ink-primary-btn" id="btn-synthesize-strategy" data-i18n="c3.freshBtn">
+                      Regenerate
+                    </button>
+                  </div>
+                  <div class="steering-feedback-line" id="c3-steering-feedback" hidden></div>
+                </div>
+              </aside>
+
+              <!-- RIGHT LIVE PREVIEW PANE: Channel Tabs + Title/Body/Storyboard + Collapsible Thesis & Quotes -->
+              <div class="studio-preview-pane">
+                <div class="preview-top-bar">
+                  <div class="sheet-tabs preview-channel-tabs" id="strategy-channel-tabs" role="tablist">
+                    <button type="button" class="ed-tab is-active" role="tab" aria-selected="true" data-channel="ig_reels" data-i18n="c3.tabReels">
+                      IG Reels
+                    </button>
+                    <button type="button" class="ed-tab" role="tab" aria-selected="false" data-channel="red_xiaohongshu" data-i18n="c3.tabRed">
+                      RED
+                    </button>
+                    <button type="button" class="ed-tab" role="tab" aria-selected="false" data-channel="threads" data-i18n="c3.tabThreads">
+                      Threads
+                    </button>
+                  </div>
+                  <span class="mono-stamp ink-stamp preview-rev-stamp" id="c3-engine-stamp">REV 1</span>
+                </div>
+
+                <div class="sheet-pad preview-channel-pad" id="strategy-channel-panel"></div>
+
+                <!-- Collapsible Thesis & Real Diner Evidence Quotes (Zero clutter above the fold) -->
+                <details class="preview-anchor-details" id="c3-anchor-details">
+                  <summary class="preview-anchor-summary">
+                    <span class="eyebrow-ui ink-muted" data-i18n="c3.evidenceSummary">Thesis &amp; Diner Quotes</span>
+                    <span class="anchor-summary-meta">
+                      <span id="c3-anchor-heading">—</span>
+                      <span class="mono-stamp ink-stamp" id="c3-anchor-share">—</span>
+                      <span class="mono-stamp ink-stamp" id="c3-anchor-span">—</span>
+                    </span>
+                  </summary>
+                  <div class="preview-anchor-body">
+                    <div class="campaign-thesis-band preview-thesis-compact" id="strategy-thesis-header"></div>
+                    <div class="anchor-quotes-row anchor-quotes-light" id="c3-anchor-quotes"></div>
+                  </div>
+                </details>
               </div>
-              <div class="steering-feedback-line" id="c3-steering-feedback" hidden></div>
             </div>
-
-            <div class="campaign-thesis-band" id="strategy-thesis-header"></div>
-
-            <div class="sheet-tabs" id="strategy-channel-tabs" role="tablist">
-              <button type="button" class="ed-tab is-active" role="tab" aria-selected="true" data-channel="ig_reels" data-i18n="c3.tabReels">
-                IG Reels
-              </button>
-              <button type="button" class="ed-tab" role="tab" aria-selected="false" data-channel="red_xiaohongshu" data-i18n="c3.tabRed">
-                RED
-              </button>
-              <button type="button" class="ed-tab" role="tab" aria-selected="false" data-channel="threads" data-i18n="c3.tabThreads">
-                Threads
-              </button>
-            </div>
-
-            <div class="sheet-pad" id="strategy-channel-panel"></div>
           </article>
 
-          <!-- B. OPT-IN IMAGE STUDIO (DEFAULTS TO OFF!) -->
+          <!-- B. OPT-IN IMAGE STUDIO · NANO BANANA (GEMINI API, DEFAULTS TO OFF!) -->
           <article class="monograph-sheet optin-studio-sheet" id="image-studio-card">
             <span class="reg-tick tl"></span>
             <span class="reg-tick tr"></span>
@@ -542,7 +581,11 @@
             <span class="reg-tick br"></span>
 
             <div class="optin-header">
-              <h2 class="display-serif sheet-h2" data-i18n="img.title">Image Studio</h2>
+              <div class="studio-title-group">
+                <h2 class="display-serif sheet-h2" data-i18n="img.title">Image Studio · Banana</h2>
+                <span class="studio-api-chip">GEMINI API</span>
+                <span class="studio-conn-badge is-missing" id="img-studio-conn-badge">—</span>
+              </div>
               <button
                 type="button"
                 class="brass-switch"
@@ -566,13 +609,13 @@
                 </button>
               </div>
 
-              <!-- Mode A: AI Photo -->
+              <!-- Mode A: AI Photo (Gemini API / Nano Banana) -->
               <div class="img-mode-panel" id="img-panel-ai">
                 <div class="media-workbench-grid">
                   <div class="media-controls-col">
-                    <!-- Compact inline Gemini Key bar (synced with sessionStorage; hidden when local proxy active) -->
+                    <!-- Compact inline Gemini Key bar (shared with Text & Omni Video) -->
                     <div class="inline-key-bar" id="img-inline-key-bar">
-                      <label for="img-inline-key-input" class="field-caption" data-i18n="c3.apiKeyLabel">API Key</label>
+                      <label for="img-inline-key-input" class="field-caption" data-i18n="c3.apiKeyLabel">Gemini API Key</label>
                       <input type="password" id="img-inline-key-input" class="editorial-input inline-key-input" placeholder="AIza..." autocomplete="off" />
                       <span class="inline-key-state mono-stamp ink-stamp" id="img-inline-key-state">—</span>
                     </div>
@@ -584,15 +627,15 @@
                           <span class="model-tier-pill is-paid" id="img-model-tier-pill">PAID</span>
                         </span>
                         <select id="img-model-select" class="editorial-input editorial-select">
-                          <optgroup label="Paid · Flagship (1K / 2K)">
+                          <optgroup label="Gemini API · Nano Banana (1K / 2K)">
                             <option value="gemini-nano-banana-3" selected>Nano Banana 3 [Paid]</option>
                             <option value="gemini-nano-banana-2.1">Nano Banana 2.1 [Paid]</option>
-                            <option value="gemini-3-pro-image">Nano Banana Pro [Paid]</option>
-                            <option value="gemini-3.1-flash-image">Nano Banana 2 [Paid]</option>
+                            <option value="gemini-3-pro-image">Gemini 3 Pro Image (Banana Pro) [Paid]</option>
+                            <option value="gemini-3.1-flash-image">Gemini 3.1 Flash Image (Banana 2) [Paid]</option>
                           </optgroup>
-                          <optgroup label="Paid · Fast Low-Cost (1K)">
-                            <option value="gemini-3.1-flash-lite-image">Nano Banana 2 Lite [Paid · 1K]</option>
-                            <option value="gemini-2.5-flash-image">Nano Banana 1 [Paid · 1K]</option>
+                          <optgroup label="Gemini API · Fast Low-Cost (1K)">
+                            <option value="gemini-3.1-flash-lite-image">Gemini 3.1 Flash Lite Image [Paid · 1K]</option>
+                            <option value="gemini-2.5-flash-image">Gemini 2.5 Flash Image (Banana 1) [Paid · 1K]</option>
                           </optgroup>
                         </select>
                       </label>
@@ -667,7 +710,7 @@
             </div>
           </article>
 
-          <!-- C. OPT-IN VIDEO STUDIO (DEFAULTS TO OFF!) -->
+          <!-- C. OPT-IN VIDEO STUDIO · GEMINI OMNI (GEMINI API, DEFAULTS TO OFF!) -->
           <article class="monograph-sheet optin-studio-sheet" id="video-studio-card">
             <span class="reg-tick tl"></span>
             <span class="reg-tick tr"></span>
@@ -675,7 +718,11 @@
             <span class="reg-tick br"></span>
 
             <div class="optin-header">
-              <h2 class="display-serif sheet-h2" data-i18n="vid.title">Video Studio</h2>
+              <div class="studio-title-group">
+                <h2 class="display-serif sheet-h2" data-i18n="vid.title">Video Studio · Omni</h2>
+                <span class="studio-api-chip">GEMINI API</span>
+                <span class="studio-conn-badge is-missing" id="vid-studio-conn-badge">—</span>
+              </div>
               <button
                 type="button"
                 class="brass-switch"
@@ -704,9 +751,9 @@
 
               <div class="media-workbench-grid">
                 <div class="media-controls-col">
-                  <!-- Compact inline Gemini Key bar for Omni -->
+                  <!-- Compact inline Gemini Key bar (shared with Text & Banana Image) -->
                   <div class="inline-key-bar" id="vid-inline-key-bar">
-                    <label for="vid-inline-key-input" class="field-caption" data-i18n="c3.apiKeyLabel">API Key</label>
+                    <label for="vid-inline-key-input" class="field-caption" data-i18n="c3.apiKeyLabel">Gemini API Key</label>
                     <input type="password" id="vid-inline-key-input" class="editorial-input inline-key-input" placeholder="AIza..." autocomplete="off" />
                     <span class="inline-key-state mono-stamp ink-stamp" id="vid-inline-key-state">—</span>
                   </div>
@@ -841,8 +888,8 @@
   <!-- Crisp Editorial Tooltip -->
   <div class="editorial-tooltip" id="editorial-tooltip" role="tooltip" hidden></div>
 
-  <script src="../js/webgl-shader-stage.js?v=20261225c"></script>
-  <script src="../js/motion-engine.js?v=20261225c"></script>
-  <script src="agent-lab.js?v=20261225c"></script>
+  <script src="../js/webgl-shader-stage.js?v=20261225d"></script>
+  <script src="../js/motion-engine.js?v=20261225d"></script>
+  <script src="agent-lab.js?v=20261225d"></script>
 </body>
 </html>
