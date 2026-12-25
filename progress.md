@@ -96,4 +96,26 @@
 | 实盘浏览器直连 Omni 1.2 原生音视频生成 | `POST /v1beta/interactions` HTTP 200 并解码播放 MP4 | `19.2s` 生成 `1.73 MB` `360×640` MP4，`isBlob=True`, `readyState=4` | PASS |
 | 3 份独立自包含预览包重编译 + 密钥扫描 | 3 份预览更新完毕，仓库零密钥残留 | `Lab 4.37 MB / Brand 3.50 MB / Slides 426 KB` · `SECRET_SCAN_CLEAN` | PASS |
 
+### 会话 6：2026-12-25（真 AI 文案 + 视觉提示词链式 Agent v4.4：彻底清除离线指令复读 + 自动输出 Banana/Omni Prompt 并一键交接 + 低延迟思考优化 + 顶栏透字修复）
+
+#### 核心交付与验证
+1. **根治「输入提示词后文案几乎不变、还直接复读指令」问题**：
+   - 根因定位：用户未在当前标签页填 API Key 时，点「微调文案 / 重新生成」曾静默回退到离线模板（且离线模板将 `（已融合主理人自定义指令：...）` 直接拼接进正文）；
+   - 修复方案：彻底删除所有离线指令复读拼接；未填 Key 点「微调文案 / 重新生成」时绝不静默伪造，立即自动展开并滚动至「连接 API」抽屉且给出明确琥珀色提示；右上角徽章显式区分 `示例预览 · 需连 API` 与绿色 `AI Agent · <model> · 第 N 版`。
+2. **升级为真正「社媒留言 → 文案 Agent → 生图/视频 Prompt → Banana / Omni」链式多 Agent 工作流**：
+   - 同步升级前端 `runLiveGeminiStrategy` 与后端 `agent/media_studio.py`：传入当前筛选切片的真实食客原话、占比与主理人自然语言需求，要求 LLM 深度重写三端文案（绝不复读指令）、给出简洁 `Agent 回复` 摘要，并在同一轮中定制生成 **`image_concept + image_prompt`（适配 Nano Banana）** 与 **`video_concept + video_prompt`（适配 Gemini Omni 1.2 / Meta Muse 2）**；
+   - 在策略预览下方新增 **`AGENT 视觉提示词 · 自动交接`** 双卡（`递交给 Banana →` / `直接生图`、`递交给 Omni →` / `直接生视频`），并在图像/视频工坊内新增 **`✨ AI 结合留言生成`** 独立按需重算按钮（双媒体开关初始仍严格默认 `OFF`）；
+   - 为 `gemini-helium` 启用 `thinkingLevel: "minimal"`、为 `gemini-4-*` / `3.8-flash` 启用 `thinkingLevel: "low"` 并带 400 自动降级，实测 Helium 从 32.5s 提速至 6.3s，Carbon 从超时降至 18.3s；
+   - 修复 `.editorial-masthead` 半透明导致滚动透字问题（改为 `0.98/0.96` 深墨绿底色）并补充 `scroll-margin-top` 清空顶栏高度。
+
+#### 测试与核验结果
+| 检查项 | 预期结果 | 实际结果 | 状态 |
+|--------|---------|---------|------|
+| `node --check` + `py_compile` + `tests/` | 全部语法通过 & 13/13 OK | 全部通过 · 13/13 OK (`0.015s`) | PASS |
+| 未填 Key 保护测试（`"强调我们便宜"`） | 自动展开 Key 抽屉 + 明确告警，绝不静默复读指令 | `drawerOpen=True, fbWarn=True`，零指令复读 | PASS |
+| 实盘 `Gemini Helium` + `"强调我们便宜"` 改写与链式交接 | 深度转向 Tertia Bistro 亲民单点 + 输出专属 Banana/Omni Prompt | `Threads` / `小红书` 深度重写 + `0/20` 防火墙 + `Banana/Omni` 一键同步完全一致 | PASS |
+| 图像工坊内按需 `✨ AI 结合留言生成` | 结合当前留言 + 提示词重新产出定制生图 Prompt | `6.5s` 返回定制 Prompt 并刷新输入框 | PASS |
+| 滚动顶栏透字修复 & `overflowX` & `pageerror` | 零透字、零横向溢出、零 JS 报错 | 3 张实盘截图核验通过 · `overflowX=0` · `PAGE_ERRORS=[]` | PASS |
+
+
 

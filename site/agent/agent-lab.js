@@ -176,17 +176,32 @@
         keyMissing: "NO KEY",
         statusStandby: "STANDBY",
         statusProxy: "LOCAL PROXY",
-        statusCalling: (m) => `CALLING ${m}...`,
-        statusDone: (m) => `LIVE · ${m}`,
+        statusCalling: (m) => `AI Agent writing (${m})...`,
+        statusCallingSec: (m, sec) => `AI Agent writing (${m}) · ${sec}s...`,
+        statusDone: (m) => `AI AGENT · ${m}`,
         statusNeedKey: "Enter Gemini API Key first.",
+        statusNeedKeyAgent: "Gemini API Key not set — real AI Agent wasn't called. Paste your key above once (saved locally) to run.",
+        chipReadyHint: "Style loaded — click Refine or Regenerate to rewrite with AI Agent.",
         steerTitle: "Prompt",
-        steerPlaceholder: "Tone, city, audience, or dish tweak...",
-        refineBtn: "Refine",
-        freshBtn: "Regenerate",
-        engineOffline: (rev) => `REV ${rev}`,
-        engineLive: (m, rev) => `${m} · REV ${rev}`,
-        refinedFeedback: (note, rev) => `Rev ${rev} refined: “${note}”`,
-        freshFeedback: (note) => (note ? `Updated: “${note}”` : "Strategy updated."),
+        steerPlaceholder: "Tell your copywriting Agent what to emphasize (e.g. approachable pricing, date night, flavor depth)...",
+        refineBtn: "Refine Copy",
+        freshBtn: "New Draft",
+        engineOffline: () => "SAMPLE PREVIEW · CONNECT API",
+        engineLive: (m, rev) => `AI AGENT · ${m} · REV ${rev}`,
+        agentNotePrefix: "Agent:",
+        refinedFeedback: (note, rev) => `Preview Rev ${rev} updated`,
+        freshFeedback: () => "Sample preview ready. Connect API for real AI copywriting.",
+        handoffTitle: "Agent Visual Prompts · Handoff",
+        handoffBadgeLive: "AI AGENT PROMPT",
+        handoffBadgeSample: "STARTER PROMPT",
+        handoffImgLabel: "Image Prompt → Banana",
+        handoffVidLabel: "Video Prompt → Omni",
+        handoffSendBanana: "Send to Banana →",
+        handoffRunBanana: "Generate Photo",
+        handoffSendOmni: "Send to Omni →",
+        handoffRunOmni: "Generate Video",
+        handoffSentImg: "Handed off Agent image prompt to Banana Image Studio.",
+        handoffSentVid: "Handed off Agent video prompt to Omni Video Studio.",
         tabReels: "IG Reels",
         tabRed: "RED",
         tabThreads: "Threads",
@@ -220,7 +235,10 @@
         aspectLabel: "Ratio",
         resLabel: "Size",
         promptLabel: "Prompt",
-        syncPrompt: "Sync Dish",
+        syncPrompt: "Sync Agent",
+        aiDraftPrompt: "AI Draft Prompt",
+        aiDrafting: (m) => `AI Agent drafting image prompt (${m})...`,
+        aiDraftDone: (m) => `Prompt crafted by ${m} from filtered posts + brief.`,
         editLabel: "Edit Image",
         editPlaceholder: "Describe edit (e.g. softer candlelight, more steam)...",
         editBtn: "Apply",
@@ -250,7 +268,10 @@
         aspectLabel: "Ratio",
         resLabel: "Size",
         promptLabel: "Prompt",
-        syncPrompt: "Sync Reels",
+        syncPrompt: "Sync Agent",
+        aiDraftPrompt: "AI Draft Prompt",
+        aiDrafting: (m) => `AI Agent drafting video prompt (${m})...`,
+        aiDraftDone: (m) => `Video prompt crafted by ${m} from filtered posts + brief.`,
         i2vLabel: "Image-to-Video",
         i2vReady: "Image-to-Video (Ready)",
         generateBtn: "Generate",
@@ -418,17 +439,32 @@
         keyMissing: "未填 Key",
         statusStandby: "待命",
         statusProxy: "本地代理",
-        statusCalling: (m) => `调用 ${m}...`,
-        statusDone: (m) => `已完成 · ${m}`,
+        statusCalling: (m) => `AI Agent 创作中 (${m})...`,
+        statusCallingSec: (m, sec) => `AI Agent 创作中 (${m}) · ${sec}s...`,
+        statusDone: (m) => `AI Agent 已完成 · ${m}`,
         statusNeedKey: "请先填入 Gemini API Key。",
+        statusNeedKeyAgent: "尚未连接 Gemini API，未调用真实 AI 模型。请在上方粘贴 API Key（填一次本机自动记住），再点生成。",
+        chipReadyHint: "已填入风格要求，点「微调文案」或「重新生成」让 AI Agent 改写。",
         steerTitle: "提示词微调",
-        steerPlaceholder: "输入语调、城市、客群或菜品要求...",
+        steerPlaceholder: "像给文案 Agent 下单一样写要求（如：强调性价比亲民、主打周末约会、做成测评反差体）...",
         refineBtn: "微调文案",
         freshBtn: "重新生成",
-        engineOffline: (rev) => `第 ${rev} 版`,
-        engineLive: (m, rev) => `${m} · 第 ${rev} 版`,
-        refinedFeedback: (note, rev) => `第 ${rev} 版已微调：“${note}”`,
-        freshFeedback: (note) => (note ? `已更新：“${note}”` : "策略已更新。"),
+        engineOffline: () => "示例预览 · 需连 API",
+        engineLive: (m, rev) => `AI Agent · ${m} · 第 ${rev} 版`,
+        agentNotePrefix: "Agent 回复：",
+        refinedFeedback: (note, rev) => `示例第 ${rev} 版已切换`,
+        freshFeedback: () => "示例预览就绪；连接 API 即可启用真实文案 Agent。",
+        handoffTitle: "Agent 视觉提示词 · 自动交接",
+        handoffBadgeLive: "AI Agent 定制 Prompt",
+        handoffBadgeSample: "示例 Prompt",
+        handoffImgLabel: "生图 Prompt → Banana",
+        handoffVidLabel: "视频 Prompt → Omni",
+        handoffSendBanana: "递交给 Banana →",
+        handoffRunBanana: "直接生图",
+        handoffSendOmni: "递交给 Omni →",
+        handoffRunOmni: "直接生视频",
+        handoffSentImg: "已将 Agent 定制生图 Prompt 递交给 Banana 图像工坊。",
+        handoffSentVid: "已将 Agent 定制视频 Prompt 递交给 Omni 视频工坊。",
         tabReels: "IG Reels",
         tabRed: "小红书",
         tabThreads: "Threads",
@@ -462,7 +498,10 @@
         aspectLabel: "比例",
         resLabel: "画质",
         promptLabel: "提示词",
-        syncPrompt: "同步菜品",
+        syncPrompt: "同步 Agent",
+        aiDraftPrompt: "✨ AI 结合留言生成",
+        aiDrafting: (m) => `AI Agent 正在结合留言编写生图 Prompt (${m})...`,
+        aiDraftDone: (m) => `已由 ${m} 结合当前社媒留言与指令生成专属生图 Prompt。`,
         editLabel: "局部微调",
         editPlaceholder: "输入修改指令（如减弱反光、增加热气）...",
         editBtn: "应用",
@@ -492,7 +531,10 @@
         aspectLabel: "比例",
         resLabel: "画质",
         promptLabel: "提示词",
-        syncPrompt: "同步分镜",
+        syncPrompt: "同步 Agent",
+        aiDraftPrompt: "✨ AI 结合留言生成",
+        aiDrafting: (m) => `AI Agent 正在结合留言编写视频 Prompt (${m})...`,
+        aiDraftDone: (m) => `已由 ${m} 结合当前社媒留言与指令生成专属视频 Prompt。`,
         i2vLabel: "图生视频",
         i2vReady: "图生视频（就绪）",
         generateBtn: "生成视频",
@@ -1797,8 +1839,16 @@
           if (ta && item) {
             ta.value = item.text;
             chipsWrap.querySelectorAll("[data-steer-chip]").forEach((b) => b.classList.toggle("is-active", b === btn));
-            // Instant zero-cost live preview update right beside the rail (click Refine/Regenerate for live LLM!)
-            synthesizeStrategy({ mode: "refine", silent: false });
+            if (state.localProxyAvailable || getSessionGeminiKey()) {
+              const fb = document.getElementById("c3-steering-feedback");
+              if (fb) {
+                fb.hidden = false;
+                fb.classList.remove("is-warn", "is-error");
+                fb.textContent = dict().c3.chipReadyHint;
+              }
+            } else {
+              synthesizeStrategy({ mode: "refine", silent: false });
+            }
           }
         });
       });
@@ -3017,16 +3067,13 @@
       rationale =
         `本企划直接锚定 ${state.startDate} 至 ${state.endDate} 期间 ${formatNumber(matchN)} 条真实食客讨论（占当前窗口 ${formatPct(sharePct)}）。${pInfo.angle}` +
         (isCombo ? ` 同时以「${sInfo.plate}」承接第二诉求：${sInfo.angle}` : "") +
-        ` 实证基础：${pInfo.proof}` +
-        (steer.raw ? ` ${steer.directiveLine}` : "");
+        ` 实证基础：${pInfo.proof}`;
 
       const leadTone = steer.poetic
         ? `在${cityTag}深秋烛光里，放慢一顿晚餐的呼吸。`
         : steer.bold
           ? `不必妥协口感——在${cityTag}白炭火候前，连资深牛排控也会放下成见。`
           : `走出千篇一律的刻板印象，感受${cityTag}植物料理本真的温热香气。`;
-
-      const steerClosing = steer.raw ? `\n\n主理人定调注记：${steer.directiveLine}` : "";
 
       channels = {
         ig_reels: {
@@ -3041,7 +3088,7 @@
             `08–12秒：${isCombo ? `镜头顺滑切至桌边呈上的「${sInfo.plate}」，粗陶肌理与温热蒸汽清晰可见。` : "复古黄铜勺轻划餐盘，温热香气在亚麻桌布与手工粗陶之间自然升腾。"}`,
             `12–15秒：${steer.dateNight ? "约会情侣在松露夜烛光席举杯微醺，屏幕浮现文字：推开核桃木门，遇见第三种风味。" : "食客入口瞬间露出会心笑意，浮现极简衬线字幕：Tertia · 第三种风味。"}`
           ],
-          caption: `${leadTone}在 Tertia，${featuredPlateZh} 经由 72 小时冷熟成与白炭明火呈献，只以纯粹香气与温润肌理款待每一位好奇食客。${steerClosing}\n\n预约您的油画烛光晚宴席位：${utmReels}`,
+          caption: `${leadTone}在 Tertia，${featuredPlateZh} 经由 72 小时冷熟成与白炭明火呈献，只以纯粹香气与温润肌理款待每一位好奇食客。\n\n预约您的油画烛光晚宴席位：${utmReels}`,
           hashtags: ["#第三种风味", "#DineInAPainting", "#食物白噪音", "#米其林匠艺", "#烛光晚宴"],
           cta_url: utmReels
         },
@@ -3050,7 +3097,7 @@
           target_persona: pInfo.persona,
           featured_plate: featuredPlateZh,
           title: steer.cityMatch ? `${steer.cityMatch}探店｜${pInfo.redTitle}` : pInfo.redTitle,
-          body: `${leadTone}我们系统研读了 ${formatNumber(matchN)} 条真实食客反馈（占比 ${formatPct(sharePct)}），发现大家真正在意的从来不是概念标签，而是味道是否浓郁动人、餐后是否轻盈舒展。\n\n在 Tertia，${pInfo.angle}${isCombo ? `搭配「${sInfo.plate}」，${sInfo.angle}` : ""} 推开老核桃木门，两小时烛光感官出逃就此展开。${steerClosing}\n\n预约本周席位：${utmRed}`,
+          body: `${leadTone}我们系统研读了 ${formatNumber(matchN)} 条真实食客反馈（占比 ${formatPct(sharePct)}），发现大家真正在意的从来不是概念标签，而是味道是否浓郁动人、餐后是否轻盈舒展。\n\n在 Tertia，${pInfo.angle}${isCombo ? `搭配「${sInfo.plate}」，${sInfo.angle}` : ""} 推开老核桃木门，两小时烛光感官出逃就此展开。\n\n预约本周席位：${utmRed}`,
           carousel_frames: [
             `图一 · 封面：老核桃木门缓缓推开，步入松露夜烛光油画空间（#DineInAPainting）。`,
             `图二 · 主角菜品：徕卡 50mm 纪实特写——${pInfo.plate}。`,
@@ -3064,7 +3111,7 @@
           target_pain_point: targetLabel,
           target_persona: pInfo.persona,
           featured_plate: featuredPlateZh,
-          post_text: `${pInfo.threadsAngle}${steer.raw ? `（${steer.directiveLine.replace(/。$/, "")}）` : ""}${isCombo ? ` 今晚同步搭配「${sInfo.plate}」。` : ""} 预约席位：${utmThreads} 哪一道植物料理曾彻底刷新你对鲜味的认知？`,
+          post_text: `${pInfo.threadsAngle}${isCombo ? ` 今晚同步搭配「${sInfo.plate}」。` : ""} 预约席位：${utmThreads} 哪一道植物料理曾彻底刷新你对鲜味的认知？`,
           hashtags: ["#第三种风味", "#主厨实验手记", "#TertiaDining"],
           cta_url: utmThreads
         }
@@ -3079,16 +3126,13 @@
       rationale =
         `Grounded directly in ${formatNumber(matchN)} archived public discussions (${formatPct(sharePct)} of active window across ${state.startDate}–${state.endDate}). ${pInfo.angle}` +
         (isCombo ? ` Paired with ${sInfo.plate}: ${sInfo.angle}` : "") +
-        ` Empirical anchor: ${pInfo.proof}` +
-        (steer.raw ? ` ${steer.directiveLine}` : "");
+        ` Empirical anchor: ${pInfo.proof}`;
 
       const leadTone = steer.poetic
         ? `Inside ${cityTag}candlelight, dinner slows back down to human breath.`
         : steer.bold
           ? `Zero compromise on depth—before glowing ${cityTag}white binchotan, even lifelong steakhouse regulars pause.`
           : `Beyond tired stereotypes lies an untouched culinary world of fire, fungi, and patience.`;
-
-      const steerNote = steer.raw ? `\n\nDirector’s lens: ${steer.directiveLine}` : "";
 
       channels = {
         ig_reels: {
@@ -3103,7 +3147,7 @@
             `08–12s: ${isCombo ? `Tableside transition presenting ${sInfo.plate} in hand-thrown moss stoneware.` : "Heavy brass spoon drawing a clean ribbon of reduction across warm stoneware and raw linen."}`,
             `12–15s: ${steer.dateNight ? "A Friday date-night couple clinking crystal glasses in the candlelit Truffle Night room. Title: Discover The Third Taste." : "A curious omnivore pausing in quiet delight at the first warm bite. Title: Tertia · The Third Taste."}`
           ],
-          caption: `${leadTone} At Tertia, ${featuredPlate} brings together 72-hour cellar aging, white charcoal heat, and candlelit serenity designed purely for appetite and wonder.${steerNote}\n\nReserve your evening table: ${utmReels}`,
+          caption: `${leadTone} At Tertia, ${featuredPlate} brings together 72-hour cellar aging, white charcoal heat, and candlelit serenity designed purely for appetite and wonder.\n\nReserve your evening table: ${utmReels}`,
           hashtags: ["#TheThirdTaste", "#DineInAPainting", "#FoodASMR", "#FineDining", "#CulinaryCraft"],
           cta_url: utmReels
         },
@@ -3112,7 +3156,7 @@
           target_persona: pInfo.persona,
           featured_plate: featuredPlate,
           title: steer.cityMatch ? `${steer.cityMatch} Dining Notes · ${pInfo.redTitle}` : pInfo.redTitle,
-          body: `${leadTone} Reading closely through ${formatNumber(matchN)} candid diner voices (${formatPct(sharePct)} voice share) revealed what people truly seek: unmistakable savory depth, warm hospitality, and an evening that leaves you energized rather than sluggish.\n\nAt Tertia, ${pInfo.angle}${isCombo ? ` Alongside ${sInfo.plate}, ${sInfo.angle}` : ""} Step through our carved walnut doors into a two-hour candlelit oil painting.${steerNote}\n\nBook your tasting menu: ${utmRed}`,
+          body: `${leadTone} Reading closely through ${formatNumber(matchN)} candid diner voices (${formatPct(sharePct)} voice share) revealed what people truly seek: unmistakable savory depth, warm hospitality, and an evening that leaves you energized rather than sluggish.\n\nAt Tertia, ${pInfo.angle}${isCombo ? ` Alongside ${sInfo.plate}, ${sInfo.angle}` : ""} Step through our carved walnut doors into a two-hour candlelit oil painting.\n\nBook your tasting menu: ${utmRed}`,
           carousel_frames: [
             "Frame 1 · Arrival: Carved walnut doors opening onto our candlelit Truffle Night sanctuary (#DineInAPainting).",
             `Frame 2 · Hero Course: Unretouched Leica documentary plate of ${pInfo.plate}.`,
@@ -3126,12 +3170,27 @@
           target_pain_point: targetLabel,
           target_persona: pInfo.persona,
           featured_plate: featuredPlate,
-          post_text: `${pInfo.threadsAngle}${steer.raw ? ` ${steer.directiveLine}` : ""}${isCombo ? ` Pairing it this week with ${sInfo.plate}.` : ""} Reserve: ${utmThreads} Which wild botanical or mushroom course first changed your mind?`,
+          post_text: `${pInfo.threadsAngle}${isCombo ? ` Pairing it this week with ${sInfo.plate}.` : ""} Reserve: ${utmThreads} Which wild botanical or mushroom course first changed your mind?`,
           hashtags: ["#TheThirdTaste", "#CulinaryCraft", "#TertiaDining"],
           cta_url: utmThreads
         }
       };
     }
+
+    const bpEntry = DISH_BLUEPRINTS[primaryTag.dishKey || "maitake"] || DISH_BLUEPRINTS.maitake;
+    const bp = bpEntry[isZh ? "zh" : "en"] || bpEntry.en;
+    const mediaPrompts = {
+      source: "template",
+      image_concept: isZh
+        ? `示例视觉（${pInfo.plate}）：连接 API 后，AI Agent 将结合您勾选的 ${formatNumber(matchN)} 条原帖与提示词自动定制生图 Prompt。`
+        : `Starter visual (${pInfo.plate}): Connect API so your AI Agent tailors a custom photo prompt from your ${formatNumber(matchN)} filtered posts + brief.`,
+      image_prompt: bp.photoPrompt,
+      video_concept: isZh
+        ? `示例动态（${pInfo.plate} · 9:16）：连接 API 后，AI Agent 将结合社媒原帖与您的要求自动生成视频与 ASMR 声效 Prompt。`
+        : `Starter motion (${pInfo.plate} · 9:16): Connect API so your AI Agent generates a bespoke video & ASMR prompt from your filtered posts + brief.`,
+      video_prompt: bp.videoPrompt,
+      shoot_tip: ""
+    };
 
     // Ensure 100% Brand Firewall cleanliness even if user typed a banned word in steering
     const sanitizeObj = (obj) => {
@@ -3153,8 +3212,10 @@
       targetSummary: targetLabel,
       theme,
       rationale,
+      agentNote: "",
       steeringNote: steer.raw,
-      channels
+      channels,
+      mediaPrompts
     });
   }
 
@@ -3166,6 +3227,7 @@
 
     const fb = document.getElementById("c3-steering-feedback");
     if (fb) {
+      fb.classList.remove("is-warn", "is-error");
       if (silent && !steeringText) {
         fb.hidden = true;
       } else {
@@ -3176,6 +3238,8 @@
             : dict().c3.freshFeedback(steeringText);
       }
     }
+    const noteEl = document.getElementById("c3-agent-note");
+    if (noteEl) noteEl.hidden = true;
 
     renderStrategySheet();
     if (!state.imagePromptEdited) syncImagePromptFromCampaign();
@@ -3342,6 +3406,101 @@
     }
   }
 
+  function buildFilteredSliceContext(limit = 10) {
+    const tags = getActiveTargetTags();
+    const topPosts = [...state.filteredRecords]
+      .sort((a, b) => b.e - a.e)
+      .slice(0, limit)
+      .map((r) => ({
+        date: r.d,
+        platform: r.src,
+        sentiment: r.s,
+        topics: r.t || [],
+        engagement: r.e,
+        quote: String(r.ev || r.txt || "").slice(0, 160)
+      }));
+    const winN = state.windowRecords.length || 1;
+    const matchN = state.filteredRecords.length;
+    return {
+      tags,
+      tagLabels: tags.map((t) => topicText(t.code).label),
+      matchN,
+      winN,
+      sharePct: ((matchN / winN) * 100).toFixed(1),
+      topPosts
+    };
+  }
+
+  async function callGeminiTextJson(model, prompt, apiKey) {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+    const makeCfg = (withThinking) => {
+      const cfg = { temperature: 0.72 };
+      if (model.startsWith("gemma-")) {
+        if (withThinking) cfg.thinkingConfig = { thinkingLevel: "minimal" };
+      } else {
+        cfg.responseMimeType = "application/json";
+        if (withThinking) {
+          cfg.thinkingConfig = { thinkingLevel: model === "gemini-helium" ? "minimal" : "low" };
+        }
+      }
+      return cfg;
+    };
+
+    const doFetch = async (withThinking) =>
+      fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey
+        },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: makeCfg(withThinking)
+        })
+      });
+
+    let resp = await doFetch(true);
+    if (resp.status === 400) {
+      const errTxt = await resp.text();
+      if (/thinking/i.test(errTxt)) {
+        resp = await doFetch(false);
+      } else {
+        throw new Error(`HTTP 400: ${errTxt.slice(0, 140)}`);
+      }
+    }
+    if (!resp.ok) {
+      const errTxt = await resp.text();
+      throw new Error(`HTTP ${resp.status}: ${errTxt.slice(0, 140)}`);
+    }
+    const payload = await resp.json();
+    const parts = payload?.candidates?.[0]?.content?.parts || [];
+    const nonThought = parts.filter((p) => p && typeof p.text === "string" && !p.thought);
+    const rawText = (nonThought.length ? nonThought[nonThought.length - 1].text : parts[parts.length - 1]?.text) || "";
+    return extractJsonPayload(rawText);
+  }
+
+  function showNeedKeyAgentPrompt() {
+    const d = dict();
+    const statusEl = document.getElementById("gemini-live-status");
+    if (statusEl) statusEl.textContent = d.c3.statusNeedKey;
+    const fb = document.getElementById("c3-steering-feedback");
+    if (fb) {
+      fb.hidden = false;
+      fb.classList.remove("is-error");
+      fb.classList.add("is-warn");
+      fb.textContent = d.c3.statusNeedKeyAgent;
+    }
+    const drawer = document.getElementById("gemini-live-drawer");
+    if (drawer) {
+      if (drawer.hidden) {
+        drawer.hidden = false;
+        document.getElementById("btn-toggle-gemini-drawer")?.setAttribute("aria-expanded", "true");
+      }
+      drawer.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    document.getElementById("gemini-api-key")?.focus();
+  }
+
   async function runLiveGeminiStrategy(isRefine = false) {
     const statusEl = document.getElementById("gemini-live-status");
     const modelSel = document.getElementById("gemini-model-select");
@@ -3349,47 +3508,72 @@
     const apiKey = getSessionGeminiKey();
 
     if (!state.localProxyAvailable && !apiKey) {
-      if (statusEl) statusEl.textContent = dict().c3.statusNeedKey;
-      const drawer = document.getElementById("gemini-live-drawer");
-      if (drawer && drawer.hidden) {
-        drawer.hidden = false;
-        document.getElementById("btn-toggle-gemini-drawer")?.setAttribute("aria-expanded", "true");
-      }
-      document.getElementById("gemini-api-key")?.focus();
+      showNeedKeyAgentPrompt();
       return;
     }
 
-    if (statusEl) statusEl.textContent = dict().c3.statusCalling(model);
     const fb = document.getElementById("c3-steering-feedback");
-    if (fb) {
-      fb.hidden = false;
-      fb.textContent = dict().c3.statusCalling(model);
-    }
+    const actionBtns = ["btn-refine-strategy", "btn-synthesize-strategy", "btn-run-live-gemini"]
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+    actionBtns.forEach((b) => {
+      b.disabled = true;
+    });
 
-    const tags = getActiveTargetTags();
+    let elapsed = 0;
+    const tick = () => {
+      const msg = elapsed > 0 ? dict().c3.statusCallingSec(model, elapsed) : dict().c3.statusCalling(model);
+      if (statusEl) statusEl.textContent = msg;
+      if (fb) {
+        fb.hidden = false;
+        fb.classList.remove("is-warn", "is-error");
+        fb.textContent = msg;
+      }
+    };
+    tick();
+    const timerId = setInterval(() => {
+      elapsed += 1;
+      tick();
+    }, 1000);
+
+    const ctx = buildFilteredSliceContext(15);
+    const tags = ctx.tags;
     const isZh = state.lang === "zh";
     const steeringText = (document.getElementById("director-steering-input")?.value || "").trim();
-    const top12 = [...state.filteredRecords]
-      .sort((a, b) => b.e - a.e)
-      .slice(0, 12)
-      .map((r) => ({ date: r.d, source: r.src, sentiment: r.s, quote: r.ev, engagement: r.e }));
     const domain = state.report?.site_domain || "https://tertia-dining.example.com";
     const prevBlock =
       isRefine && state.activeStrategy
-        ? `\nPREVIOUS CAMPAIGN JSON TO REFINE:\n${JSON.stringify(state.activeStrategy.channels)}\n`
+        ? `\nPREVIOUS DRAFT TO SUBSTANTIVELY REWRITE (apply the Director's new request deeply across headline, hook, angle, value framing, and media prompts):\n${JSON.stringify(state.activeStrategy.channels)}\n`
         : "";
 
-    const prompt = `You are Tertia Muse, editorial creative director for Tertia (Michelin 1-Star & Green Star plant-forward fine dining founded by Mianhua Wei).
-OUTPUT LANGUAGE: Write 100% in pure ${isZh ? "refined editorial Simplified Chinese (简体中文)" : "refined editorial English (ZERO Chinese characters)"}.
-Target diner signals: ${tags.map((t) => topicText(t.code).label).join(", ")}.
-Filtered slice: ${state.filteredRecords.length} posts out of ${state.windowRecords.length} (${state.startDate} to ${state.endDate}).
-Director custom steering instruction: ${steeringText || "Lead with warm candlelit appetite, 72-hour wild maitake craft, and effortless lightness."}
-Top anonymized diner quotes: ${JSON.stringify(top12)}
+    const prompt = `You are Tertia Muse, the dedicated in-house social media copywriting & visual director AI Agent for Tertia (Michelin 1-Star & Green Star plant-forward fine dining founded by Mianhua Wei).
+
+ACTIVE FILTERED SOCIAL LISTENING SLICE:
+- Date window: ${state.startDate} to ${state.endDate} (${ctx.matchN} matching posts / ${ctx.winN} total, ${ctx.sharePct}% share)
+- Selected topic signals: ${ctx.tagLabels.join(", ")}
+- Real anonymized diner comments from this exact filtered slice (directly address their actual concerns, praise, and phrasing):
+${JSON.stringify(ctx.topPosts)}
 ${prevBlock}
+DIRECTOR'S CUSTOM INSTRUCTION (HIGHEST PRIORITY):
+${steeringText || "Lead with warm candlelit appetite, 72-hour wild maitake craft, and effortless lightness."}
+
+CRITICAL COPYWRITING & VISUAL AGENT RULES:
+1. NEVER parrot, quote, or mention the Director's instruction as meta-commentary inside the social posts (NEVER write "已融合指令", "主理人定调注记", "per your instruction", or paste the raw prompt string verbatim into the post!).
+2. Substantively REWRITE the headlines, hooks, angles, value framing, featured dish/offering (for example: if asked to emphasize affordability/value, spotlight accessible Tertia Bistro plates, lunch courses, cellar pantry jars, and transparent craft-per-dollar value!), and CTAs across ALL THREE channels so the change is unmistakably tailored to BOTH the filtered diner comments AND the Director's instruction.
+3. Also act as Visual Director: synthesize BOTH the filtered diner comments AND the Director's instruction AND the copy you just wrote into bespoke, production-ready English prompts for:
+   - Nano Banana photorealistic editorial food photography ("media_prompts.image_prompt": Leica SL2-S 50mm f/1.4 documentary realism, lighting/setting matching the brief, authentic textures, zero CGI plastic sheen), and
+   - Gemini Omni 1.2 / Meta Muse 2 9:16 vertical short-form video ("media_prompts.video_prompt": concrete camera motion, culinary action, warm atmosphere, and authentic ASMR soundscape matching the IG Reels 0-2s hook and user brief).
+4. In "agent_note", write 1-2 short sentences addressed directly to the user explaining how you reshaped the copy and visual prompts for the filtered comments + instruction (this is displayed in the Agent reply box, NOT inside the posts).
+
+OUTPUT LANGUAGE:
+- Write "agent_note", "theme", "rationale", "channels", "media_prompts.image_concept", "media_prompts.video_concept", and "media_prompts.shoot_tip" 100% in pure ${isZh ? "refined editorial Simplified Chinese (简体中文)" : "refined editorial English (ZERO Chinese characters)"}.
+- Write "media_prompts.image_prompt" and "media_prompts.video_prompt" in vivid, precise cinematic English for optimal Nano Banana & Gemini Omni rendering.
+
 STRICT BRAND FIREWALL: NEVER use ANY of these 20 banned terms anywhere: ${BANNED_TERMS.join(", ")}.
 
 Return ONLY valid JSON matching this schema:
 {
+  "agent_note": "1-2 sentence reply from the Agent to the user explaining what angle & visual direction it crafted",
   "theme": "string",
   "rationale": "string",
   "channels": {
@@ -3419,6 +3603,13 @@ Return ONLY valid JSON matching this schema:
       "hashtags": ["#TheThirdTaste", "#CulinaryCraft"],
       "cta_url": "${domain}/?utm_source=threads&utm_medium=social&utm_campaign=tertia_live"
     }
+  },
+  "media_prompts": {
+    "image_concept": "1-sentence rationale in UI language explaining what the photo shows",
+    "image_prompt": "Detailed photorealistic English Leica SL2-S 50mm f/1.4 prompt ready for Nano Banana",
+    "video_concept": "1-sentence rationale in UI language explaining the 9:16 video motion + ASMR sound",
+    "video_prompt": "Detailed cinematic 9:16 English video + ASMR audio prompt ready for Gemini Omni",
+    "shoot_tip": "1-sentence practical shooting tip in UI language"
   }
 }`;
 
@@ -3432,7 +3623,7 @@ Return ONLY valid JSON matching this schema:
           headers,
           body: JSON.stringify({
             selected_tags: tags.map((t) => t.code),
-            top_quotes: top12,
+            top_quotes: ctx.topPosts,
             user_prompt: steeringText,
             language: state.lang,
             model,
@@ -3444,33 +3635,7 @@ Return ONLY valid JSON matching this schema:
         if (!resp.ok || data.ok === false) throw new Error(data.error || `HTTP ${resp.status}`);
         parsed = data.strategy || data;
       } else {
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-        const genCfg = { temperature: 0.65 };
-        if (model.startsWith("gemma-")) {
-          genCfg.thinkingConfig = { thinkingLevel: "minimal" };
-        } else {
-          genCfg.responseMimeType = "application/json";
-        }
-        const resp = await fetch(endpoint, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-goog-api-key": apiKey
-          },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: genCfg
-          })
-        });
-        if (!resp.ok) {
-          const errTxt = await resp.text();
-          throw new Error(`HTTP ${resp.status}: ${errTxt.slice(0, 140)}`);
-        }
-        const payload = await resp.json();
-        const parts = payload?.candidates?.[0]?.content?.parts || [];
-        const nonThought = parts.filter((p) => p && typeof p.text === "string" && !p.thought);
-        const rawText = (nonThought.length ? nonThought[nonThought.length - 1].text : parts[parts.length - 1]?.text) || "";
-        parsed = extractJsonPayload(rawText);
+        parsed = await callGeminiTextJson(model, prompt, apiKey);
       }
 
       // Deterministic Brand Firewall auto-repair on live LLM output
@@ -3479,10 +3644,29 @@ Return ONLY valid JSON matching this schema:
         parsed = JSON.parse(sanitizeFirewallTerms(JSON.stringify(parsed)));
       }
 
-      const targetLabel = tags.map((t) => topicText(t.code).label).join(" + ");
+      const targetLabel = ctx.tagLabels.join(" + ");
       ["ig_reels", "red_xiaohongshu", "threads"].forEach((k) => {
         if (parsed.channels?.[k]) parsed.channels[k].target_pain_point = targetLabel;
       });
+
+      const bp = activeBlueprint();
+      const rawMp = parsed.media_prompts || {};
+      const mediaPrompts = {
+        source: "agent",
+        image_concept:
+          rawMp.image_concept ||
+          (isZh
+            ? `AI Agent 已结合 ${ctx.matchN} 条原帖与您的要求生成专属写实生图 Prompt。`
+            : `AI Agent crafted a custom editorial photo prompt from your ${ctx.matchN} filtered posts + brief.`),
+        image_prompt: rawMp.image_prompt || bp.photoPrompt,
+        video_concept:
+          rawMp.video_concept ||
+          (isZh
+            ? `AI Agent 已结合 Reels 分镜与食客留言生成专属 9:16 音视频 Prompt。`
+            : `AI Agent crafted a custom 9:16 video & ASMR prompt aligned with your Reels hook + diner voices.`),
+        video_prompt: rawMp.video_prompt || bp.videoPrompt,
+        shoot_tip: rawMp.shoot_tip || ""
+      };
 
       state.revisionCount = isRefine ? state.revisionCount + 1 : 1;
       state.activeStrategy = {
@@ -3493,38 +3677,84 @@ Return ONLY valid JSON matching this schema:
         targetSummary: targetLabel,
         theme: parsed.theme || "Tertia Live Strategy",
         rationale: parsed.rationale || "",
+        agentNote: parsed.agent_note || "",
         steeringNote: steeringText,
-        channels: parsed.channels
+        channels: parsed.channels,
+        mediaPrompts
       };
 
       if (statusEl) statusEl.textContent = dict().c3.statusDone(model);
       if (fb) {
         fb.hidden = false;
+        fb.classList.remove("is-warn", "is-error");
         fb.textContent = dict().c3.statusDone(model);
       }
       renderStrategySheet();
-      if (!state.imagePromptEdited) syncImagePromptFromCampaign();
-      if (!state.videoPromptEdited) syncVideoPromptFromCampaign();
+      // Always hand off freshly generated Agent visual prompts directly into Banana & Omni studios
+      state.imagePromptEdited = false;
+      state.videoPromptEdited = false;
+      state.lastImageInteractionId = "";
+      syncImagePromptFromCampaign();
+      syncVideoPromptFromCampaign();
     } catch (err) {
       if (statusEl) statusEl.textContent = `ERROR: ${err.message}`;
       if (fb) {
         fb.hidden = false;
+        fb.classList.remove("is-warn");
+        fb.classList.add("is-error");
         fb.textContent = `ERROR: ${err.message}`;
       }
+    } finally {
+      clearInterval(timerId);
+      actionBtns.forEach((b) => {
+        b.disabled = false;
+      });
     }
+  }
+
+  function renderAgentMediaHandoff() {
+    const st = state.activeStrategy;
+    if (!st) return;
+    const d = dict();
+    const mp = st.mediaPrompts || {};
+    const isAgent = mp.source === "agent" || st.engineMode === "live_gemini";
+
+    const badge = document.getElementById("handoff-source-badge");
+    if (badge) {
+      badge.textContent = isAgent ? d.c3.handoffBadgeLive : d.c3.handoffBadgeSample;
+      badge.classList.toggle("is-live", isAgent);
+      badge.classList.toggle("is-sample", !isAgent);
+    }
+    setText("handoff-img-concept", mp.image_concept || "");
+    setText("handoff-img-prompt", mp.image_prompt || "");
+    setText("handoff-vid-concept", mp.video_concept || "");
+    setText("handoff-vid-prompt", mp.video_prompt || "");
   }
 
   function renderStrategySheet() {
     const st = state.activeStrategy;
     if (!st) return;
     const d = dict();
+    const isLive = st.engineMode === "live_gemini";
 
-    setText(
-      "c3-engine-stamp",
-      st.engineMode === "live_gemini"
+    const stampEl = document.getElementById("c3-engine-stamp");
+    if (stampEl) {
+      stampEl.textContent = isLive
         ? d.c3.engineLive(st.modelName || "gemini", st.revision)
-        : d.c3.engineOffline(st.revision)
-    );
+        : d.c3.engineOffline(st.revision);
+      stampEl.classList.toggle("is-live", isLive);
+      stampEl.classList.toggle("is-offline", !isLive);
+    }
+
+    const noteEl = document.getElementById("c3-agent-note");
+    if (noteEl) {
+      if (st.agentNote) {
+        noteEl.hidden = false;
+        noteEl.textContent = `${d.c3.agentNotePrefix} ${st.agentNote}`;
+      } else {
+        noteEl.hidden = true;
+      }
+    }
 
     const headerEl = document.getElementById("strategy-thesis-header");
     if (headerEl) {
@@ -3543,6 +3773,7 @@ Return ONLY valid JSON matching this schema:
     }
 
     renderStrategyChannelTab(state.activeChannel || "ig_reels");
+    renderAgentMediaHandoff();
   }
 
   function buildChannelCopyString(channelKey, ch) {
@@ -3746,13 +3977,165 @@ Return ONLY valid JSON matching this schema:
     return entry[state.lang] || entry.en;
   }
 
+  function pulsePromptInput(el) {
+    if (!el) return;
+    el.classList.remove("is-prompt-pulse");
+    void el.offsetWidth;
+    el.classList.add("is-prompt-pulse");
+    setTimeout(() => el.classList.remove("is-prompt-pulse"), 1400);
+  }
+
   function syncImagePromptFromCampaign() {
     const ta = document.getElementById("img-prompt-input");
     if (!ta) return;
-    const bp = activeBlueprint();
-    const steer = (document.getElementById("director-steering-input")?.value || "").trim();
-    ta.value = steer ? `${bp.photoPrompt} Creative nuance: ${sanitizeFirewallTerms(steer)}` : bp.photoPrompt;
+    const agentPrompt = (state.activeStrategy?.mediaPrompts?.image_prompt || "").trim();
+    if (agentPrompt) {
+      ta.value = agentPrompt;
+    } else {
+      const bp = activeBlueprint();
+      ta.value = bp.photoPrompt;
+    }
     state.imagePromptEdited = false;
+  }
+
+  async function handoffPromptToImageStudio({ autoGenerate = false } = {}) {
+    setImageStudioEnabled(true);
+    setImageSubmode("ai");
+    syncAllKeyInputs();
+    state.lastImageInteractionId = "";
+    state.imagePromptEdited = false;
+    syncImagePromptFromCampaign();
+    const card = document.getElementById("image-studio-card");
+    const ta = document.getElementById("img-prompt-input");
+    card?.scrollIntoView({ behavior: "smooth", block: "start" });
+    pulsePromptInput(ta);
+    setMediaStatus("img-status-line", dict().c3.handoffSentImg, false);
+    if (autoGenerate) {
+      await generatePhotorealisticImage(false);
+    }
+  }
+
+  async function handoffPromptToVideoStudio({ autoGenerate = false } = {}) {
+    setVideoStudioEnabled(true);
+    syncAllKeyInputs();
+    state.videoPromptEdited = false;
+    syncVideoPromptFromCampaign();
+    const card = document.getElementById("video-studio-card");
+    const ta = document.getElementById("vid-prompt-input");
+    card?.scrollIntoView({ behavior: "smooth", block: "start" });
+    pulsePromptInput(ta);
+    setMediaStatus("vid-status-line", dict().c3.handoffSentVid, false);
+    if (autoGenerate) {
+      await generateMotionVideo();
+    }
+  }
+
+  async function draftMediaPromptWithAgent(mediaType = "image") {
+    const isImg = mediaType === "image";
+    const statusId = isImg ? "img-status-line" : "vid-status-line";
+    const btnId = isImg ? "btn-ai-draft-img-prompt" : "btn-ai-draft-vid-prompt";
+    const taId = isImg ? "img-prompt-input" : "vid-prompt-input";
+    const apiKey = getSessionGeminiKey();
+
+    if (!state.localProxyAvailable && !apiKey) {
+      setMediaStatus(statusId, dict().img.needKey, true);
+      showNeedKeyAgentPrompt();
+      return;
+    }
+
+    const model = document.getElementById("gemini-model-select")?.value || "gemini-helium";
+    const btn = document.getElementById(btnId);
+    if (btn) btn.disabled = true;
+    setMediaStatus(statusId, isImg ? dict().img.aiDrafting(model) : dict().vid.aiDrafting(model), false);
+
+    try {
+      const ctx = buildFilteredSliceContext(12);
+      const isZh = state.lang === "zh";
+      const steeringText = (document.getElementById("director-steering-input")?.value || "").trim();
+      const ch = state.activeStrategy?.channels || {};
+      const activeCopy = isImg
+        ? `${ch.red_xiaohongshu?.title || ""} ${ch.red_xiaohongshu?.body || ""}`.slice(0, 600)
+        : `${ch.ig_reels?.hook_first_2s || ""} ${(ch.ig_reels?.shot_list_15s || []).join(" ")}`.slice(0, 600);
+
+      const prompt = isImg
+        ? `You are Tertia Muse's Visual Director Agent for Tertia (Michelin 1-Star & Green Star plant-forward fine dining by Mianhua Wei).
+Based on these real filtered social media comments (${ctx.matchN} posts, topics: ${ctx.tagLabels.join(", ")}):
+${JSON.stringify(ctx.topPosts)}
+And the Director's custom instruction: "${steeringText || "Warm candlelit editorial appetite appeal"}"
+And the active post copy: "${activeCopy}"
+
+Craft a bespoke, ultra-realistic English Nano Banana editorial food photography prompt (Leica SL2-S 50mm f/1.4, organic Kodak Portra 400 grain, authentic setting/lighting/plating directly answering the diner comments & Director's instruction, zero CGI plastic sheen).
+STRICT BRAND FIREWALL: Never use: ${BANNED_TERMS.join(", ")}.
+Return ONLY JSON: { "concept": "1-sentence rationale in ${isZh ? "Simplified Chinese" : "English"}", "prompt": "Detailed English photography prompt" }`
+        : `You are Tertia Muse's Motion Director Agent for Tertia (Michelin 1-Star & Green Star plant-forward fine dining by Mianhua Wei).
+Based on these real filtered social media comments (${ctx.matchN} posts, topics: ${ctx.tagLabels.join(", ")}):
+${JSON.stringify(ctx.topPosts)}
+And the Director's custom instruction: "${steeringText || "Warm candlelit 9:16 editorial culinary short film with real ASMR audio"}"
+And the active Reels storyboard: "${activeCopy}"
+
+Craft a bespoke, production-ready English 9:16 short-form video + native ASMR soundscape prompt for Gemini Omni 1.2 / Meta Muse 2 directly answering the diner comments & Director's instruction (concrete camera move, culinary action, natural warm light, tactile real sound, zero glossy CGI look).
+STRICT BRAND FIREWALL: Never use: ${BANNED_TERMS.join(", ")}.
+Return ONLY JSON: { "concept": "1-sentence rationale in ${isZh ? "Simplified Chinese" : "English"}", "prompt": "Detailed English 9:16 video + ASMR prompt" }`;
+
+      let parsed = null;
+      if (state.localProxyAvailable && !apiKey) {
+        const resp = await fetch("/api/studio/strategy", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            selected_tags: ctx.tags.map((t) => t.code),
+            top_quotes: ctx.topPosts,
+            user_prompt: steeringText,
+            language: state.lang,
+            model,
+            previous_strategy: state.activeStrategy?.channels || null,
+            site_domain: state.report?.site_domain || "https://tertia-dining.example.com"
+          })
+        });
+        const data = await resp.json();
+        if (!resp.ok || data.ok === false) throw new Error(data.error || `HTTP ${resp.status}`);
+        const mp = data.strategy?.media_prompts || data.media_prompts || {};
+        parsed = isImg
+          ? { concept: mp.image_concept || "", prompt: mp.image_prompt || "" }
+          : { concept: mp.video_concept || "", prompt: mp.video_prompt || "" };
+      } else {
+        parsed = await callGeminiTextJson(model, prompt, apiKey);
+      }
+
+      const cleanPrompt = sanitizeFirewallTerms(String(parsed?.prompt || "").trim());
+      const cleanConcept = sanitizeFirewallTerms(String(parsed?.concept || "").trim());
+      if (!cleanPrompt) throw new Error("Agent returned an empty prompt.");
+
+      if (state.activeStrategy) {
+        state.activeStrategy.mediaPrompts = state.activeStrategy.mediaPrompts || {};
+        state.activeStrategy.mediaPrompts.source = "agent";
+        if (isImg) {
+          state.activeStrategy.mediaPrompts.image_prompt = cleanPrompt;
+          if (cleanConcept) state.activeStrategy.mediaPrompts.image_concept = cleanConcept;
+        } else {
+          state.activeStrategy.mediaPrompts.video_prompt = cleanPrompt;
+          if (cleanConcept) state.activeStrategy.mediaPrompts.video_concept = cleanConcept;
+        }
+        renderAgentMediaHandoff();
+      }
+
+      const ta = document.getElementById(taId);
+      if (ta) {
+        ta.value = cleanPrompt;
+        pulsePromptInput(ta);
+      }
+      if (isImg) {
+        state.imagePromptEdited = false;
+        state.lastImageInteractionId = "";
+      } else {
+        state.videoPromptEdited = false;
+      }
+      setMediaStatus(statusId, isImg ? dict().img.aiDraftDone(model) : dict().vid.aiDraftDone(model), false);
+    } catch (err) {
+      setMediaStatus(statusId, `ERROR: ${err.message}`, true);
+    } finally {
+      if (btn) btn.disabled = false;
+    }
   }
 
   function setImageStudioEnabled(enabled) {
@@ -4197,11 +4580,16 @@ Return ONLY valid JSON matching this schema:
   function syncVideoPromptFromCampaign() {
     const ta = document.getElementById("vid-prompt-input");
     if (!ta) return;
-    const bp = activeBlueprint();
-    const reels = state.activeStrategy?.channels?.ig_reels;
-    ta.value = reels?.hook_first_2s
-      ? `${bp.videoPrompt} Editorial cue: ${reels.hook_first_2s}`
-      : bp.videoPrompt;
+    const agentPrompt = (state.activeStrategy?.mediaPrompts?.video_prompt || "").trim();
+    if (agentPrompt) {
+      ta.value = agentPrompt;
+    } else {
+      const bp = activeBlueprint();
+      const reels = state.activeStrategy?.channels?.ig_reels;
+      ta.value = reels?.hook_first_2s
+        ? `${bp.videoPrompt} Editorial cue: ${reels.hook_first_2s}`
+        : bp.videoPrompt;
+    }
     state.videoPromptEdited = false;
   }
 
@@ -4774,6 +5162,12 @@ Return ONLY valid JSON matching this schema:
     document.getElementById("director-steering-input")?.addEventListener("input", () => {
       document.querySelectorAll("#steering-quick-chips [data-steer-chip]").forEach((b) => b.classList.remove("is-active"));
     });
+    document.getElementById("director-steering-input")?.addEventListener("keydown", (evt) => {
+      if ((evt.metaKey || evt.ctrlKey) && evt.key === "Enter") {
+        evt.preventDefault();
+        runLiveGeminiStrategy(true);
+      }
+    });
 
     ["gemini-model-select", "img-model-select", "vid-model-select"].forEach((id) => {
       document.getElementById(id)?.addEventListener("change", () => {
@@ -4782,23 +5176,29 @@ Return ONLY valid JSON matching this schema:
     });
 
     document.getElementById("btn-synthesize-strategy")?.addEventListener("click", () => {
-      if (state.localProxyAvailable || getSessionGeminiKey()) {
-        runLiveGeminiStrategy(false);
-      } else {
-        synthesizeStrategy({ mode: "fresh" });
-      }
+      runLiveGeminiStrategy(false);
     });
 
     document.getElementById("btn-refine-strategy")?.addEventListener("click", () => {
-      if (state.localProxyAvailable || getSessionGeminiKey()) {
-        runLiveGeminiStrategy(true);
-      } else {
-        synthesizeStrategy({ mode: "refine" });
-      }
+      runLiveGeminiStrategy(true);
     });
 
     document.getElementById("btn-run-live-gemini")?.addEventListener("click", () => {
       runLiveGeminiStrategy(false);
+    });
+
+    // Agent-to-Studio Visual Prompt Handoff Buttons
+    document.getElementById("btn-handoff-to-banana")?.addEventListener("click", () => {
+      handoffPromptToImageStudio({ autoGenerate: false });
+    });
+    document.getElementById("btn-handoff-run-banana")?.addEventListener("click", () => {
+      handoffPromptToImageStudio({ autoGenerate: true });
+    });
+    document.getElementById("btn-handoff-to-omni")?.addEventListener("click", () => {
+      handoffPromptToVideoStudio({ autoGenerate: false });
+    });
+    document.getElementById("btn-handoff-run-omni")?.addEventListener("click", () => {
+      handoffPromptToVideoStudio({ autoGenerate: true });
     });
 
     document.querySelectorAll("#strategy-channel-tabs .ed-tab").forEach((btn) => {
@@ -4821,9 +5221,13 @@ Return ONLY valid JSON matching this schema:
         state.lastImageInteractionId = "";
       });
     });
+    document.getElementById("btn-ai-draft-img-prompt")?.addEventListener("click", () => {
+      draftMediaPromptWithAgent("image");
+    });
     document.getElementById("btn-sync-img-prompt")?.addEventListener("click", () => {
       state.lastImageInteractionId = "";
       syncImagePromptFromCampaign();
+      pulsePromptInput(document.getElementById("img-prompt-input"));
     });
     document.getElementById("btn-generate-image")?.addEventListener("click", () => generatePhotorealisticImage(false));
     document.getElementById("btn-edit-image")?.addEventListener("click", () => generatePhotorealisticImage(true));
@@ -4843,7 +5247,13 @@ Return ONLY valid JSON matching this schema:
     document.getElementById("vid-prompt-input")?.addEventListener("input", () => {
       state.videoPromptEdited = true;
     });
-    document.getElementById("btn-sync-vid-prompt")?.addEventListener("click", syncVideoPromptFromCampaign);
+    document.getElementById("btn-ai-draft-vid-prompt")?.addEventListener("click", () => {
+      draftMediaPromptWithAgent("video");
+    });
+    document.getElementById("btn-sync-vid-prompt")?.addEventListener("click", () => {
+      syncVideoPromptFromCampaign();
+      pulsePromptInput(document.getElementById("vid-prompt-input"));
+    });
     document.getElementById("btn-generate-video")?.addEventListener("click", generateMotionVideo);
     document.getElementById("btn-load-sample-video")?.addEventListener("click", loadSampleVideoProof);
   }

@@ -13,8 +13,8 @@
     type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23091714'/%3E%3Crect x='5' y='5' width='54' height='54' fill='none' stroke='%23c8a46b' stroke-width='2'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='28' fill='%23e5c996'%3ET%3C/text%3E%3C/svg%3E"
   />
-  <link rel="stylesheet" href="../css/fonts.css?v=20261225d" />
-  <link rel="stylesheet" href="agent-lab.css?v=20261225d" />
+  <link rel="stylesheet" href="../css/fonts.css?v=20261225e" />
+  <link rel="stylesheet" href="agent-lab.css?v=20261225e" />
 </head>
 <body>
   <!-- Full-screen WebGL GLSL dreamscape shader stage (exact Brand Homepage engine, zero dark fog) -->
@@ -532,10 +532,11 @@
                     </button>
                   </div>
                   <div class="steering-feedback-line" id="c3-steering-feedback" hidden></div>
+                  <div class="agent-reply-note" id="c3-agent-note" hidden></div>
                 </div>
               </aside>
 
-              <!-- RIGHT LIVE PREVIEW PANE: Channel Tabs + Title/Body/Storyboard + Collapsible Thesis & Quotes -->
+              <!-- RIGHT LIVE PREVIEW PANE: Channel Tabs + Title/Body/Storyboard + Agent Media Handoff + Collapsible Thesis & Quotes -->
               <div class="studio-preview-pane">
                 <div class="preview-top-bar">
                   <div class="sheet-tabs preview-channel-tabs" id="strategy-channel-tabs" role="tablist">
@@ -553,6 +554,38 @@
                 </div>
 
                 <div class="sheet-pad preview-channel-pad" id="strategy-channel-panel"></div>
+
+                <!-- Agent-to-Studio Visual Prompt Handoff (Banana Image & Omni Video) -->
+                <div class="agent-handoff-strip" id="agent-media-handoff">
+                  <div class="agent-handoff-head">
+                    <span class="eyebrow-ui ink-muted" data-i18n="c3.handoffTitle">Agent Visual Prompts · Handoff</span>
+                    <span class="handoff-source-badge is-sample" id="handoff-source-badge">TEMPLATE</span>
+                  </div>
+                  <div class="handoff-grid">
+                    <div class="handoff-card">
+                      <div class="handoff-card-top">
+                        <strong class="handoff-card-label" data-i18n="c3.handoffImgLabel">Image Prompt → Banana</strong>
+                        <div class="handoff-card-btns">
+                          <button type="button" class="handoff-link-btn" id="btn-handoff-to-banana" data-i18n="c3.handoffSendBanana">Send to Banana →</button>
+                          <button type="button" class="handoff-run-btn" id="btn-handoff-run-banana" data-i18n="c3.handoffRunBanana">Generate Photo</button>
+                        </div>
+                      </div>
+                      <p class="handoff-concept" id="handoff-img-concept"></p>
+                      <p class="handoff-prompt-preview" id="handoff-img-prompt"></p>
+                    </div>
+                    <div class="handoff-card">
+                      <div class="handoff-card-top">
+                        <strong class="handoff-card-label" data-i18n="c3.handoffVidLabel">Video Prompt → Omni</strong>
+                        <div class="handoff-card-btns">
+                          <button type="button" class="handoff-link-btn" id="btn-handoff-to-omni" data-i18n="c3.handoffSendOmni">Send to Omni →</button>
+                          <button type="button" class="handoff-run-btn" id="btn-handoff-run-omni" data-i18n="c3.handoffRunOmni">Generate Video</button>
+                        </div>
+                      </div>
+                      <p class="handoff-concept" id="handoff-vid-concept"></p>
+                      <p class="handoff-prompt-preview" id="handoff-vid-prompt"></p>
+                    </div>
+                  </div>
+                </div>
 
                 <!-- Collapsible Thesis & Real Diner Evidence Quotes (Zero clutter above the fold) -->
                 <details class="preview-anchor-details" id="c3-anchor-details">
@@ -659,7 +692,10 @@
 
                     <div class="prompt-field-head">
                       <label for="img-prompt-input" class="field-caption" data-i18n="img.promptLabel">Prompt</label>
-                      <button type="button" class="inline-text-link" id="btn-sync-img-prompt" data-i18n="img.syncPrompt">Sync Dish</button>
+                      <div class="prompt-head-actions">
+                        <button type="button" class="inline-text-link prompt-ai-draft-link" id="btn-ai-draft-img-prompt" data-i18n="img.aiDraftPrompt">AI Draft Prompt</button>
+                        <button type="button" class="inline-text-link" id="btn-sync-img-prompt" data-i18n="img.syncPrompt">Sync Agent</button>
+                      </div>
                     </div>
                     <textarea id="img-prompt-input" class="editorial-textarea editorial-textarea-sm" rows="4"></textarea>
 
@@ -830,7 +866,10 @@
 
                   <div class="prompt-field-head">
                     <label for="vid-prompt-input" class="field-caption" data-i18n="vid.promptLabel">Prompt</label>
-                    <button type="button" class="inline-text-link" id="btn-sync-vid-prompt" data-i18n="vid.syncPrompt">Sync Reels</button>
+                    <div class="prompt-head-actions">
+                      <button type="button" class="inline-text-link prompt-ai-draft-link" id="btn-ai-draft-vid-prompt" data-i18n="vid.aiDraftPrompt">AI Draft Prompt</button>
+                      <button type="button" class="inline-text-link" id="btn-sync-vid-prompt" data-i18n="vid.syncPrompt">Sync Agent</button>
+                    </div>
                   </div>
                   <textarea id="vid-prompt-input" class="editorial-textarea editorial-textarea-sm" rows="4"></textarea>
 
@@ -888,8 +927,8 @@
   <!-- Crisp Editorial Tooltip -->
   <div class="editorial-tooltip" id="editorial-tooltip" role="tooltip" hidden></div>
 
-  <script src="../js/webgl-shader-stage.js?v=20261225d"></script>
-  <script src="../js/motion-engine.js?v=20261225d"></script>
-  <script src="agent-lab.js?v=20261225d"></script>
+  <script src="../js/webgl-shader-stage.js?v=20261225e"></script>
+  <script src="../js/motion-engine.js?v=20261225e"></script>
+  <script src="agent-lab.js?v=20261225e"></script>
 </body>
 </html>

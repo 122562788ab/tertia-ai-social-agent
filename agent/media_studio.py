@@ -192,22 +192,34 @@ def synthesize_steered_strategy(
             f"{json.dumps(previous_strategy, ensure_ascii=False)[:3500]}\n"
         )
 
-    prompt = f"""You are Tertia Muse, the senior editorial social strategist for Tertia (Michelin 1-Star & Green Star plant-forward fine dining founded by Mianhua Wei).
-Target audience slice tags: {", ".join(selected_tags) if selected_tags else "GENERAL_DINING_VOICE"}
-Top anonymized real diner quotes from the active slice:
-{json.dumps(top_quotes[:12], ensure_ascii=False)}
+    prompt = f"""You are Tertia Muse, the dedicated in-house social media copywriting & visual director AI Agent for Tertia (Michelin 1-Star & Green Star plant-forward fine dining founded by Mianhua Wei).
+
+ACTIVE FILTERED SOCIAL LISTENING SLICE:
+- Target topic tags: {", ".join(selected_tags) if selected_tags else "GENERAL_DINING_VOICE"}
+- Real anonymized diner comments from this exact filtered slice (ground your angle, hooks, and visual framing in these real voices):
+{json.dumps(top_quotes[:15], ensure_ascii=False)}
 {refinement_block}
-DIRECTOR'S CUSTOM STEERING PROMPT (HIGHEST PRIORITY):
+DIRECTOR'S CUSTOM INSTRUCTION (HIGHEST PRIORITY):
 {user_prompt.strip() or "Emphasize warm candlelit hospitality, 72-hour wild mushroom & saffron craft, and effortless appetite appeal for the 96% omnivore/flexitarian audience."}
+
+CRITICAL COPYWRITING AGENT RULES:
+1. NEVER parrot, quote, or mention the Director's instruction as meta-commentary inside the social posts (NEVER write phrases like "per your instruction", "已融合指令", "主理人定调注记", or repeat the raw prompt string verbatim).
+2. Substantively REWRITE the headlines, hooks, storytelling angles, value framing, featured dish/format (e.g., spotlighting accessible Tertia Bistro plates, lunch courses, cellar pantry jars, transparent value-per-craft when asked about affordability/value), and CTAs across ALL THREE channels so the copy authentically delivers what the Director asked while directly answering the filtered diner comments.
+3. Also act as Visual Director: based on BOTH the filtered diner comments AND the Director's instruction AND the copy you just wrote, craft bespoke, production-ready English prompts for:
+   - Nano Banana photorealistic editorial food photography (`media_prompts.image_prompt`: Leica SL2-S 50mm f/1.4 documentary realism, natural lighting matching the brief, authentic textures, zero CGI/plastic sheen), and
+   - Gemini Omni 1.2 / Meta Muse 2 9:16 vertical short-form video (`media_prompts.video_prompt`: concrete camera movement, warm lighting, culinary action, and authentic ASMR soundscape matching the IG Reels 0-2s hook and user brief).
+4. Explain briefly in `agent_note` (1-2 sentences addressed to the Director, NOT inside the post copy) how you adapted the copy and visual prompts to the filtered comments and custom instruction.
 
 LANGUAGE RULE:
 {lang_directive}
+(Exception: keep `media_prompts.image_prompt` and `media_prompts.video_prompt` in vivid, precise cinematic English for best Nano Banana & Gemini Omni rendering quality, while writing `media_prompts.image_concept`, `media_prompts.video_concept`, `media_prompts.shoot_tip`, and `agent_note` in the active UI language.)
 
 STRICT 20-TERM BRAND FIREWALL — NEVER use any of these banned terms anywhere in your JSON:
 {", ".join(banned)}
 
 Return ONLY valid JSON with this exact schema:
 {{
+  "agent_note": "1-2 sentence summary to the Director explaining the copy & visual angle chosen",
   "theme": "string",
   "rationale": "string",
   "featured_dish": "string",
@@ -238,25 +250,48 @@ Return ONLY valid JSON with this exact schema:
       "hashtags": ["#TheThirdTaste", "#CulinaryCraft"],
       "cta_url": "{site_domain}/?utm_source=threads&utm_medium=social&utm_campaign=tertia_studio"
     }}
+  }},
+  "media_prompts": {{
+    "image_concept": "1-sentence explanation in UI language of how this photo answers the diner comments + user brief",
+    "image_prompt": "Detailed photorealistic English Leica SL2-S 50mm f/1.4 photography prompt ready for Nano Banana",
+    "video_concept": "1-sentence explanation in UI language of the 9:16 video motion + ASMR concept",
+    "video_prompt": "Detailed cinematic 9:16 English video + native ASMR sound prompt ready for Gemini Omni / Meta Muse",
+    "shoot_tip": "1-sentence practical real-world shooting tip in UI language"
   }}
 }}"""
 
     url = f"{GEMINI_API_BASE}/models/{model}:generateContent"
-    gen_cfg: dict[str, Any] = {"maxOutputTokens": 8192}
+    gen_cfg: dict[str, Any] = {"maxOutputTokens": 8192, "temperature": 0.72}
     if model.startswith("gemma-"):
         gen_cfg["thinkingConfig"] = {"thinkingLevel": "minimal"}
     else:
         gen_cfg["responseMimeType"] = "application/json"
+        gen_cfg["thinkingConfig"] = {"thinkingLevel": "minimal" if model == "gemini-helium" else "low"}
 
-    resp = _http_json(
-        url,
-        payload={
-            "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": gen_cfg,
-        },
-        headers={"x-goog-api-key": key},
-        timeout=60,
-    )
+    try:
+        resp = _http_json(
+            url,
+            payload={
+                "contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": gen_cfg,
+            },
+            headers={"x-goog-api-key": key},
+            timeout=90,
+        )
+    except RuntimeError as exc:
+        if "400" in str(exc) and "thinking" in str(exc).lower() and "thinkingConfig" in gen_cfg:
+            gen_cfg.pop("thinkingConfig", None)
+            resp = _http_json(
+                url,
+                payload={
+                    "contents": [{"parts": [{"text": prompt}]}],
+                    "generationConfig": gen_cfg,
+                },
+                headers={"x-goog-api-key": key},
+                timeout=90,
+            )
+        else:
+            raise
     parts = resp.get("candidates", [{}])[0].get("content", {}).get("parts", [])
     text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
     parsed = json.loads(_strip_json_fences(text))
