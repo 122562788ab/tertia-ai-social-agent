@@ -62,20 +62,20 @@ jobs:
           REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
           TERTIA_SITE_DOMAIN: ${{ vars.TERTIA_SITE_DOMAIN || 'https://tertia-dining.example.com' }}
         run: |
-          ARGS=""
+          ARGS="--mode daily"
           if [ "${{ inputs.compare_prompts }}" = "true" ]; then
-            ARGS="--compare-prompts"
+            ARGS="$ARGS --compare-prompts"
           fi
-          python3 -m agent.run_pipeline $ARGS
+          python3 -u -m agent.run_pipeline $ARGS
 
-      - name: Commit refreshed live report & anonymized dataset
+      - name: Commit refreshed live report & persistent archive
         run: |
           git config user.name "Tertia Muse Bot"
           git config user.email "bot@tertia-muse.local"
-          git add data/raw data/processed data/audit site/data/latest-report.json
+          git add data/archive data/raw data/processed data/audit site/data/latest-report.json
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "chore(agent): daily social listening & targeted campaign update ($(date -u +%Y-%m-%d))"
+            git commit -m "chore(agent): daily incremental corpus & targeted campaign update ($(date -u +%Y-%m-%d))"
             git push
           fi

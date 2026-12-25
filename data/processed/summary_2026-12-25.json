@@ -1,0 +1,842 @@
+{
+  "run_date": "2026-12-25",
+  "mode": "30d",
+  "archive_state": {
+    "updated_at_utc": "2026-12-25T10:08:57.931564+00:00",
+    "total_archived": 674,
+    "analyzed_count": 674,
+    "pending_analysis_count": 0,
+    "date_coverage": {
+      "earliest_published_date": "2026-11-25",
+      "latest_published_date": "2026-12-25"
+    },
+    "source_counts": {
+      "mastodon": 466,
+      "hn_algolia": 63,
+      "lemmy": 67,
+      "food_rss": 78
+    },
+    "ingest_mode_counts": {
+      "30d_window": 674
+    },
+    "prompt_version_counts": {
+      "v2.1": 674
+    },
+    "tag_counts_all_analyzed": {
+      "OTHER_IRRELEVANT": 635,
+      "FLAVOR_WONDER_PRAISE": 16,
+      "FAKE_MEAT_FATIGUE": 13,
+      "PRICE_VALUE_CONCERN": 3,
+      "PREACHY_LABEL_BACKLASH": 6,
+      "DATE_NIGHT_DOUBT": 1
+    }
+  },
+  "stats": {
+    "total_posts_fetched": 674,
+    "relevant_posts": 39,
+    "irrelevant_filtered": 635,
+    "noise_ratio_pct": 94.2,
+    "sarcasm_detected_count": 1,
+    "sarcasm_rate_pct": 2.6,
+    "sentiment_distribution": {
+      "positive": {
+        "count": 18,
+        "pct": 46.2
+      },
+      "neutral": {
+        "count": 6,
+        "pct": 15.4
+      },
+      "negative": {
+        "count": 15,
+        "pct": 38.5
+      }
+    },
+    "source_distribution": {
+      "mastodon": 466,
+      "hn_algolia": 63,
+      "lemmy": 67,
+      "food_rss": 78
+    },
+    "engagement_summary": {
+      "mean": 5.23,
+      "median": 2,
+      "max": 36,
+      "mean_to_median_ratio": 2.62
+    },
+    "tag_breakdown": [
+      {
+        "tag": "FLAVOR_WONDER_PRAISE",
+        "count": 16,
+        "share_of_relevant_pct": 41.0,
+        "mean_engagement": 7.0,
+        "median_engagement": 2.0,
+        "top_quotes": [
+          {
+            "post_id": "mstdn_117730603063716848",
+            "source": "mastodon",
+            "author_anon": "mstdn_485539df",
+            "published_date": "2026-12-04",
+            "quote": "bellissimo ristorante stellato Michelin situato in cima ad un palazzo da cui si può vedere tutta la via di Helsinki. Purtroppo il meteo non era un granché ma il cibo era ottimo",
+            "sentiment": "positive",
+            "is_sarcasm": false,
+            "engagement_total": 36
+          },
+          {
+            "post_id": "mstdn_117728344167086505",
+            "source": "mastodon",
+            "author_anon": "mstdn_3bf8ea74",
+            "published_date": "2026-12-04",
+            "quote": "it’s so good that it’s the ONLY thing that’s on the menu. One of the best meals I’ve ever had",
+            "sentiment": "positive",
+            "is_sarcasm": false,
+            "engagement_total": 34
+          },
+          {
+            "post_id": "mstdn_117714050499070564",
+            "source": "mastodon",
+            "author_anon": "mstdn_1aca99b4",
+            "published_date": "2026-12-02",
+            "quote": "They cook down really creamy and taste like there's added fat",
+            "sentiment": "positive",
+            "is_sarcasm": false,
+            "engagement_total": 13
+          },
+          {
+            "post_id": "mstdn_117748595926702629",
+            "source": "mastodon",
+            "author_anon": "mstdn_d3263bad",
+            "published_date": "2026-12-08",
+            "quote": "crisped and browned nicely with a very pleasant nutty flavor that surprised me",
+            "sentiment": "positive",
+            "is_sarcasm": false,
+            "engagement_total": 8
+          }
+        ]
+      },
+      {
+        "tag": "FAKE_MEAT_FATIGUE",
+        "count": 13,
+        "share_of_relevant_pct": 33.3,
+        "mean_engagement": 4.38,
+        "median_engagement": 2,
+        "top_quotes": [
+          {
+            "post_id": "lemmy_c_27285686",
+            "source": "lemmy",
+            "author_anon": "lemmy_cc8a02d8",
+            "published_date": "2026-12-09",
+            "quote": "Progress in fake meat technology?",
+            "sentiment": "neutral",
+            "is_sarcasm": false,
+            "engagement_total": 23
+          },
+          {
+            "post_id": "lemmy_c_27267553",
+            "source": "lemmy",
+            "author_anon": "lemmy_c74b0871",
+            "published_date": "2026-12-09",
+            "quote": "never been able to cook it and not hate it",
+            "sentiment": "negative",
+            "is_sarcasm": false,
+            "engagement_total": 15
+          },
+          {
+            "post_id": "lemmy_c_27313005",
+            "source": "lemmy",
+            "author_anon": "lemmy_3e938dc0",
+            "published_date": "2026-12-11",
+            "quote": "They killed a lot of animals (hundreds) to get their fake blood stuff certified",
+            "sentiment": "negative",
+            "is_sarcasm": false,
+            "engagement_total": 6
+          },
+          {
+            "post_id": "lemmy_c_27499494",
+            "source": "lemmy",
+            "author_anon": "lemmy_24725500",
+            "published_date": "2026-12-20",
+            "quote": "try to make my fake meat sliders shitty on purpose though",
+            "sentiment": "negative",
+            "is_sarcasm": false,
+            "engagement_total": 3
+          }
+        ]
+      },
+      {
+        "tag": "PREACHY_LABEL_BACKLASH",
+        "count": 6,
+        "share_of_relevant_pct": 15.4,
+        "mean_engagement": 4.67,
+        "median_engagement": 1.5,
+        "top_quotes": [
+          {
+            "post_id": "mstdn_117753750769508526",
+            "source": "mastodon",
+            "author_anon": "mstdn_e8936f36",
+            "published_date": "2026-12-09",
+            "quote": "recognizing veganism as a protected worldview under Norwegian law",
+            "sentiment": "neutral",
+            "is_sarcasm": false,
+            "engagement_total": 23
+          },
+          {
+            "post_id": "lemmy_c_27325355",
+            "source": "lemmy",
+            "author_anon": "lemmy_a503ec3c",
+            "published_date": "2026-12-11",
+            "quote": "receives more hate and vitriol than people who eat meat 5-10 times a day",
+            "sentiment": "negative",
+            "is_sarcasm": false,
+            "engagement_total": 2
+          },
+          {
+            "post_id": "hn_50748131",
+            "source": "hn_algolia",
+            "author_anon": "hn_0cadfe13",
+            "published_date": "2026-12-03",
+            "quote": "Asking people to \"go vegan\" works on ~1% of the global population",
+            "sentiment": "negative",
+            "is_sarcasm": false,
+            "engagement_total": 2
+          },
+          {
+            "post_id": "hn_50941958",
+            "source": "hn_algolia",
+            "author_anon": "hn_f48d2e7d",
+            "published_date": "2026-12-17",
+            "quote": "I guess you're a vegan without leather shoes or car seats",
+            "sentiment": "negative",
+            "is_sarcasm": true,
+            "engagement_total": 1
+          }
+        ]
+      },
+      {
+        "tag": "PRICE_VALUE_CONCERN",
+        "count": 3,
+        "share_of_relevant_pct": 7.7,
+        "mean_engagement": 1.0,
+        "median_engagement": 1,
+        "top_quotes": [
+          {
+            "post_id": "hn_50680522",
+            "source": "hn_algolia",
+            "author_anon": "hn_406b0e72",
+            "published_date": "2026-11-28",
+            "quote": "Michelin-starred restaurants are not overpriced places for evil elites",
+            "sentiment": "positive",
+            "is_sarcasm": false,
+            "engagement_total": 2
+          },
+          {
+            "post_id": "mstdn_117832097268027024",
+            "source": "mastodon",
+            "author_anon": "mstdn_80e831b4",
+            "published_date": "2026-12-22",
+            "quote": "thoroughly unimpressed, especially because it's so fucking expensive",
+            "sentiment": "negative",
+            "is_sarcasm": false,
+            "engagement_total": 1
+          },
+          {
+            "post_id": "rss_a4f93fa241",
+            "source": "food_rss",
+            "author_anon": "media_google_news_plant_dining_30d",
+            "published_date": "2026-12-09",
+            "quote": "Why So Many Plant-Based Restaurants Across the Country Are Disappearing",
+            "sentiment": "negative",
+            "is_sarcasm": false,
+            "engagement_total": 0
+          }
+        ]
+      },
+      {
+        "tag": "DATE_NIGHT_DOUBT",
+        "count": 1,
+        "share_of_relevant_pct": 2.6,
+        "mean_engagement": 4.0,
+        "median_engagement": 4,
+        "top_quotes": [
+          {
+            "post_id": "lemmy_c_27349848",
+            "source": "lemmy",
+            "author_anon": "lemmy_ab79e9ed",
+            "published_date": "2026-12-12",
+            "quote": "steered a much larger group's choice to a place amenable to what we want to eat",
+            "sentiment": "negative",
+            "is_sarcasm": false,
+            "engagement_total": 4
+          }
+        ]
+      }
+    ],
+    "top_pain_points": [
+      "FAKE_MEAT_FATIGUE",
+      "PREACHY_LABEL_BACKLASH"
+    ],
+    "pain_point_ranking": [
+      {
+        "tag": "FAKE_MEAT_FATIGUE",
+        "count": 13,
+        "share_of_relevant_pct": 33.3,
+        "mean_engagement": 4.38,
+        "median_engagement": 2,
+        "top_quotes": [
+          {
+            "post_id": "lemmy_c_27285686",
+            "source": "lemmy",
+            "author_anon": "lemmy_cc8a02d8",
+            "published_date": "2026-12-09",
+            "quote": "Progress in fake meat technology?",
+            "sentiment": "neutral",
+            "is_sarcasm": false,
+            "engagement_total": 23
+          },
+          {
+            "post_id": "lemmy_c_27267553",
+            "source": "lemmy",
+            "author_anon": "lemmy_c74b0871",
+            "published_date": "2026-12-09",
+            "quote": "never been able to cook it and not hate it",
+            "sentiment": "negative",
+            "is_sarcasm": false,
+            "engagement_total": 15
+          },
+          {
+            "post_id": "lemmy_c_27313005",
+            "source": "lemmy",
+            "author_anon": "lemmy_3e938dc0",
+            "published_date": "2026-12-11",
+            "quote": "They killed a lot of animals (hundreds) to get their fake blood stuff certified",
+            "sentiment": "negative",
+            "is_sarcasm": false,
+            "engagement_total": 6
+          },
+          {
+            "post_id": "lemmy_c_27499494",
+            "source": "lemmy",
+            "author_anon": "lemmy_24725500",
+            "published_date": "2026-12-20",
+            "quote": "try to make my fake meat sliders shitty on purpose though",
+            "sentiment": "negative",
+            "is_sarcasm": false,
+            "engagement_total": 3
+          }
+        ]
+      },
+      {
+        "tag": "PREACHY_LABEL_BACKLASH",
+        "count": 6,
+        "share_of_relevant_pct": 15.4,
+        "mean_engagement": 4.67,
+        "median_engagement": 1.5,
+        "top_quotes": [
+          {
+            "post_id": "mstdn_117753750769508526",
+            "source": "mastodon",
+            "author_anon": "mstdn_e8936f36",
+            "published_date": "2026-12-09",
+            "quote": "recognizing veganism as a protected worldview under Norwegian law",
+            "sentiment": "neutral",
+            "is_sarcasm": false,
+            "engagement_total": 23
+          },
+          {
+            "post_id": "lemmy_c_27325355",
+            "source": "lemmy",
+            "author_anon": "lemmy_a503ec3c",
+            "published_date": "2026-12-11",
+            "quote": "receives more hate and vitriol than people who eat meat 5-10 times a day",
+            "sentiment": "negative",
+            "is_sarcasm": false,
+            "engagement_total": 2
+          },
+          {
+            "post_id": "hn_50748131",
+            "source": "hn_algolia",
+            "author_anon": "hn_0cadfe13",
+            "published_date": "2026-12-03",
+            "quote": "Asking people to \"go vegan\" works on ~1% of the global population",
+            "sentiment": "negative",
+            "is_sarcasm": false,
+            "engagement_total": 2
+          },
+          {
+            "post_id": "hn_50941958",
+            "source": "hn_algolia",
+            "author_anon": "hn_f48d2e7d",
+            "published_date": "2026-12-17",
+            "quote": "I guess you're a vegan without leather shoes or car seats",
+            "sentiment": "negative",
+            "is_sarcasm": true,
+            "engagement_total": 1
+          }
+        ]
+      },
+      {
+        "tag": "PRICE_VALUE_CONCERN",
+        "count": 3,
+        "share_of_relevant_pct": 7.7,
+        "mean_engagement": 1.0,
+        "median_engagement": 1,
+        "top_quotes": [
+          {
+            "post_id": "hn_50680522",
+            "source": "hn_algolia",
+            "author_anon": "hn_406b0e72",
+            "published_date": "2026-11-28",
+            "quote": "Michelin-starred restaurants are not overpriced places for evil elites",
+            "sentiment": "positive",
+            "is_sarcasm": false,
+            "engagement_total": 2
+          },
+          {
+            "post_id": "mstdn_117832097268027024",
+            "source": "mastodon",
+            "author_anon": "mstdn_80e831b4",
+            "published_date": "2026-12-22",
+            "quote": "thoroughly unimpressed, especially because it's so fucking expensive",
+            "sentiment": "negative",
+            "is_sarcasm": false,
+            "engagement_total": 1
+          },
+          {
+            "post_id": "rss_a4f93fa241",
+            "source": "food_rss",
+            "author_anon": "media_google_news_plant_dining_30d",
+            "published_date": "2026-12-09",
+            "quote": "Why So Many Plant-Based Restaurants Across the Country Are Disappearing",
+            "sentiment": "negative",
+            "is_sarcasm": false,
+            "engagement_total": 0
+          }
+        ]
+      },
+      {
+        "tag": "DATE_NIGHT_DOUBT",
+        "count": 1,
+        "share_of_relevant_pct": 2.6,
+        "mean_engagement": 4.0,
+        "median_engagement": 4,
+        "top_quotes": [
+          {
+            "post_id": "lemmy_c_27349848",
+            "source": "lemmy",
+            "author_anon": "lemmy_ab79e9ed",
+            "published_date": "2026-12-12",
+            "quote": "steered a much larger group's choice to a place amenable to what we want to eat",
+            "sentiment": "negative",
+            "is_sarcasm": false,
+            "engagement_total": 4
+          }
+        ]
+      }
+    ]
+  },
+  "time_series": [
+    {
+      "date": "2026-11-25",
+      "total": 10,
+      "relevant": 0,
+      "negative": 0,
+      "positive": 0,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 0
+    },
+    {
+      "date": "2026-11-26",
+      "total": 11,
+      "relevant": 0,
+      "negative": 0,
+      "positive": 0,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 0
+    },
+    {
+      "date": "2026-11-27",
+      "total": 7,
+      "relevant": 0,
+      "negative": 0,
+      "positive": 0,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 0
+    },
+    {
+      "date": "2026-11-28",
+      "total": 11,
+      "relevant": 2,
+      "negative": 0,
+      "positive": 2,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 1,
+      "preachy": 0,
+      "flavor_praise": 1
+    },
+    {
+      "date": "2026-11-29",
+      "total": 5,
+      "relevant": 0,
+      "negative": 0,
+      "positive": 0,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 0
+    },
+    {
+      "date": "2026-11-30",
+      "total": 9,
+      "relevant": 0,
+      "negative": 0,
+      "positive": 0,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 0
+    },
+    {
+      "date": "2026-12-01",
+      "total": 15,
+      "relevant": 1,
+      "negative": 0,
+      "positive": 1,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 1
+    },
+    {
+      "date": "2026-12-02",
+      "total": 11,
+      "relevant": 2,
+      "negative": 0,
+      "positive": 1,
+      "fake_meat": 1,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 1
+    },
+    {
+      "date": "2026-12-03",
+      "total": 19,
+      "relevant": 2,
+      "negative": 1,
+      "positive": 0,
+      "fake_meat": 1,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 1,
+      "flavor_praise": 0
+    },
+    {
+      "date": "2026-12-04",
+      "total": 21,
+      "relevant": 3,
+      "negative": 1,
+      "positive": 2,
+      "fake_meat": 1,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 2
+    },
+    {
+      "date": "2026-12-05",
+      "total": 15,
+      "relevant": 1,
+      "negative": 0,
+      "positive": 1,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 1
+    },
+    {
+      "date": "2026-12-06",
+      "total": 9,
+      "relevant": 0,
+      "negative": 0,
+      "positive": 0,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 0
+    },
+    {
+      "date": "2026-12-07",
+      "total": 13,
+      "relevant": 0,
+      "negative": 0,
+      "positive": 0,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 0
+    },
+    {
+      "date": "2026-12-08",
+      "total": 31,
+      "relevant": 1,
+      "negative": 0,
+      "positive": 1,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 1
+    },
+    {
+      "date": "2026-12-09",
+      "total": 25,
+      "relevant": 7,
+      "negative": 3,
+      "positive": 2,
+      "fake_meat": 3,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 1,
+      "preachy": 1,
+      "flavor_praise": 2
+    },
+    {
+      "date": "2026-12-10",
+      "total": 31,
+      "relevant": 3,
+      "negative": 0,
+      "positive": 3,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 3
+    },
+    {
+      "date": "2026-12-11",
+      "total": 37,
+      "relevant": 3,
+      "negative": 3,
+      "positive": 0,
+      "fake_meat": 2,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 1,
+      "flavor_praise": 0
+    },
+    {
+      "date": "2026-12-12",
+      "total": 24,
+      "relevant": 2,
+      "negative": 2,
+      "positive": 0,
+      "fake_meat": 1,
+      "cold_salad": 0,
+      "date_night": 1,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 0
+    },
+    {
+      "date": "2026-12-13",
+      "total": 20,
+      "relevant": 0,
+      "negative": 0,
+      "positive": 0,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 0
+    },
+    {
+      "date": "2026-12-14",
+      "total": 25,
+      "relevant": 0,
+      "negative": 0,
+      "positive": 0,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 0
+    },
+    {
+      "date": "2026-12-15",
+      "total": 34,
+      "relevant": 0,
+      "negative": 0,
+      "positive": 0,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 0
+    },
+    {
+      "date": "2026-12-16",
+      "total": 32,
+      "relevant": 0,
+      "negative": 0,
+      "positive": 0,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 0
+    },
+    {
+      "date": "2026-12-17",
+      "total": 27,
+      "relevant": 1,
+      "negative": 1,
+      "positive": 0,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 1,
+      "flavor_praise": 0
+    },
+    {
+      "date": "2026-12-18",
+      "total": 30,
+      "relevant": 1,
+      "negative": 1,
+      "positive": 0,
+      "fake_meat": 1,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 0
+    },
+    {
+      "date": "2026-12-19",
+      "total": 30,
+      "relevant": 2,
+      "negative": 0,
+      "positive": 1,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 1,
+      "flavor_praise": 1
+    },
+    {
+      "date": "2026-12-20",
+      "total": 29,
+      "relevant": 5,
+      "negative": 2,
+      "positive": 3,
+      "fake_meat": 2,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 1,
+      "flavor_praise": 2
+    },
+    {
+      "date": "2026-12-21",
+      "total": 33,
+      "relevant": 0,
+      "negative": 0,
+      "positive": 0,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 0
+    },
+    {
+      "date": "2026-12-22",
+      "total": 41,
+      "relevant": 1,
+      "negative": 1,
+      "positive": 0,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 1,
+      "preachy": 0,
+      "flavor_praise": 0
+    },
+    {
+      "date": "2026-12-23",
+      "total": 31,
+      "relevant": 2,
+      "negative": 0,
+      "positive": 1,
+      "fake_meat": 1,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 1
+    },
+    {
+      "date": "2026-12-24",
+      "total": 30,
+      "relevant": 0,
+      "negative": 0,
+      "positive": 0,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 0
+    },
+    {
+      "date": "2026-12-25",
+      "total": 8,
+      "relevant": 0,
+      "negative": 0,
+      "positive": 0,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 0
+    }
+  ]
+}

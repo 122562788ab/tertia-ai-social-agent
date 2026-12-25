@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Tertia Muse — Live AI Social Marketing Lab. Multi-source public social listening, four-stage analytical confirmation gate, and targeted campaign synthesis for Tertia by Mianhua Wei."
+  />
+  <title>Tertia Muse — AI Marketing Lab | Mianhua Wei · Brand Showcase</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23081F1B'/%3E%3Crect x='5' y='5' width='54' height='54' fill='none' stroke='%23c8a46b' stroke-width='2'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='28' fill='%23e5c996'%3ET%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="../css/fonts.css" />
+  <link rel="stylesheet" href="agent-lab.css" />
+</head>
+<body>
+  <!-- Subtle painted forest backdrop & analog print grain -->
+  <div class="lab-sanctuary-bg" aria-hidden="true"></div>
+  <div class="analog-grain-overlay" aria-hidden="true"></div>
+
+  <!-- Top Editorial Masthead -->
+  <header class="editorial-masthead" id="lab-top-nav">
+    <div class="masthead-left">
+      <a href="../index.html" class="masthead-back-link" title="Return to Tertia Brand Monograph">
+        <span class="back-arrow" aria-hidden="true">&larr;</span>
+        <span>Brand Monograph</span>
+      </a>
+      <span class="masthead-vsep" aria-hidden="true"></span>
+      <a href="#lab-top" class="masthead-brand">
+        <span class="masthead-monogram">T</span>
+        <span class="masthead-wordmark">Tertia Muse</span>
+        <span class="masthead-subtag">AI Marketing Lab</span>
+      </a>
+    </div>
+
+    <nav class="masthead-index" aria-label="Lab Section Navigation">
+      <a href="#section-overview"><span>I.</span> Listening</a>
+      <a href="#section-confirmation"><span>II.</span> Confirmation</a>
+      <a href="#section-evidence"><span>III.</span> Evidence</a>
+      <a href="#section-campaigns"><span>IV.</span> Campaigns</a>
+      <a href="#section-methodology"><span>V.</span> Replicability</a>
+    </nav>
+
+    <div class="masthead-actions">
+      <span class="masthead-founder-meta">Mianhua Wei · ID 0005927</span>
+      <button type="button" class="hairline-btn" id="btn-refresh-report" title="Reload latest-report.json">
+        Refresh Report
+      </button>
+    </div>
+  </header>
+
+  <main id="lab-top" class="lab-main">
+    <!-- ======================================================================
+         MASTHEAD HERO & LIVE PIPELINE STATUS STRIP
+         ====================================================================== -->
+    <section class="lab-hero container">
+      <div class="lab-hero-top">
+        <div class="act-index-row">
+          <span class="act-roman">TERTIA MUSE</span>
+          <span class="hairline-rule"></span>
+          <span class="eyebrow-mono">LIVE AI SOCIAL LISTENING &amp; TARGETED CAMPAIGN LAB</span>
+        </div>
+        <div class="lab-hero-split">
+          <div>
+            <h1 class="display-serif lab-hero-title">From Real Diner Signals to<br />Appetite-First Craft.</h1>
+            <p class="lab-hero-lead">
+              An automated social intelligence agent built for <strong>Tertia</strong> (Mianhua Wei · Founder Portfolio &amp; Brand Showcase · ID 0005927). Every daily run ingests public dining discussions, filters off-topic noise, verifies claims through a deterministic four-stage analytical gate, and drafts channel-ready campaigns with zero preachy guilt.
+            </p>
+          </div>
+          <div class="lab-hero-seal">
+            <span class="mono-micro">AGENT STATUS</span>
+            <strong class="display-serif" id="hero-run-mode">Loading Telemetry...</strong>
+            <span class="mono-micro" id="hero-schema-meta">FETCHING ../data/latest-report.json</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Pipeline Status Strip -->
+      <div class="exhibition-colophon" id="live-status-strip" aria-label="Live Agent Telemetry Strip">
+        <div class="colophon-top-rule">
+          <span class="mono-label">LIVE PIPELINE TELEMETRY · AUTOMATED CLOSED LOOP</span>
+          <span class="mono-label" id="status-live-indicator">SYNCHRONIZING REPORT...</span>
+        </div>
+        <div class="status-columns">
+          <div class="status-cell">
+            <span class="mono-micro">CADENCE</span>
+            <strong id="stat-cadence">—</strong>
+            <span class="status-sub mono" id="stat-cadence-sub">—</span>
+          </div>
+          <div class="status-cell">
+            <span class="mono-micro">LAST RUN (UTC)</span>
+            <strong class="mono" id="stat-last-run">—</strong>
+            <span class="status-sub mono" id="stat-run-date">—</span>
+          </div>
+          <div class="status-cell">
+            <span class="mono-micro">ACTIVE MODEL ROUTING</span>
+            <strong class="mono" id="stat-model-s1">—</strong>
+            <span class="status-sub mono" id="stat-model-s2">—</span>
+          </div>
+          <div class="status-cell">
+            <span class="mono-micro">TOTAL ARCHIVED CORPUS</span>
+            <strong id="stat-corpus-total">—</strong>
+            <span class="status-sub mono" id="stat-corpus-sub">—</span>
+          </div>
+          <div class="status-cell">
+            <span class="mono-micro">30-DAY COVERAGE</span>
+            <strong id="stat-coverage">—</strong>
+            <span class="status-sub mono" id="stat-coverage-sub">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Graceful file:// / fetch error banner (hidden when JSON loads cleanly) -->
+      <div class="monograph-sheet fetch-fallback-card" id="fetch-fallback-card" hidden>
+        <span class="reg-tick tl"></span>
+        <span class="reg-tick tr"></span>
+        <span class="reg-tick bl"></span>
+        <span class="reg-tick br"></span>
+        <div class="sheet-body">
+          <span class="mono-micro">LOCAL ACCESS NOTICE · STATIC DATA FETCH BLOCKED</span>
+          <h2 class="display-serif sheet-title" style="margin-top:6px;">Serve Over Local HTTP or Load Report JSON Manually</h2>
+          <p class="fallback-desc" id="fallback-error-msg">
+            Browsers restrict reading <code>../data/latest-report.json</code> when opened directly via the <code>file://</code> protocol.
+          </p>
+          <div class="fallback-actions">
+            <div class="fallback-cmd-box">
+              <span class="mono-micro">RUN LOCAL SERVER</span>
+              <code>python3 -m http.server 8000 --directory site</code>
+            </div>
+            <label class="editorial-outline-btn file-upload-label">
+              <span>Load latest-report.json Locally</span>
+              <input type="file" id="manual-json-input" accept=".json,application/json" hidden />
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Dynamic Content Container -->
+    <div id="lab-content-root" class="lab-content-root">
+      <!-- ====================================================================
+           SECTION I · DATABASE & LISTENING OVERVIEW KPIs + CHARTS + SOURCES
+           ==================================================================== -->
+      <section class="lab-section container" id="section-overview">
+        <div class="section-header">
+          <div class="act-index-row">
+            <span class="act-roman">SECTION I</span>
+            <span class="hairline-rule"></span>
+            <span class="eyebrow-mono">SOCIAL LISTENING CORPUS &amp; SIGNAL TELEMETRY</span>
+          </div>
+          <h2 class="display-serif section-display-title">Database &amp; Listening Overview</h2>
+          <p class="section-lead">
+            Multi-source ingestion across Hacker News, Mastodon, Lemmy, and culinary RSS feeds—separating genuine restaurant &amp; dining pain points from off-topic noise before any campaign copy is authored.
+          </p>
+        </div>
+
+        <!-- 6-Cell KPI Ledger -->
+        <div class="monograph-sheet kpi-sheet">
+          <span class="reg-tick tl"></span>
+          <span class="reg-tick tr"></span>
+          <span class="reg-tick bl"></span>
+          <span class="reg-tick br"></span>
+          <div class="kpi-ledger-grid" id="kpi-ledger-grid"></div>
+        </div>
+
+        <!-- Charts Spread: Pain-Point Bar Chart + Sentiment Bar | 30-Day Time-Series Chart -->
+        <div class="charts-spread-grid">
+          <article class="monograph-sheet chart-sheet">
+            <span class="reg-tick tl"></span>
+            <span class="reg-tick tr"></span>
+            <div class="sheet-header-bar">
+              <div>
+                <span class="mono-micro">TAXONOMY DISTRIBUTION · CLICK ANY BAR TO FILTER EVIDENCE</span>
+                <h3 class="display-serif chart-sheet-title">Pain-Point &amp; Theme Breakdown</h3>
+              </div>
+              <span class="mono-status-tag" id="tag-count-badge">—</span>
+            </div>
+            <div class="chart-canvas-wrap" id="painpoint-chart-wrap"></div>
+
+            <!-- Sentiment Breakdown Strip -->
+            <div class="sentiment-strip-wrap">
+              <div class="sentiment-strip-header">
+                <span class="mono-micro">SENTIMENT POLARITY (RELEVANT DINER DISCUSSIONS)</span>
+                <span class="mono-micro" id="sarcasm-rate-pill">SARCASM: 0.0%</span>
+              </div>
+              <div class="sentiment-bar-track" id="sentiment-bar-track" role="img" aria-label="Sentiment distribution bar"></div>
+              <div class="sentiment-legend" id="sentiment-legend"></div>
+            </div>
+          </article>
+
+          <article class="monograph-sheet chart-sheet">
+            <span class="reg-tick tl"></span>
+            <span class="reg-tick tr"></span>
+            <div class="sheet-header-bar">
+              <div>
+                <span class="mono-micro">LONGITUDINAL ARCHIVE · ROLLING 30-DAY WINDOW</span>
+                <h3 class="display-serif chart-sheet-title">Daily Listening &amp; Pain-Point Trend</h3>
+              </div>
+              <span class="mono-status-tag" id="timeseries-span-badge">—</span>
+            </div>
+            <div class="chart-canvas-wrap" id="timeseries-chart-wrap"></div>
+            <div class="timeseries-legend" id="timeseries-legend"></div>
+          </article>
+        </div>
+
+        <!-- Source Health Table + Archive Database Coverage -->
+        <div class="monograph-sheet sources-sheet">
+          <span class="reg-tick tl"></span>
+          <span class="reg-tick tr"></span>
+          <span class="reg-tick bl"></span>
+          <span class="reg-tick br"></span>
+          <div class="sheet-header-bar">
+            <div>
+              <span class="mono-micro">INGESTION HEALTH &amp; PERSISTENT ARCHIVE</span>
+              <h3 class="display-serif chart-sheet-title">Public Data Sources &amp; SQLite Archive Coverage</h3>
+            </div>
+            <span class="mono-status-tag" id="sources-active-badge">—</span>
+          </div>
+          <div class="sources-layout">
+            <div class="sources-table-scroll">
+              <table class="editorial-table" id="sources-health-table">
+                <thead>
+                  <tr>
+                    <th>Source Adapter</th>
+                    <th>Status</th>
+                    <th class="num-col">Run Fetched</th>
+                    <th class="num-col">Corpus Share</th>
+                    <th>Collection Note</th>
+                  </tr>
+                </thead>
+                <tbody id="sources-health-tbody"></tbody>
+              </table>
+            </div>
+            <aside class="archive-coverage-box" id="archive-coverage-box"></aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION II · ANALYTICAL CONFIRMATION GATE (CORE ACADEMIC HIGHLIGHT)
+           ==================================================================== -->
+      <section class="lab-section container" id="section-confirmation">
+        <div class="section-header">
+          <div class="act-index-row">
+            <span class="act-roman">SECTION II</span>
+            <span class="hairline-rule"></span>
+            <span class="eyebrow-mono">METHODOLOGICAL RIGOR &amp; DETERMINISTIC VERIFICATION</span>
+          </div>
+          <h2 class="display-serif section-display-title">Analytical Confirmation Gate</h2>
+          <p class="section-lead">
+            AI agents fail academically when treated as black-box generators. Every Tertia Muse cycle must pass four auditable verification gates—checking verbatim grounding, engagement skew, prompt iteration + human audit, and brand-voice compliance.
+          </p>
+        </div>
+
+        <div class="confirmation-grid">
+          <!-- Gate I: Verbatim Evidence Grounding -->
+          <article class="monograph-sheet gate-card" id="gate-grounding">
+            <span class="reg-tick tl"></span>
+            <span class="reg-tick tr"></span>
+            <div class="gate-card-head">
+              <span class="mono-micro">GATE I · ZERO-HALLUCINATION CHECK</span>
+              <span class="gate-seal" id="gate-grounding-seal">—</span>
+            </div>
+            <h3 class="display-serif gate-title">Verbatim Evidence Grounding</h3>
+            <div class="gate-hero-metric" id="gate-grounding-metric">—</div>
+            <p class="gate-desc" id="gate-grounding-desc"></p>
+            <div class="gate-kv-list" id="gate-grounding-kv"></div>
+          </article>
+
+          <!-- Gate II: Tukey IQR Engagement Skew -->
+          <article class="monograph-sheet gate-card" id="gate-skew">
+            <span class="reg-tick tl"></span>
+            <span class="reg-tick tr"></span>
+            <div class="gate-card-head">
+              <span class="mono-micro">GATE II · ROBUST OUTLIER DIAGNOSTIC</span>
+              <span class="gate-seal" id="gate-skew-seal">—</span>
+            </div>
+            <h3 class="display-serif gate-title">Tukey IQR Engagement Skew</h3>
+            <div class="gate-skew-compare" id="gate-skew-compare"></div>
+            <p class="gate-recommendation" id="gate-skew-rec"></p>
+            <div class="gate-kv-list" id="gate-skew-kv"></div>
+          </article>
+
+          <!-- Gate III: Prompt v1 vs v2/v2.1 + Human Audit + Shuba Salad Callout -->
+          <article class="monograph-sheet gate-card gate-card-wide" id="gate-prompt">
+            <span class="reg-tick tl"></span>
+            <span class="reg-tick tr"></span>
+            <span class="reg-tick bl"></span>
+            <span class="reg-tick br"></span>
+            <div class="gate-card-head">
+              <span class="mono-micro">GATE III · ABLATION BENCHMARK &amp; HUMAN-IN-THE-LOOP AUDIT</span>
+              <span class="gate-seal" id="gate-prompt-seal">—</span>
+            </div>
+            <h3 class="display-serif gate-title">Prompt v1 vs. v2 / v2.1 Comparison &amp; Human Audit</h3>
+            <div class="prompt-gate-grid">
+              <div class="prompt-table-col" id="gate-prompt-table-wrap"></div>
+              <div class="human-audit-col" id="gate-human-audit-wrap"></div>
+            </div>
+            <!-- Real Empirical Audit Discovery: Shuba Salad Home Recipe -->
+            <div class="audit-discovery-callout" id="shuba-audit-callout"></div>
+          </article>
+
+          <!-- Gate IV: Self-Healing Brand Firewall -->
+          <article class="monograph-sheet gate-card gate-card-wide" id="gate-firewall">
+            <span class="reg-tick tl"></span>
+            <span class="reg-tick tr"></span>
+            <div class="gate-card-head">
+              <span class="mono-micro">GATE IV · ANTI-PREACHY VOICE ENFORCEMENT</span>
+              <span class="gate-seal" id="gate-firewall-seal">—</span>
+            </div>
+            <h3 class="display-serif gate-title">Self-Healing Brand Firewall</h3>
+            <div class="firewall-layout" id="gate-firewall-body"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION III · INTERACTIVE ANONYMIZED EVIDENCE EXPLORER
+           ==================================================================== -->
+      <section class="lab-section container" id="section-evidence">
+        <div class="section-header">
+          <div class="act-index-row">
+            <span class="act-roman">SECTION III</span>
+            <span class="hairline-rule"></span>
+            <span class="eyebrow-mono">PRIVACY-PRESERVING VERBATIM CORPUS</span>
+          </div>
+          <h2 class="display-serif section-display-title">Anonymized Evidence Explorer</h2>
+          <p class="section-lead">
+            Inspect the exact anonymized public excerpts powering Tertia Muse’s insights. All handles are SHA-256 hashed; every highlighted quote is verified verbatim against its raw source text.
+          </p>
+        </div>
+
+        <div class="monograph-sheet evidence-sheet">
+          <span class="reg-tick tl"></span>
+          <span class="reg-tick tr"></span>
+          <span class="reg-tick bl"></span>
+          <span class="reg-tick br"></span>
+
+          <div class="evidence-controls">
+            <div class="filter-group">
+              <span class="mono-micro">FILTER BY PAIN-POINT TAG</span>
+              <div class="filter-pills-row" id="evidence-tag-filters" role="tablist"></div>
+            </div>
+            <div class="filter-group-secondary">
+              <div class="filter-group">
+                <span class="mono-micro">FILTER BY SOURCE</span>
+                <div class="filter-pills-row" id="evidence-source-filters"></div>
+              </div>
+              <div class="evidence-search-wrap">
+                <label for="evidence-search-input" class="mono-micro">SEARCH EXCERPTS</label>
+                <input
+                  type="search"
+                  id="evidence-search-input"
+                  class="editorial-search-input"
+                  placeholder="Keyword, quote, or anon handle..."
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="evidence-status-bar">
+            <span class="mono-micro" id="evidence-count-readout">Showing 0 excerpts</span>
+            <button type="button" class="text-reset-btn" id="btn-reset-evidence-filters" hidden>
+              Reset All Filters
+            </button>
+          </div>
+
+          <div class="evidence-cards-grid" id="evidence-cards-grid"></div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION IV · TARGETED MULTI-PLATFORM CAMPAIGN OUTPUTS (TERTIA MUSE)
+           ==================================================================== -->
+      <section class="lab-section container" id="section-campaigns">
+        <div class="section-header">
+          <div class="act-index-row">
+            <span class="act-roman">SECTION IV</span>
+            <span class="hairline-rule"></span>
+            <span class="eyebrow-mono">STAGE 2 CREATIVE SYNTHESIS · TERTIA MUSE</span>
+          </div>
+          <h2 class="display-serif section-display-title">Targeted Multi-Platform Campaigns</h2>
+          <p class="section-lead">
+            Directly countering the top verified diner objections with warm, sensory storytelling anchored to Tertia’s Michelin signature plates and UTM-tracked reservation links.
+          </p>
+        </div>
+
+        <!-- Campaign Strategy Banner -->
+        <div class="campaign-theme-banner" id="campaign-theme-banner"></div>
+
+        <!-- Channel Tabs Sheet -->
+        <div class="monograph-sheet campaign-sheet">
+          <span class="reg-tick tl"></span>
+          <span class="reg-tick tr"></span>
+          <span class="reg-tick bl"></span>
+          <span class="reg-tick br"></span>
+
+          <div class="sheet-tabs" id="campaign-tabs" role="tablist">
+            <button type="button" class="ed-tab active" role="tab" aria-selected="true" data-channel="ig_reels">
+              I · Instagram Reels (15s ASMR Shot-List)
+            </button>
+            <button type="button" class="ed-tab" role="tab" aria-selected="false" data-channel="red_xiaohongshu">
+              II · RED / Lifestyle (#DineInAPainting Carousel)
+            </button>
+            <button type="button" class="ed-tab" role="tab" aria-selected="false" data-channel="threads">
+              III · Threads (Chef’s Lab Note)
+            </button>
+          </div>
+
+          <div class="sheet-body" id="campaign-channel-panel"></div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION V · STUDENT REPLICABILITY & METHODOLOGY FOOTER
+           ==================================================================== -->
+      <section class="lab-section container" id="section-methodology">
+        <div class="section-header">
+          <div class="act-index-row">
+            <span class="act-roman">SECTION V</span>
+            <span class="hairline-rule"></span>
+            <span class="eyebrow-mono">NO-CODE / LOW-CODE PEDAGOGICAL BLUEPRINT</span>
+          </div>
+          <h2 class="display-serif section-display-title">Student Replicability &amp; Methodology</h2>
+          <p class="section-lead">
+            While this live site runs on Python, SQLite, and GitHub Actions for automated publishing, any non-coding marketing student can replicate the exact same four-stage closed loop in under 30 minutes using Make.com, n8n, or Google Gemini Gems.
+          </p>
+        </div>
+
+        <!-- 4-Step Student Replicability Architecture -->
+        <div class="monograph-sheet replicability-sheet">
+          <span class="reg-tick tl"></span>
+          <span class="reg-tick tr"></span>
+          <span class="reg-tick bl"></span>
+          <span class="reg-tick br"></span>
+          <div class="sheet-header-bar">
+            <div>
+              <span class="mono-micro">CLOSED-LOOP ARCHITECTURE · ZERO-CODE EQUIVALENT STACK</span>
+              <h3 class="display-serif chart-sheet-title">Four-Step Workflow Blueprint (Make.com · n8n · Gemini Gem)</h3>
+            </div>
+            <span class="mono-status-tag">OPEN METHODOLOGY · REPLICABLE</span>
+          </div>
+          <div class="replicability-grid">
+            <div class="rep-step">
+              <div class="rep-step-head">
+                <span class="rep-roman">STEP 01</span>
+                <span class="mono-micro">MAKE.COM HTTP / RSS</span>
+              </div>
+              <h4 class="display-serif">Scheduled Multi-Source Ingestion</h4>
+              <p>
+                Configure a daily Cron trigger in <strong>Make.com</strong> or <strong>n8n</strong> pulling free public RSS feeds, Mastodon/Lemmy tags, and HN Algolia JSON queries into a Google Sheet or Airtable archive—deduplicating by post ID and hashing usernames for privacy.
+              </p>
+            </div>
+            <div class="rep-step">
+              <div class="rep-step-head">
+                <span class="rep-roman">STEP 02</span>
+                <span class="mono-micro">GEMINI FLASH ANALYST</span>
+              </div>
+              <h4 class="display-serif">Taxonomy Tagging &amp; Noise Filtering</h4>
+              <p>
+                Pass batched posts into a structured <strong>Google Gemini Gem</strong> (or n8n Gemini node) using Prompt v2.1: classify against Tertia’s 7-tag taxonomy, exclude home recipes &amp; off-topic chatter, detect sarcasm, and extract an exact verbatim quote.
+              </p>
+            </div>
+            <div class="rep-step">
+              <div class="rep-step-head">
+                <span class="rep-roman">STEP 03</span>
+                <span class="mono-micro">DETERMINISTIC GATE</span>
+              </div>
+              <h4 class="display-serif">Analytical Confirmation &amp; Firewall</h4>
+              <p>
+                Insert a simple Sheet formula or Make/n8n filter node before creative generation: confirm the extracted quote appears verbatim in the source text, check median vs. mean engagement for viral skew, and scan drafts against the 20 banned preachy/fake-meat terms.
+              </p>
+            </div>
+            <div class="rep-step">
+              <div class="rep-step-head">
+                <span class="rep-roman">STEP 04</span>
+                <span class="mono-micro">TERTIA MUSE GEM</span>
+              </div>
+              <h4 class="display-serif">Targeted Copy &amp; UTM Dispatch</h4>
+              <p>
+                Feed the top verified pain points plus <code>tertia_brand_bible.json</code> into a creative <strong>Gemini Gem</strong> to draft 15s Instagram Reels scripts, RED carousels, and Threads notes—auto-appending channel UTM booking URLs into Notion, Slack, or this static lab page.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- APA 7th Edition & Academic Integrity Sheet -->
+        <div class="monograph-sheet apa-lab-sheet">
+          <span class="reg-tick tl"></span>
+          <span class="reg-tick tr"></span>
+          <div class="sheet-header-bar">
+            <div>
+              <span class="mono-micro">RESEARCH ETHICS &amp; EMPIRICAL FOUNDATION</span>
+              <h3 class="display-serif chart-sheet-title">APA 7th Edition Citations &amp; Data Governance</h3>
+            </div>
+            <span class="mono-status-tag">APA 7TH · HANGING INDENT</span>
+          </div>
+          <p class="apa-governance-note">
+            <strong>Data Privacy &amp; Academic Ethics:</strong> Tertia Muse collects only publicly accessible discussions via official unauthenticated APIs and RSS feeds. Author identifiers are irreversibly pseudonymized via salted SHA-256 hashing prior to dashboard export; no private profiles, scraped logins, or personal contact data are stored. Strategic brand claims are grounded in peer-reviewed science and verified industry literature:
+          </p>
+          <div class="apa-list" role="list">
+            <div class="apa-item" role="listitem">
+              Ferrier, M. (2025, February 14). “Butter is a perception”: Inside the UK’s first plant-based Michelin-starred restaurant. <em>The Guardian</em>. <a href="https://www.theguardian.com/food/2025/feb/14/butter-is-a-perception-inside-the-uks-first-plant-based-michelin-starred-restaurant" target="_blank" rel="noopener noreferrer">https://www.theguardian.com/food/2025/feb/14/butter-is-a-perception-inside-the-uks-first-plant-based-michelin-starred-restaurant</a>
+            </div>
+            <div class="apa-item" role="listitem">
+              Opeepl. (2026). <em>The rise of plant-based consumers in 2026: Youth Pulse Wave 5 insights on label-free flexitarian habits</em>. Opeepl Consumer Insights. <a href="https://www.opeepl.com/blog/the-rise-of-plant-based-consumers-in-2025" target="_blank" rel="noopener noreferrer">https://www.opeepl.com/blog/the-rise-of-plant-based-consumers-in-2025</a>
+            </div>
+            <div class="apa-item" role="listitem">
+              Poore, J., &amp; Nemecek, T. (2018). Reducing food’s environmental impacts through producers and consumers. <em>Science</em>, <em>360</em>(6392), 987–992. <a href="https://doi.org/10.1126/science.aaq0216" target="_blank" rel="noopener noreferrer">https://doi.org/10.1126/science.aaq0216</a>
+            </div>
+            <div class="apa-item" role="listitem">
+              Scarborough, P., Clark, M., Cobiac, L., Papier, K., Knuppel, A., Lynch, J., Harrington, R., Key, T., &amp; Springmann, M. (2023). Vegans, vegetarians, fish-eaters and meat-eaters in the UK show discrepant environmental impacts. <em>Nature Food</em>, <em>4</em>(7), 565–574. <a href="https://doi.org/10.1038/s43016-023-00795-w" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/s43016-023-00795-w</a>
+            </div>
+            <div class="apa-item" role="listitem">
+              The Good Food Institute. (2025). <em>Plant-based retail market overview: Purchase dynamics and flexitarian household expenditure</em>. The Good Food Institute. <a href="https://gfi.org/marketresearch/" target="_blank" rel="noopener noreferrer">https://gfi.org/marketresearch/</a>
+            </div>
+            <div class="apa-item" role="listitem">
+              Tukey, J. W. (1977). <em>Exploratory data analysis</em>. Addison-Wesley.
+            </div>
+          </div>
+        </div>
+
+        <!-- Colophon Footer -->
+        <footer class="colophon-footer">
+          <p>MIANHUA WEI · FOUNDER PORTFOLIO &amp; BRAND SHOWCASE · ID 0005927  |  TERTIA MUSE AI MARKETING LAB  |  APA 7TH EDITION</p>
+          <div class="footer-links">
+            <a href="../index.html" class="footer-link-brass">&larr; RETURN TO BRAND MONOGRAPH</a>
+            <a href="#lab-top" class="footer-link-ivory">TOP &uarr;</a>
+          </div>
+        </footer>
+      </section>
+    </div>
+  </main>
+
+  <!-- Interactive Chart Tooltip -->
+  <div class="editorial-tooltip" id="editorial-tooltip" role="tooltip" hidden></div>
+
+  <script src="agent-lab.js"></script>
+</body>
+</html>

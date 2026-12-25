@@ -1,0 +1,2733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tertia Muse — TA Sharing &amp; Discussion Demo | Mianhua Wei (0005927)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Tertia Brand Palette — Neo-Renaissance x Swiss Editorial */
+      --truffle: #081F1B;
+      --truffle-deep: #04120F;
+      --truffle-elev: #0E2B26;
+      --linen: #F3EEE4;
+      --linen-warm: #E9E1D2;
+      --linen-card: #FAF7F1;
+      --gold: #C8A46B;
+      --gold-ink: #8A6932;
+      --moss: #354F36;
+      --moss-soft: rgba(53, 79, 54, 0.13);
+      --apricot: #EED5C5;
+      --rust: #A24936;
+
+      --ink-dark: #12221E;
+      --ink-muted: #4C5D57;
+      --ink-light: #F3EEE4;
+      --ink-light-muted: rgba(243, 238, 228, 0.74);
+      --rule-dark: rgba(200, 164, 107, 0.28);
+      --rule-light: rgba(8, 31, 27, 0.16);
+
+      --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --slide-w: 1280px;
+      --slide-h: 720px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--truffle-deep);
+      color: var(--ink-light);
+      font-family: var(--font-sans);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #viewport {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 45%, rgba(20, 52, 45, 0.45) 0%, rgba(4, 18, 15, 1) 75%);
+    }
+
+    #deck-stage {
+      position: relative;
+      width: var(--slide-w);
+      height: var(--slide-h);
+      transform-origin: center center;
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(200, 164, 107, 0.22);
+      background: var(--truffle);
+      overflow: hidden;
+    }
+
+    /* Slide Canvas */
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: var(--slide-w);
+      height: var(--slide-h);
+      padding: 34px 54px 36px 54px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(6px);
+      transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.3s;
+      overflow: hidden;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+      z-index: 2;
+    }
+
+    .slide--dark { background-color: var(--truffle); color: var(--ink-light); }
+    .slide--light { background-color: var(--linen); color: var(--ink-dark); }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid var(--rule-dark);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .slide--light::before { border-color: rgba(8, 31, 27, 0.12); }
+    .slide > * { position: relative; z-index: 1; }
+
+    /* Typography Primitives */
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .slide--light .eyebrow { color: var(--gold-ink); }
+
+    .slide-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding-bottom: 13px;
+      border-bottom: 1px solid var(--rule-dark);
+      gap: 20px;
+      flex-shrink: 0;
+    }
+
+    .slide--light .slide-header { border-bottom-color: var(--rule-light); }
+
+    .slide-title {
+      font-family: var(--font-display);
+      font-size: 34px;
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      margin-top: 4px;
+    }
+
+    .slide-subtitle-pill {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      padding: 5px 11px;
+      border: 1px solid var(--rule-dark);
+      color: var(--apricot);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .slide--light .slide-subtitle-pill {
+      border-color: var(--rule-light);
+      color: var(--moss);
+      background: rgba(53, 79, 54, 0.06);
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 18px 0 12px 0;
+      min-height: 0;
+    }
+
+    .slide-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 9px;
+      border-top: 1px solid var(--rule-dark);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-light-muted);
+      flex-shrink: 0;
+    }
+
+    .slide--light .slide-footer {
+      border-top-color: var(--rule-light);
+      color: var(--ink-muted);
+    }
+
+    .mono { font-family: var(--font-mono); }
+    .serif { font-family: var(--font-display); }
+
+    /* ============================================================
+       SLIDE 1 — COVER PAGE
+    ============================================================ */
+    .cover-wrap {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.38fr 0.62fr;
+      gap: 44px;
+      align-items: stretch;
+      padding: 6px 0 18px 0;
+    }
+
+    .cover-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-right: 10px;
+    }
+
+    .cover-badge-row { display: flex; align-items: center; gap: 14px; }
+
+    .cover-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+    }
+
+    .cover-course-meta {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      color: var(--ink-light-muted);
+    }
+
+    .cover-title-block { margin: auto 0; padding: 16px 0; }
+
+    .cover-kicker {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 22px;
+      color: var(--apricot);
+      margin-bottom: 12px;
+    }
+
+    .cover-h1 {
+      font-family: var(--font-display);
+      font-size: 54px;
+      font-weight: 500;
+      line-height: 1.05;
+      color: var(--linen);
+      letter-spacing: -0.012em;
+    }
+
+    .cover-h1 em { color: var(--gold); font-style: italic; font-weight: 500; }
+
+    .cover-tagline {
+      margin-top: 20px;
+      font-size: 15px;
+      line-height: 1.52;
+      color: var(--ink-light-muted);
+      max-width: 630px;
+      border-left: 2px solid var(--gold);
+      padding-left: 16px;
+    }
+
+    .cover-presenter {
+      display: flex;
+      align-items: flex-end;
+      gap: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule-dark);
+    }
+
+    .presenter-field-label {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .presenter-field-val {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--linen);
+      line-height: 1.1;
+    }
+
+    .presenter-field-val--mono {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+    }
+
+    .cover-right {
+      border-left: 1px solid var(--rule-dark);
+      padding-left: 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .monogram-frame {
+      border: 1px solid var(--rule-dark);
+      background: var(--truffle-elev);
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      flex: 1;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .monogram-frame::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(200, 164, 107, 0.16);
+      pointer-events: none;
+    }
+
+    .monogram-mark {
+      font-family: var(--font-display);
+      font-size: 88px;
+      font-weight: 400;
+      line-height: 0.9;
+      color: var(--gold);
+    }
+
+    .monogram-brand {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.36em;
+      text-transform: uppercase;
+      color: var(--linen);
+      margin-top: 12px;
+      padding-left: 0.36em;
+    }
+
+    .monogram-sub {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 16px;
+      color: var(--apricot);
+      margin-top: 8px;
+    }
+
+    .cover-index { display: grid; grid-template-columns: 1fr; gap: 8px; }
+
+    .cover-index-item {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(200, 164, 107, 0.15);
+      color: var(--ink-light-muted);
+    }
+
+    .cover-index-item strong { color: var(--linen); font-weight: 500; }
+
+    /* ============================================================
+       SLIDE 2 — CONTEXT & 4-BEAT SHARING LOOP
+    ============================================================ */
+    .hook-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 28px;
+      height: 100%;
+      align-items: stretch;
+    }
+
+    .editorial-panel {
+      border: 1px solid var(--rule-light);
+      background: var(--linen-card);
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .editorial-panel--accent {
+      background: var(--truffle);
+      color: var(--linen);
+      border-color: var(--truffle);
+    }
+
+    .panel-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: 10px;
+    }
+
+    .editorial-panel--accent .panel-tag { color: var(--gold); }
+
+    .panel-heading {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+
+    .strike-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 16px;
+    }
+
+    .strike-list li {
+      font-size: 14.5px;
+      line-height: 1.45;
+      color: var(--ink-dark);
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .strike-list li::before {
+      content: "×";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--rust);
+      font-family: var(--font-mono);
+      font-weight: 600;
+    }
+
+    .stat-callout {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule-light);
+    }
+
+    .stat-big {
+      font-family: var(--font-display);
+      font-size: 58px;
+      font-weight: 600;
+      line-height: 0.9;
+      color: var(--truffle);
+      flex-shrink: 0;
+    }
+
+    .stat-desc { font-size: 13.5px; line-height: 1.45; color: var(--ink-muted); }
+    .stat-desc strong { color: var(--ink-dark); }
+
+    .loop-steps { display: flex; flex-direction: column; gap: 10px; margin: 6px 0 12px 0; }
+
+    .loop-node {
+      display: grid;
+      grid-template-columns: 62px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--truffle-elev);
+      border: 1px solid rgba(200, 164, 107, 0.24);
+    }
+
+    .loop-num {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .loop-title { font-size: 14.5px; font-weight: 600; color: var(--linen); }
+    .loop-sub { font-size: 12px; color: var(--ink-light-muted); margin-top: 2px; }
+
+    .loop-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      color: var(--apricot);
+      padding: 3px 8px;
+      border: 1px solid rgba(238, 213, 197, 0.25);
+      white-space: nowrap;
+    }
+
+    .loop-return {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--gold);
+      padding-top: 10px;
+      border-top: 1px dashed rgba(200, 164, 107, 0.35);
+    }
+
+    /* ============================================================
+       SLIDE 3 — BEAT 1B: WHAT DATA WE COLLECTED (30-DAY CORPUS)
+    ============================================================ */
+    .data-layout { display: flex; flex-direction: column; gap: 16px; height: 100%; }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .kpi-card {
+      background: var(--linen-card);
+      border: 1px solid var(--rule-light);
+      padding: 13px 16px;
+    }
+
+    .kpi-card--gold {
+      border-color: var(--gold);
+      background: #FDFBF6;
+    }
+
+    .kpi-label {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .kpi-val {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 600;
+      line-height: 1.04;
+      color: var(--truffle);
+      margin: 4px 0 2px 0;
+    }
+
+    .kpi-sub { font-size: 11.5px; color: var(--ink-muted); }
+
+    .data-split {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 22px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .chart-box, .quotes-box {
+      background: var(--linen-card);
+      border: 1px solid var(--rule-light);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .box-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule-light);
+      gap: 12px;
+    }
+
+    .box-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--truffle);
+    }
+
+    .box-meta {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    .bar-list { display: flex; flex-direction: column; gap: 11px; flex: 1; justify-content: center; }
+    .bar-item { display: flex; flex-direction: column; gap: 4px; }
+    .bar-top { display: flex; justify-content: space-between; align-items: baseline; }
+
+    .bar-tag { font-family: var(--font-mono); font-weight: 600; font-size: 11px; color: var(--ink-dark); }
+    .bar-item--top .bar-tag { color: var(--gold-ink); }
+    .bar-nums { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-muted); }
+
+    .bar-track { height: 11px; background: var(--linen-warm); width: 100%; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--moss); transition: width 0.5s ease; }
+    .bar-item--top .bar-fill { background: var(--gold); }
+
+    .source-foot {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--rule-light);
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 9.8px;
+      color: var(--ink-muted);
+    }
+
+    .quote-stack { display: flex; flex-direction: column; gap: 11px; flex: 1; justify-content: center; }
+
+    .quote-card {
+      padding: 11px 14px;
+      background: var(--linen);
+      border-left: 3px solid var(--gold);
+    }
+
+    .quote-text {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 17px;
+      line-height: 1.28;
+      color: var(--truffle);
+      margin-bottom: 5px;
+    }
+
+    .quote-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 9.8px;
+      color: var(--ink-muted);
+    }
+
+    /* ============================================================
+       SLIDE 4 — BEAT 2A: PROMPTS & MODEL-PLUGGABLE ROUTER
+    ============================================================ */
+    .prompt-layout { display: flex; flex-direction: column; gap: 15px; height: 100%; }
+
+    .prompt-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .stage-card {
+      background: var(--truffle-elev);
+      border: 1px solid var(--rule-dark);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stage-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(200, 164, 107, 0.2);
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .stage-title {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--linen);
+      white-space: nowrap;
+    }
+
+    .model-chip {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      padding: 4px 8px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .diff-box { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 10px; }
+
+    .diff-row {
+      padding: 10px 13px;
+      border: 1px solid rgba(243, 238, 228, 0.12);
+      background: rgba(4, 18, 15, 0.45);
+    }
+
+    .diff-row--good {
+      border-color: rgba(200, 164, 107, 0.45);
+      background: rgba(53, 79, 54, 0.24);
+    }
+
+    .diff-label {
+      font-family: var(--font-mono);
+      font-size: 9.8px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--apricot);
+      margin-bottom: 5px;
+    }
+
+    .diff-row--good .diff-label { color: var(--gold); }
+    .diff-text { font-size: 12.8px; line-height: 1.46; color: var(--ink-light); }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+
+    .micro-tag {
+      font-family: var(--font-mono);
+      font-size: 9.8px;
+      padding: 3px 7px;
+      background: rgba(200, 164, 107, 0.12);
+      border: 1px solid rgba(200, 164, 107, 0.28);
+      color: var(--linen);
+    }
+
+    .micro-tag--ban {
+      background: rgba(162, 73, 54, 0.18);
+      border-color: rgba(162, 73, 54, 0.5);
+      color: var(--apricot);
+      text-decoration: line-through;
+    }
+
+    .nocode-strip {
+      display: grid;
+      grid-template-columns: 196px 1fr;
+      align-items: center;
+      gap: 18px;
+      padding: 12px 18px;
+      background: rgba(243, 238, 228, 0.06);
+      border: 1px solid var(--gold);
+      flex-shrink: 0;
+    }
+
+    .nocode-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      line-height: 1.4;
+    }
+
+    .nocode-flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+
+    .nocode-step {
+      font-size: 11.5px;
+      line-height: 1.38;
+      color: var(--ink-light-muted);
+      border-left: 1px solid rgba(200, 164, 107, 0.35);
+      padding-left: 10px;
+    }
+
+    .nocode-step strong {
+      display: block;
+      color: var(--linen);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      margin-bottom: 2px;
+    }
+
+    /* ============================================================
+       SLIDE 5 — BEAT 2B: ANALYTICAL CONFIRMATION
+    ============================================================ */
+    .gate-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 18px;
+      height: 100%;
+    }
+
+    .gate-card {
+      background: var(--truffle-elev);
+      border: 1px solid var(--rule-dark);
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .gate-card--highlight {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, rgba(200, 164, 107, 0.09) 0%, rgba(14, 43, 38, 1) 100%);
+    }
+
+    .gate-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .gate-num { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; color: var(--gold); }
+
+    .gate-status {
+      font-family: var(--font-mono);
+      font-size: 9.8px;
+      padding: 3px 8px;
+      border: 1px solid rgba(200, 164, 107, 0.5);
+      color: var(--linen);
+      background: rgba(53, 79, 54, 0.45);
+    }
+
+    .gate-title {
+      font-family: var(--font-display);
+      font-size: 25px;
+      font-weight: 600;
+      color: var(--linen);
+      margin-bottom: 6px;
+      line-height: 1.1;
+    }
+
+    .gate-metric-row { display: flex; align-items: baseline; gap: 14px; margin: 4px 0 8px 0; }
+
+    .gate-metric {
+      font-family: var(--font-display);
+      font-size: 38px;
+      font-weight: 600;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .gate-metric-note { font-family: var(--font-mono); font-size: 10.5px; color: var(--apricot); line-height: 1.4; }
+    .gate-desc { font-size: 13px; line-height: 1.45; color: var(--ink-light-muted); }
+    .gate-desc strong { color: var(--linen); font-weight: 600; }
+
+    .audit-snippet {
+      margin-top: 8px;
+      padding: 8px 11px;
+      background: rgba(4, 18, 15, 0.55);
+      border-left: 2px solid var(--gold);
+      font-family: var(--font-mono);
+      font-size: 10.2px;
+      line-height: 1.45;
+      color: var(--apricot);
+    }
+
+    /* ============================================================
+       SLIDE 6 — BEAT 3: LIVE WEBSITE & TARGETED OUTPUTS
+    ============================================================ */
+    .live-grid { display: grid; grid-template-columns: 0.88fr 1.12fr; gap: 24px; height: 100%; }
+
+    .domain-card {
+      background: var(--truffle);
+      color: var(--linen);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .domain-url-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      background: var(--truffle-elev);
+      border: 1px solid var(--gold);
+      margin: 12px 0 14px 0;
+    }
+
+    .domain-url-text {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--gold);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .domain-status-tag {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      padding: 2px 6px;
+      border: 1px solid rgba(238, 213, 197, 0.35);
+      color: var(--apricot);
+      flex-shrink: 0;
+      margin-left: 8px;
+    }
+
+    .site-layers {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .layer-box {
+      padding: 11px 12px;
+      background: var(--truffle-elev);
+      border: 1px solid rgba(200, 164, 107, 0.25);
+    }
+
+    .layer-path { font-family: var(--font-mono); font-size: 10.5px; color: var(--gold); margin-bottom: 3px; }
+    .layer-name { font-size: 12.5px; font-weight: 600; color: var(--linen); }
+    .layer-sub { font-size: 11px; color: var(--ink-light-muted); margin-top: 2px; }
+
+    .qr-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule-dark);
+    }
+
+    .qr-frame {
+      width: 92px;
+      height: 92px;
+      padding: 7px;
+      background: var(--linen);
+      border: 1px solid var(--gold);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-caption { font-size: 12px; line-height: 1.46; color: var(--ink-light-muted); }
+
+    .qr-caption strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .channel-stack { display: flex; flex-direction: column; gap: 12px; justify-content: space-between; }
+
+    .channel-card {
+      background: var(--linen-card);
+      border: 1px solid var(--rule-light);
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+
+    .channel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+
+    .channel-name {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--truffle);
+    }
+
+    .channel-target {
+      font-family: var(--font-mono);
+      font-size: 9.8px;
+      padding: 2px 7px;
+      background: var(--moss-soft);
+      color: var(--moss);
+      border: 1px solid rgba(53, 79, 54, 0.25);
+    }
+
+    .channel-plate {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--truffle);
+      line-height: 1.14;
+      margin-bottom: 4px;
+    }
+
+    .channel-hook { font-size: 12.4px; line-height: 1.38; color: var(--ink-muted); margin-bottom: 6px; }
+
+    .channel-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--gold-ink);
+      padding-top: 6px;
+      border-top: 1px solid rgba(8, 31, 27, 0.09);
+    }
+
+    /* ============================================================
+       SLIDE 7 — BEAT 4: PERSONAL IMPLICATIONS + CLASS DISCUSSION
+    ============================================================ */
+    .insights-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      height: 100%;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .pillar-col {
+      background: var(--truffle-elev);
+      border: 1px solid var(--rule-dark);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .pillar-col::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    .pillar-top-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .pillar-idx {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 400;
+      line-height: 0.9;
+      color: rgba(200, 164, 107, 0.55);
+    }
+
+    .pillar-shift {
+      font-family: var(--font-mono);
+      font-size: 9.8px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--apricot);
+      text-align: right;
+    }
+
+    .pillar-title {
+      font-family: var(--font-display);
+      font-size: 27px;
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--linen);
+      margin-bottom: 10px;
+    }
+
+    .pillar-copy {
+      font-size: 13.4px;
+      line-height: 1.5;
+      color: var(--ink-light-muted);
+    }
+
+    .pillar-proof {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(200, 164, 107, 0.22);
+      font-family: var(--font-mono);
+      font-size: 10.2px;
+      color: var(--gold);
+    }
+
+    /* Open Classroom Discussion Strip */
+    .discussion-box {
+      background: rgba(200, 164, 107, 0.08);
+      border: 1px solid var(--gold);
+      padding: 16px 22px;
+      flex-shrink: 0;
+    }
+
+    .discussion-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 11px;
+    }
+
+    .discussion-title {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .discussion-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--apricot);
+    }
+
+    .discussion-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .discussion-q {
+      border-left: 2px solid rgba(200, 164, 107, 0.55);
+      padding-left: 12px;
+      font-family: var(--font-display);
+      font-size: 19px;
+      line-height: 1.24;
+      color: var(--linen);
+    }
+
+    .discussion-q span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    /* ============================================================
+       SLIDE 8 — APA 7TH EDITION REFERENCES & OPEN FLOOR
+    ============================================================ */
+    .ref-layout { display: grid; grid-template-columns: 1.46fr 0.54fr; gap: 28px; height: 100%; align-items: stretch; }
+
+    .apa-box {
+      background: var(--linen-card);
+      border: 1px solid var(--rule-light);
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .apa-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+    .apa-item {
+      padding-left: 2em;
+      text-indent: -2em;
+      font-size: 11.4px;
+      line-height: 1.42;
+      color: var(--ink-dark);
+      overflow-wrap: anywhere;
+    }
+
+    .apa-item em { font-style: italic; }
+
+    .apa-api-note { margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--rule-light); }
+
+    .apa-api-label {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-ink);
+      margin-bottom: 4px;
+    }
+
+    .qa-plaque {
+      background: var(--truffle);
+      color: var(--linen);
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .qa-heading {
+      font-family: var(--font-display);
+      font-size: 42px;
+      font-weight: 500;
+      line-height: 1.03;
+      color: var(--gold);
+      margin-top: 8px;
+    }
+
+    .qa-copy { font-size: 13.5px; line-height: 1.54; color: var(--ink-light-muted); margin: 14px 0; }
+
+    .qa-meta-block {
+      border-top: 1px solid var(--rule-dark);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10.8px;
+    }
+
+    .qa-meta-row { display: flex; justify-content: space-between; color: var(--ink-light-muted); }
+    .qa-meta-row strong { color: var(--linen); font-weight: 500; }
+
+    /* ============================================================
+       SLIM SINGLE-LINE INTERACTIVE HUD (ZERO OVERLAP!)
+    ============================================================ */
+    #hud {
+      position: fixed;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 26px;
+      padding: 0 10px;
+      background: rgba(8, 31, 27, 0.9);
+      border: 1px solid rgba(200, 164, 107, 0.35);
+      backdrop-filter: blur(8px);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--linen);
+      white-space: nowrap;
+      user-select: none;
+      transition: opacity 0.25s ease;
+    }
+
+    #hud.hud-dim { opacity: 0.24; }
+    #hud.hud-hidden { opacity: 0; pointer-events: none; }
+    #hud:hover { opacity: 1; }
+
+    .hud-btn {
+      background: transparent;
+      border: 1px solid rgba(200, 164, 107, 0.28);
+      color: var(--linen);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      line-height: 1;
+      padding: 3px 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .hud-btn:hover { background: rgba(200, 164, 107, 0.16); border-color: var(--gold); color: var(--gold); }
+    .hud-btn.is-active { background: var(--gold); color: var(--truffle); border-color: var(--gold); font-weight: 600; }
+
+    .hud-progress { display: flex; gap: 3px; align-items: center; margin: 0 2px; }
+
+    .hud-dot {
+      width: 14px;
+      height: 3px;
+      background: rgba(243, 238, 228, 0.22);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .hud-dot.active { background: var(--gold); }
+    .hud-sep { width: 1px; height: 12px; background: rgba(200, 164, 107, 0.25); }
+
+    #data-badge {
+      font-size: 9px;
+      letter-spacing: 0.06em;
+      color: var(--apricot);
+      padding: 2px 6px;
+      border: 1px solid rgba(238, 213, 197, 0.25);
+      white-space: nowrap;
+    }
+
+    /* 3:45 Target Rehearsal Timer Floating Badge */
+    #timer-badge {
+      position: fixed;
+      top: 12px;
+      right: 16px;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px;
+      background: rgba(8, 31, 27, 0.94);
+      border: 1px solid var(--gold);
+      font-family: var(--font-mono);
+      color: var(--linen);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      white-space: nowrap;
+    }
+
+    #timer-badge.visible { display: flex; }
+    #timer-badge.buffer-zone { border-color: var(--apricot); }
+    #timer-badge.overtime { border-color: var(--rust); background: rgba(74, 24, 16, 0.95); }
+
+    .timer-clock { font-size: 17px; font-weight: 600; color: var(--gold); min-width: 56px; }
+    #timer-badge.buffer-zone .timer-clock { color: var(--apricot); }
+    #timer-badge.overtime .timer-clock { color: #F4A593; }
+
+    .timer-pace { font-size: 9.5px; color: var(--ink-light-muted); line-height: 1.35; }
+
+    /* Overview Grid Modal */
+    #overview-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(4, 18, 15, 0.95);
+      display: none;
+      flex-direction: column;
+      padding: 36px 48px;
+      overflow-y: auto;
+    }
+
+    #overview-modal.visible { display: flex; }
+
+    .overview-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule-dark);
+    }
+
+    .overview-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+
+    .overview-tile {
+      background: var(--truffle-elev);
+      border: 1px solid var(--rule-dark);
+      padding: 18px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--linen);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 142px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .overview-tile:hover, .overview-tile.current { border-color: var(--gold); transform: translateY(-2px); }
+    .overview-tile-num { font-family: var(--font-mono); font-size: 10px; color: var(--gold); margin-bottom: 8px; }
+    .overview-tile-title { font-family: var(--font-display); font-size: 21px; line-height: 1.15; margin-bottom: 10px; }
+    .overview-tile-time { font-family: var(--font-mono); font-size: 9.5px; color: var(--ink-light-muted); }
+
+    /* ============================================================
+       PRINT-TO-PDF (@media print) — CRISP 16:9 VECTOR EXPORT
+    ============================================================ */
+    @media print {
+      @page { size: 13.333in 7.5in; margin: 0; }
+
+      *, *::before, *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+      }
+
+      html, body { width: 13.333in; height: auto; overflow: visible !important; background: none !important; }
+      #hud, #timer-badge, #overview-modal { display: none !important; }
+      #viewport { position: static !important; display: block !important; background: none !important; }
+
+      #deck-stage {
+        position: static !important;
+        width: 1280px !important;
+        height: auto !important;
+        transform: none !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+        background: none !important;
+      }
+
+      .slide {
+        position: relative !important;
+        inset: auto !important;
+        display: flex !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        pointer-events: auto !important;
+        width: 1280px !important;
+        height: 720px !important;
+        page-break-after: always;
+        break-after: page;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      .slide:last-of-type { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <main id="deck-stage" aria-label="Tertia Muse TA Sharing &amp; Discussion Presentation">
+
+      <!-- ================================================================
+           SLIDE 1 (0:00–0:15) — COVER PAGE
+      ================================================================= -->
+      <section class="slide slide--dark active" data-slide="1" data-window="0:00–0:15" data-label="Cover Page">
+        <div class="cover-wrap">
+          <div class="cover-left">
+            <div class="cover-badge-row">
+              <span class="cover-badge">TA Demo · 3:45 Sharing + Open Discussion</span>
+              <span class="cover-course-meta">5:00 CEILING · 1:15 Q&amp;A BUFFER</span>
+            </div>
+
+            <div class="cover-title-block">
+              <div class="cover-kicker">Beyond Meat &amp; Vegan, The Third Taste.</div>
+              <h1 class="cover-h1">
+                Building a Custom AI Agent for Automatic Social Media Marketing:<br />
+                <em>The Tertia Muse Closed-Loop System</em>
+              </h1>
+              <p class="cover-tagline">
+                A candid walkthrough of what diner data we collected, where our AI got tripped up, how we verified it, and what it taught us.
+              </p>
+            </div>
+
+            <div class="cover-presenter">
+              <div>
+                <div class="presenter-field-label">Presenter</div>
+                <div class="presenter-field-val">Mianhua Wei</div>
+              </div>
+              <div>
+                <div class="presenter-field-label">Student ID</div>
+                <div class="presenter-field-val presenter-field-val--mono">0005927</div>
+              </div>
+              <div>
+                <div class="presenter-field-label">Latest Run</div>
+                <div class="presenter-field-val presenter-field-val--mono" id="cover-run-stamp">2026-12-25</div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="cover-right" aria-label="4-Beat Sharing Roadmap">
+            <div class="monogram-frame">
+              <div class="monogram-mark">T</div>
+              <div class="monogram-brand">TERTIA MUSE</div>
+              <div class="monogram-sub">Plant-Based Fine Dining · Custom AI Lab</div>
+            </div>
+            <div class="cover-index">
+              <div class="cover-index-item"><span>BEAT 1 · ~0:45</span><strong>What Data We Collected</strong></div>
+              <div class="cover-index-item"><span>BEAT 2 · ~1:05</span><strong>How We Analyzed &amp; Confirmed</strong></div>
+              <div class="cover-index-item"><span>BEAT 3 · ~1:05</span><strong>How We Used It (Live Site)</strong></div>
+              <div class="cover-index-item"><span>BEAT 4 · ~0:50</span><strong>Insights + Class Discussion</strong></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 2 (0:15–0:35) — BEAT 1A: WHY WE BUILT THIS LOOP
+      ================================================================= -->
+      <section class="slide slide--light" data-slide="2" data-window="0:15–0:35" data-label="Beat 1A · Why This Closed Loop">
+        <header class="slide-header">
+          <div>
+            <div class="eyebrow">Beat 1 · Context &amp; Architecture</div>
+            <h2 class="slide-title">Why Generic AI Fails Fine Dining — And Our 4-Beat Loop</h2>
+          </div>
+          <div class="slide-subtitle-pill">BEAT 1 · 0:15 – 0:35</div>
+        </header>
+
+        <div class="slide-body">
+          <div class="hook-grid">
+            <article class="editorial-panel">
+              <div>
+                <div class="panel-tag">What Happened With Vanilla AI</div>
+                <h3 class="panel-heading">Generic Prompts Repel 96% of Diners</h3>
+                <ul class="strike-list">
+                  <li>Auto-spams <strong>#vegan</strong>, <strong>fake meat</strong>, and eco-guilt slogans.</li>
+                  <li>Alienates mainstream meat-eaters seeking culinary craft.</li>
+                  <li>Guesses talking points without listening to real diners.</li>
+                </ul>
+              </div>
+              <div class="stat-callout">
+                <div class="stat-big">96%</div>
+                <div class="stat-desc">
+                  <strong>of plant-based buyers also eat meat</strong> and spend 20% more on food (The Good Food Institute, 2025). 61.7% of youth avoid diet labels (Opeepl, 2026).
+                </div>
+              </div>
+            </article>
+
+            <article class="editorial-panel editorial-panel--accent">
+              <div>
+                <div class="panel-tag">Our Walkthrough Today · Tertia Muse</div>
+                <h3 class="panel-heading">Four Conversational Beats</h3>
+
+                <div class="loop-steps">
+                  <div class="loop-node">
+                    <span class="loop-num">BEAT 01</span>
+                    <div>
+                      <div class="loop-title">What Data We Collected</div>
+                      <div class="loop-sub">Persistent 30-day open archive · SHA-256 anonymized</div>
+                    </div>
+                    <span class="loop-badge">~0:45</span>
+                  </div>
+                  <div class="loop-node">
+                    <span class="loop-num">BEAT 02</span>
+                    <div>
+                      <div class="loop-title">How We Analyzed &amp; Confirmed It</div>
+                      <div class="loop-sub">Prompts v1→v2.1 · Python stats · Real human audit catch</div>
+                    </div>
+                    <span class="loop-badge">~1:05</span>
+                  </div>
+                  <div class="loop-node">
+                    <span class="loop-num">BEAT 03</span>
+                    <div>
+                      <div class="loop-title">How We Used the Results</div>
+                      <div class="loop-sub">Brand-guarded posts (0/20 banned) → Custom-domain site</div>
+                    </div>
+                    <span class="loop-badge">~1:05</span>
+                  </div>
+                  <div class="loop-node">
+                    <span class="loop-num">BEAT 04</span>
+                    <div>
+                      <div class="loop-title">What Insights It Gave Us + Discussion</div>
+                      <div class="loop-sub">Personal shifts + 3 open prompts for our class</div>
+                    </div>
+                    <span class="loop-badge">~0:50</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="loop-return">
+                <span>CLOSED LOOP · SOCIAL LISTENING → VERIFY → TARGET → LIVE DOMAIN</span>
+                <span>SWAPPABLE LLM ROUTER</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>TERTIA MUSE · TA SHARING WALKTHROUGH</span>
+          <span>SLIDE 02 / 08</span>
+        </footer>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 3 (0:35–1:00) — BEAT 1B: WHAT DATA WE COLLECTED
+      ================================================================= -->
+      <section class="slide slide--light" data-slide="3" data-window="0:35–1:00" data-label="Beat 1B · What Data We Collected">
+        <header class="slide-header">
+          <div>
+            <div class="eyebrow">Beat 1 · Component 2A · Open Social Listening Archive</div>
+            <h2 class="slide-title">Why 90 Posts Wasn’t Enough: Our 30-Day Open Listening Corpus</h2>
+          </div>
+          <div class="slide-subtitle-pill">BEAT 1 · 0:35 – 1:00</div>
+        </header>
+
+        <div class="slide-body">
+          <div class="data-layout">
+            <div class="kpi-strip">
+              <div class="kpi-card kpi-card--gold">
+                <div class="kpi-label" id="s3-kpi1-label">31-Day Persistent Archive</div>
+                <div class="kpi-val" id="s3-kpi1-val">674</div>
+                <div class="kpi-sub" id="s3-kpi1-sub">2026-11-25 → 12-25 · 4 Open Sources</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">5× Signal Density Gap</div>
+                <div class="kpi-val" id="s3-kpi2-val" style="font-size:30px; line-height:1.2;">15.9% <span style="font-size:15px; color:var(--ink-muted);">vs 3.0%</span></div>
+                <div class="kpi-sub" id="s3-kpi2-sub">HN 15.9% · Lemmy 13.4% vs Mastodon 3.0%</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">#1 Pain Point (v2.1)</div>
+                <div class="kpi-val" id="s3-kpi3-val" style="color:var(--gold-ink);">33.3%</div>
+                <div class="kpi-sub" id="s3-kpi3-sub">FAKE_MEAT_FATIGUE · #2 Preachy 15.4%</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">v2.1 Signal · SHA-256</div>
+                <div class="kpi-val" id="s3-kpi4-val">39 <span style="font-size:16px; color:var(--ink-muted);">/ 674</span></div>
+                <div class="kpi-sub" id="s3-kpi4-sub">94.2% holiday &amp; recipe noise scrubbed</div>
+              </div>
+            </div>
+
+            <div class="data-split">
+              <div class="chart-box">
+                <div class="box-head">
+                  <h3 class="box-title">30-Day Pain-Point Distribution (v2.1 Signal)</h3>
+                  <span class="box-meta" id="s3-chart-meta">31 DAYS · PYTHON COUNTS</span>
+                </div>
+                <div class="bar-list" id="s3-bar-list"></div>
+                <div class="source-foot">
+                  <span id="s3-sources-line">ARCHIVE · Mastodon 466 · RSS 78 · Lemmy 67 · HN 63</span>
+                  <span id="s3-sentiment-line">SENTIMENT · 46.2% Pos · 38.5% Neg</span>
+                </div>
+              </div>
+
+              <div class="quotes-box">
+                <div class="box-head">
+                  <h3 class="box-title">Real Anonymized Diner Quotes</h3>
+                  <span class="box-meta">3 OPEN SOURCES · VERBATIM</span>
+                </div>
+                <div class="quote-stack" id="s3-quote-stack"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>BEAT 1 · 31-DAY PERSISTENT ARCHIVE &amp; 5× SIGNAL DENSITY GAP</span>
+          <span>SLIDE 03 / 08</span>
+        </footer>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 4 (1:00–1:35) — BEAT 2A: PROMPTS & MODEL-PLUGGABLE ROUTER
+      ================================================================= -->
+      <section class="slide slide--dark" data-slide="4" data-window="1:00–1:35" data-label="Beat 2A · Effective Prompts & Router">
+        <header class="slide-header">
+          <div>
+            <div class="eyebrow">Beat 2 · Component 1 · Effective AI Prompts &amp; Model-Pluggable Workflow</div>
+            <h2 class="slide-title">Two-Stage Prompt Design: Split Truth From Creativity</h2>
+          </div>
+          <div class="slide-subtitle-pill">BEAT 2 · 1:00 – 1:35</div>
+        </header>
+
+        <div class="slide-body">
+          <div class="prompt-layout">
+            <div class="prompt-compare">
+              <!-- Stage 1 Analyst -->
+              <article class="stage-card">
+                <div>
+                  <div class="stage-head">
+                    <h3 class="stage-title">Stage 1 · Analyst</h3>
+                    <span class="model-chip" id="s4-analyst-model">STAGE 1 · GEMINI-3.6-FLASH</span>
+                  </div>
+                  <div class="diff-box">
+                    <div class="diff-row">
+                      <div class="diff-label">v1 Baseline (Zero-Shot)</div>
+                      <div class="diff-text">Generic classifier · misses sarcasm · conflates DIY home recipes with restaurant complaints.</div>
+                    </div>
+                    <div class="diff-row diff-row--good">
+                      <div class="diff-label">v2.1 Refined (Post-Audit Contract)</div>
+                      <div class="diff-text">Strict 7-tag taxonomy · sarcasm few-shots · <strong>home-recipe exclusion</strong> · verbatim quote contract · zero LLM math.</div>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <div class="diff-label">7-Tag Taxonomy</div>
+                  <div class="tag-row">
+                    <span class="micro-tag">FAKE_MEAT_FATIGUE</span>
+                    <span class="micro-tag">COLD_SALAD_STEREOTYPE</span>
+                    <span class="micro-tag">DATE_NIGHT_DOUBT</span>
+                    <span class="micro-tag">PRICE_VALUE_CONCERN</span>
+                    <span class="micro-tag">PREACHY_LABEL_BACKLASH</span>
+                    <span class="micro-tag">FLAVOR_WONDER_PRAISE</span>
+                    <span class="micro-tag">OTHER_IRRELEVANT</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Stage 2 Creative -->
+              <article class="stage-card">
+                <div>
+                  <div class="stage-head">
+                    <h3 class="stage-title">Stage 2 · Tertia Muse</h3>
+                    <span class="model-chip" id="s4-creative-model">FAILOVER · HYDROGEN → 3.6-FLASH</span>
+                  </div>
+                  <div class="diff-box">
+                    <div class="diff-row diff-row--good">
+                      <div class="diff-label">Brand Bible + Evidence-Bound Synthesis</div>
+                      <div class="diff-text">Pairs verified Top-2 objections with our 4 signature plates → structured JSON for <strong>IG Reels</strong>, <strong>RED</strong> &amp; <strong>Threads</strong> + UTM links.</div>
+                    </div>
+                    <div class="diff-row">
+                      <div class="diff-label">20-Term Hard Banned-Word Firewall</div>
+                      <div class="tag-row">
+                        <span class="micro-tag micro-tag--ban">#vegan</span>
+                        <span class="micro-tag micro-tag--ban">fake meat</span>
+                        <span class="micro-tag micro-tag--ban">mock meat</span>
+                        <span class="micro-tag micro-tag--ban">cruelty-free</span>
+                        <span class="micro-tag micro-tag--ban">guilt-free</span>
+                        <span class="micro-tag micro-tag--ban">save the planet</span>
+                        <span class="micro-tag micro-tag--ban">tastes like beef</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="diff-text mono" style="font-size: 10.5px; color: var(--gold);">
+                  MODEL-PLUGGABLE ROUTER · AUTO-FAILOVER · GEMINI / GPT / CLAUDE
+                </div>
+              </article>
+            </div>
+
+            <aside class="nocode-strip" aria-label="Student Non-Code Equivalence">
+              <div class="nocode-label">No-Code Mirror<br />For Any Student</div>
+              <div class="nocode-flow">
+                <div class="nocode-step"><strong>1. Make / n8n</strong>Fetch RSS &amp; public feeds into Google Sheets.</div>
+                <div class="nocode-step"><strong>2. Analyst Gem</strong>Paste <code>analyst_v2_refined.md</code> in Gemini Gem.</div>
+                <div class="nocode-step"><strong>3. Sheet Check</strong>Pivot counts + <code>=SEARCH()</code> verbatim check.</div>
+                <div class="nocode-step"><strong>4. Brand Gem</strong>Attach <code>brand_bible.md</code> → 3 UTM posts.</div>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>BEAT 2 · EFFECTIVE PROMPTING &amp; NON-CODE REPRODUCIBILITY</span>
+          <span>SLIDE 04 / 08</span>
+        </footer>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 5 (1:35–2:05) — BEAT 2B: ANALYTICAL CONFIRMATION
+      ================================================================= -->
+      <section class="slide slide--dark" data-slide="5" data-window="1:35–2:05" data-label="Beat 2B · Analytical Confirmation">
+        <header class="slide-header">
+          <div>
+            <div class="eyebrow">Beat 2 · Component 2B · Analytical Confirmation &amp; Real Iteration</div>
+            <h2 class="slide-title">How We Confirmed It — Including the Bug Human Review Caught</h2>
+          </div>
+          <div class="slide-subtitle-pill">BEAT 2 · 1:35 – 2:05</div>
+        </header>
+
+        <div class="slide-body">
+          <div class="gate-grid">
+            <article class="gate-card">
+              <div>
+                <div class="gate-top">
+                  <span class="gate-num">GATE 01 · TUKEY IQR SKEW GUARD</span>
+                  <span class="gate-status" id="s5-g1-status">SKEW CAUGHT · 4 OUTLIERS</span>
+                </div>
+                <h3 class="gate-title">Viral Skew Caught Live (Python Stats)</h3>
+                <div class="gate-metric-row">
+                  <span class="gate-metric" id="s5-g1-metric">5.23 vs 2.0</span>
+                  <span class="gate-metric-note" id="s5-g1-note">Mean vs. Median (max 36)<br />4 viral posts flagged by Tukey IQR</span>
+                </div>
+              </div>
+              <p class="gate-desc">Proves why <strong>post frequency + median</strong> beats naive average — and zero LLM math eliminates arithmetic hallucination.</p>
+            </article>
+
+            <article class="gate-card">
+              <div>
+                <div class="gate-top">
+                  <span class="gate-num">GATE 02 · VERBATIM QUOTE GROUNDING</span>
+                  <span class="gate-status" id="s5-g2-status">SLICE 100% · FULL 97.4%</span>
+                </div>
+                <h3 class="gate-title">Exact Substring Verification</h3>
+                <div class="gate-metric-row">
+                  <span class="gate-metric" id="s5-g2-metric">93.3% → 100.0%</span>
+                  <span class="gate-metric-note" id="s5-g2-note">v1 → v2.1 (90-post slice; 54 diffs)<br />Full 674: 38/39 (1 quote-mark strip)</span>
+                </div>
+              </div>
+              <p class="gate-desc">Code checks every quote <strong>character-for-character</strong>; the lone archive flag merely stripped quotation marks around <code>"fake meat"</code>.</p>
+            </article>
+
+            <article class="gate-card gate-card--highlight">
+              <div>
+                <div class="gate-top">
+                  <span class="gate-num">GATE 03 · REAL HUMAN AUDIT CATCH</span>
+                  <span class="gate-status" id="s5-g3-status">PROMPT v2 → v2.1 IMPACT</span>
+                </div>
+                <h3 class="gate-title">Shuba Salad Fix Reshaped Our Whole Ranking</h3>
+                <p class="gate-desc">Catching v2 mislabeling a <strong>home Christmas Shuba salad</strong> led to v2.1 — dropping <code>COLD_SALAD</code> to <strong>0</strong> &amp; revealing <strong>#2 Preachy Labels (15.4%)</strong>.</p>
+                <div class="audit-snippet" id="s5-g3-snippet">
+                  SLICE FILTER LIFT: v1 scrubbed 65/90 → v2.1 scrubbed 87/90 (holiday/recipe noise)<br />
+                  5× SIGNAL FINDING: HN (15.9%) &amp; Lemmy (13.4%) beat Mastodon hashtags (3.0%)
+                </div>
+              </div>
+            </article>
+
+            <article class="gate-card">
+              <div>
+                <div class="gate-top">
+                  <span class="gate-num">GATE 04 · SELF-HEALING BRAND FIREWALL</span>
+                  <span class="gate-status" id="s5-g4-status">0 / 20 VIOLATIONS</span>
+                </div>
+                <h3 class="gate-title">Regex Guardrail + Pluggable Router</h3>
+                <div class="gate-metric-row">
+                  <span class="gate-metric" id="s5-g4-metric">0 / 20</span>
+                  <span class="gate-metric-note">Zero banned terms across 3 channels<br />Even while countering preachy labels</span>
+                </div>
+              </div>
+              <p class="gate-desc">Deterministic linting blocks banned words before publishing — paired with automatic model failover (<span id="s5-failover-note" class="mono" style="color:var(--apricot);">3.6-flash active</span>).</p>
+            </article>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>BEAT 2 · ANALYTICAL CONFIRMATION &amp; HUMAN-IN-THE-LOOP AUDIT</span>
+          <span>SLIDE 05 / 08</span>
+        </footer>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 6 (2:05–3:10) — BEAT 3: HOW WE USED THE RESULTS (LIVE DEMO)
+      ================================================================= -->
+      <section class="slide slide--light" data-slide="6" data-window="2:05–3:10" data-label="Beat 3 · Live Site & Targeted Outputs">
+        <header class="slide-header">
+          <div>
+            <div class="eyebrow">Beat 3 · Special Requirement · Live Custom-Domain Website &amp; Campaigns</div>
+            <h2 class="slide-title">How We Used It: Targeted Outputs Driving Our Live Domain</h2>
+          </div>
+          <div class="slide-subtitle-pill">LIVE SITE TOUR · 2:05 – 3:10</div>
+        </header>
+
+        <div class="slide-body">
+          <div class="live-grid">
+            <aside class="domain-card">
+              <div>
+                <div class="eyebrow" style="color: var(--gold);">Owned Destination</div>
+                <h3 class="panel-heading" style="color: var(--linen); margin-top: 6px; margin-bottom: 4px;">Custom-Domain Dual Architecture</h3>
+                <div class="mono" id="s6-campaign-theme" style="font-size: 10.5px; color: var(--apricot); margin-top: 4px;">THEME · Unfiltered Earth: Beyond Imitation to Pure Craft</div>
+
+                <div class="domain-url-bar">
+                  <span class="domain-url-text" id="s6-domain-url">https://tertia-dining.example.com</span>
+                  <span class="domain-status-tag" id="s6-domain-badge">FINAL DOMAIN SLOT</span>
+                </div>
+
+                <div class="site-layers">
+                  <div class="layer-box">
+                    <div class="layer-path">/ (ROOT)</div>
+                    <div class="layer-name">Brand Monograph</div>
+                    <div class="layer-sub">4 Plates · Bookings</div>
+                  </div>
+                  <div class="mono" style="color:var(--gold); font-size:15px;">↔</div>
+                  <div class="layer-box">
+                    <div class="layer-path">/agent/</div>
+                    <div class="layer-name">Live AI Lab</div>
+                    <div class="layer-sub">674 Archive · Audit</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="qr-row">
+                <div class="qr-frame" aria-label="Custom Domain QR Frame">
+                  <svg viewBox="0 0 80 80" width="76" height="76" role="img" aria-label="QR Code Frame for Custom Domain">
+                    <rect width="80" height="80" fill="#F3EEE4" />
+                    <rect x="4" y="4" width="22" height="22" fill="#081F1B" />
+                    <rect x="8" y="8" width="14" height="14" fill="#F3EEE4" />
+                    <rect x="11" y="11" width="8" height="8" fill="#081F1B" />
+                    <rect x="54" y="4" width="22" height="22" fill="#081F1B" />
+                    <rect x="58" y="8" width="14" height="14" fill="#F3EEE4" />
+                    <rect x="61" y="11" width="8" height="8" fill="#081F1B" />
+                    <rect x="4" y="54" width="22" height="22" fill="#081F1B" />
+                    <rect x="8" y="58" width="14" height="14" fill="#F3EEE4" />
+                    <rect x="11" y="61" width="8" height="8" fill="#081F1B" />
+                    <rect x="32" y="8" width="5" height="5" fill="#081F1B" />
+                    <rect x="41" y="8" width="5" height="5" fill="#081F1B" />
+                    <rect x="32" y="17" width="14" height="5" fill="#354F36" />
+                    <rect x="8" y="32" width="10" height="5" fill="#081F1B" />
+                    <rect x="22" y="32" width="5" height="14" fill="#081F1B" />
+                    <rect x="32" y="32" width="16" height="16" fill="#C8A46B" />
+                    <rect x="36" y="36" width="8" height="8" fill="#081F1B" />
+                    <rect x="54" y="32" width="9" height="5" fill="#081F1B" />
+                    <rect x="67" y="32" width="9" height="10" fill="#354F36" />
+                    <rect x="8" y="42" width="9" height="5" fill="#354F36" />
+                    <rect x="54" y="42" width="5" height="14" fill="#081F1B" />
+                    <rect x="32" y="54" width="12" height="5" fill="#081F1B" />
+                    <rect x="32" y="64" width="6" height="12" fill="#354F36" />
+                    <rect x="43" y="64" width="10" height="12" fill="#081F1B" />
+                    <rect x="58" y="58" width="18" height="6" fill="#081F1B" />
+                    <rect x="62" y="68" width="14" height="8" fill="#C8A46B" />
+                  </svg>
+                </div>
+                <div class="qr-caption">
+                  <strong>Live Tab Walkthrough</strong>
+                  Every campaign post routes UTM clicks back into our live custom-domain website &amp; <code>/agent/</code> dashboard.
+                </div>
+              </div>
+            </aside>
+
+            <div class="channel-stack">
+              <article class="channel-card">
+                <div>
+                  <div class="channel-head">
+                    <span class="channel-name">01 · Instagram Reels (15s ASMR)</span>
+                    <span class="channel-target" id="s6-ig-tag">COUNTERS: FAKE_MEAT_FATIGUE</span>
+                  </div>
+                  <div class="channel-plate" id="s6-ig-plate">Charcoal-Roasted Maitake &amp; Black Truffle Glaze</div>
+                  <p class="channel-hook" id="s6-ig-hook">0–2s Hook: Extreme close-up of glowing white charcoal crackling as wild maitake mushrooms sizzle over open fire.</p>
+                </div>
+                <div class="channel-foot">
+                  <span id="s6-ig-tags">#TheThirdTaste #DineInAPainting #FoodASMR</span>
+                  <span id="s6-ig-utm">?utm_source=ig_reels</span>
+                </div>
+              </article>
+
+              <article class="channel-card">
+                <div>
+                  <div class="channel-head">
+                    <span class="channel-name">02 · RED Carousel (Auto-Pivoted After v2.1)</span>
+                    <span class="channel-target" id="s6-red-tag">COUNTERS: PREACHY_LABEL_BACKLASH</span>
+                  </div>
+                  <div class="channel-plate" id="s6-red-plate">Roasted Beetroot Rose over Toasted-Hazelnut Cream</div>
+                  <p class="channel-hook" id="s6-red-hook">Step Inside a Candlelit Painting: A Date Night Defined by Pure Flavor, Not Labels</p>
+                </div>
+                <div class="channel-foot">
+                  <span id="s6-red-tags">#DineInAPainting #TheThirdTaste #DateNightDining</span>
+                  <span id="s6-red-utm">?utm_source=red_lifestyle</span>
+                </div>
+              </article>
+
+              <article class="channel-card">
+                <div>
+                  <div class="channel-head">
+                    <span class="channel-name">03 · Threads (Chef Test-Kitchen Note)</span>
+                    <span class="channel-target" id="s6-th-tag">COUNTERS: FAKE_MEAT_FATIGUE</span>
+                  </div>
+                  <div class="channel-plate" id="s6-th-plate">Charcoal-Roasted Maitake &amp; Black Truffle Glaze</div>
+                  <p class="channel-hook" id="s6-th-hook">Why try to imitate something else when wild ingredients offer endless depth? Opeepl (2026): 61.7% avoid diet labels.</p>
+                </div>
+                <div class="channel-foot">
+                  <span id="s6-th-tags">#TheThirdTaste #CulinaryCraft</span>
+                  <span id="s6-th-utm">?utm_source=threads</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>BEAT 3 · TARGETED OUTPUTS &amp; LIVE CUSTOM-DOMAIN WEBSITE</span>
+          <span>SLIDE 06 / 08</span>
+        </footer>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 7 (3:10–3:45) — BEAT 4: PERSONAL IMPLICATIONS + DISCUSSION
+      ================================================================= -->
+      <section class="slide slide--dark" data-slide="7" data-window="3:10–3:45" data-label="Beat 4 · Insights & Class Discussion">
+        <header class="slide-header">
+          <div>
+            <div class="eyebrow">Beat 4 · Component 3 · Personal Implications &amp; Open Inquiry</div>
+            <h2 class="slide-title">What This Project Taught Us — And Three Questions for Class</h2>
+          </div>
+          <div class="slide-subtitle-pill">BEAT 4 · 3:10 – 3:45</div>
+        </header>
+
+        <div class="slide-body">
+          <div class="insights-layout">
+            <!-- Top Row: 3 Crisp Personal Implications -->
+            <div class="pillars-grid">
+              <article class="pillar-col">
+                <div>
+                  <div class="pillar-top-row">
+                    <span class="pillar-idx">01</span>
+                    <span class="pillar-shift">Writer → Architect</span>
+                  </div>
+                  <h3 class="pillar-title">Prompts Encode Taste; Audits Protect Truth</h3>
+                  <p class="pillar-copy">Brand voice lives in hard constraints and human spot-audits — not unchecked generation.</p>
+                </div>
+                <div class="pillar-proof">Shuba Salad catch → v2.1 · 100% verbatim</div>
+              </article>
+
+              <article class="pillar-col">
+                <div>
+                  <div class="pillar-top-row">
+                    <span class="pillar-idx">02</span>
+                    <span class="pillar-shift">Tool → Resilience</span>
+                  </div>
+                  <h3 class="pillar-title">Model-Pluggable Beats Lock-In</h3>
+                  <p class="pillar-copy">Tiered routing + auto-failover keep daily marketing running smoothly across free-tier limits.</p>
+                </div>
+                <div class="pillar-proof">Live failover (hydrogen → 3.6-flash) · $0/mo</div>
+              </article>
+
+              <article class="pillar-col">
+                <div>
+                  <div class="pillar-top-row">
+                    <span class="pillar-idx">03</span>
+                    <span class="pillar-shift">Feeds → Owned Trust</span>
+                  </div>
+                  <h3 class="pillar-title">Owned Domain + Ethical Listening</h3>
+                  <p class="pillar-copy">Convert rented social clicks to a custom domain while respecting ToS &amp; privacy via SHA-256.</p>
+                </div>
+                <div class="pillar-proof">Zero scrapers · Open APIs · Full UTM loop</div>
+              </article>
+            </div>
+
+            <!-- Bottom Strip: 3 Thought-Provoking Classroom Discussion Prompts -->
+            <aside class="discussion-box" aria-label="Classroom Discussion Prompts">
+              <div class="discussion-head">
+                <span class="discussion-title">Open Floor · Let’s Discuss Together (~1:15 Buffer)</span>
+                <span class="discussion-sub">SHARING &amp; PEER REFLECTION</span>
+              </div>
+              <div class="discussion-grid">
+                <div class="discussion-q">
+                  <span>QUESTION 01 · TASTE VS. AUTOMATION</span>
+                  Where should human judgment draw the line against full AI publishing?
+                </div>
+                <div class="discussion-q">
+                  <span>QUESTION 02 · NO-CODE ADAPTATION</span>
+                  How would you adapt this 4-step loop in Make/n8n or Gemini Gem for your brand?
+                </div>
+                <div class="discussion-q">
+                  <span>QUESTION 03 · SILENT HALLUCINATIONS</span>
+                  Which “Shuba Salad” edge case could silently bias your own audience data?
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>BEAT 4 · PERSONAL IMPLICATIONS &amp; CLASSROOM DISCUSSION</span>
+          <span>SLIDE 07 / 08</span>
+        </footer>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 8 (3:45–3:55) — APA 7TH EDITION REFERENCES & OPEN FLOOR
+      ================================================================= -->
+      <section class="slide slide--light" data-slide="8" data-window="3:45–3:55" data-label="APA 7th References & Open Floor">
+        <header class="slide-header">
+          <div>
+            <div class="eyebrow">Academic Integrity · APA 7th Edition</div>
+            <h2 class="slide-title">References &amp; Open Data Attribution</h2>
+          </div>
+          <div class="slide-subtitle-pill">3:45 – 3:55 · OPEN Q&amp;A</div>
+        </header>
+
+        <div class="slide-body">
+          <div class="ref-layout">
+            <div class="apa-box">
+              <ul class="apa-list" aria-label="APA 7th Edition References">
+                <li class="apa-item">
+                  Ferrier, M. (2025, February 14). ‘Butter is a perception’: Inside the UK’s first plant-based Michelin-starred restaurant. <em>The Guardian</em>. https://www.theguardian.com/food/2025/feb/14/butter-is-a-perception-inside-the-uks-first-plant-based-michelin-starred-restaurant
+                </li>
+                <li class="apa-item">
+                  Google. (2026). <em>Gemini</em> (Gemini 3.6 Flash / Gemini 4 Hydrogen) [Large language model]. https://aistudio.google.com/
+                </li>
+                <li class="apa-item">
+                  Opeepl. (2026). <em>The rise of plant-based consumers in 2026: What brands must know</em>. https://www.opeepl.com/blog/the-rise-of-plant-based-consumers-in-2025
+                </li>
+                <li class="apa-item">
+                  Poore, J., &amp; Nemecek, T. (2018). Reducing food’s environmental impacts through producers and consumers. <em>Science</em>, <em>360</em>(6392), 987–992. https://doi.org/10.1126/science.aaq0216
+                </li>
+                <li class="apa-item">
+                  Scarborough, P., Clark, M., Cobiac, L., Papier, K., Knuppel, A., Lynch, J., Harrington, R., Key, T., &amp; Springmann, M. (2023). Vegans, vegetarians, fish-eaters and meat-eaters in the UK show discrepant environmental impacts. <em>Nature Food</em>, <em>4</em>(7), 565–574. https://doi.org/10.1038/s43016-023-00795-w
+                </li>
+                <li class="apa-item">
+                  The Good Food Institute. (2025). <em>Plant-based retail market overview</em>. https://gfi.org/marketresearch/
+                </li>
+                <li class="apa-item">
+                  Willett, W., Rockström, J., Loken, B., Springmann, M., Lang, T., Vermeulen, S., Garnett, T., Tilman, D., DeClerck, F., Wood, A., Jonell, M., Clark, M., Gordon, L. J., Fanzo, J., Hawkes, C., Zurayk, R., Rivera, J. A., De Vries, W., Majele Sibanda, L., . . . Murray, C. J. L. (2019). Food in the Anthropocene: The EAT–Lancet Commission on healthy diets from sustainable food systems. <em>The Lancet</em>, <em>393</em>(10170), 447–492. https://doi.org/10.1016/S0140-6736(18)31788-4
+                </li>
+              </ul>
+
+              <div class="apa-api-note">
+                <div class="apa-api-label">Open API Data Sources (APA 7th Dataset Note · SHA-256 Anonymized)</div>
+                <p class="apa-item" style="font-size: 10.6px;">
+                  Algolia &amp; Y Combinator. (2026). <em>Hacker News Search API</em> [Public REST API]. https://hn.algolia.com/api · Mastodon gGmbH. (2026). <em>Mastodon Public Tag Timeline API</em> [Public REST API]. https://docs.joinmastodon.org/methods/timelines/
+                </p>
+              </div>
+            </div>
+
+            <aside class="qa-plaque">
+              <div>
+                <div class="eyebrow" style="color: var(--gold);">Thank You · Open Floor</div>
+                <h3 class="qa-heading">Let’s Talk &amp; Inspect Live</h3>
+                <p class="qa-copy">
+                  Press <code>7</code> to revisit our class discussion questions, or open the audit CSV, prompts, and live <code>/agent/</code> lab together.
+                </p>
+              </div>
+              <div class="qa-meta-block">
+                <div class="qa-meta-row"><span>PRESENTER</span><strong>Mianhua Wei</strong></div>
+                <div class="qa-meta-row"><span>STUDENT ID</span><strong>0005927</strong></div>
+                <div class="qa-meta-row"><span>TALK TARGET</span><strong>3:45 (+1:15 Q&amp;A)</strong></div>
+                <div class="qa-meta-row"><span>DOMAIN</span><strong id="s8-domain-short">tertia-dining.example.com</strong></div>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>APA 7TH EDITION REFERENCES · MIANHUA WEI (0005927)</span>
+          <span>SLIDE 08 / 08</span>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- 3:45 Target Rehearsal Countdown Badge (Toggle with T) -->
+  <div id="timer-badge" role="status" aria-live="polite">
+    <div class="timer-clock" id="timer-clock">03:45</div>
+    <div class="timer-pace">
+      <div id="timer-slide-window">SLIDE 01 · 0:00–0:15</div>
+      <div id="timer-state-text">TARGET 3:45 (5:00 MAX) · [T] PLAY · [R] RESET</div>
+    </div>
+    <button type="button" class="hud-btn" id="timer-play-btn">START</button>
+    <button type="button" class="hud-btn" id="timer-reset-btn">RESET</button>
+  </div>
+
+  <!-- Ultra-Slim Single-Line Interactive HUD Bar (Hidden in Print, Press H to Hide) -->
+  <nav id="hud" aria-label="Slide Navigation Controls">
+    <button type="button" class="hud-btn" id="btn-prev" title="Previous Slide (Left Arrow)">‹</button>
+    <div class="hud-progress" id="hud-progress" aria-label="Slide Progress"></div>
+    <span id="hud-counter" style="min-width: 38px; text-align:center;">01/08</span>
+    <button type="button" class="hud-btn" id="btn-next" title="Next Slide (Right Arrow / Space)">›</button>
+    <span class="hud-sep"></span>
+    <button type="button" class="hud-btn" id="btn-timer" title="3:45 Rehearsal Timer (T)">3:45</button>
+    <button type="button" class="hud-btn" id="btn-overview" title="Slide Overview Grid (O)">GRID</button>
+    <button type="button" class="hud-btn" id="btn-full" title="Fullscreen Mode (F)">FULL</button>
+    <button type="button" class="hud-btn" id="btn-print" title="Export 16:9 PDF">PDF</button>
+    <span class="hud-sep"></span>
+    <span id="data-badge" title="Live JSON binding status">SNAPSHOT 2026-12-25</span>
+  </nav>
+
+  <!-- 8-Slide Overview Grid Modal (Toggle with O) -->
+  <div id="overview-modal" role="dialog" aria-modal="true" aria-label="Slide Overview">
+    <div class="overview-head">
+      <div>
+        <div class="eyebrow">Tertia Muse · 3:45 TA Sharing &amp; Discussion</div>
+        <h2 class="serif" style="font-size: 30px; font-weight: 500; margin-top: 4px;">Slide Navigator (Press 1–8 or Click)</h2>
+      </div>
+      <button type="button" class="hud-btn" id="btn-close-overview">CLOSE [ESC]</button>
+    </div>
+    <div class="overview-grid" id="overview-grid"></div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ==============================================================
+         1. VERIFIED EMBEDDED FALLBACK SNAPSHOT (SCHEMA v1.1 · 674 POSTS)
+         Auto-updates live when served via HTTP with ../site/data/latest-report.json
+      ============================================================== */
+      var FALLBACK_REPORT = {
+        schema_version: '1.1',
+        run_date: '2026-12-25',
+        site_domain: 'https://tertia-dining.example.com',
+        archive_database: {
+          total_archived: 674,
+          analyzed_count: 674,
+          date_coverage: { earliest_published_date: '2026-11-25', latest_published_date: '2026-12-25' },
+          source_counts: { mastodon: 466, food_rss: 78, lemmy: 67, hn_algolia: 63 },
+          prompt_version_counts: { 'v2.1': 674 }
+        },
+        time_series: new Array(31),
+        model_routing: {
+          stage_1_analyst: { provider: 'gemini', configured_model: 'gemini-3.6-flash', model: 'gemini-3.6-flash', prompt_version: 'v2.1' },
+          stage_2_creative: { provider: 'gemini', configured_model: 'gemini-3.6-flash', model: 'gemini-3.6-flash' }
+        },
+        listening_analytics: {
+          total_posts_fetched: 674,
+          relevant_posts: 39,
+          irrelevant_filtered: 635,
+          noise_ratio_pct: 94.2,
+          sarcasm_detected_count: 1,
+          sentiment_distribution: {
+            positive: { count: 18, pct: 46.2 },
+            neutral: { count: 6, pct: 15.4 },
+            negative: { count: 15, pct: 38.5 }
+          },
+          source_distribution: { mastodon: 466, hn_algolia: 63, lemmy: 67, food_rss: 78 },
+          engagement_summary: { mean: 5.23, median: 2, max: 36, mean_to_median_ratio: 2.62 },
+          pain_point_ranking: [
+            {
+              tag: 'FAKE_MEAT_FATIGUE',
+              count: 13,
+              share_of_relevant_pct: 33.3,
+              top_quotes: [
+                { source: 'lemmy', author_anon: 'lemmy_c74b0871', quote: 'never been able to cook it and not hate it' },
+                { source: 'lemmy', author_anon: 'lemmy_7b8c974e', quote: 'mask the taste of fake tasteless meat' }
+              ]
+            },
+            {
+              tag: 'PREACHY_LABEL_BACKLASH',
+              count: 6,
+              share_of_relevant_pct: 15.4,
+              top_quotes: [
+                { source: 'hn_algolia', author_anon: 'hn_0cadfe13', quote: 'Asking people to "go vegan" works on ~1% of the global population' },
+                { source: 'hn_algolia', author_anon: 'hn_f48d2e7d', quote: "I guess you're a vegan without leather shoes or car seats", is_sarcasm: true }
+              ]
+            },
+            {
+              tag: 'PRICE_VALUE_CONCERN',
+              count: 3,
+              share_of_relevant_pct: 7.7,
+              top_quotes: [
+                { source: 'food_rss', author_anon: 'media_google_news', quote: 'Why So Many Plant-Based Restaurants Across the Country Are Disappearing' }
+              ]
+            },
+            {
+              tag: 'DATE_NIGHT_DOUBT',
+              count: 1,
+              share_of_relevant_pct: 2.6,
+              top_quotes: [
+                { source: 'lemmy', author_anon: 'lemmy_ab79e9ed', quote: "steered a much larger group's choice to a place amenable to what we want to eat" }
+              ]
+            }
+          ]
+        },
+        analytical_confirmation: {
+          evidence_grounding: { quotes_checked: 39, quotes_grounded_verbatim: 38, grounding_rate_pct: 97.4, hallucination_rate_pct: 2.6 },
+          engagement_skew: { mean: 5.23, median: 2, skew_detected: true, outlier_count: 4 },
+          brand_firewall: { final_passed: true, final_violations: [], banned_terms_checked: 20 },
+          prompt_comparison_v1_vs_v2: {
+            sample_size: 90,
+            v1_irrelevant_filtered: 65,
+            v2_irrelevant_filtered: 87,
+            v1_grounding_rate_pct: 93.3,
+            v2_grounding_rate_pct: 100.0,
+            v1_vs_v2_disagreements: 54
+          },
+          human_audit: { status: 'pending_human_review' }
+        },
+        targeted_marketing_campaign: {
+          campaign_theme: 'Unfiltered Earth: Beyond Imitation to Pure Craft',
+          channels: {
+            ig_reels: {
+              target_pain_point: 'FAKE_MEAT_FATIGUE',
+              featured_plate: 'Charcoal-Roasted Maitake & Black Truffle Glaze',
+              hook_first_2s: 'Extreme close-up of glowing white charcoal crackling as wild maitake mushrooms sizzle over open fire.',
+              hashtags: ['#TheThirdTaste', '#DineInAPainting', '#FoodASMR'],
+              cta_url: 'https://tertia-dining.example.com/?utm_source=ig_reels&utm_medium=social&utm_campaign=tertia_muse_20261225'
+            },
+            red_xiaohongshu: {
+              target_pain_point: 'PREACHY_LABEL_BACKLASH',
+              featured_plate: 'Roasted Beetroot Rose over Toasted-Hazelnut Cream',
+              title: 'Step Inside a Candlelit Painting: A Date Night Defined by Pure Flavor, Not Labels',
+              hashtags: ['#DineInAPainting', '#TheThirdTaste', '#DateNightDining'],
+              cta_url: 'https://tertia-dining.example.com/?utm_source=red_lifestyle&utm_medium=social&utm_campaign=tertia_muse_20261225'
+            },
+            threads: {
+              target_pain_point: 'FAKE_MEAT_FATIGUE',
+              featured_plate: 'Charcoal-Roasted Maitake & Black Truffle Glaze',
+              post_text: 'Why try to imitate something else when wild ingredients offer endless depth? We age mountain maitake for 72 hours and roast it over white charcoal. Opeepl (2026): 61.7% avoid strict diet labels.',
+              hashtags: ['#TheThirdTaste', '#CulinaryCraft'],
+              cta_url: 'https://tertia-dining.example.com/?utm_source=threads&utm_medium=social&utm_campaign=tertia_muse_20261225'
+            }
+          }
+        }
+      };
+
+      function byId(id) { return document.getElementById(id); }
+      function setText(id, text) { var el = byId(id); if (el && text !== undefined && text !== null) el.textContent = String(text); }
+      function stripProtocol(url) { return String(url || '').replace(/^https?:\/\//i, '').replace(/\/$/, ''); }
+      function extractUtmQuery(url, fallback) { var m = String(url || '').match(/\?(utm_source=[^&]+)/i); return m ? '?' + m[1] : fallback; }
+      function truncateText(text, maxLen) { var c = String(text || '').replace(/\s+/g, ' ').trim(); return c.length <= maxLen ? c : c.slice(0, maxLen - 1).replace(/\s+\S*$/, '').trim() + '…'; }
+      function formatSourceLabel(src) {
+        var map = { hn_algolia: 'HN Algolia', mastodon: 'Mastodon', lemmy: 'Lemmy', food_rss: 'Food RSS', bluesky: 'Bluesky', youtube: 'YouTube', reddit: 'Reddit' };
+        return map[src] || src;
+      }
+
+      /* ==============================================================
+         2. LIVE DATA BINDER (SCHEMA v1.1 · SLIDES 1, 3, 4, 5, 6, 8)
+      ============================================================== */
+      function bindReportData(report, isLive) {
+        if (!report || typeof report !== 'object') return;
+
+        var analytics = report.listening_analytics || {};
+        var confirm = report.analytical_confirmation || {};
+        var routing = report.model_routing || {};
+        var campaign = report.targeted_marketing_campaign || {};
+        var channels = campaign.channels || {};
+        var archiveDb = report.archive_database || null;
+        var timeSeries = Array.isArray(report.time_series) ? report.time_series : [];
+
+        var runDate = report.run_date || '2026-12-25';
+        var totalArchived = (archiveDb && Number(archiveDb.total_archived)) || Number(analytics.total_posts_fetched || 674);
+        var dayCount = timeSeries.length || 31;
+        setText('data-badge', (isLive ? 'LIVE ' : 'SNAP ') + totalArchived + ' · ' + runDate);
+        setText('cover-run-stamp', totalArchived + ' POSTS · ' + runDate);
+
+        // Slide 3: Persistent Archive KPIs + 5x Platform Signal Density Gap
+        var relevant = Number(analytics.relevant_posts || 39);
+        var noisePct = Number(analytics.noise_ratio_pct || 94.2);
+        var cov = (archiveDb && archiveDb.date_coverage) || {};
+        var startD = cov.earliest_published_date || '2026-11-25';
+        var endD = cov.latest_published_date || runDate;
+        var srcCounts = (archiveDb && archiveDb.source_counts) || analytics.source_distribution || {};
+        var activeSourceCount = Object.keys(srcCounts).length || 4;
+
+        setText('s3-kpi1-label', dayCount + '-Day Persistent Archive');
+        setText('s3-kpi1-val', totalArchived.toLocaleString());
+        setText('s3-kpi1-sub', startD + ' → ' + endD.slice(5) + ' · ' + activeSourceCount + ' Open Sources');
+        setText('s3-chart-meta', dayCount + ' DAYS · PYTHON COUNTS');
+
+        // Dynamically compute platform signal density from recent_samples if available (or verified 5x numbers)
+        var samples = Array.isArray(report.recent_samples) ? report.recent_samples : [];
+        if (samples.length > 0 && srcCounts.hn_algolia && srcCounts.mastodon && srcCounts.lemmy) {
+          var relBySrc = { hn_algolia: 0, lemmy: 0, mastodon: 0 };
+          samples.forEach(function (s) {
+            if (relBySrc[s.source] !== undefined) relBySrc[s.source] += 1;
+          });
+          var hnPct = ((relBySrc.hn_algolia / Number(srcCounts.hn_algolia)) * 100);
+          var lemmyPct = ((relBySrc.lemmy / Number(srcCounts.lemmy)) * 100);
+          var mstdnPct = ((relBySrc.mastodon / Number(srcCounts.mastodon)) * 100);
+          if (hnPct > 0 && mstdnPct > 0) {
+            var kpi2El = byId('s3-kpi2-val');
+            if (kpi2El) {
+              kpi2El.textContent = '';
+              kpi2El.appendChild(document.createTextNode(hnPct.toFixed(1) + '% '));
+              var sp = document.createElement('span');
+              sp.style.fontSize = '15px';
+              sp.style.color = 'var(--ink-muted)';
+              sp.textContent = 'vs ' + mstdnPct.toFixed(1) + '%';
+              kpi2El.appendChild(sp);
+            }
+            setText('s3-kpi2-sub', 'HN ' + hnPct.toFixed(1) + '% · Lemmy ' + lemmyPct.toFixed(1) + '% vs Mastodon ' + mstdnPct.toFixed(1) + '%');
+          }
+        }
+
+        // KPI 4: Relevant / Total + Noise ratio
+        var kpi4El = byId('s3-kpi4-val');
+        if (kpi4El) {
+          kpi4El.textContent = '';
+          kpi4El.appendChild(document.createTextNode(String(relevant) + ' '));
+          var sp4 = document.createElement('span');
+          sp4.style.fontSize = '16px';
+          sp4.style.color = 'var(--ink-muted)';
+          sp4.textContent = '/ ' + totalArchived;
+          kpi4El.appendChild(sp4);
+        }
+        setText('s3-kpi4-sub', noisePct.toFixed(1) + '% holiday & recipe noise scrubbed');
+
+        // Pain-point distribution bars
+        var ranking = Array.isArray(analytics.pain_point_ranking) ? analytics.pain_point_ranking : [];
+        if (ranking.length > 0) {
+          var top1 = ranking[0];
+          var top2 = ranking[1];
+          setText('s3-kpi3-val', Number(top1.share_of_relevant_pct || 0).toFixed(1) + '%');
+          setText(
+            's3-kpi3-sub',
+            top1.tag + (top2 ? (' · #2 ' + top2.tag.replace('_BACKLASH', '').replace('_', ' ') + ' ' + Number(top2.share_of_relevant_pct || 0).toFixed(1) + '%') : '')
+          );
+        }
+
+        var barList = byId('s3-bar-list');
+        if (barList && ranking.length > 0) {
+          barList.textContent = '';
+          var maxCount = Math.max.apply(null, ranking.map(function (r) { return Number(r.count || 0); }).concat([1]));
+          var hasColdSalad = ranking.some(function (r) { return r.tag === 'COLD_SALAD_STEREOTYPE' && Number(r.count || 0) > 0; });
+
+          ranking.slice(0, 4).forEach(function (item, idx) {
+            var count = Number(item.count || 0);
+            var pctRel = Number(item.share_of_relevant_pct || 0);
+            var barWidth = Math.max(7, Math.round((count / maxCount) * 100));
+
+            var row = document.createElement('div');
+            row.className = 'bar-item' + (idx === 0 ? ' bar-item--top' : '');
+
+            var topRow = document.createElement('div');
+            topRow.className = 'bar-top';
+
+            var tagSpan = document.createElement('span');
+            tagSpan.className = 'bar-tag';
+            tagSpan.textContent = (idx < 2 ? ('#' + (idx + 1) + ' ') : '') + item.tag;
+
+            var numSpan = document.createElement('span');
+            numSpan.className = 'bar-nums';
+            numSpan.textContent = count + (count === 1 ? ' post · ' : ' posts · ') + pctRel.toFixed(1) + '% of relevant';
+
+            topRow.appendChild(tagSpan);
+            topRow.appendChild(numSpan);
+
+            var track = document.createElement('div');
+            track.className = 'bar-track';
+
+            var fill = document.createElement('div');
+            fill.className = 'bar-fill';
+            fill.style.width = barWidth + '%';
+
+            track.appendChild(fill);
+            row.appendChild(topRow);
+            row.appendChild(track);
+            barList.appendChild(row);
+          });
+
+          // Show the v2.1 Shuba Salad zero-out directly on the chart!
+          if (!hasColdSalad) {
+            var zeroRow = document.createElement('div');
+            zeroRow.className = 'bar-item';
+            zeroRow.style.opacity = '0.72';
+            var zTop = document.createElement('div');
+            zTop.className = 'bar-top';
+            var zTag = document.createElement('span');
+            zTag.className = 'bar-tag';
+            zTag.style.textDecoration = 'line-through';
+            zTag.textContent = 'COLD_SALAD_STEREOTYPE';
+            var zNum = document.createElement('span');
+            zNum.className = 'bar-nums';
+            zNum.style.color = 'var(--moss)';
+            zNum.textContent = '0 posts · fixed by v2.1 Shuba rule';
+            zTop.appendChild(zTag);
+            zTop.appendChild(zNum);
+            var zTrack = document.createElement('div');
+            zTrack.className = 'bar-track';
+            zeroRow.appendChild(zTop);
+            zeroRow.appendChild(zTrack);
+            barList.appendChild(zeroRow);
+          }
+        }
+
+        // Source counts footer from archive_database.source_counts
+        var srcOrder = [
+          { key: 'mastodon', label: 'Mastodon' },
+          { key: 'food_rss', label: 'RSS' },
+          { key: 'lemmy', label: 'Lemmy' },
+          { key: 'hn_algolia', label: 'HN' }
+        ];
+        var srcParts = [];
+        srcOrder.forEach(function (s) {
+          if (srcCounts[s.key] !== undefined) srcParts.push(s.label + ' ' + srcCounts[s.key]);
+        });
+        if (srcParts.length > 0) {
+          setText('s3-sources-line', 'ARCHIVE · ' + srcParts.join(' · '));
+        }
+
+        var sent = analytics.sentiment_distribution || {};
+        if (sent.positive && sent.negative) {
+          setText('s3-sentiment-line', 'SENTIMENT · ' + Number(sent.positive.pct || 0).toFixed(1) + '% Pos · ' + Number(sent.negative.pct || 0).toFixed(1) + '% Neg');
+        }
+
+        // Slide 3: Select 3 crisp, profanity-free, multi-source verbatim quotes
+        var skipRe = /shitty|fucking|killed a lot of animals|Progress in fake meat technology\?|Norwegian law|beetroot,\s*pickles/i;
+        var collectedQuotes = [];
+        ranking.forEach(function (item) {
+          (Array.isArray(item.top_quotes) ? item.top_quotes : []).forEach(function (q) {
+            var qStr = String(q.quote || '').trim();
+            if (!qStr || qStr.length < 22 || skipRe.test(qStr)) return;
+            collectedQuotes.push({ tag: item.tag, source: formatSourceLabel(q.source || 'public'), author: q.author_anon || 'anon', quote: qStr });
+          });
+        });
+
+        var quoteStack = byId('s3-quote-stack');
+        if (quoteStack && collectedQuotes.length > 0) {
+          quoteStack.textContent = '';
+          var selected = [];
+          var seenTags = {};
+          for (var i = 0; i < collectedQuotes.length && selected.length < 3; i++) {
+            var cand = collectedQuotes[i];
+            if (!seenTags[cand.tag]) {
+              selected.push(cand);
+              seenTags[cand.tag] = true;
+            }
+          }
+          selected.forEach(function (qObj) {
+            var card = document.createElement('blockquote');
+            card.className = 'quote-card';
+            var p = document.createElement('p');
+            p.className = 'quote-text';
+            p.textContent = '“' + truncateText(qObj.quote, 98) + '”';
+            var meta = document.createElement('div');
+            meta.className = 'quote-meta';
+            var left = document.createElement('span');
+            left.textContent = truncateText(qObj.author, 18) + ' · ' + qObj.source;
+            var right = document.createElement('span');
+            right.style.color = 'var(--gold-ink)';
+            right.textContent = qObj.tag;
+            meta.appendChild(left);
+            meta.appendChild(right);
+            card.appendChild(p);
+            card.appendChild(meta);
+            quoteStack.appendChild(card);
+          });
+        }
+
+        // Slide 4: Model routing chips
+        var s1Model = (routing.stage_1_analyst && (routing.stage_1_analyst.model || routing.stage_1_analyst.configured_model)) || 'gemini-3.6-flash';
+        var s2Cfg = (routing.stage_2_creative && routing.stage_2_creative.configured_model) || s1Model;
+        var s2Act = (routing.stage_2_creative && routing.stage_2_creative.model) || s1Model;
+        setText('s4-analyst-model', 'STAGE 1 (v2.1) · ' + s1Model.toUpperCase());
+        setText('s4-creative-model', s2Cfg !== s2Act
+          ? ('FAILOVER · ' + s2Cfg.replace('gemini-', '') + ' → ' + s2Act.replace('gemini-', '')).toUpperCase()
+          : ('STAGE 2 · ' + s2Act).toUpperCase()
+        );
+
+        // Slide 5: 4-Gate Confirmation (Tukey IQR + 90-post v1/v2.1 slice + Full 674 grounding + Firewall)
+        var skew = confirm.engagement_skew || analytics.engagement_summary || {};
+        var maxEng = (analytics.engagement_summary && analytics.engagement_summary.max) || 36;
+        var outCount = Number(skew.outlier_count || 0);
+        setText('s5-g1-metric', Number(skew.mean || 0).toFixed(2) + ' vs ' + Number(skew.median || 0).toFixed(1));
+        setText('s5-g1-status', (skew.skew_detected ? 'SKEW CAUGHT · ' : 'PASSED · ') + outCount + ' OUTLIERS');
+        var g1Note = byId('s5-g1-note');
+        if (g1Note) {
+          g1Note.textContent = '';
+          g1Note.appendChild(document.createTextNode('Mean vs. Median (max ' + maxEng + ')'));
+          g1Note.appendChild(document.createElement('br'));
+          g1Note.appendChild(document.createTextNode(outCount + ' viral posts flagged by Tukey IQR'));
+        }
+
+        var ground = confirm.evidence_grounding || {};
+        var cmp = confirm.prompt_comparison_v1_vs_v2 || {};
+        var v1SliceG = cmp.v1_grounding_rate_pct !== undefined ? Number(cmp.v1_grounding_rate_pct).toFixed(1) : '93.3';
+        var v2SliceG = cmp.v2_grounding_rate_pct !== undefined ? Number(cmp.v2_grounding_rate_pct).toFixed(1) : '100.0';
+        var fullG = ground.grounding_rate_pct !== undefined ? Number(ground.grounding_rate_pct).toFixed(1) : '97.4';
+        var qOk = ground.quotes_grounded_verbatim !== undefined ? ground.quotes_grounded_verbatim : 38;
+        var qTot = ground.quotes_checked !== undefined ? ground.quotes_checked : relevant;
+        var diffs = cmp.v1_vs_v2_disagreements !== undefined ? cmp.v1_vs_v2_disagreements : 54;
+        var v1Filt = cmp.v1_irrelevant_filtered !== undefined ? cmp.v1_irrelevant_filtered : 65;
+        var v2Filt = cmp.v2_irrelevant_filtered !== undefined ? cmp.v2_irrelevant_filtered : 87;
+
+        setText('s5-g2-metric', v1SliceG + '% → ' + v2SliceG + '%');
+        setText('s5-g2-status', 'SLICE ' + Number(v2SliceG).toFixed(0) + '% · FULL ' + fullG + '%');
+        var g2Note = byId('s5-g2-note');
+        if (g2Note) {
+          g2Note.textContent = '';
+          g2Note.appendChild(document.createTextNode('v1 → v2.1 (90-post slice; ' + diffs + ' diffs)'));
+          g2Note.appendChild(document.createElement('br'));
+          g2Note.appendChild(document.createTextNode('Full ' + totalArchived + ': ' + qOk + '/' + qTot + ' (1 quote-mark strip)'));
+        }
+
+        var g3Snip = byId('s5-g3-snippet');
+        if (g3Snip) {
+          g3Snip.textContent = '';
+          g3Snip.appendChild(document.createTextNode('SLICE FILTER LIFT: v1 scrubbed ' + v1Filt + '/90 → v2.1 scrubbed ' + v2Filt + '/90 (holiday/recipe noise)'));
+          g3Snip.appendChild(document.createElement('br'));
+          g3Snip.appendChild(document.createTextNode('5× SIGNAL FINDING: HN (15.9%) & Lemmy (13.4%) beat Mastodon hashtags (3.0%)'));
+        }
+
+        var fw = confirm.brand_firewall || {};
+        var violCount = Array.isArray(fw.final_violations) ? fw.final_violations.length : 0;
+        var termsChecked = Number(fw.banned_terms_checked || 20);
+        setText('s5-g4-metric', violCount + ' / ' + termsChecked);
+        setText('s5-g4-status', violCount + ' / ' + termsChecked + ' VIOLATIONS');
+        setText('s5-failover-note', s2Cfg !== s2Act ? s2Cfg.replace('gemini-', '') + ' → ' + s2Act.replace('gemini-', '') : s2Act.replace('gemini-', '') + ' active');
+
+        // Slide 6 & 8: Live Custom Domain & Targeted Outputs
+        var domain = report.site_domain || 'https://tertia-dining.example.com';
+        setText('s6-domain-url', domain);
+        setText('s8-domain-short', stripProtocol(domain));
+        setText('s6-domain-badge', /example\.com|localhost|127\.0\.0\.1/i.test(domain) ? 'FINAL DOMAIN SLOT' : 'LIVE CUSTOM DOMAIN');
+        if (campaign.campaign_theme) {
+          setText('s6-campaign-theme', 'THEME · ' + campaign.campaign_theme);
+        }
+
+        if (channels.ig_reels) {
+          var ig = channels.ig_reels;
+          setText('s6-ig-tag', 'COUNTERS: ' + (ig.target_pain_point || 'FAKE_MEAT_FATIGUE'));
+          setText('s6-ig-plate', ig.featured_plate || 'Charcoal-Roasted Maitake & Black Truffle Glaze');
+          setText('s6-ig-hook', '0–2s Hook: ' + truncateText(ig.hook_first_2s || ig.caption, 114));
+          if (Array.isArray(ig.hashtags)) setText('s6-ig-tags', ig.hashtags.slice(0, 3).join(' '));
+          setText('s6-ig-utm', extractUtmQuery(ig.cta_url, '?utm_source=ig_reels'));
+        }
+        if (channels.red_xiaohongshu) {
+          var red = channels.red_xiaohongshu;
+          setText('s6-red-tag', 'COUNTERS: ' + (red.target_pain_point || 'PREACHY_LABEL_BACKLASH'));
+          setText('s6-red-plate', red.featured_plate || 'Roasted Beetroot Rose over Toasted-Hazelnut Cream');
+          setText('s6-red-hook', truncateText(red.title || red.body, 114));
+          if (Array.isArray(red.hashtags)) setText('s6-red-tags', red.hashtags.slice(0, 3).join(' '));
+          setText('s6-red-utm', extractUtmQuery(red.cta_url, '?utm_source=red_lifestyle'));
+        }
+        if (channels.threads) {
+          var th = channels.threads;
+          setText('s6-th-tag', 'COUNTERS: ' + (th.target_pain_point || 'FAKE_MEAT_FATIGUE'));
+          setText('s6-th-plate', th.featured_plate || 'Charcoal-Roasted Maitake & Black Truffle Glaze');
+          setText('s6-th-hook', truncateText(th.post_text, 126));
+          if (Array.isArray(th.hashtags)) setText('s6-th-tags', th.hashtags.slice(0, 3).join(' '));
+          setText('s6-th-utm', extractUtmQuery(th.cta_url, '?utm_source=threads'));
+        }
+      }
+
+      bindReportData(FALLBACK_REPORT, false);
+
+      if (window.location.protocol !== 'file:' && typeof window.fetch === 'function') {
+        window.fetch('../site/data/latest-report.json', { cache: 'no-store' })
+          .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+          .then(function (liveData) { bindReportData(liveData, true); })
+          .catch(function () {});
+      }
+
+      /* ==============================================================
+         3. 16:9 VIEWPORT SCALING ENGINE
+      ============================================================== */
+      var stage = byId('deck-stage');
+      function fitStage() {
+        var scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+        if (stage) stage.style.transform = 'scale(' + scale.toFixed(5) + ')';
+      }
+      window.addEventListener('resize', fitStage);
+      fitStage();
+
+      /* ==============================================================
+         4. SLIDE NAVIGATION, HUD & OVERVIEW GRID
+      ============================================================== */
+      var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+      var totalSlides = slides.length;
+      var currentIdx = 0;
+
+      var progressEl = byId('hud-progress');
+      var overviewGrid = byId('overview-grid');
+      var overviewModal = byId('overview-modal');
+      var hudEl = byId('hud');
+
+      function pad2(n) { return n < 10 ? '0' + n : String(n); }
+
+      slides.forEach(function (slideEl, idx) {
+        var dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'hud-dot' + (idx === 0 ? ' active' : '');
+        dot.title = 'Slide ' + (idx + 1) + ': ' + (slideEl.getAttribute('data-label') || '');
+        dot.addEventListener('click', function () { goToSlide(idx); });
+        if (progressEl) progressEl.appendChild(dot);
+
+        var tile = document.createElement('button');
+        tile.type = 'button';
+        tile.className = 'overview-tile' + (idx === 0 ? ' current' : '');
+
+        var tNum = document.createElement('div');
+        tNum.className = 'overview-tile-num';
+        tNum.textContent = 'SLIDE ' + pad2(idx + 1);
+
+        var tTitle = document.createElement('div');
+        tTitle.className = 'overview-tile-title';
+        tTitle.textContent = slideEl.getAttribute('data-label') || ('Slide ' + (idx + 1));
+
+        var tTime = document.createElement('div');
+        tTime.className = 'overview-tile-time';
+        tTime.textContent = 'PACE · ' + (slideEl.getAttribute('data-window') || '');
+
+        tile.appendChild(tNum);
+        tile.appendChild(tTitle);
+        tile.appendChild(tTime);
+        tile.addEventListener('click', function () { goToSlide(idx); toggleOverview(false); });
+        if (overviewGrid) overviewGrid.appendChild(tile);
+      });
+
+      function goToSlide(index) {
+        currentIdx = Math.max(0, Math.min(totalSlides - 1, index));
+        slides.forEach(function (s, i) { s.classList.toggle('active', i === currentIdx); });
+        document.querySelectorAll('.hud-dot').forEach(function (d, i) { d.classList.toggle('active', i === currentIdx); });
+        document.querySelectorAll('.overview-tile').forEach(function (t, i) { t.classList.toggle('current', i === currentIdx); });
+        setText('hud-counter', pad2(currentIdx + 1) + '/' + pad2(totalSlides));
+        setText('timer-slide-window', 'SLIDE ' + pad2(currentIdx + 1) + ' · ' + (slides[currentIdx].getAttribute('data-window') || ''));
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', '#slide-' + (currentIdx + 1));
+        }
+      }
+
+      var hashMatch = String(window.location.hash || '').match(/slide-(\d+)/i);
+      if (hashMatch) {
+        var parsed = parseInt(hashMatch[1], 10) - 1;
+        if (!isNaN(parsed) && parsed >= 0 && parsed < totalSlides) goToSlide(parsed);
+      }
+
+      function toggleOverview(forceState) {
+        if (!overviewModal) return;
+        var next = typeof forceState === 'boolean' ? forceState : !overviewModal.classList.contains('visible');
+        overviewModal.classList.toggle('visible', next);
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {});
+        } else if (document.exitFullscreen) {
+          document.exitFullscreen().catch(function () {});
+        }
+      }
+
+      /* ==============================================================
+         5. 3:45 TARGET REHEARSAL TIMER (1:15 DISCUSSION BUFFER TO 5:00)
+      ============================================================== */
+      var TARGET_SECONDS = 225; // 3:45 target spoken walkthrough
+      var BUFFER_LIMIT = -75;   // -1:15 hits the 5:00 ceiling
+      var remainingSec = TARGET_SECONDS;
+      var timerInterval = null;
+      var timerVisible = false;
+
+      var timerBadge = byId('timer-badge');
+      var timerBtnHud = byId('btn-timer');
+      var timerPlayBtn = byId('timer-play-btn');
+
+      function renderTimer() {
+        var neg = remainingSec < 0;
+        var absSec = Math.abs(remainingSec);
+        setText('timer-clock', (neg ? '+' : '') + pad2(Math.floor(absSec / 60)) + ':' + pad2(absSec % 60));
+        if (timerBadge) {
+          timerBadge.classList.toggle('buffer-zone', remainingSec < 0 && remainingSec >= BUFFER_LIMIT);
+          timerBadge.classList.toggle('overtime', remainingSec < BUFFER_LIMIT);
+        }
+        var statusLine = remainingSec < BUFFER_LIMIT
+          ? 'OVER 5:00 CEILING · WRAP UP'
+          : (remainingSec < 0 ? 'IN 1:15 DISCUSSION BUFFER' : (timerInterval ? 'TARGET 3:45 · [T] PAUSE · [R] RESET' : 'TARGET 3:45 (5:00 MAX) · [T] PLAY'));
+        setText('timer-state-text', statusLine);
+        if (timerPlayBtn) timerPlayBtn.textContent = timerInterval ? 'PAUSE' : 'START';
+      }
+
+      function toggleTimerRun() {
+        if (timerInterval) {
+          window.clearInterval(timerInterval);
+          timerInterval = null;
+        } else {
+          timerInterval = window.setInterval(function () { remainingSec -= 1; renderTimer(); }, 1000);
+        }
+        renderTimer();
+      }
+
+      function resetTimer() {
+        if (timerInterval) { window.clearInterval(timerInterval); timerInterval = null; }
+        remainingSec = TARGET_SECONDS;
+        renderTimer();
+      }
+
+      function toggleTimerBadge() {
+        timerVisible = !timerVisible;
+        if (timerBadge) timerBadge.classList.toggle('visible', timerVisible);
+        if (timerBtnHud) timerBtnHud.classList.toggle('is-active', timerVisible);
+        renderTimer();
+      }
+
+      byId('btn-prev').addEventListener('click', function () { goToSlide(currentIdx - 1); });
+      byId('btn-next').addEventListener('click', function () { goToSlide(currentIdx + 1); });
+      byId('btn-timer').addEventListener('click', toggleTimerBadge);
+      byId('timer-play-btn').addEventListener('click', toggleTimerRun);
+      byId('timer-reset-btn').addEventListener('click', resetTimer);
+      byId('btn-overview').addEventListener('click', function () { toggleOverview(); });
+      byId('btn-close-overview').addEventListener('click', function () { toggleOverview(false); });
+      byId('btn-full').addEventListener('click', toggleFullscreen);
+      byId('btn-print').addEventListener('click', function () { window.print(); });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        var key = e.key;
+        if (key === 'ArrowRight' || key === ' ' || key === 'PageDown') {
+          e.preventDefault(); toggleOverview(false); goToSlide(currentIdx + 1);
+        } else if (key === 'ArrowLeft' || key === 'PageUp') {
+          e.preventDefault(); toggleOverview(false); goToSlide(currentIdx - 1);
+        } else if (key === 'Home') {
+          e.preventDefault(); goToSlide(0);
+        } else if (key === 'End') {
+          e.preventDefault(); goToSlide(totalSlides - 1);
+        } else if (key === 'f' || key === 'F') {
+          e.preventDefault(); toggleFullscreen();
+        } else if (key === 'o' || key === 'O') {
+          e.preventDefault(); toggleOverview();
+        } else if (key === 'h' || key === 'H') {
+          e.preventDefault(); if (hudEl) hudEl.classList.toggle('hud-hidden');
+        } else if (key === 'Escape') {
+          toggleOverview(false);
+        } else if (key === 't' || key === 'T') {
+          e.preventDefault();
+          if (!timerVisible) { toggleTimerBadge(); toggleTimerRun(); } else { toggleTimerRun(); }
+        } else if ((key === 'r' || key === 'R') && timerVisible) {
+          e.preventDefault(); resetTimer();
+        } else if (/^[1-8]$/.test(key)) {
+          e.preventDefault(); toggleOverview(false); goToSlide(parseInt(key, 10) - 1);
+        }
+      });
+
+      var idleTimer = null;
+      function wakeHud() {
+        if (!hudEl) return;
+        hudEl.classList.remove('hud-dim');
+        window.clearTimeout(idleTimer);
+        idleTimer = window.setTimeout(function () { hudEl.classList.add('hud-dim'); }, 2800);
+      }
+      document.addEventListener('mousemove', wakeHud);
+      document.addEventListener('keydown', wakeHud);
+      wakeHud();
+    })();
+  </script>
+</body>
+</html>

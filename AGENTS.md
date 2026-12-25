@@ -9,3 +9,4 @@
 2. **有错必录**：任何报错、API 限制、数据异常或设计调整必须记录到 `progress.md` 与 `task_plan.md`。
 3. **密钥安全红线**：绝不将任何真实 API Key（Gemini / OpenAI / YouTube / Reddit）提交至 Git、日志或前端 JSON 文件。
 4. **隐私脱敏红线**：社媒抓取数据在落盘与前端展示前必须对普通用户昵称匿名化处理。
+5. **汇报语言偏好**：向用户汇报进度、分析结论与生成内容时，保持**中英对照（Bilingual Chinese + English）**，便于快速扫读审阅。

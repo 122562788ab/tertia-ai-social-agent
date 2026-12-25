@@ -1,0 +1,31 @@
+{
+  "updated_at_utc": "2026-12-25T10:15:43.763210+00:00",
+  "total_archived": 1849,
+  "analyzed_count": 674,
+  "pending_analysis_count": 1175,
+  "date_coverage": {
+    "earliest_published_date": "2026-01-01",
+    "latest_published_date": "2026-12-25"
+  },
+  "source_counts": {
+    "mastodon": 466,
+    "hn_algolia": 515,
+    "lemmy": 790,
+    "food_rss": 78
+  },
+  "ingest_mode_counts": {
+    "30d_window": 674,
+    "historical_backfill": 1175
+  },
+  "prompt_version_counts": {
+    "v2.1": 674
+  },
+  "tag_counts_all_analyzed": {
+    "OTHER_IRRELEVANT": 635,
+    "FLAVOR_WONDER_PRAISE": 16,
+    "FAKE_MEAT_FATIGUE": 13,
+    "PRICE_VALUE_CONCERN": 3,
+    "PREACHY_LABEL_BACKLASH": 6,
+    "DATE_NIGHT_DOUBT": 1
+  }
+}

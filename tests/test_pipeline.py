@@ -134,6 +134,70 @@ class TestTertiaMusePipeline(unittest.TestCase):
             self.assertEqual(scored["v2_refined"]["sentiment_accuracy_pct"], 100.0)
             self.assertEqual(scored["v2_refined"]["sarcasm_recall_pct"], 100.0)
 
+    def test_corpus_store_idempotent_checkpoint_and_timeseries(self) -> None:
+        from agent.analyze_listening import compute_time_series
+        from agent.corpus_store import CorpusStore
+
+        with tempfile.TemporaryDirectory() as td:
+            store = CorpusStore(Path(td))
+            raw = [
+                {
+                    "post_id": "hn_101",
+                    "source": "hn_algolia",
+                    "query_or_channel": "fake meat",
+                    "author_anon": "hn_a1",
+                    "created_at": "2026-12-20T10:00:00Z",
+                    "text": "Stop serving rubbery fake meat at fine dining restaurants.",
+                    "likes": 8,
+                    "replies": 2,
+                    "reposts": 0,
+                    "engagement_total": 10,
+                    "permalink": "",
+                },
+                {
+                    "post_id": "hn_102",
+                    "source": "hn_algolia",
+                    "query_or_channel": "fake meat",
+                    "author_anon": "hn_a2",
+                    "created_at": "2026-12-20T12:00:00Z",
+                    "text": "Stop serving rubbery fake meat at fine dining restaurants.",  # duplicate text hash
+                    "likes": 1,
+                    "replies": 0,
+                    "reposts": 0,
+                    "engagement_total": 1,
+                    "permalink": "",
+                },
+            ]
+            added, skipped, _ = store.upsert_raw_posts(raw, ingest_mode="30d_window")
+            self.assertEqual((added, skipped), (1, 1))
+            self.assertEqual(len(store.get_pending()), 1)
+
+            updated = store.save_analysis_batch(
+                [
+                    {
+                        "post_id": "hn_101",
+                        "sentiment": "negative",
+                        "pain_point_tag": "FAKE_MEAT_FATIGUE",
+                        "is_sarcasm": False,
+                        "evidence_quote": "rubbery fake meat at fine dining restaurants",
+                        "confidence": 0.95,
+                    }
+                ],
+                prompt_version="v2.1",
+                provider_used="gemini",
+                model_used="gemini-3.6-flash",
+            )
+            self.assertEqual(updated, 1)
+            self.assertEqual(len(store.get_pending()), 0)
+            analyzed = store.get_analyzed()
+            self.assertEqual(len(analyzed), 1)
+            self.assertTrue(analyzed[0]["evidence_grounded"])
+
+            ts = compute_time_series(analyzed)
+            self.assertEqual(len(ts), 1)
+            self.assertEqual(ts[0]["date"], "2026-12-20")
+            self.assertEqual(ts[0]["fake_meat"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()

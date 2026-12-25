@@ -1,28 +1,50 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "brand": "Tertia",
   "agent_name": "Tertia Muse",
   "run_date": "2026-12-25",
-  "generated_at_utc": "2026-12-25T03:05:23.058903+00:00",
+  "generated_at_utc": "2026-12-25T10:11:19.137583+00:00",
   "site_domain": "https://tertia-dining.example.com",
   "cadence": "daily",
+  "ingest_mode": "30d_window",
   "is_mock_run": false,
+  "archive_database": {
+    "total_archived": 674,
+    "analyzed_count": 674,
+    "pending_analysis_count": 0,
+    "new_added_this_run": 0,
+    "date_coverage": {
+      "earliest_published_date": "2026-11-25",
+      "latest_published_date": "2026-12-25"
+    },
+    "source_counts": {
+      "mastodon": 466,
+      "hn_algolia": 63,
+      "lemmy": 67,
+      "food_rss": 78
+    },
+    "prompt_version_counts": {
+      "v2.1": 674
+    }
+  },
   "model_routing": {
     "stage_1_analyst": {
       "provider": "gemini",
       "configured_model": "gemini-3.6-flash",
       "model": "gemini-3.6-flash",
-      "input_tokens": 17504,
-      "output_tokens": 8110,
-      "latency_ms": 77522
+      "prompt_version": "v2.1",
+      "newly_analyzed_posts": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0
     },
     "stage_2_creative": {
       "provider": "gemini",
-      "configured_model": "gemini-4-hydrogen",
+      "configured_model": "gemini-3.6-flash",
       "model": "gemini-3.6-flash",
-      "input_tokens": 4401,
-      "output_tokens": 1472,
-      "latency_ms": 345150
+      "input_tokens": 5020,
+      "output_tokens": 1369,
+      "latency_ms": 30983
     }
   },
   "data_sources": [
@@ -64,104 +86,131 @@
     }
   ],
   "listening_analytics": {
-    "total_posts_fetched": 90,
-    "relevant_posts": 27,
-    "irrelevant_filtered": 63,
-    "noise_ratio_pct": 70.0,
-    "sarcasm_detected_count": 0,
-    "sarcasm_rate_pct": 0.0,
+    "total_posts_fetched": 674,
+    "relevant_posts": 39,
+    "irrelevant_filtered": 635,
+    "noise_ratio_pct": 94.2,
+    "sarcasm_detected_count": 1,
+    "sarcasm_rate_pct": 2.6,
     "sentiment_distribution": {
       "positive": {
-        "count": 14,
-        "pct": 51.9
+        "count": 18,
+        "pct": 46.2
       },
       "neutral": {
-        "count": 3,
-        "pct": 11.1
+        "count": 6,
+        "pct": 15.4
       },
       "negative": {
-        "count": 10,
-        "pct": 37.0
+        "count": 15,
+        "pct": 38.5
       }
     },
     "source_distribution": {
-      "hn_algolia": 32,
-      "mastodon": 40,
-      "food_rss": 18
+      "mastodon": 466,
+      "hn_algolia": 63,
+      "lemmy": 67,
+      "food_rss": 78
     },
     "engagement_summary": {
-      "mean": 1.89,
-      "median": 1,
-      "max": 9,
-      "mean_to_median_ratio": 1.89
+      "mean": 5.23,
+      "median": 2,
+      "max": 36,
+      "mean_to_median_ratio": 2.62
     },
     "tag_breakdown": [
       {
         "tag": "FLAVOR_WONDER_PRAISE",
-        "count": 13,
-        "share_of_relevant_pct": 48.1,
-        "mean_engagement": 1.85,
-        "median_engagement": 1,
+        "count": 16,
+        "share_of_relevant_pct": 41.0,
+        "mean_engagement": 7.0,
+        "median_engagement": 2.0,
         "top_quotes": [
           {
-            "post_id": "mstdn_117842512275419593",
+            "post_id": "mstdn_117730603063716848",
             "source": "mastodon",
-            "author_anon": "mstdn_ee47b09c",
-            "quote": "mashed potato snowmen with veggies. Plenty of sautéed chestnuts and sprouts",
+            "author_anon": "mstdn_485539df",
+            "published_date": "2026-12-04",
+            "quote": "bellissimo ristorante stellato Michelin situato in cima ad un palazzo da cui si può vedere tutta la via di Helsinki. Purtroppo il meteo non era un granché ma il cibo era ottimo",
             "sentiment": "positive",
             "is_sarcasm": false,
-            "engagement_total": 6
+            "engagement_total": 36
           },
           {
-            "post_id": "mstdn_117838106123019452",
+            "post_id": "mstdn_117728344167086505",
             "source": "mastodon",
-            "author_anon": "mstdn_39de321e",
-            "quote": "Sweet and sour Chinese inspired tofu in a yummy lemon sauce",
+            "author_anon": "mstdn_3bf8ea74",
+            "published_date": "2026-12-04",
+            "quote": "it’s so good that it’s the ONLY thing that’s on the menu. One of the best meals I’ve ever had",
             "sentiment": "positive",
             "is_sarcasm": false,
-            "engagement_total": 6
+            "engagement_total": 34
           },
           {
-            "post_id": "mstdn_117827391266459451",
+            "post_id": "mstdn_117714050499070564",
             "source": "mastodon",
-            "author_anon": "mstdn_c71692ff",
-            "quote": "It was our first time trying it, and it was very good",
+            "author_anon": "mstdn_1aca99b4",
+            "published_date": "2026-12-02",
+            "quote": "They cook down really creamy and taste like there's added fat",
             "sentiment": "positive",
             "is_sarcasm": false,
-            "engagement_total": 6
+            "engagement_total": 13
+          },
+          {
+            "post_id": "mstdn_117748595926702629",
+            "source": "mastodon",
+            "author_anon": "mstdn_d3263bad",
+            "published_date": "2026-12-08",
+            "quote": "crisped and browned nicely with a very pleasant nutty flavor that surprised me",
+            "sentiment": "positive",
+            "is_sarcasm": false,
+            "engagement_total": 8
           }
         ]
       },
       {
         "tag": "FAKE_MEAT_FATIGUE",
-        "count": 8,
-        "share_of_relevant_pct": 29.6,
-        "mean_engagement": 2.0,
-        "median_engagement": 0.5,
+        "count": 13,
+        "share_of_relevant_pct": 33.3,
+        "mean_engagement": 4.38,
+        "median_engagement": 2,
         "top_quotes": [
           {
-            "post_id": "hn_44621229",
-            "source": "hn_algolia",
-            "author_anon": "hn_a01bd16b",
-            "quote": "won't buy them and try to avoid them in restaurants because they're too meat-like",
-            "sentiment": "negative",
+            "post_id": "lemmy_c_27285686",
+            "source": "lemmy",
+            "author_anon": "lemmy_cc8a02d8",
+            "published_date": "2026-12-09",
+            "quote": "Progress in fake meat technology?",
+            "sentiment": "neutral",
             "is_sarcasm": false,
-            "engagement_total": 8
+            "engagement_total": 23
           },
           {
-            "post_id": "hn_4330420",
-            "source": "hn_algolia",
-            "author_anon": "hn_49b25bc2",
-            "quote": "rarely do I find the imitation dishes to be anywhere near as good as the originals",
+            "post_id": "lemmy_c_27267553",
+            "source": "lemmy",
+            "author_anon": "lemmy_c74b0871",
+            "published_date": "2026-12-09",
+            "quote": "never been able to cook it and not hate it",
             "sentiment": "negative",
             "is_sarcasm": false,
-            "engagement_total": 4
+            "engagement_total": 15
           },
           {
-            "post_id": "mstdn_117841333495149862",
-            "source": "mastodon",
-            "author_anon": "mstdn_a57b6d49",
-            "quote": "Why are people buying “Garden Gourmet” branded vegan burgers",
+            "post_id": "lemmy_c_27313005",
+            "source": "lemmy",
+            "author_anon": "lemmy_3e938dc0",
+            "published_date": "2026-12-11",
+            "quote": "They killed a lot of animals (hundreds) to get their fake blood stuff certified",
+            "sentiment": "negative",
+            "is_sarcasm": false,
+            "engagement_total": 6
+          },
+          {
+            "post_id": "lemmy_c_27499494",
+            "source": "lemmy",
+            "author_anon": "lemmy_24725500",
+            "published_date": "2026-12-20",
+            "quote": "try to make my fake meat sliders shitty on purpose though",
             "sentiment": "negative",
             "is_sarcasm": false,
             "engagement_total": 3
@@ -169,26 +218,87 @@
         ]
       },
       {
-        "tag": "COLD_SALAD_STEREOTYPE",
-        "count": 2,
-        "share_of_relevant_pct": 7.4,
-        "mean_engagement": 4.5,
-        "median_engagement": 4.5,
+        "tag": "PREACHY_LABEL_BACKLASH",
+        "count": 6,
+        "share_of_relevant_pct": 15.4,
+        "mean_engagement": 4.67,
+        "median_engagement": 1.5,
         "top_quotes": [
           {
-            "post_id": "mstdn_117832982765413130",
+            "post_id": "mstdn_117753750769508526",
             "source": "mastodon",
-            "author_anon": "mstdn_227c6323",
-            "quote": "potato, carrot, beetroot, pickles, and vegan mayonnaise",
+            "author_anon": "mstdn_e8936f36",
+            "published_date": "2026-12-09",
+            "quote": "recognizing veganism as a protected worldview under Norwegian law",
             "sentiment": "neutral",
             "is_sarcasm": false,
-            "engagement_total": 9
+            "engagement_total": 23
           },
           {
-            "post_id": "hn_47314860",
+            "post_id": "lemmy_c_27325355",
+            "source": "lemmy",
+            "author_anon": "lemmy_a503ec3c",
+            "published_date": "2026-12-11",
+            "quote": "receives more hate and vitriol than people who eat meat 5-10 times a day",
+            "sentiment": "negative",
+            "is_sarcasm": false,
+            "engagement_total": 2
+          },
+          {
+            "post_id": "hn_50748131",
             "source": "hn_algolia",
-            "author_anon": "hn_f327a455",
-            "quote": "The veg options are often the cheapest in the non-vegan restaurants (although not the tastiest)",
+            "author_anon": "hn_0cadfe13",
+            "published_date": "2026-12-03",
+            "quote": "Asking people to \"go vegan\" works on ~1% of the global population",
+            "sentiment": "negative",
+            "is_sarcasm": false,
+            "engagement_total": 2
+          },
+          {
+            "post_id": "hn_50941958",
+            "source": "hn_algolia",
+            "author_anon": "hn_f48d2e7d",
+            "published_date": "2026-12-17",
+            "quote": "I guess you're a vegan without leather shoes or car seats",
+            "sentiment": "negative",
+            "is_sarcasm": true,
+            "engagement_total": 1
+          }
+        ]
+      },
+      {
+        "tag": "PRICE_VALUE_CONCERN",
+        "count": 3,
+        "share_of_relevant_pct": 7.7,
+        "mean_engagement": 1.0,
+        "median_engagement": 1,
+        "top_quotes": [
+          {
+            "post_id": "hn_50680522",
+            "source": "hn_algolia",
+            "author_anon": "hn_406b0e72",
+            "published_date": "2026-11-28",
+            "quote": "Michelin-starred restaurants are not overpriced places for evil elites",
+            "sentiment": "positive",
+            "is_sarcasm": false,
+            "engagement_total": 2
+          },
+          {
+            "post_id": "mstdn_117832097268027024",
+            "source": "mastodon",
+            "author_anon": "mstdn_80e831b4",
+            "published_date": "2026-12-22",
+            "quote": "thoroughly unimpressed, especially because it's so fucking expensive",
+            "sentiment": "negative",
+            "is_sarcasm": false,
+            "engagement_total": 1
+          },
+          {
+            "post_id": "rss_a4f93fa241",
+            "source": "food_rss",
+            "author_anon": "media_google_news_plant_dining_30d",
+            "published_date": "2026-12-09",
+            "quote": "Why So Many Plant-Based Restaurants Across the Country Are Disappearing",
             "sentiment": "negative",
             "is_sarcasm": false,
             "engagement_total": 0
@@ -197,103 +307,72 @@
       },
       {
         "tag": "DATE_NIGHT_DOUBT",
-        "count": 2,
-        "share_of_relevant_pct": 7.4,
-        "mean_engagement": 0.5,
-        "median_engagement": 0.5,
-        "top_quotes": [
-          {
-            "post_id": "hn_20820439",
-            "source": "hn_algolia",
-            "author_anon": "hn_9db9b675",
-            "quote": "gladly caters to vegan preferences. With the exception of steak houses",
-            "sentiment": "positive",
-            "is_sarcasm": false,
-            "engagement_total": 1
-          },
-          {
-            "post_id": "hn_20820720",
-            "source": "hn_algolia",
-            "author_anon": "hn_9db9b675",
-            "quote": "in a fine-dining experience, omnivores will lean toward meat",
-            "sentiment": "neutral",
-            "is_sarcasm": false,
-            "engagement_total": 0
-          }
-        ]
-      },
-      {
-        "tag": "PRICE_VALUE_CONCERN",
         "count": 1,
-        "share_of_relevant_pct": 3.7,
-        "mean_engagement": 1.0,
-        "median_engagement": 1,
+        "share_of_relevant_pct": 2.6,
+        "mean_engagement": 4.0,
+        "median_engagement": 4,
         "top_quotes": [
           {
-            "post_id": "hn_47745511",
-            "source": "hn_algolia",
-            "author_anon": "hn_4b17cfb5",
-            "quote": "it's always the most expensive option, without quality to justify it",
+            "post_id": "lemmy_c_27349848",
+            "source": "lemmy",
+            "author_anon": "lemmy_ab79e9ed",
+            "published_date": "2026-12-12",
+            "quote": "steered a much larger group's choice to a place amenable to what we want to eat",
             "sentiment": "negative",
             "is_sarcasm": false,
-            "engagement_total": 1
-          }
-        ]
-      },
-      {
-        "tag": "PREACHY_LABEL_BACKLASH",
-        "count": 1,
-        "share_of_relevant_pct": 3.7,
-        "mean_engagement": 0.0,
-        "median_engagement": 0,
-        "top_quotes": [
-          {
-            "post_id": "hn_11162912",
-            "source": "hn_algolia",
-            "author_anon": "hn_c143db50",
-            "quote": "if we're dining together and they begin dictating to me",
-            "sentiment": "negative",
-            "is_sarcasm": false,
-            "engagement_total": 0
+            "engagement_total": 4
           }
         ]
       }
     ],
     "top_pain_points": [
       "FAKE_MEAT_FATIGUE",
-      "COLD_SALAD_STEREOTYPE"
+      "PREACHY_LABEL_BACKLASH"
     ],
     "pain_point_ranking": [
       {
         "tag": "FAKE_MEAT_FATIGUE",
-        "count": 8,
-        "share_of_relevant_pct": 29.6,
-        "mean_engagement": 2.0,
-        "median_engagement": 0.5,
+        "count": 13,
+        "share_of_relevant_pct": 33.3,
+        "mean_engagement": 4.38,
+        "median_engagement": 2,
         "top_quotes": [
           {
-            "post_id": "hn_44621229",
-            "source": "hn_algolia",
-            "author_anon": "hn_a01bd16b",
-            "quote": "won't buy them and try to avoid them in restaurants because they're too meat-like",
-            "sentiment": "negative",
+            "post_id": "lemmy_c_27285686",
+            "source": "lemmy",
+            "author_anon": "lemmy_cc8a02d8",
+            "published_date": "2026-12-09",
+            "quote": "Progress in fake meat technology?",
+            "sentiment": "neutral",
             "is_sarcasm": false,
-            "engagement_total": 8
+            "engagement_total": 23
           },
           {
-            "post_id": "hn_4330420",
-            "source": "hn_algolia",
-            "author_anon": "hn_49b25bc2",
-            "quote": "rarely do I find the imitation dishes to be anywhere near as good as the originals",
+            "post_id": "lemmy_c_27267553",
+            "source": "lemmy",
+            "author_anon": "lemmy_c74b0871",
+            "published_date": "2026-12-09",
+            "quote": "never been able to cook it and not hate it",
             "sentiment": "negative",
             "is_sarcasm": false,
-            "engagement_total": 4
+            "engagement_total": 15
           },
           {
-            "post_id": "mstdn_117841333495149862",
-            "source": "mastodon",
-            "author_anon": "mstdn_a57b6d49",
-            "quote": "Why are people buying “Garden Gourmet” branded vegan burgers",
+            "post_id": "lemmy_c_27313005",
+            "source": "lemmy",
+            "author_anon": "lemmy_3e938dc0",
+            "published_date": "2026-12-11",
+            "quote": "They killed a lot of animals (hundreds) to get their fake blood stuff certified",
+            "sentiment": "negative",
+            "is_sarcasm": false,
+            "engagement_total": 6
+          },
+          {
+            "post_id": "lemmy_c_27499494",
+            "source": "lemmy",
+            "author_anon": "lemmy_24725500",
+            "published_date": "2026-12-20",
+            "quote": "try to make my fake meat sliders shitty on purpose though",
             "sentiment": "negative",
             "is_sarcasm": false,
             "engagement_total": 3
@@ -301,26 +380,87 @@
         ]
       },
       {
-        "tag": "COLD_SALAD_STEREOTYPE",
-        "count": 2,
-        "share_of_relevant_pct": 7.4,
-        "mean_engagement": 4.5,
-        "median_engagement": 4.5,
+        "tag": "PREACHY_LABEL_BACKLASH",
+        "count": 6,
+        "share_of_relevant_pct": 15.4,
+        "mean_engagement": 4.67,
+        "median_engagement": 1.5,
         "top_quotes": [
           {
-            "post_id": "mstdn_117832982765413130",
+            "post_id": "mstdn_117753750769508526",
             "source": "mastodon",
-            "author_anon": "mstdn_227c6323",
-            "quote": "potato, carrot, beetroot, pickles, and vegan mayonnaise",
+            "author_anon": "mstdn_e8936f36",
+            "published_date": "2026-12-09",
+            "quote": "recognizing veganism as a protected worldview under Norwegian law",
             "sentiment": "neutral",
             "is_sarcasm": false,
-            "engagement_total": 9
+            "engagement_total": 23
           },
           {
-            "post_id": "hn_47314860",
+            "post_id": "lemmy_c_27325355",
+            "source": "lemmy",
+            "author_anon": "lemmy_a503ec3c",
+            "published_date": "2026-12-11",
+            "quote": "receives more hate and vitriol than people who eat meat 5-10 times a day",
+            "sentiment": "negative",
+            "is_sarcasm": false,
+            "engagement_total": 2
+          },
+          {
+            "post_id": "hn_50748131",
             "source": "hn_algolia",
-            "author_anon": "hn_f327a455",
-            "quote": "The veg options are often the cheapest in the non-vegan restaurants (although not the tastiest)",
+            "author_anon": "hn_0cadfe13",
+            "published_date": "2026-12-03",
+            "quote": "Asking people to \"go vegan\" works on ~1% of the global population",
+            "sentiment": "negative",
+            "is_sarcasm": false,
+            "engagement_total": 2
+          },
+          {
+            "post_id": "hn_50941958",
+            "source": "hn_algolia",
+            "author_anon": "hn_f48d2e7d",
+            "published_date": "2026-12-17",
+            "quote": "I guess you're a vegan without leather shoes or car seats",
+            "sentiment": "negative",
+            "is_sarcasm": true,
+            "engagement_total": 1
+          }
+        ]
+      },
+      {
+        "tag": "PRICE_VALUE_CONCERN",
+        "count": 3,
+        "share_of_relevant_pct": 7.7,
+        "mean_engagement": 1.0,
+        "median_engagement": 1,
+        "top_quotes": [
+          {
+            "post_id": "hn_50680522",
+            "source": "hn_algolia",
+            "author_anon": "hn_406b0e72",
+            "published_date": "2026-11-28",
+            "quote": "Michelin-starred restaurants are not overpriced places for evil elites",
+            "sentiment": "positive",
+            "is_sarcasm": false,
+            "engagement_total": 2
+          },
+          {
+            "post_id": "mstdn_117832097268027024",
+            "source": "mastodon",
+            "author_anon": "mstdn_80e831b4",
+            "published_date": "2026-12-22",
+            "quote": "thoroughly unimpressed, especially because it's so fucking expensive",
+            "sentiment": "negative",
+            "is_sarcasm": false,
+            "engagement_total": 1
+          },
+          {
+            "post_id": "rss_a4f93fa241",
+            "source": "food_rss",
+            "author_anon": "media_google_news_plant_dining_30d",
+            "published_date": "2026-12-09",
+            "quote": "Why So Many Plant-Based Restaurants Across the Country Are Disappearing",
             "sentiment": "negative",
             "is_sarcasm": false,
             "engagement_total": 0
@@ -329,85 +469,986 @@
       },
       {
         "tag": "DATE_NIGHT_DOUBT",
-        "count": 2,
-        "share_of_relevant_pct": 7.4,
-        "mean_engagement": 0.5,
-        "median_engagement": 0.5,
-        "top_quotes": [
-          {
-            "post_id": "hn_20820439",
-            "source": "hn_algolia",
-            "author_anon": "hn_9db9b675",
-            "quote": "gladly caters to vegan preferences. With the exception of steak houses",
-            "sentiment": "positive",
-            "is_sarcasm": false,
-            "engagement_total": 1
-          },
-          {
-            "post_id": "hn_20820720",
-            "source": "hn_algolia",
-            "author_anon": "hn_9db9b675",
-            "quote": "in a fine-dining experience, omnivores will lean toward meat",
-            "sentiment": "neutral",
-            "is_sarcasm": false,
-            "engagement_total": 0
-          }
-        ]
-      },
-      {
-        "tag": "PRICE_VALUE_CONCERN",
         "count": 1,
-        "share_of_relevant_pct": 3.7,
-        "mean_engagement": 1.0,
-        "median_engagement": 1,
+        "share_of_relevant_pct": 2.6,
+        "mean_engagement": 4.0,
+        "median_engagement": 4,
         "top_quotes": [
           {
-            "post_id": "hn_47745511",
-            "source": "hn_algolia",
-            "author_anon": "hn_4b17cfb5",
-            "quote": "it's always the most expensive option, without quality to justify it",
+            "post_id": "lemmy_c_27349848",
+            "source": "lemmy",
+            "author_anon": "lemmy_ab79e9ed",
+            "published_date": "2026-12-12",
+            "quote": "steered a much larger group's choice to a place amenable to what we want to eat",
             "sentiment": "negative",
             "is_sarcasm": false,
-            "engagement_total": 1
-          }
-        ]
-      },
-      {
-        "tag": "PREACHY_LABEL_BACKLASH",
-        "count": 1,
-        "share_of_relevant_pct": 3.7,
-        "mean_engagement": 0.0,
-        "median_engagement": 0,
-        "top_quotes": [
-          {
-            "post_id": "hn_11162912",
-            "source": "hn_algolia",
-            "author_anon": "hn_c143db50",
-            "quote": "if we're dining together and they begin dictating to me",
-            "sentiment": "negative",
-            "is_sarcasm": false,
-            "engagement_total": 0
+            "engagement_total": 4
           }
         ]
       }
     ]
   },
+  "time_series": [
+    {
+      "date": "2026-11-25",
+      "total": 10,
+      "relevant": 0,
+      "negative": 0,
+      "positive": 0,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 0
+    },
+    {
+      "date": "2026-11-26",
+      "total": 11,
+      "relevant": 0,
+      "negative": 0,
+      "positive": 0,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 0
+    },
+    {
+      "date": "2026-11-27",
+      "total": 7,
+      "relevant": 0,
+      "negative": 0,
+      "positive": 0,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 0
+    },
+    {
+      "date": "2026-11-28",
+      "total": 11,
+      "relevant": 2,
+      "negative": 0,
+      "positive": 2,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 1,
+      "preachy": 0,
+      "flavor_praise": 1
+    },
+    {
+      "date": "2026-11-29",
+      "total": 5,
+      "relevant": 0,
+      "negative": 0,
+      "positive": 0,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 0
+    },
+    {
+      "date": "2026-11-30",
+      "total": 9,
+      "relevant": 0,
+      "negative": 0,
+      "positive": 0,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 0
+    },
+    {
+      "date": "2026-12-01",
+      "total": 15,
+      "relevant": 1,
+      "negative": 0,
+      "positive": 1,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 1
+    },
+    {
+      "date": "2026-12-02",
+      "total": 11,
+      "relevant": 2,
+      "negative": 0,
+      "positive": 1,
+      "fake_meat": 1,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 1
+    },
+    {
+      "date": "2026-12-03",
+      "total": 19,
+      "relevant": 2,
+      "negative": 1,
+      "positive": 0,
+      "fake_meat": 1,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 1,
+      "flavor_praise": 0
+    },
+    {
+      "date": "2026-12-04",
+      "total": 21,
+      "relevant": 3,
+      "negative": 1,
+      "positive": 2,
+      "fake_meat": 1,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 2
+    },
+    {
+      "date": "2026-12-05",
+      "total": 15,
+      "relevant": 1,
+      "negative": 0,
+      "positive": 1,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 1
+    },
+    {
+      "date": "2026-12-06",
+      "total": 9,
+      "relevant": 0,
+      "negative": 0,
+      "positive": 0,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 0
+    },
+    {
+      "date": "2026-12-07",
+      "total": 13,
+      "relevant": 0,
+      "negative": 0,
+      "positive": 0,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 0
+    },
+    {
+      "date": "2026-12-08",
+      "total": 31,
+      "relevant": 1,
+      "negative": 0,
+      "positive": 1,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 1
+    },
+    {
+      "date": "2026-12-09",
+      "total": 25,
+      "relevant": 7,
+      "negative": 3,
+      "positive": 2,
+      "fake_meat": 3,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 1,
+      "preachy": 1,
+      "flavor_praise": 2
+    },
+    {
+      "date": "2026-12-10",
+      "total": 31,
+      "relevant": 3,
+      "negative": 0,
+      "positive": 3,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 3
+    },
+    {
+      "date": "2026-12-11",
+      "total": 37,
+      "relevant": 3,
+      "negative": 3,
+      "positive": 0,
+      "fake_meat": 2,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 1,
+      "flavor_praise": 0
+    },
+    {
+      "date": "2026-12-12",
+      "total": 24,
+      "relevant": 2,
+      "negative": 2,
+      "positive": 0,
+      "fake_meat": 1,
+      "cold_salad": 0,
+      "date_night": 1,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 0
+    },
+    {
+      "date": "2026-12-13",
+      "total": 20,
+      "relevant": 0,
+      "negative": 0,
+      "positive": 0,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 0
+    },
+    {
+      "date": "2026-12-14",
+      "total": 25,
+      "relevant": 0,
+      "negative": 0,
+      "positive": 0,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 0
+    },
+    {
+      "date": "2026-12-15",
+      "total": 34,
+      "relevant": 0,
+      "negative": 0,
+      "positive": 0,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 0
+    },
+    {
+      "date": "2026-12-16",
+      "total": 32,
+      "relevant": 0,
+      "negative": 0,
+      "positive": 0,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 0
+    },
+    {
+      "date": "2026-12-17",
+      "total": 27,
+      "relevant": 1,
+      "negative": 1,
+      "positive": 0,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 1,
+      "flavor_praise": 0
+    },
+    {
+      "date": "2026-12-18",
+      "total": 30,
+      "relevant": 1,
+      "negative": 1,
+      "positive": 0,
+      "fake_meat": 1,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 0
+    },
+    {
+      "date": "2026-12-19",
+      "total": 30,
+      "relevant": 2,
+      "negative": 0,
+      "positive": 1,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 1,
+      "flavor_praise": 1
+    },
+    {
+      "date": "2026-12-20",
+      "total": 29,
+      "relevant": 5,
+      "negative": 2,
+      "positive": 3,
+      "fake_meat": 2,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 1,
+      "flavor_praise": 2
+    },
+    {
+      "date": "2026-12-21",
+      "total": 33,
+      "relevant": 0,
+      "negative": 0,
+      "positive": 0,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 0
+    },
+    {
+      "date": "2026-12-22",
+      "total": 41,
+      "relevant": 1,
+      "negative": 1,
+      "positive": 0,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 1,
+      "preachy": 0,
+      "flavor_praise": 0
+    },
+    {
+      "date": "2026-12-23",
+      "total": 31,
+      "relevant": 2,
+      "negative": 0,
+      "positive": 1,
+      "fake_meat": 1,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 1
+    },
+    {
+      "date": "2026-12-24",
+      "total": 30,
+      "relevant": 0,
+      "negative": 0,
+      "positive": 0,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 0
+    },
+    {
+      "date": "2026-12-25",
+      "total": 8,
+      "relevant": 0,
+      "negative": 0,
+      "positive": 0,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 0,
+      "flavor_praise": 0
+    }
+  ],
+  "recent_samples": [
+    {
+      "post_id": "mstdn_117837068917339774",
+      "source": "mastodon",
+      "published_date": "2026-12-23",
+      "author_anon": "mstdn_6fc00dd5",
+      "sentiment": "positive",
+      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "is_sarcasm": false,
+      "evidence_quote": "Their coconut flan was fantastic! (It may be the best flan we ever tasted)",
+      "evidence_grounded": true,
+      "engagement_total": 6,
+      "text": "After meeting with Mastodon friends a few weeks ago at # CasaChimayo # restaurant , last night I treated my wife to her birthday dinner there. Our two kids and two friends joined in the celebration. Their coconut flan was fantastic! (It may be the best flan we ever tasted). We really enjoyed learning from the chef's wife about her grandmother's coconut flan "
+    },
+    {
+      "post_id": "mstdn_117832746420066073",
+      "source": "mastodon",
+      "published_date": "2026-12-23",
+      "author_anon": "mstdn_e8936f36",
+      "sentiment": "neutral",
+      "pain_point_tag": "FAKE_MEAT_FATIGUE",
+      "is_sarcasm": false,
+      "evidence_quote": "Beyond Meat outgoing CEO reflects on plant-based sector",
+      "evidence_grounded": true,
+      "engagement_total": 0,
+      "text": "Beyond Meat outgoing CEO reflects on plant-based sector In a final interview before his exit, Beyond Meat founder Ethan Brown discussed his transition from alternative energy to plant-based meat. https:// nomilkforme.com/news/beyond-me at-outgoing-ceo-reflects-on-plant-based-sector-mxyvunpr?utm_source=mastodon # vegan # plantbased # vegannews"
+    },
+    {
+      "post_id": "mstdn_117832097268027024",
+      "source": "mastodon",
+      "published_date": "2026-12-22",
+      "author_anon": "mstdn_80e831b4",
+      "sentiment": "negative",
+      "pain_point_tag": "PRICE_VALUE_CONCERN",
+      "is_sarcasm": false,
+      "evidence_quote": "thoroughly unimpressed, especially because it's so fucking expensive",
+      "evidence_grounded": true,
+      "engagement_total": 1,
+      "text": "I finally ate at Eataly and was thoroughly unimpressed, especially because it's so fucking expensive. It was the meatballs appetizer. It came with a couple of small pieces of the weirdest, super light, insubstantial focaccia. There was zero spice evident in the meatballs or sauce. This is definitely Italian food for generic white people. Got a margherita piz"
+    },
+    {
+      "post_id": "lemmy_c_27499494",
+      "source": "lemmy",
+      "published_date": "2026-12-20",
+      "author_anon": "lemmy_24725500",
+      "sentiment": "negative",
+      "pain_point_tag": "FAKE_MEAT_FATIGUE",
+      "is_sarcasm": false,
+      "evidence_quote": "try to make my fake meat sliders shitty on purpose though",
+      "evidence_grounded": true,
+      "engagement_total": 3,
+      "text": "white castle sliders i haven't (intentionally) purchased meat in years because of how fucking _mortifying_ the safety and environmental standards are in the US which foods most tempt my conviction? fancy chicken cordon bleu? delicious beef satay? my mom's killer ham & bean soup recipe? no of course it's fucking white castle rat burgers lmao (i haven't caved "
+    },
+    {
+      "post_id": "hn_50982369",
+      "source": "hn_algolia",
+      "published_date": "2026-12-20",
+      "author_anon": "hn_31e68813",
+      "sentiment": "positive",
+      "pain_point_tag": "FAKE_MEAT_FATIGUE",
+      "is_sarcasm": false,
+      "evidence_quote": "These fake meat companies are good substitute for those situations",
+      "evidence_grounded": true,
+      "engagement_total": 2,
+      "text": "> their product is neither cheaper nor significantly healthier than meat. Agreed on the price, but nobody eats a burger to be healthy. I stopped eating meat for the ethical reasons, but I still crave a fat hamburger every now and then. These fake meat companies are good substitute for those situations."
+    },
+    {
+      "post_id": "mstdn_117816087498904349",
+      "source": "mastodon",
+      "published_date": "2026-12-20",
+      "author_anon": "mstdn_a06047aa",
+      "sentiment": "positive",
+      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "is_sarcasm": false,
+      "evidence_quote": "Vegan surf n turf",
+      "evidence_grounded": true,
+      "engagement_total": 1,
+      "text": "Vegan surf n turf. # JuicyMarbles Lamb-ish, seasoned with mango pepper, Cod-ish, seasoned with lemon pepper, and whipped sweet potato (it was a singular 2 pounder my QPP and I split). # veganfood # vegan # SurfNTurf"
+    },
+    {
+      "post_id": "hn_50982026",
+      "source": "hn_algolia",
+      "published_date": "2026-12-20",
+      "author_anon": "hn_e96ed317",
+      "sentiment": "positive",
+      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "is_sarcasm": false,
+      "evidence_quote": "beyond burgers are really quite nice",
+      "evidence_grounded": true,
+      "engagement_total": 0,
+      "text": "I really enjoy beyond meat - beyond burgers are really quite nice. And I’m not vegetarian/vegan. In the UK McDonalds side them as their plant-based burger patties and they are honestly just better. Not exactly a high bar, but there’s definitely a market."
+    },
+    {
+      "post_id": "hn_50974667",
+      "source": "hn_algolia",
+      "published_date": "2026-12-20",
+      "author_anon": "hn_6d26dc72",
+      "sentiment": "negative",
+      "pain_point_tag": "PREACHY_LABEL_BACKLASH",
+      "is_sarcasm": false,
+      "evidence_quote": "it’s not a need to eat meat",
+      "evidence_grounded": true,
+      "engagement_total": 0,
+      "text": "Everyone says that but no one lives that in practice. First there’s the fact that we put down dogs because of a need (normally ironically to end suffering). We put down cows for our pleasure/taste (and it’s not a need to eat meat, as plant based diets are generally much healthier than meat based diets). But even then, let’s assume you demand that your meat i"
+    },
+    {
+      "post_id": "mstdn_117815691285824270",
+      "source": "mastodon",
+      "published_date": "2026-12-19",
+      "author_anon": "mstdn_8ff10a6e",
+      "sentiment": "positive",
+      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "is_sarcasm": false,
+      "evidence_quote": "brown \"Cremini\" strain tastes quite a bit different to the white",
+      "evidence_grounded": true,
+      "engagement_total": 3,
+      "text": "I've never liked # mushrooms ; found the taste just as disgusting as the texture. That is, until today‽ Have they always tasted like this or did I just discover that the brown \"Cremini\" strain tastes quite a bit different to the white \"Champignon\" strain? Or did I just never have any decently fresh ones? The ones I got had enclosed gills and were quite stiff"
+    },
+    {
+      "post_id": "hn_50967710",
+      "source": "hn_algolia",
+      "published_date": "2026-12-19",
+      "author_anon": "hn_5fdf2c04",
+      "sentiment": "neutral",
+      "pain_point_tag": "PREACHY_LABEL_BACKLASH",
+      "is_sarcasm": false,
+      "evidence_quote": "means to significantly reduce suffering by consuming (primarily) plant based diets",
+      "evidence_grounded": true,
+      "engagement_total": 0,
+      "text": "Lions are obligate carnivores while you and I are not. We have both the mental faculties and means to significantly reduce suffering by consuming (primarily) plant based diets while cats do not."
+    },
+    {
+      "post_id": "mstdn_117804483194542704",
+      "source": "mastodon",
+      "published_date": "2026-12-18",
+      "author_anon": "mstdn_e8936f36",
+      "sentiment": "negative",
+      "pain_point_tag": "FAKE_MEAT_FATIGUE",
+      "is_sarcasm": false,
+      "evidence_quote": "59% of Europeans avoid plant-based meat alternatives because they are considered ultra-processed",
+      "evidence_grounded": true,
+      "engagement_total": 0,
+      "text": "Europeans Reject Plant-Based Meat as Ultra-Processed EIT Food survey finds 59% of Europeans avoid plant-based meat alternatives because they are considered ultra-processed, with preference shifting to natural ingredients over nutrition. https:// nomilkforme.com/news/europeans -reject-plant-based-meat-as-ultra-processed-mxrr87uy?utm_source=mastodon # vegan # "
+    },
+    {
+      "post_id": "hn_50941958",
+      "source": "hn_algolia",
+      "published_date": "2026-12-17",
+      "author_anon": "hn_f48d2e7d",
+      "sentiment": "negative",
+      "pain_point_tag": "PREACHY_LABEL_BACKLASH",
+      "is_sarcasm": true,
+      "evidence_quote": "I guess you're a vegan without leather shoes or car seats",
+      "evidence_grounded": true,
+      "engagement_total": 1,
+      "text": "It did affect them, No it didn't. Global warming affects us all, and running an intensely energy-consuming process Imagine the self righteousness to feel oppressed by someone doing something trivial you don't like. I guess you and everyone you know is totally off the grid and never use a space heater, uses a car, takes a flight, heats their house with gas or"
+    },
+    {
+      "post_id": "lemmy_c_27349848",
+      "source": "lemmy",
+      "published_date": "2026-12-12",
+      "author_anon": "lemmy_ab79e9ed",
+      "sentiment": "negative",
+      "pain_point_tag": "DATE_NIGHT_DOUBT",
+      "is_sarcasm": false,
+      "evidence_quote": "steered a much larger group's choice to a place amenable to what we want to eat",
+      "evidence_grounded": true,
+      "engagement_total": 4,
+      "text": "A prime example is Starbucks, which just discontinued their Impossible Sandwich. Granted, it was not vegan, but vegetarian - but this is a move from a huge chain. They are down to one vegetarian breakfast sandwich, from what I can tell? I don't really get why more restaurants don't take into the account the vegan/vegetarian veto when it comes to restaurant s"
+    },
+    {
+      "post_id": "lemmy_c_27346375",
+      "source": "lemmy",
+      "published_date": "2026-12-12",
+      "author_anon": "lemmy_9724aba1",
+      "sentiment": "negative",
+      "pain_point_tag": "FAKE_MEAT_FATIGUE",
+      "is_sarcasm": false,
+      "evidence_quote": "fake meat just sounds suspicious and gross to them",
+      "evidence_grounded": false,
+      "engagement_total": 2,
+      "text": "I think a lot of people hear \"lab grown\" and think \"fake\". And \"fake meat\" just sounds suspicious and gross to them."
+    },
+    {
+      "post_id": "lemmy_c_27313005",
+      "source": "lemmy",
+      "published_date": "2026-12-11",
+      "author_anon": "lemmy_3e938dc0",
+      "sentiment": "negative",
+      "pain_point_tag": "FAKE_MEAT_FATIGUE",
+      "is_sarcasm": false,
+      "evidence_quote": "They killed a lot of animals (hundreds) to get their fake blood stuff certified",
+      "evidence_grounded": true,
+      "engagement_total": 6,
+      "text": "They killed a lot of animals (hundreds) to get their fake blood stuff certified for human consumption. They didn't need to do this at all. It is better if a carnist purchases an impossible burger in place of a meat burger but I would not consider it a vegan choice, similar to how cosmetics which test on animals are not vegan even though the testing for that "
+    },
+    {
+      "post_id": "lemmy_c_27317091",
+      "source": "lemmy",
+      "published_date": "2026-12-11",
+      "author_anon": "lemmy_3e938dc0",
+      "sentiment": "negative",
+      "pain_point_tag": "FAKE_MEAT_FATIGUE",
+      "is_sarcasm": false,
+      "evidence_quote": "It's not actually necessary to make fake meat patties",
+      "evidence_grounded": true,
+      "engagement_total": 3,
+      "text": "They didn't need to make the soy hemo shit is what I mean. It's like new cosmetics vs using established ingredients that don't need further testing. It's not actually necessary to make fake meat patties. It's fine if carnists want to do this as harm reduction for other carnists but it isn't vegan. They killed animals, if they didn't do it the animals wouldn'"
+    },
+    {
+      "post_id": "lemmy_c_27325355",
+      "source": "lemmy",
+      "published_date": "2026-12-11",
+      "author_anon": "lemmy_a503ec3c",
+      "sentiment": "negative",
+      "pain_point_tag": "PREACHY_LABEL_BACKLASH",
+      "is_sarcasm": false,
+      "evidence_quote": "receives more hate and vitriol than people who eat meat 5-10 times a day",
+      "evidence_grounded": true,
+      "engagement_total": 2,
+      "text": "Yeah, the analogy was not chosen at random it’s actually the first thing that came to my mind lol. Like in most cases with the vegan philosophy the whole train of thought makes sense. Like you can follow the logic just fine But the optics of it are just so bizarre. It’s like someone who is effectively vegan for weeks to months at a time but eats dairy or mea"
+    },
+    {
+      "post_id": "mstdn_117763808440397330",
+      "source": "mastodon",
+      "published_date": "2026-12-10",
+      "author_anon": "mstdn_d3263bad",
+      "sentiment": "positive",
+      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "is_sarcasm": false,
+      "evidence_quote": "I think they're quite tasty, especially if you cook enough liquid out to get some browning",
+      "evidence_grounded": true,
+      "engagement_total": 7,
+      "text": "Sarcomyxa serotina, known as late fall oyster or sometimes olive oyster. These seem to do quite well in the cold in my area, if you can just get to them before the squirrels do. They are heavier and wetter than true oysters, and need longer cooking, better for braising or stewing. That being said, I hear some people don't like them because they sometimes tas"
+    },
+    {
+      "post_id": "rss_afba3251c1",
+      "source": "food_rss",
+      "published_date": "2026-12-10",
+      "author_anon": "media_google_news_plant_dining_30d",
+      "sentiment": "positive",
+      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "is_sarcasm": false,
+      "evidence_quote": "Plant-based desserts have wide appeal",
+      "evidence_grounded": true,
+      "engagement_total": 0,
+      "text": "Plant-based desserts have wide appeal - Nation’s Restaurant News. Plant-based desserts have wide appeal Nation’s Restaurant News"
+    },
+    {
+      "post_id": "rss_1f2f1c9d42",
+      "source": "food_rss",
+      "published_date": "2026-12-10",
+      "author_anon": "media_google_news_plant_dining_30d",
+      "sentiment": "positive",
+      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "is_sarcasm": false,
+      "evidence_quote": "Chef builds community around plant-based meals",
+      "evidence_grounded": true,
+      "engagement_total": 0,
+      "text": "Chef builds community around plant-based meals in downtown Eugene - The Register-Guard. Chef builds community around plant-based meals in downtown Eugene The Register-Guard"
+    },
+    {
+      "post_id": "lemmy_c_27285686",
+      "source": "lemmy",
+      "published_date": "2026-12-09",
+      "author_anon": "lemmy_cc8a02d8",
+      "sentiment": "neutral",
+      "pain_point_tag": "FAKE_MEAT_FATIGUE",
+      "is_sarcasm": false,
+      "evidence_quote": "Progress in fake meat technology?",
+      "evidence_grounded": true,
+      "engagement_total": 23,
+      "text": "will do, once I get home. Mentioned here for, idk, moral support or some shit? Progress in fake meat technology? something like that."
+    },
+    {
+      "post_id": "mstdn_117753750769508526",
+      "source": "mastodon",
+      "published_date": "2026-12-09",
+      "author_anon": "mstdn_e8936f36",
+      "sentiment": "neutral",
+      "pain_point_tag": "PREACHY_LABEL_BACKLASH",
+      "is_sarcasm": false,
+      "evidence_quote": "recognizing veganism as a protected worldview under Norwegian law",
+      "evidence_grounded": true,
+      "engagement_total": 23,
+      "text": "Legal Victory for Vegans in Norway The Norwegian Vegan Society won a landmark court case recognizing veganism as a protected worldview under Norwegian law, affirming legal status for vegans in employment and public life. https:// nomilkforme.com/news/legal-vic tory-for-vegans-in-norway-mxewxc8z?utm_source=mastodon # vegan # plantbased # vegannews"
+    },
+    {
+      "post_id": "lemmy_c_27267553",
+      "source": "lemmy",
+      "published_date": "2026-12-09",
+      "author_anon": "lemmy_c74b0871",
+      "sentiment": "negative",
+      "pain_point_tag": "FAKE_MEAT_FATIGUE",
+      "is_sarcasm": false,
+      "evidence_quote": "never been able to cook it and not hate it",
+      "evidence_grounded": true,
+      "engagement_total": 15,
+      "text": "I have tried tofu many times, i have never been able to cook it and not hate it little enough to actually eat it. There is a ramen place in Albuquerque that makes really great tofu pieces, and a Thai place as well. But mostly i just avoid tofu. There are not too many fake meats i eat, i do really enjoy unmeat's vegan spam though."
+    },
+    {
+      "post_id": "lemmy_c_27272494",
+      "source": "lemmy",
+      "published_date": "2026-12-09",
+      "author_anon": "lemmy_7b8c974e",
+      "sentiment": "negative",
+      "pain_point_tag": "FAKE_MEAT_FATIGUE",
+      "is_sarcasm": false,
+      "evidence_quote": "mask the taste of fake tasteless meat",
+      "evidence_grounded": true,
+      "engagement_total": 1,
+      "text": "sounds like beyond meat. the salt and fat is to mask the taste of fake tasteless meat."
+    },
+    {
+      "post_id": "rss_a4f93fa241",
+      "source": "food_rss",
+      "published_date": "2026-12-09",
+      "author_anon": "media_google_news_plant_dining_30d",
+      "sentiment": "negative",
+      "pain_point_tag": "PRICE_VALUE_CONCERN",
+      "is_sarcasm": false,
+      "evidence_quote": "Why So Many Plant-Based Restaurants Across the Country Are Disappearing",
+      "evidence_grounded": true,
+      "engagement_total": 0,
+      "text": "Why So Many Plant-Based Restaurants Across the Country Are Disappearing - Observer. Why So Many Plant-Based Restaurants Across the Country Are Disappearing Observer"
+    },
+    {
+      "post_id": "rss_9d76729e97",
+      "source": "food_rss",
+      "published_date": "2026-12-09",
+      "author_anon": "media_google_news_michelin_plant_based_30d",
+      "sentiment": "positive",
+      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "is_sarcasm": false,
+      "evidence_quote": "The 16 best vegetarian restaurants in Hong Kong",
+      "evidence_grounded": true,
+      "engagement_total": 0,
+      "text": "The 16 best vegetarian restaurants in Hong Kong - afoodieworld. The 16 best vegetarian restaurants in Hong Kong afoodieworld"
+    },
+    {
+      "post_id": "rss_d11005f0bf",
+      "source": "food_rss",
+      "published_date": "2026-12-09",
+      "author_anon": "media_google_news_michelin_plant_based_30d",
+      "sentiment": "positive",
+      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "is_sarcasm": false,
+      "evidence_quote": "Vegetarian Michelin Star Restaurants Around The World",
+      "evidence_grounded": true,
+      "engagement_total": 0,
+      "text": "Greens Take Centre Stage: Vegetarian Michelin Star Restaurants Around The World - Travel and Leisure Asia. Greens Take Centre Stage: Vegetarian Michelin Star Restaurants Around The World Travel and Leisure Asia"
+    },
+    {
+      "post_id": "mstdn_117748595926702629",
+      "source": "mastodon",
+      "published_date": "2026-12-08",
+      "author_anon": "mstdn_d3263bad",
+      "sentiment": "positive",
+      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "is_sarcasm": false,
+      "evidence_quote": "crisped and browned nicely with a very pleasant nutty flavor that surprised me",
+      "evidence_grounded": true,
+      "engagement_total": 8,
+      "text": "We finally had some rain. I found a fruiting of brick caps (Hypholoma lateritium) that was buried in leaf litter, but large enough of a cluster that I could still find a few young specimens in good condition to try. These are charismatic late-fall to early-winter mushrooms, featuring gills that change from yellow to purplish-brown and caps that are ombre bri"
+    },
+    {
+      "post_id": "mstdn_117734584211035981",
+      "source": "mastodon",
+      "published_date": "2026-12-05",
+      "author_anon": "mstdn_37685c66",
+      "sentiment": "positive",
+      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "is_sarcasm": false,
+      "evidence_quote": "luxurious # abalone and aromatic # truffle to bold # Sichuan spice. Every bite is a surprise",
+      "evidence_grounded": true,
+      "engagement_total": 3,
+      "text": "A feast of flavours at Paradise Dynasty in # Taipei . Eight different # XiaoLongBao soup # dumpling creations in one basket, from luxurious # abalone and aromatic # truffle to bold # Sichuan spice. Every bite is a surprise. # Taiwan # dining # cuisine"
+    },
+    {
+      "post_id": "mstdn_117730603063716848",
+      "source": "mastodon",
+      "published_date": "2026-12-04",
+      "author_anon": "mstdn_485539df",
+      "sentiment": "positive",
+      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "is_sarcasm": false,
+      "evidence_quote": "bellissimo ristorante stellato Michelin situato in cima ad un palazzo da cui si può vedere tutta la via di Helsinki. Purtroppo il meteo non era un granché ma il cibo era ottimo",
+      "evidence_grounded": true,
+      "engagement_total": 36,
+      "text": "Alcuni giorni fa ho avuto la fortuna di pranzare al ristorante Demo ad Helsinki per un evento aziendale. Si tratta di un bellissimo ristorante stellato Michelin situato in cima ad un palazzo da cui si può vedere tutta la via di Helsinki. Purtroppo il meteo non era un granché ma il cibo era ottimo. Dentro il ristorante, proprio a fianco al nostro tavolo, si t"
+    },
+    {
+      "post_id": "mstdn_117728344167086505",
+      "source": "mastodon",
+      "published_date": "2026-12-04",
+      "author_anon": "mstdn_3bf8ea74",
+      "sentiment": "positive",
+      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "is_sarcasm": false,
+      "evidence_quote": "it’s so good that it’s the ONLY thing that’s on the menu. One of the best meals I’ve ever had",
+      "evidence_grounded": true,
+      "engagement_total": 34,
+      "text": "# FotoVorschlag “In Töpfe geguckt” (Peeking into pots) Chả cá Lã Vọng (Vietnamese grilled fish with greens in turmeric sauce), prepared at the table, in the Hanoi restaurant that originated the dish — it’s so good that it’s the ONLY thing that’s on the menu. One of the best meals I’ve ever had. # fotovorschlag # photography # food # restaurant # travel # vie"
+    },
+    {
+      "post_id": "hn_50759975",
+      "source": "hn_algolia",
+      "published_date": "2026-12-04",
+      "author_anon": "hn_7aeb54e9",
+      "sentiment": "negative",
+      "pain_point_tag": "FAKE_MEAT_FATIGUE",
+      "is_sarcasm": false,
+      "evidence_quote": "fake meat is fine these days. But cheese!!!! That's just criminal",
+      "evidence_grounded": true,
+      "engagement_total": 0,
+      "text": "...dairy? You can't have dairy with Alpha Gal? I knew about the meat but the fake meat is fine these days. But cheese!!!! That's just criminal."
+    },
+    {
+      "post_id": "hn_50748131",
+      "source": "hn_algolia",
+      "published_date": "2026-12-03",
+      "author_anon": "hn_0cadfe13",
+      "sentiment": "negative",
+      "pain_point_tag": "PREACHY_LABEL_BACKLASH",
+      "is_sarcasm": false,
+      "evidence_quote": "Asking people to \"go vegan\" works on ~1% of the global population",
+      "evidence_grounded": true,
+      "engagement_total": 2,
+      "text": "People unfortunately don't have the cognitive capacity to deal with this and everything's a joke (fart tax?), we'll have to innovate out of this unsustainable system through cultivation of meat. Asking people to \"go vegan\" works on ~1% of the global population and PETA has been at it for 45 years. Upside Foods just produced a cultivated chicken product at my"
+    },
+    {
+      "post_id": "hn_50748893",
+      "source": "hn_algolia",
+      "published_date": "2026-12-03",
+      "author_anon": "hn_e3aadaf5",
+      "sentiment": "neutral",
+      "pain_point_tag": "FAKE_MEAT_FATIGUE",
+      "is_sarcasm": false,
+      "evidence_quote": "normally find meat substitutes very bad options (health-wise)",
+      "evidence_grounded": true,
+      "engagement_total": 1,
+      "text": "I have to say I'm neither vegan nor vegetarian and I normally find meat substitutes very bad options (health-wise). But I have to admit, this might be the first time I've seen something like this with a more or less normal list of ingredients (my only concern is the seed oil, but that's just me): >Water, pea protein 33%, pea fibers, rapeseed oil, salt, vitam"
+    },
+    {
+      "post_id": "mstdn_117714050499070564",
+      "source": "mastodon",
+      "published_date": "2026-12-02",
+      "author_anon": "mstdn_1aca99b4",
+      "sentiment": "positive",
+      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "is_sarcasm": false,
+      "evidence_quote": "They cook down really creamy and taste like there's added fat",
+      "evidence_grounded": true,
+      "engagement_total": 13,
+      "text": "Why are great northern beans so good?!?!?! I don't usually reach for the white beans but I bought some dried because they were cheap, and they are next level. They cook down really creamy and taste like there's added fat even though all I put in them was jerk seasoning I made myself. I think I like jerk seasoning better on black beans still, but these would "
+    },
+    {
+      "post_id": "mstdn_117718752878947990",
+      "source": "mastodon",
+      "published_date": "2026-12-02",
+      "author_anon": "mstdn_b917277a",
+      "sentiment": "neutral",
+      "pain_point_tag": "FAKE_MEAT_FATIGUE",
+      "is_sarcasm": false,
+      "evidence_quote": "We tried This Isn't chicken frozen pieces this evening. Not bad.",
+      "evidence_grounded": true,
+      "engagement_total": 1,
+      "text": "We tried This Isn't chicken frozen pieces this evening. Not bad. I will tried them in some Chinese food next time # FakeMeat # MeatSubstitute # VeganFood # Vegan"
+    },
+    {
+      "post_id": "rss_60552514d9",
+      "source": "food_rss",
+      "published_date": "2026-12-01",
+      "author_anon": "media_google_news_plant_dining_30d",
+      "sentiment": "positive",
+      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "is_sarcasm": false,
+      "evidence_quote": "Among the World’s Best Vegetarian Michelin-Starred Restaurants, One Is in Italy",
+      "evidence_grounded": true,
+      "engagement_total": 0,
+      "text": "Among the World’s Best Vegetarian Michelin-Starred Restaurants, One Is in Italy: Here’s Which One. Michelin Reveals Its Selection. - Reporter Gourmet. Among the World’s Best Vegetarian Michelin-Starred Restaurants, One Is in Italy: Here’s Which One. Michelin Reveals Its Selection. Reporter Gourmet"
+    },
+    {
+      "post_id": "hn_50680522",
+      "source": "hn_algolia",
+      "published_date": "2026-11-28",
+      "author_anon": "hn_406b0e72",
+      "sentiment": "positive",
+      "pain_point_tag": "PRICE_VALUE_CONCERN",
+      "is_sarcasm": false,
+      "evidence_quote": "Michelin-starred restaurants are not overpriced places for evil elites",
+      "evidence_grounded": true,
+      "engagement_total": 2,
+      "text": "Michelin-starred restaurants are not overpriced places for evil elites; at least not all of them."
+    },
+    {
+      "post_id": "hn_50680827",
+      "source": "hn_algolia",
+      "published_date": "2026-11-28",
+      "author_anon": "hn_e02204c0",
+      "sentiment": "positive",
+      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "is_sarcasm": false,
+      "evidence_quote": "vegetarian restaurant that was worth stopping for, just for the food",
+      "evidence_grounded": true,
+      "engagement_total": 1,
+      "text": "Wow, glad to see this show up on HN. Paolo Soleri was such a cool guy. When I met him and hung out with him one evening, his wife had already passed away. We were sitting near the back of the small music amphitheater that he designed for his wife to enjoy small concerts. He designed it for perfect acoustics. I had already visited Arcosanti several times and "
+    }
+  ],
   "analytical_confirmation": {
     "evidence_grounding": {
-      "quotes_checked": 27,
-      "quotes_grounded_verbatim": 27,
-      "grounding_rate_pct": 100.0,
-      "hallucination_rate_pct": 0.0,
+      "quotes_checked": 39,
+      "quotes_grounded_verbatim": 38,
+      "grounding_rate_pct": 97.4,
+      "hallucination_rate_pct": 2.6,
       "passed": true,
-      "ungrounded_examples": []
+      "ungrounded_examples": [
+        {
+          "post_id": "lemmy_c_27346375",
+          "claimed_quote": "fake meat just sounds suspicious and gross to them",
+          "source_excerpt": "I think a lot of people hear \"lab grown\" and think \"fake\". And \"fake meat\" just sounds suspicious and gross to them."
+        }
+      ]
     },
     "engagement_skew": {
-      "mean": 1.89,
-      "median": 1,
-      "skew_detected": false,
-      "outlier_count": 0,
-      "outliers": [],
-      "recommendation": "Engagement distribution is balanced (mean=1.9, median=1.0)."
+      "mean": 5.23,
+      "median": 2,
+      "skew_detected": true,
+      "outlier_count": 4,
+      "outliers": [
+        {
+          "post_id": "mstdn_117730603063716848",
+          "source": "mastodon",
+          "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+          "engagement_total": 36
+        },
+        {
+          "post_id": "mstdn_117728344167086505",
+          "source": "mastodon",
+          "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+          "engagement_total": 34
+        },
+        {
+          "post_id": "lemmy_c_27285686",
+          "source": "lemmy",
+          "pain_point_tag": "FAKE_MEAT_FATIGUE",
+          "engagement_total": 23
+        },
+        {
+          "post_id": "mstdn_117753750769508526",
+          "source": "mastodon",
+          "pain_point_tag": "PREACHY_LABEL_BACKLASH",
+          "engagement_total": 23
+        }
+      ],
+      "recommendation": "Outlier skew detected (4 viral post(s); mean=5.2 vs median=2.0). Use post frequency + median engagement rather than raw average to select target pain points."
     },
     "brand_firewall": {
       "initial_passed": true,
@@ -418,20 +1459,25 @@
       "banned_terms_checked": 20
     },
     "prompt_comparison_v1_vs_v2": {
+      "sample_size": 90,
       "telemetry": {
         "prompt_version": "v1",
         "provider": "gemini",
         "model": "gemini-3.6-flash",
-        "batches": 3,
+        "batches": 2,
         "posts_processed": 90,
-        "input_tokens": 14813,
-        "output_tokens": 8676,
-        "latency_ms": 81749
+        "input_tokens": 13146,
+        "output_tokens": 9134,
+        "latency_ms": 66333
       },
-      "sarcasm_detected_count": 0,
-      "irrelevant_filtered": 51,
-      "grounding_rate_pct": 96.7,
-      "v1_vs_v2_disagreements": 30
+      "v1_sarcasm_detected": 0,
+      "v1_irrelevant_filtered": 65,
+      "v2_irrelevant_filtered": 87,
+      "v1_grounding_rate_pct": 93.3,
+      "v2_grounding_rate_pct": 100.0,
+      "grounding_rate_pct": 93.3,
+      "irrelevant_filtered": 65,
+      "v1_vs_v2_disagreements": 54
     },
     "human_audit": {
       "status": "pending_human_review",
@@ -440,46 +1486,45 @@
     }
   },
   "targeted_marketing_campaign": {
-    "campaign_theme": "The Third Taste: Uncompromising Craft Over Processed Fillers",
-    "strategic_rationale": "Directly countering recent listener complaints regarding processed meat imitations and cold salad misconceptions. By spotlighting our Charcoal-Roasted Maitake and Roasted Beetroot Rose, we demonstrate that Tertia elevates whole, wild ingredients into warm, Michelin-grade culinary art.",
+    "campaign_theme": "Unfiltered Earth: Beyond Imitation to Pure Craft",
+    "strategic_rationale": "To counter widespread consumer fatigue with lab-processed meat imitations and preachy ideological labels, this campaign spotlights Tertia's authentic culinary craft. We showcase wild mountain mushrooms aged for 72 hours and slow-roasted root vegetables in candlelit settings, framing dining as pure sensory exploration.",
     "targeted_pain_points": [
       "FAKE_MEAT_FATIGUE",
-      "COLD_SALAD_STEREOTYPE"
+      "PREACHY_LABEL_BACKLASH"
     ],
     "channels": {
       "ig_reels": {
         "target_pain_point": "FAKE_MEAT_FATIGUE",
         "target_persona": "Persona C - Food Critics & Mindful Tastemakers",
         "featured_plate": "Charcoal-Roasted Maitake & Black Truffle Glaze",
-        "hook_first_2s": "Sizzling white charcoal embers close-up, revealing a heavy brass spoon dripping amber black truffle glaze.",
+        "hook_first_2s": "Extreme close-up of glowing white charcoal crackling as wild maitake mushrooms sizzle over open fire.",
         "shot_list_15s": [
-          "00-03s: Close-up of white charcoal crackling with heat as a brass spoon coats crisp maitake in amber truffle glaze.",
-          "03-08s: Chef Mianhua Wei carving 72-hour aged wild mountain maitake, releasing aromatic pine truffle steam.",
-          "08-12s: Tableside pour of warm black-garlic glaze over crisp charcoal edges in a hand-thrown ceramic bowl.",
-          "12-15s: Guest taking a bite in candlelit warmth, text overlaying: Discover The Third Taste."
+          "00-03s: Extreme close-up of glowing white charcoal crackling as wild mountain maitake mushrooms touch the grill.",
+          "03-08s: Chef Mianhua Wei brushing a deep, caramelized black-garlic reduction over the crisp mushroom clusters.",
+          "08-12s: A warm brass spoon slowly pouring dark pine-truffle glaze over the glistening maitake tableside.",
+          "12-15s: A guest taking a crisp, smoky bite under candlelit oil paintings, glowing with delight."
         ],
-        "audio_cue": "Crisp charcoal sizzle and rich pour ASMR transitioning into a warm acoustic cello melody.",
-        "caption": "No processed shortcuts. No lab-made substitutes. Just 72-hour aged wild mountain maitake roasted over white charcoal until crackling crisp, finished tableside with rich black-garlic truffle glaze. Experience true culinary craft in our candlelit sanctuary.\n\nReserve your table: https://tertia-dining.example.com/?utm_source=ig_reels&utm_medium=social&utm_campaign=tertia_muse_20261225",
+        "audio_cue": "Crisp ASMR sizzle of binchotan charcoal seamlessly blending into warm acoustic cello.",
+        "caption": "No imitations. No heavy processing. We age wild mountain maitake for 72 hours and roast it over white charcoal to unlock deep, umami-rich complexity. Finished tableside with a warm black-garlic and pine-truffle glaze. Experience pure culinary craft in our candlelit sanctuary.",
         "hashtags": [
           "#TheThirdTaste",
           "#DineInAPainting",
           "#FoodASMR",
-          "#FineDining",
-          "#WildMushrooms"
+          "#FineDining"
         ],
         "cta_url": "https://tertia-dining.example.com/?utm_source=ig_reels&utm_medium=social&utm_campaign=tertia_muse_20261225"
       },
       "red_xiaohongshu": {
-        "target_pain_point": "COLD_SALAD_STEREOTYPE",
-        "target_persona": "Persona A - Curious Food & Art Lovers (Ages 22–35)",
+        "target_pain_point": "PREACHY_LABEL_BACKLASH",
+        "target_persona": "Persona A - Curious Food & Art Lovers",
         "featured_plate": "Roasted Beetroot Rose over Toasted-Hazelnut Cream",
-        "title": "Step Into a Candlelit Oil Painting: A Warm Friday Date Night Beyond Ordinary Expectations",
-        "body": "Forget the misconception that dining without meat means cold, uninspiring raw salads. At Tertia, Friday night is a two-hour sensory escape inside a candlelit oil-painting sanctuary. Our signature dish, the Roasted Beetroot Rose, showcases ruby and golden beetroot ribbons slow-roasted until velvet soft, elegantly folded over warm toasted-hazelnut cream. Rich, earthy, and deeply comforting, every plate honors authentic whole ingredients transformed through Michelin-grade zero-waste technique. Pair your tasting menu with custom fermented tea infusions, and finish your evening feeling effortlessly light, nourished, and deeply energized. Reserve your romantic table here: https://tertia-dining.example.com/?utm_source=red_lifestyle&utm_medium=social&utm_campaign=tertia_muse_20261225",
+        "title": "Step Inside a Candlelit Painting: A Date Night Defined by Pure Flavor, Not Labels",
+        "body": "Forget heavy discourse and lecture-style dining. At Tertia, we believe an evening out should be an immersive romantic escape centered entirely around culinary craft. Our Roasted Beetroot Rose presents slow-roasted ruby and golden beetroot ribbons folded over warm, velvet-smooth toasted-hazelnut cream. Set within an oil-painting sanctuary lit by flickering candlelight, every detail invites quiet warmth and flavor discovery. Leave your evening feeling energized, satisfied, and light. Reserve your table below to experience The Third Taste.",
         "carousel_frames": [
-          "Frame 1 (Cover): Candlelit walnut dining table with glowing ceramics against an oil-painting wall backdrop.",
-          "Frame 2 (Hero Plate): Warm Roasted Beetroot Rose artfully layered over smooth toasted-hazelnut cream.",
-          "Frame 3 (Craft Detail): Chef Mianhua Wei arranging golden beetroot ribbons under warm pass lights.",
-          "Frame 4 (Light After-Dinner Feel & Booking): Guests enjoying sparkling fermented pear tea, light and satisfied, with booking link overlay."
+          "Frame 1 (Cover): Candlelit walnut dining table with a golden ambient glow framing hand-thrown ceramic tableware.",
+          "Frame 2 (Hero Plate): Overhead visual of the golden and ruby Roasted Beetroot Rose sitting atop creamy hazelnut sauce.",
+          "Frame 3 (Craft Detail): Delicate close-up of chef hands layering roasted root ribbons with precision brass tweezers.",
+          "Frame 4 (Light After-Dinner Feel & Booking): A couple sharing crystal-glass sparkling kombucha under warm amber lighting."
         ],
         "hashtags": [
           "#DineInAPainting",
@@ -491,9 +1536,9 @@
       },
       "threads": {
         "target_pain_point": "FAKE_MEAT_FATIGUE",
-        "target_persona": "Persona C - Food Critics & Mindful Tastemakers",
+        "target_persona": "Persona B - Busy Professionals Seeking Lighter Dinners",
         "featured_plate": "Charcoal-Roasted Maitake & Black Truffle Glaze",
-        "post_text": "Why spend effort engineering processed substitutes when nature gives us 72-hour aged wild maitake? We roast it over white charcoal until crisp, then finish with warm black-garlic truffle glaze tableside. Authentic craft over shortcuts, every single time. Reserve your table: https://tertia-dining.example.com/?utm_source=threads&utm_medium=social&utm_campaign=tertia_muse_20261225 What is your favorite wild mushroom dish?",
+        "post_text": "Why try to imitate something else when wild ingredients offer endless depth? We age mountain maitake for 72 hours and roast it over white charcoal for a woodsy crispness that stands on its own. Opeepl (2026) notes 61.7% of young adults avoid strict diet labels—we agree. Exceptional craft needs no label. What flavor surprised you most recently? Explore our menu: https://tertia-dining.example.com/?utm_source=threads&utm_medium=social&utm_campaign=tertia_muse_20261225",
         "hashtags": [
           "#TheThirdTaste",
           "#CulinaryCraft"
@@ -505,7 +1550,7 @@
       "appetite_first_score_1_to_10": 10,
       "non_vegan_appeal_score_1_to_10": 10,
       "banned_terms_detected": [],
-      "confirmation_note": "All outputs explicitly counter FAKE_MEAT_FATIGUE and COLD_SALAD_STEREOTYPE using warm culinary storytelling, exact required UTM URLs, and 100% compliance with Tertia's brand firewall."
+      "confirmation_note": "Verified zero banned terms across all content. Every channel directly resolves social listening insights (FAKE_MEAT_FATIGUE, PREACHY_LABEL_BACKLASH) using appetite-first framing and exact required UTM links."
     }
   }
 }

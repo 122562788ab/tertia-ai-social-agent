@@ -1,22 +1,21 @@
 """
-Tertia Muse — End-to-End Daily Closed-Loop Pipeline Orchestrator.
+Tertia Muse — Persistent Corpus + Daily Closed-Loop Pipeline Orchestrator.
 
-Usage examples:
-  # 1. Standard daily run (reads .env or GitHub Actions Secrets):
-  python3 -m agent.run_pipeline
+Modes:
+  --mode 30d      : Crawl past 30 days across all open sources, upsert into data/archive/corpus.jsonl,
+                    tag all pending posts (Prompt v2.1, checkpointed per batch), generate targeted campaign.
+  --mode daily    : (Default for daily cron) Crawl recent 3-day overlap window, deduplicate against
+                    corpus.jsonl, tag ONLY unseen posts, refresh cumulative + 30d + time-series report.
+  --mode backfill : Crawl an explicit historical slice (--start-date YYYY-MM-DD --end-date YYYY-MM-DD)
+                    and merge seamlessly into data/archive/corpus.jsonl (or use --fetch-only to stage).
 
-  # 2. Offline dry-run with real open social fetching + deterministic mock LLM:
-  python3 -m agent.run_pipeline --mock
-
-  # 3. Prompt Engineering A/B Experiment (v1 baseline vs v2 refined + 30-post Human Audit CSV):
-  python3 -m agent.run_pipeline --compare-prompts
-
-  # 4. Mix-and-match pluggable models via CLI flags:
-  python3 -m agent.run_pipeline --analyst-provider gemini --analyst-model gemini-4-hydrogen \
-      --creative-provider gemini --creative-model gemini-4-neon
-
-  # 5. Score completed 30-post Human Audit CSV and merge verified metrics into site/data/latest-report.json:
-  python3 -m agent.run_pipeline --score-audit data/audit/audit_sample_2026-12-25.csv
+Additional flags:
+  --input-raw <path>    : Ingest an existing raw JSON file (e.g. from a parallel backfill subagent)
+  --fetch-only          : Crawl & upsert raw posts into corpus without calling LLM yet
+  --analyze-only        : Skip fetching; resume tagging any pending_analysis rows in corpus.jsonl
+  --compare-prompts     : Run Prompt v1 baseline on a 90-post sample for A/B Analytical Confirmation
+  --score-audit <csv>   : Score a completed human audit CSV and update site/data/latest-report.json
+  --mock                : Deterministic local simulator for offline dry-runs/CI
 """
 
 from __future__ import annotations
@@ -25,26 +24,40 @@ import argparse
 import json
 import os
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-from agent.analyze_listening import analyze_posts_in_batches, compute_deterministic_stats, load_prompt_text
+from agent.analyze_listening import (
+    analyze_pending_corpus,
+    analyze_posts_in_batches,
+    compute_deterministic_stats,
+    compute_time_series,
+    load_prompt_text,
+)
 from agent.confirm_audit import (
     check_engagement_skew,
     export_human_audit_sample,
     score_human_audit_csv,
     verify_evidence_grounding,
 )
+from agent.corpus_store import CorpusStore
 from agent.env_loader import load_dotenv
 from agent.fetch_social import fetch_all_sources
 from agent.generate_marketing import generate_targeted_campaign
 from agent.llm_router import ModelConfig, PluggableLLMRouter
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+ACTIVE_PROMPT_VERSION = "v2.1"
 
 
-def _resolve_model_config(stage: str, provider_override: str | None, model_override: str | None, force_mock: bool, default_temp: float) -> ModelConfig:
+def _resolve_model_config(
+    stage: str,
+    provider_override: str | None,
+    model_override: str | None,
+    force_mock: bool,
+    default_temp: float,
+) -> ModelConfig:
     if force_mock:
         return ModelConfig(provider="mock", model="deterministic-simulator", temperature=default_temp)
     cfg = ModelConfig.for_stage(stage, default_temp=default_temp)
@@ -58,6 +71,13 @@ def _resolve_model_config(stage: str, provider_override: str | None, model_overr
         thinking_level=cfg.thinking_level,
         fallback_models=fallbacks,
     )
+
+
+def _parse_iso_day(day_str: str, *, end_of_day: bool = False) -> datetime:
+    dt = datetime.strptime(day_str, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+    if end_of_day:
+        dt = dt + timedelta(hours=23, minutes=59, seconds=59)
+    return dt
 
 
 def _merge_human_audit_into_latest(audit_csv: Path) -> int:
@@ -76,6 +96,27 @@ def _merge_human_audit_into_latest(audit_csv: Path) -> int:
     return 0
 
 
+def _build_recent_samples(analyzed_records: list[dict[str, Any]], cap: int = 45) -> list[dict[str, Any]]:
+    relevant = [r for r in analyzed_records if r.get("pain_point_tag") != "OTHER_IRRELEVANT"]
+    relevant.sort(key=lambda r: (r.get("published_date") or "", int(r.get("engagement_total") or 0)), reverse=True)
+    return [
+        {
+            "post_id": r["post_id"],
+            "source": r["source"],
+            "published_date": r.get("published_date", ""),
+            "author_anon": r.get("author_anon", "anon"),
+            "sentiment": r.get("sentiment", "neutral"),
+            "pain_point_tag": r.get("pain_point_tag", ""),
+            "is_sarcasm": bool(r.get("is_sarcasm", False)),
+            "evidence_quote": r.get("evidence_quote", ""),
+            "evidence_grounded": bool(r.get("evidence_grounded", True)),
+            "engagement_total": int(r.get("engagement_total") or 0),
+            "text": (r.get("text") or "")[:360],
+        }
+        for r in relevant[:cap]
+    ]
+
+
 def run_pipeline(args: argparse.Namespace) -> int:
     load_dotenv(REPO_ROOT / ".env")
 
@@ -84,35 +125,81 @@ def run_pipeline(args: argparse.Namespace) -> int:
 
     run_date = args.date or datetime.now(timezone.utc).strftime("%Y-%m-%d")
     site_domain = os.environ.get("TERTIA_SITE_DOMAIN", "https://tertia-dining.example.com").strip()
-
     brand_bible = json.loads((REPO_ROOT / "config" / "tertia_brand_bible.json").read_text(encoding="utf-8"))
     sources_cfg_path = REPO_ROOT / "config" / "sources.json"
+    store = CorpusStore(REPO_ROOT / "data" / "archive")
+
+    now_utc = datetime.now(timezone.utc)
+    start_dt: datetime | None = None
+    end_dt: datetime | None = now_utc
+    ingest_mode = "daily_incremental"
+
+    if args.mode == "30d":
+        start_dt = now_utc - timedelta(days=30)
+        ingest_mode = "30d_window"
+    elif args.mode == "backfill":
+        if not args.start_date:
+            print("ERROR: --mode backfill requires --start-date YYYY-MM-DD", file=sys.stderr)
+            return 1
+        start_dt = _parse_iso_day(args.start_date, end_of_day=False)
+        end_dt = _parse_iso_day(args.end_date, end_of_day=True) if args.end_date else now_utc
+        ingest_mode = "historical_backfill"
+    else:
+        lookback = int(args.since_days or 3)
+        start_dt = now_utc - timedelta(days=lookback)
+        ingest_mode = "daily_incremental"
 
     # -------------------------------------------------------------------------
-    # Step 1: Fetch compliant open social discussions (or reuse existing raw JSON)
+    # Step 1: Ingest raw posts into persistent CorpusStore (idempotent upsert)
     # -------------------------------------------------------------------------
-    if args.input_raw:
+    source_telemetry: list[dict[str, Any]] = []
+    added_count = 0
+    skipped_count = 0
+
+    if args.analyze_only:
+        print("[1/4] --analyze-only set: skipping network fetch; using existing data/archive/corpus.jsonl", flush=True)
+    elif args.input_raw:
         raw_path = Path(args.input_raw)
         raw_bundle = json.loads(raw_path.read_text(encoding="utf-8"))
-        posts = raw_bundle.get("posts", [])
+        raw_posts = raw_bundle.get("posts", [])
         source_telemetry = raw_bundle.get("sources", [])
-        print(f"[1/4] Loaded {len(posts)} cached anonymized posts from {raw_path}")
+        added_count, skipped_count, _ = store.upsert_raw_posts(raw_posts, ingest_mode=ingest_mode)
+        print(
+            f"[1/4] Ingested {raw_path}: +{added_count} new posts archived ({skipped_count} duplicates skipped)",
+            flush=True,
+        )
     else:
-        posts, source_telemetry, raw_path = fetch_all_sources(
+        raw_posts, source_telemetry, raw_path = fetch_all_sources(
             sources_cfg_path,
             output_dir=REPO_ROOT / "data" / "raw",
             run_date=run_date,
+            start_dt=start_dt,
+            end_dt=end_dt,
+            max_posts=args.max_fetch,
+            file_prefix=f"posts_{args.mode}",
         )
-        print(f"[1/4] Fetched & deduplicated {len(posts)} anonymized posts -> {raw_path}")
+        added_count, skipped_count, _ = store.upsert_raw_posts(raw_posts, ingest_mode=ingest_mode)
+        print(
+            f"[1/4] Mode={args.mode} ({start_dt.strftime('%Y-%m-%d')} -> {end_dt.strftime('%Y-%m-%d')}): "
+            f"fetched {len(raw_posts)} dining-relevant posts -> +{added_count} new in archive ({skipped_count} already archived)",
+            flush=True,
+        )
         for s in source_telemetry:
-            print(f"      - {s['source']}: {s['status']} ({s['note']})")
+            print(f"      - {s['source']}: {s['status']} ({s['note']})", flush=True)
 
-    if not posts:
-        print("ERROR: Zero posts fetched. Check network access or supply --input-raw.", file=sys.stderr)
-        return 1
+    db_state = store.get_state()
+    print(
+        f"      Archive totals: {db_state['total_archived']} stored | "
+        f"{db_state['analyzed_count']} analyzed | {db_state['pending_analysis_count']} pending",
+        flush=True,
+    )
+
+    if args.fetch_only:
+        print("DONE (--fetch-only): archive updated cleanly.", flush=True)
+        return 0
 
     # -------------------------------------------------------------------------
-    # Step 2: Stage 1 Listening Analyst (+ optional v1 vs v2 comparison)
+    # Step 2: Checkpointed Stage 1 LLM Tagging on pending posts only
     # -------------------------------------------------------------------------
     analyst_cfg = _resolve_model_config(
         "ANALYST", args.analyst_provider, args.analyst_model, args.mock, default_temp=0.1
@@ -120,79 +207,111 @@ def run_pipeline(args: argparse.Namespace) -> int:
     analyst_router = PluggableLLMRouter(analyst_cfg)
     prompt_v2 = load_prompt_text(REPO_ROOT / "agent" / "prompts" / "analyst_v2_refined.md")
 
-    print(f"[2/4] Running Stage 1 Analyst (v2) on {analyst_cfg.provider}/{analyst_cfg.model} ...")
-    v2_records, v2_telemetry = analyze_posts_in_batches(
-        posts,
+    print(
+        f"[2/4] Tagging pending archive rows ({ACTIVE_PROMPT_VERSION}) via {analyst_cfg.provider}/{analyst_cfg.model} ...",
+        flush=True,
+    )
+    _, analyst_telemetry = analyze_pending_corpus(
+        store,
         router=analyst_router,
         system_prompt=prompt_v2,
-        prompt_version="v2",
+        prompt_version=ACTIVE_PROMPT_VERSION,
         batch_size=args.batch_size,
+        max_analyze=args.max_analyze,
+        reanalyze_older_prompt=args.reanalyze_older,
     )
-    stats_v2 = compute_deterministic_stats(v2_records)
 
+    # Reload full analyzed archive for deterministic cumulative + time-series analytics
+    all_analyzed = store.get_analyzed()
+    if not all_analyzed:
+        print("ERROR: Zero analyzed records in corpus archive.", file=sys.stderr)
+        return 1
+
+    stats_all = compute_deterministic_stats(all_analyzed)
+    time_series = compute_time_series(all_analyzed)
+    db_state = store.get_state()
+
+    # Optional Prompt v1 baseline comparison on a representative slice (up to 90 newest records)
     v1_records: list[dict[str, Any]] | None = None
     v1_summary: dict[str, Any] | None = None
+    compare_slice = all_analyzed[:90]
     if args.compare_prompts:
         prompt_v1 = load_prompt_text(REPO_ROOT / "agent" / "prompts" / "analyst_v1_baseline.md")
-        print(f"      Running baseline Prompt v1 comparison on {analyst_cfg.provider}/{analyst_cfg.model} ...")
+        print(
+            f"      Running baseline Prompt v1 comparison on {len(compare_slice)} recent archived posts ...",
+            flush=True,
+        )
         v1_records, v1_telemetry = analyze_posts_in_batches(
-            posts,
+            compare_slice,
             router=analyst_router,
             system_prompt=prompt_v1,
             prompt_version="v1",
             batch_size=args.batch_size,
+            pace_delay_sec=1.0,
         )
         stats_v1 = compute_deterministic_stats(v1_records)
         v1_grounding = verify_evidence_grounding(v1_records)
+        v2_slice_stats = compute_deterministic_stats(compare_slice)
+        v2_slice_grounding = verify_evidence_grounding(compare_slice)
         disagreements = sum(
             1
-            for r1, r2 in zip(v1_records, v2_records)
+            for r1, r2 in zip(v1_records, compare_slice)
             if r1["sentiment"] != r2["sentiment"] or r1["pain_point_tag"] != r2["pain_point_tag"]
         )
         v1_summary = {
+            "sample_size": len(compare_slice),
             "telemetry": v1_telemetry,
-            "sarcasm_detected_count": stats_v1["sarcasm_detected_count"],
-            "irrelevant_filtered": stats_v1["irrelevant_filtered"],
+            "v1_sarcasm_detected": stats_v1["sarcasm_detected_count"],
+            "v1_irrelevant_filtered": stats_v1["irrelevant_filtered"],
+            "v2_irrelevant_filtered": v2_slice_stats["irrelevant_filtered"],
+            "v1_grounding_rate_pct": v1_grounding["grounding_rate_pct"],
+            "v2_grounding_rate_pct": v2_slice_grounding["grounding_rate_pct"],
             "grounding_rate_pct": v1_grounding["grounding_rate_pct"],
+            "irrelevant_filtered": stats_v1["irrelevant_filtered"],
             "v1_vs_v2_disagreements": disagreements,
         }
 
     # -------------------------------------------------------------------------
-    # Step 3: Analytical Confirmation Gate
+    # Step 3: Analytical Confirmation Gate across the FULL analyzed archive
     # -------------------------------------------------------------------------
-    print("[3/4] Running Analytical Confirmation verification checks ...")
-    grounding_check = verify_evidence_grounding(v2_records)
-    skew_check = check_engagement_skew(v2_records)
+    print("[3/4] Running Analytical Confirmation checks across full analyzed archive ...", flush=True)
+    grounding_check = verify_evidence_grounding(all_analyzed)
+    skew_check = check_engagement_skew(all_analyzed)
 
     audit_csv_path = REPO_ROOT / "data" / "audit" / f"audit_sample_{run_date}.csv"
     export_human_audit_sample(
-        v2_records,
+        compare_slice if v1_records else all_analyzed,
         output_csv=audit_csv_path,
         v1_records=v1_records,
         sample_size=30,
     )
 
-    # Preserve previously scored human audit if one exists in site/data/latest-report.json
+    # Preserve previously confirmed human audit or prior v1/v2 comparison if not rerun today
+    latest_report_path = REPO_ROOT / "site" / "data" / "latest-report.json"
     existing_human_audit: dict[str, Any] = {
         "status": "pending_human_review",
         "audit_csv": str(audit_csv_path.relative_to(REPO_ROOT)),
         "note": "30-post stratified audit sheet exported for human verification.",
     }
-    latest_report_path = REPO_ROOT / "site" / "data" / "latest-report.json"
     if latest_report_path.is_file():
         try:
             prev = json.loads(latest_report_path.read_text(encoding="utf-8"))
-            prev_audit = prev.get("analytical_confirmation", {}).get("human_audit", {})
-            if prev_audit.get("status") == "confirmed":
-                existing_human_audit = prev_audit
+            prev_ac = prev.get("analytical_confirmation", {})
+            if prev_ac.get("human_audit", {}).get("status") == "confirmed":
+                existing_human_audit = prev_ac["human_audit"]
+            if v1_summary is None and prev_ac.get("prompt_comparison_v1_vs_v2"):
+                v1_summary = prev_ac["prompt_comparison_v1_vs_v2"]
+            if not source_telemetry and prev.get("data_sources"):
+                source_telemetry = prev["data_sources"]
         except json.JSONDecodeError:
             pass
 
     print(
         f"      - Evidence Grounding: {grounding_check['grounding_rate_pct']}% verbatim "
-        f"({grounding_check['quotes_grounded_verbatim']}/{grounding_check['quotes_checked']})"
+        f"({grounding_check['quotes_grounded_verbatim']}/{grounding_check['quotes_checked']})",
+        flush=True,
     )
-    print(f"      - Engagement Skew: {skew_check['recommendation']}")
+    print(f"      - Engagement Skew: {skew_check['recommendation']}", flush=True)
 
     # -------------------------------------------------------------------------
     # Step 4: Stage 2 Tertia Muse Targeted Marketing Generation + Brand Firewall
@@ -203,9 +322,9 @@ def run_pipeline(args: argparse.Namespace) -> int:
     creative_router = PluggableLLMRouter(creative_cfg)
     creative_prompt = load_prompt_text(REPO_ROOT / "agent" / "prompts" / "creative_tertia_muse.md")
 
-    print(f"[4/4] Running Stage 2 Tertia Muse on {creative_cfg.provider}/{creative_cfg.model} ...")
+    print(f"[4/4] Running Stage 2 Tertia Muse on {creative_cfg.provider}/{creative_cfg.model} ...", flush=True)
     campaign, guardrail_report, creative_telemetry = generate_targeted_campaign(
-        stats=stats_v2,
+        stats=stats_all,
         brand_bible=brand_bible,
         system_prompt=creative_prompt,
         router=creative_router,
@@ -214,19 +333,20 @@ def run_pipeline(args: argparse.Namespace) -> int:
     )
     print(
         f"      - Brand Firewall: {'PASSED (0 banned terms)' if guardrail_report['final_passed'] else 'VIOLATIONS REMAINING'} "
-        f"(auto_repair={guardrail_report['auto_repair_triggered']})"
+        f"(auto_repair={guardrail_report['auto_repair_triggered']})",
+        flush=True,
     )
 
-    # Persist processed snapshot + live dashboard JSON
     processed_dir = REPO_ROOT / "data" / "processed"
     processed_dir.mkdir(parents=True, exist_ok=True)
-    (processed_dir / f"analysis_{run_date}.json").write_text(
+    (processed_dir / f"summary_{run_date}.json").write_text(
         json.dumps(
             {
                 "run_date": run_date,
-                "analyst_telemetry": v2_telemetry,
-                "stats": stats_v2,
-                "records": v2_records,
+                "mode": args.mode,
+                "archive_state": db_state,
+                "stats": stats_all,
+                "time_series": time_series,
             },
             indent=2,
             ensure_ascii=False,
@@ -235,22 +355,34 @@ def run_pipeline(args: argparse.Namespace) -> int:
     )
 
     dashboard_payload: dict[str, Any] = {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "brand": brand_bible["brand_name"],
         "agent_name": "Tertia Muse",
         "run_date": run_date,
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "site_domain": site_domain,
         "cadence": "daily",
+        "ingest_mode": ingest_mode,
         "is_mock_run": args.mock or analyst_cfg.provider == "mock" or creative_cfg.provider == "mock",
+        "archive_database": {
+            "total_archived": db_state["total_archived"],
+            "analyzed_count": db_state["analyzed_count"],
+            "pending_analysis_count": db_state["pending_analysis_count"],
+            "new_added_this_run": added_count,
+            "date_coverage": db_state["date_coverage"],
+            "source_counts": db_state["source_counts"],
+            "prompt_version_counts": db_state["prompt_version_counts"],
+        },
         "model_routing": {
             "stage_1_analyst": {
                 "provider": analyst_cfg.provider,
                 "configured_model": analyst_cfg.model,
                 "model": analyst_router.active_model,
-                "input_tokens": v2_telemetry["input_tokens"],
-                "output_tokens": v2_telemetry["output_tokens"],
-                "latency_ms": v2_telemetry["latency_ms"],
+                "prompt_version": ACTIVE_PROMPT_VERSION,
+                "newly_analyzed_posts": analyst_telemetry["posts_processed"],
+                "input_tokens": analyst_telemetry["input_tokens"],
+                "output_tokens": analyst_telemetry["output_tokens"],
+                "latency_ms": analyst_telemetry["latency_ms"],
             },
             "stage_2_creative": {
                 "provider": creative_cfg.provider,
@@ -262,7 +394,9 @@ def run_pipeline(args: argparse.Namespace) -> int:
             },
         },
         "data_sources": source_telemetry,
-        "listening_analytics": stats_v2,
+        "listening_analytics": stats_all,
+        "time_series": time_series,
+        "recent_samples": _build_recent_samples(all_analyzed, cap=45),
         "analytical_confirmation": {
             "evidence_grounding": grounding_check,
             "engagement_skew": skew_check,
@@ -275,19 +409,28 @@ def run_pipeline(args: argparse.Namespace) -> int:
 
     latest_report_path.parent.mkdir(parents=True, exist_ok=True)
     latest_report_path.write_text(json.dumps(dashboard_payload, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"DONE -> Live dashboard JSON written to {latest_report_path}")
+    print(f"DONE -> Live dashboard JSON updated at {latest_report_path}", flush=True)
     return 0
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Tertia Muse — Closed-Loop Social Media AI Agent")
+    parser = argparse.ArgumentParser(description="Tertia Muse — Persistent Corpus & Closed-Loop Social Media AI Agent")
+    parser.add_argument("--mode", choices=("daily", "30d", "backfill"), default="daily", help="Ingestion window mode")
+    parser.add_argument("--since-days", type=int, help="Override lookback days for daily mode (default: 3)")
+    parser.add_argument("--start-date", help="Backfill start date YYYY-MM-DD (UTC)")
+    parser.add_argument("--end-date", help="Backfill end date YYYY-MM-DD (UTC)")
+    parser.add_argument("--max-fetch", type=int, help="Optional cap on fetched posts for a single run")
+    parser.add_argument("--max-analyze", type=int, help="Optional cap on pending posts tagged in a single run")
+    parser.add_argument("--fetch-only", action="store_true", help="Only fetch and upsert into corpus.jsonl without LLM calls")
+    parser.add_argument("--analyze-only", action="store_true", help="Skip fetching and tag pending rows in corpus.jsonl")
+    parser.add_argument("--reanalyze-older", action="store_true", help="Re-tag rows analyzed with an older prompt version")
     parser.add_argument("--date", help="Override run date tag (YYYY-MM-DD)")
-    parser.add_argument("--input-raw", help="Path to an existing data/raw/posts_*.json file to skip fetching")
-    parser.add_argument("--batch-size", type=int, default=15, help="Posts per Stage 1 LLM batch (default: 15)")
-    parser.add_argument("--compare-prompts", action="store_true", help="Run both v1 baseline and v2 refined prompts")
+    parser.add_argument("--input-raw", help="Ingest an existing raw JSON file into corpus.jsonl")
+    parser.add_argument("--batch-size", type=int, default=30, help="Posts per Stage 1 LLM batch (default: 30)")
+    parser.add_argument("--compare-prompts", action="store_true", help="Run Prompt v1 baseline comparison on 90-post sample")
     parser.add_argument("--score-audit", help="Score a completed human audit CSV and update latest-report.json")
     parser.add_argument("--mock", action="store_true", help="Use deterministic local mock LLM (offline dry-run)")
-    parser.add_argument("--analyst-provider", help="Override Stage 1 provider (gemini/openai/openai_compatible/anthropic/mock)")
+    parser.add_argument("--analyst-provider", help="Override Stage 1 provider")
     parser.add_argument("--analyst-model", help="Override Stage 1 model ID")
     parser.add_argument("--creative-provider", help="Override Stage 2 provider")
     parser.add_argument("--creative-model", help="Override Stage 2 model ID")
