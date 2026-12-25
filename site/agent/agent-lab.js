@@ -29,7 +29,7 @@
   const PAGE_SIZE = 12;
 
   const CHAMBER_ORDER = ["overview", "deepdive", "studio"];
-  const CHAMBER_THEME = { overview: "stardust", deepdive: "forest", studio: "grotto" };
+  const CHAMBER_THEME = { overview: "stardust", deepdive: "forest", studio: "astral" };
 
   /* --------------------------------------------------------------------------
    * Pure Single-Language UI Dictionaries (100% EN / 100% ZH)
@@ -1183,10 +1183,15 @@
       this.canvas = canvas;
       this.ctx = canvas ? canvas.getContext("2d") : null;
       this.theme = "stardust";
+      this.timeScale = 1.0;
+      this.targetTimeScale = 1.0;
       this.palettes = {
-        stardust: { r: 218, g: 184, b: 122, vy: -0.2, size: 1.75 },
-        forest: { r: 188, g: 235, b: 156, vy: -0.32, size: 2.0 },
-        grotto: { r: 158, g: 226, b: 222, vy: -0.18, size: 1.9 }
+        stardust: { r: 218, g: 184, b: 122, vy: -0.22, size: 1.85 },
+        clouds: { r: 255, g: 244, b: 235, vy: -0.28, size: 2.6 },
+        forest: { r: 196, g: 245, b: 158, vy: -0.38, size: 2.2 },
+        grotto: { r: 156, g: 232, b: 232, vy: -0.18, size: 2.0 },
+        astral: { r: 222, g: 196, b: 146, vy: -0.15, size: 1.85 },
+        sky: { r: 255, g: 248, b: 214, vy: -0.24, size: 2.1 }
       };
       this.curColor = { r: 218, g: 184, b: 122 };
       this.particles = [];
@@ -1206,35 +1211,39 @@
       this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     initParticles() {
-      const count = window.innerWidth < 768 ? 24 : 44;
+      const count = window.innerWidth < 768 ? 30 : 54;
       this.particles = Array.from({ length: count }, () => ({
         x: Math.random() * this.w,
         y: Math.random() * this.h,
-        vx: (Math.random() - 0.5) * 0.35,
+        vx: (Math.random() - 0.5) * 0.4,
         ivx: 0,
         ivy: 0,
         phase: Math.random() * Math.PI * 2,
-        scale: 0.55 + Math.random() * 1.05
+        scale: 0.5 + Math.random() * 1.15
       }));
     }
     setTheme(theme) {
       if (this.palettes[theme]) this.theme = theme;
     }
+    setTimeScale(scale) {
+      this.targetTimeScale = scale;
+    }
     setCursorBreeze(x, y, vx, vy) {
       this.breeze.x = x;
       this.breeze.y = y;
-      this.breeze.vx = clamp(vx, -24, 24);
-      this.breeze.vy = clamp(vy, -24, 24);
+      this.breeze.vx = clamp(vx, -28, 28);
+      this.breeze.vy = clamp(vy, -28, 28);
       this.breeze.until = performance.now() + 140;
     }
     triggerShockwave(x, y) {
-      const radius = 190;
-      for (const p of this.particles) {
+      const radius = 210;
+      for (let i = 0; i < this.particles.length; i++) {
+        const p = this.particles[i];
         const dx = p.x - x;
         const dy = p.y - y;
         const dist = Math.hypot(dx, dy) || 1;
         if (dist < radius) {
-          const strength = (1 - dist / radius) * 3.0;
+          const strength = (1 - dist / radius) * 3.4;
           p.ivx += (dx / dist) * strength;
           p.ivy += (dy / dist) * strength;
         }
@@ -1242,10 +1251,11 @@
     }
     render(time) {
       if (!this.ctx) return;
+      this.timeScale = lerp(this.timeScale, this.targetTimeScale, 0.08);
       const target = this.palettes[this.theme] || this.palettes.stardust;
-      this.curColor.r = lerp(this.curColor.r, target.r, 0.045);
-      this.curColor.g = lerp(this.curColor.g, target.g, 0.045);
-      this.curColor.b = lerp(this.curColor.b, target.b, 0.045);
+      this.curColor.r = lerp(this.curColor.r, target.r, 0.05);
+      this.curColor.g = lerp(this.curColor.g, target.g, 0.05);
+      this.curColor.b = lerp(this.curColor.b, target.b, 0.05);
 
       const ctx = this.ctx;
       ctx.clearRect(0, 0, this.w, this.h);
@@ -1254,39 +1264,42 @@
       const cb = Math.round(this.curColor.b);
       const breezeActive = time < this.breeze.until;
 
-      for (const p of this.particles) {
+      for (let i = 0; i < this.particles.length; i++) {
+        const p = this.particles[i];
         if (breezeActive) {
           const dx = p.x - this.breeze.x;
           const dy = p.y - this.breeze.y;
           const dist = Math.hypot(dx, dy) || 1;
-          if (dist < 130) {
-            const falloff = (1 - dist / 130) * 0.14;
-            p.ivx += (dx / dist) * falloff * 1.4 + this.breeze.vx * falloff * 0.1;
-            p.ivy += (dy / dist) * falloff * 1.4 + this.breeze.vy * falloff * 0.1;
+          if (dist < 135) {
+            const falloff = (1 - dist / 135) * 0.16;
+            p.ivx += (dx / dist) * falloff * 1.6 + this.breeze.vx * falloff * 0.11;
+            p.ivy += (dy / dist) * falloff * 1.6 + this.breeze.vy * falloff * 0.11;
           }
         }
         p.ivx *= 0.93;
         p.ivy *= 0.93;
-        p.x += p.vx + Math.sin(time * 0.0008 + p.phase) * 0.22 + p.ivx;
-        p.y += target.vy * p.scale + p.ivy;
-        if (p.y < -18) p.y = this.h + 18;
-        if (p.y > this.h + 18) p.y = -18;
-        if (p.x < -18) p.x = this.w + 18;
-        if (p.x > this.w + 18) p.x = -18;
+        p.x += (p.vx + Math.sin(time * 0.0009 + p.phase) * 0.25) * this.timeScale + p.ivx;
+        p.y += target.vy * p.scale * this.timeScale + p.ivy;
+        if (p.y < -20) p.y = this.h + 20;
+        if (p.y > this.h + 20) p.y = -20;
+        if (p.x < -20) p.x = this.w + 20;
+        if (p.x > this.w + 20) p.x = -20;
 
-        const alpha = 0.2 + 0.44 * (0.5 + 0.5 * Math.sin(time * 0.0018 + p.phase));
-        const r = target.size * p.scale;
-        const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 3.4);
-        grad.addColorStop(0, `rgba(${cr},${cg},${cb},${alpha.toFixed(3)})`);
-        grad.addColorStop(1, `rgba(${cr},${cg},${cb},0)`);
+        const alpha = 0.24 + 0.5 * (0.5 + 0.5 * Math.sin(time * 0.002 + p.phase));
+        const r = Math.max(0.4, target.size * p.scale);
+        const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 3.6);
+        grad.addColorStop(0, `rgba(${cr}, ${cg}, ${cb}, ${alpha.toFixed(3)})`);
+        grad.addColorStop(1, `rgba(${cr}, ${cg}, ${cb}, 0)`);
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, r * 3.4, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, r * 3.6, 0, Math.PI * 2);
         ctx.fill();
       }
     }
   }
 
+  // Exact Brand-Homepage CelestialInteractionLayer: constellation silk lines,
+  // 4-point star flash, rotating 4-cardinal vernier ticks, RA/Dec stamp & tangent reticle tether
   class CelestialInteractionLayer {
     constructor(canvas, ambient) {
       this.canvas = canvas;
@@ -1304,6 +1317,7 @@
       this.reticleAlpha = 0;
       this.targetReticleAlpha = 0;
       this.pointerDownPos = { x: 0, y: 0 };
+      this.lastClickNorm = { x: 0.5, y: 0.48 };
       this.trail = [];
       this.ripples = [];
       this.sparks = [];
@@ -1325,7 +1339,7 @@
     }
     classifyZone(target) {
       if (!target || !(target instanceof Element)) return "blank";
-      if (target.closest("a, button, [role='button'], input, textarea, select, label, video, .editorial-masthead")) {
+      if (target.closest("a, button, [role='button'], [role='switch'], input, textarea, select, label, video, .editorial-masthead")) {
         return "interactive";
       }
       if (target.closest(".monograph-sheet, .slice-anchor-card, .handoff-ribbon, .gemini-drawer, h1, h2, h3, p, blockquote")) {
@@ -1334,48 +1348,67 @@
       return "blank";
     }
     bindEvents() {
-      window.addEventListener("mousedown", (e) => {
-        this.pointerDownPos.x = e.clientX;
-        this.pointerDownPos.y = e.clientY;
-      }, { passive: true });
+      window.addEventListener(
+        "mousedown",
+        (e) => {
+          this.pointerDownPos.x = e.clientX;
+          this.pointerDownPos.y = e.clientY;
+          this.lastClickNorm.x = clamp(e.clientX / Math.max(1, this.w), 0.1, 0.9);
+          this.lastClickNorm.y = clamp(e.clientY / Math.max(1, this.h), 0.1, 0.9);
+        },
+        { passive: true }
+      );
 
-      window.addEventListener("mousemove", (e) => {
-        if (this.coarsePointer) return;
-        const x = e.clientX;
-        const y = e.clientY;
-        const vx = this.lastMoveX < -900 ? 0 : x - this.lastMoveX;
-        const vy = this.lastMoveY < -900 ? 0 : y - this.lastMoveY;
-        this.lastMoveX = x;
-        this.lastMoveY = y;
-        if (this.rx < -900) {
-          this.rx = x;
-          this.ry = y;
-        }
-        this.mx = x;
-        this.my = y;
-        const zone = this.classifyZone(e.target);
-        if (zone === "interactive") {
-          this.targetReticleAlpha = 0;
-          return;
-        }
-        this.targetReticleAlpha = zone === "reading" ? 0.16 : 0.85;
-        if (zone === "blank") {
-          if (this.ambient) this.ambient.setCursorBreeze(x, y, vx, vy);
-          if (Math.hypot(x - this.lastSpawnX, y - this.lastSpawnY) >= 14) {
-            this.lastSpawnX = x;
-            this.lastSpawnY = y;
-            if (this.trail.length >= 36) this.trail.shift();
-            this.trail.push({
-              x, y,
-              vx: vx * 0.04 + (Math.random() - 0.5) * 0.25,
-              vy: vy * 0.04 - 0.2 - Math.random() * 0.2,
-              born: performance.now(),
-              life: 580 + Math.random() * 200,
-              size: 1.1 + Math.random() * 1.25
-            });
+      window.addEventListener(
+        "mousemove",
+        (e) => {
+          if (this.coarsePointer) return;
+          const x = e.clientX;
+          const y = e.clientY;
+          const vx = this.lastMoveX < -900 ? 0 : x - this.lastMoveX;
+          const vy = this.lastMoveY < -900 ? 0 : y - this.lastMoveY;
+          this.lastMoveX = x;
+          this.lastMoveY = y;
+
+          if (webglStage && webglStage.state && webglStage.state.targetMouse) {
+            webglStage.state.targetMouse[0] = clamp(x / Math.max(1, this.w), 0, 1);
+            webglStage.state.targetMouse[1] = clamp(1 - y / Math.max(1, this.h), 0, 1);
           }
-        }
-      }, { passive: true });
+
+          if (this.rx < -900) {
+            this.rx = x;
+            this.ry = y;
+          }
+          this.mx = x;
+          this.my = y;
+
+          const zone = this.classifyZone(e.target);
+          if (zone === "interactive") {
+            this.targetReticleAlpha = 0;
+            return;
+          }
+
+          this.targetReticleAlpha = zone === "reading" ? 0.24 : 0.92;
+          if (zone === "blank") {
+            if (this.ambient) this.ambient.setCursorBreeze(x, y, vx, vy);
+            if (Math.hypot(x - this.lastSpawnX, y - this.lastSpawnY) >= 13) {
+              this.lastSpawnX = x;
+              this.lastSpawnY = y;
+              if (this.trail.length >= 42) this.trail.shift();
+              this.trail.push({
+                x,
+                y,
+                vx: vx * 0.045 + (Math.random() - 0.5) * 0.28,
+                vy: vy * 0.045 - 0.22 - Math.random() * 0.24,
+                born: performance.now(),
+                life: 620 + Math.random() * 220,
+                size: 1.15 + Math.random() * 1.35
+              });
+            }
+          }
+        },
+        { passive: true }
+      );
 
       document.addEventListener("mouseleave", () => {
         this.targetReticleAlpha = 0;
@@ -1395,15 +1428,49 @@
       const raH = Math.floor((x / Math.max(1, this.w)) * 24);
       const raM = Math.floor(((x / Math.max(1, this.w)) * 24 - raH) * 60);
       const dec = Math.round((0.5 - y / Math.max(1, this.h)) * 150);
-      const coordLabel = `RA ${String(raH).padStart(2, "0")}h${String(raM).padStart(2, "0")}m · ${dec >= 0 ? "+" : ""}${dec}°`;
-      if (this.ripples.length >= 5) this.ripples.shift();
-      this.ripples.push({ x, y, born: now, duration: 880, seedRot: Math.random() * Math.PI * 2, coordLabel });
-      for (let i = 0; i < 12; i++) {
-        const ang = (i / 12) * Math.PI * 2 + (Math.random() - 0.5) * 0.25;
-        const spd = 1.0 + Math.random() * 1.9;
-        this.sparks.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, born: now, life: 520 + Math.random() * 240, size: 1.1 + Math.random() * 1.4 });
+      const decStr = `${dec >= 0 ? "+" : ""}${dec}°`;
+      const coordLabel = `RA ${String(raH).padStart(2, "0")}h${String(raM).padStart(2, "0")}m · ${decStr}`;
+
+      if (this.ripples.length >= 6) this.ripples.shift();
+      this.ripples.push({
+        x,
+        y,
+        born: now,
+        duration: 940,
+        seedRot: Math.random() * Math.PI * 2,
+        coordLabel
+      });
+
+      for (let i = 0; i < 14; i++) {
+        const ang = (i / 14) * Math.PI * 2 + (Math.random() - 0.5) * 0.26;
+        const spd = 1.05 + Math.random() * 2.15;
+        this.sparks.push({
+          x,
+          y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          born: now,
+          life: 560 + Math.random() * 280,
+          size: 1.2 + Math.random() * 1.6
+        });
       }
       if (this.ambient) this.ambient.triggerShockwave(x, y);
+    }
+    drawFourPointStar(ctx, cx, cy, outerR, innerR, rot) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(rot);
+      ctx.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const r = i % 2 === 0 ? outerR : innerR;
+        const a = (i * Math.PI) / 4;
+        const px = Math.cos(a) * r;
+        const py = Math.sin(a) * r;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.restore();
     }
     render(time) {
       if (!this.ctx) return;
@@ -1419,11 +1486,13 @@
       this.wasIdle = false;
       const ctx = this.ctx;
       ctx.clearRect(0, 0, this.w, this.h);
-      const ac = this.ambient ? this.ambient.curColor : { r: 229, g: 201, b: 150 };
-      const cr = Math.round(lerp(229, ac.r, 0.3));
-      const cg = Math.round(lerp(201, ac.g, 0.3));
-      const cb = Math.round(lerp(150, ac.b, 0.3));
 
+      const ac = this.ambient ? this.ambient.curColor : { r: 229, g: 201, b: 150 };
+      const cr = Math.round(lerp(229, ac.r, 0.32));
+      const cg = Math.round(lerp(201, ac.g, 0.32));
+      const cb = Math.round(lerp(150, ac.b, 0.32));
+
+      // 1. Cursor stardust wake & constellation silk lines (identical to Brand Homepage)
       for (let i = this.trail.length - 1; i >= 0; i--) {
         const m = this.trail[i];
         const age = Math.max(0, time - m.born);
@@ -1435,14 +1504,38 @@
         m.y += m.vy;
         m.vx *= 0.96;
         m.vy *= 0.96;
-        const rem = clamp(1 - age / m.life, 0, 1);
-        const rad = Math.max(0.2, m.size * (0.5 + rem * 0.5));
-        ctx.fillStyle = `rgba(${cr},${cg},${cb},${(rem * rem * 0.65).toFixed(3)})`;
+      }
+
+      if (this.trail.length > 1) {
+        ctx.lineWidth = 0.7;
+        for (let i = 1; i < this.trail.length; i++) {
+          const a = this.trail[i - 1];
+          const b = this.trail[i];
+          const d = Math.hypot(b.x - a.x, b.y - a.y);
+          if (d < 74) {
+            const lifeA = clamp(1 - (time - a.born) / a.life, 0, 1);
+            const lifeB = clamp(1 - (time - b.born) / b.life, 0, 1);
+            const lineAlpha = Math.min(lifeA, lifeB) * (1 - d / 74) * 0.34;
+            ctx.strokeStyle = `rgba(${cr}, ${cg}, ${cb}, ${lineAlpha.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      for (let i = 0; i < this.trail.length; i++) {
+        const m = this.trail[i];
+        const rem = clamp(1 - Math.max(0, time - m.born) / m.life, 0, 1);
+        const rad = Math.max(0.2, m.size * (0.55 + rem * 0.5));
+        ctx.fillStyle = `rgba(${cr}, ${cg}, ${cb}, ${(rem * rem * 0.72).toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(m.x, m.y, rad, 0, Math.PI * 2);
         ctx.fill();
       }
 
+      // 2. Blank-area click astrolabe ripples + 4-cardinal ticks + 4-point star flash + RA/Dec
       for (let i = this.ripples.length - 1; i >= 0; i--) {
         const rp = this.ripples[i];
         const rawT = (time - rp.born) / rp.duration;
@@ -1451,37 +1544,60 @@
           continue;
         }
         const t = clamp(rawT, 0, 1);
+        const eased = easeOutQuart(t);
         const fade = Math.pow(1 - t, 1.35);
-        const outerR = Math.max(0.5, lerp(6, 76, easeOutQuart(t)));
-        const innerR = Math.max(0.5, lerp(3, 46, easeInOutCubic(t)));
+        const outerR = Math.max(0.5, lerp(6, 82, eased));
+        const innerR = Math.max(0.5, lerp(3, 52, easeInOutCubic(t)));
+
         ctx.save();
-        ctx.strokeStyle = `rgba(${cr},${cg},${cb},${(fade * 0.72).toFixed(3)})`;
-        ctx.lineWidth = 1.05;
+        ctx.strokeStyle = `rgba(${cr}, ${cg}, ${cb}, ${(fade * 0.78).toFixed(3)})`;
+        ctx.lineWidth = 1.1;
         ctx.beginPath();
         ctx.arc(rp.x, rp.y, outerR, 0, Math.PI * 2);
         ctx.stroke();
 
         ctx.save();
         ctx.translate(rp.x, rp.y);
-        ctx.rotate(rp.seedRot - t * 1.4);
+        ctx.rotate(rp.seedRot - t * 1.45);
         ctx.setLineDash([3, 5]);
-        ctx.strokeStyle = `rgba(255,244,220,${(fade * 0.58).toFixed(3)})`;
-        ctx.lineWidth = 0.9;
+        ctx.strokeStyle = `rgba(255, 244, 220, ${(fade * 0.65).toFixed(3)})`;
+        ctx.lineWidth = 0.95;
         ctx.beginPath();
         ctx.arc(0, 0, innerR, 0, Math.PI * 2);
         ctx.stroke();
+        ctx.setLineDash([]);
+
+        const tickIn = Math.max(0, outerR - 5);
+        const tickOut = outerR + 5;
+        ctx.strokeStyle = `rgba(255, 246, 226, ${(fade * 0.82).toFixed(3)})`;
+        ctx.lineWidth = 1;
+        for (let k = 0; k < 4; k++) {
+          const a = (k * Math.PI) / 2;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(a) * tickIn, Math.sin(a) * tickIn);
+          ctx.lineTo(Math.cos(a) * tickOut, Math.sin(a) * tickOut);
+          ctx.stroke();
+        }
         ctx.restore();
 
-        const labelAlpha = Math.sin(clamp(t / 0.88, 0, 1) * Math.PI) * 0.72;
+        if (t < 0.52) {
+          const starFade = 1 - t / 0.52;
+          ctx.fillStyle = `rgba(255, 248, 232, ${(starFade * 0.9).toFixed(3)})`;
+          this.drawFourPointStar(ctx, rp.x, rp.y, lerp(9, 3, t / 0.52), 2.1, t * 0.8);
+          ctx.fill();
+        }
+
+        const labelAlpha = Math.sin(clamp(t / 0.88, 0, 1) * Math.PI) * 0.78;
         if (labelAlpha > 0.03) {
           ctx.font = '500 9.5px "JetBrains Mono", monospace';
           ctx.textAlign = "center";
-          ctx.fillStyle = `rgba(245,226,188,${labelAlpha.toFixed(3)})`;
+          ctx.fillStyle = `rgba(245, 226, 188, ${labelAlpha.toFixed(3)})`;
           ctx.fillText(rp.coordLabel, rp.x, rp.y - outerR - 10);
         }
         ctx.restore();
       }
 
+      // 3. Radial luminous click sparks
       for (let i = this.sparks.length - 1; i >= 0; i--) {
         const sp = this.sparks[i];
         const age = Math.max(0, time - sp.born);
@@ -1495,35 +1611,48 @@
         sp.vy *= 0.94;
         const rem = clamp(1 - age / sp.life, 0, 1);
         const rad = Math.max(0.2, sp.size * rem);
-        ctx.fillStyle = `rgba(255,244,218,${(rem * 0.8).toFixed(3)})`;
+        ctx.fillStyle = `rgba(255, 244, 218, ${(rem * 0.85).toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(sp.x, sp.y, rad, 0, Math.PI * 2);
         ctx.fill();
       }
 
+      // 4. Astrolabe vernier reticle with tangent hairline tether
       if (!this.coarsePointer && this.reticleAlpha > 0.012 && this.mx > -900) {
         this.rx = lerp(this.rx, this.mx, 0.24);
         this.ry = lerp(this.ry, this.my, 0.24);
         const a = this.reticleAlpha;
+
         ctx.save();
+        const lagDist = Math.hypot(this.mx - this.rx, this.my - this.ry);
+        if (lagDist > 2.5) {
+          ctx.strokeStyle = `rgba(${cr}, ${cg}, ${cb}, ${(a * 0.3).toFixed(3)})`;
+          ctx.lineWidth = 0.7;
+          ctx.beginPath();
+          ctx.moveTo(this.rx, this.ry);
+          ctx.lineTo(this.mx, this.my);
+          ctx.stroke();
+        }
+
         ctx.translate(this.rx, this.ry);
-        ctx.rotate(time * 0.0005);
-        ctx.strokeStyle = `rgba(${cr},${cg},${cb},${(a * 0.5).toFixed(3)})`;
-        ctx.lineWidth = 0.85;
+        ctx.rotate(time * 0.00055);
+        ctx.strokeStyle = `rgba(${cr}, ${cg}, ${cb}, ${(a * 0.52).toFixed(3)})`;
+        ctx.lineWidth = 0.9;
         ctx.beginPath();
-        ctx.arc(0, 0, 14, 0, Math.PI * 2);
+        ctx.arc(0, 0, 14.5, 0, Math.PI * 2);
         ctx.stroke();
         for (let k = 0; k < 4; k++) {
           const ang = (k * Math.PI) / 2;
           ctx.beginPath();
-          ctx.moveTo(Math.cos(ang) * 11, Math.sin(ang) * 11);
-          ctx.lineTo(Math.cos(ang) * 17, Math.sin(ang) * 17);
+          ctx.moveTo(Math.cos(ang) * 11.5, Math.sin(ang) * 11.5);
+          ctx.lineTo(Math.cos(ang) * 17.5, Math.sin(ang) * 17.5);
           ctx.stroke();
         }
         ctx.restore();
-        ctx.fillStyle = `rgba(255,247,228,${(a * 0.72).toFixed(3)})`;
+
+        ctx.fillStyle = `rgba(255, 247, 228, ${(a * 0.76).toFixed(3)})`;
         ctx.beginPath();
-        ctx.arc(this.mx, this.my, 1.5, 0, Math.PI * 2);
+        ctx.arc(this.mx, this.my, 1.65, 0, Math.PI * 2);
         ctx.fill();
       }
     }
@@ -1532,24 +1661,38 @@
   let webglStage = null;
   let ambientCanvas = null;
   let celestialLayer = null;
-  const stageAnim = { fromIdx: 0, toIdx: 0, startTime: 0, duration: 860, active: false, mode: 3 };
+  const stageAnim = {
+    fromIdx: 0,
+    toIdx: 0,
+    startTime: 0,
+    duration: 1220,
+    active: false,
+    mode: 1,
+    cx: 0.5,
+    cy: 0.48
+  };
+
+  function getRealmPaths() {
+    if (Array.isArray(window.__TERTIA_REALMS__) && window.__TERTIA_REALMS__.length >= 4) {
+      return window.__TERTIA_REALMS__;
+    }
+    return [
+      "../assets/realm-1-stardust.jpg",
+      "../assets/realm-3-forest.jpg",
+      "../assets/realm-twilight-astral.jpg",
+      "../assets/realm-4-grotto.jpg"
+    ];
+  }
 
   function initAtmosphericEngine() {
     const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const realms =
-      Array.isArray(window.__TERTIA_REALMS__) && window.__TERTIA_REALMS__.length >= 3
-        ? window.__TERTIA_REALMS__
-        : [
-            "../assets/realm-1-stardust.jpg",
-            "../assets/realm-3-forest.jpg",
-            "../assets/realm-4-grotto.jpg"
-          ];
+    const realms = getRealmPaths();
 
     const glCanvas = document.getElementById("webgl-stage");
     if (window.WebGLDreamStage && glCanvas) {
       try {
         webglStage = new window.WebGLDreamStage(glCanvas, realms);
-        webglStage.setTransition(0, 0, 0, 3, 0.5, 0.5, 0);
+        webglStage.setTransition(0, 0, 0, 1, 0.5, 0.5, 0);
       } catch (_) {
         document.body.classList.add("webgl-fallback");
       }
@@ -1561,13 +1704,17 @@
     celestialLayer = new CelestialInteractionLayer(document.getElementById("interaction-fx-canvas"), ambientCanvas);
 
     // Subtle candlelit pointer spotlight on primary sheets
-    document.addEventListener("mousemove", (e) => {
-      const sheet = e.target && e.target.closest ? e.target.closest(".spotlight-sheet") : null;
-      if (!sheet) return;
-      const rect = sheet.getBoundingClientRect();
-      sheet.style.setProperty("--mx", `${((e.clientX - rect.left) / Math.max(1, rect.width)) * 100}%`);
-      sheet.style.setProperty("--my", `${((e.clientY - rect.top) / Math.max(1, rect.height)) * 100}%`);
-    }, { passive: true });
+    document.addEventListener(
+      "mousemove",
+      (e) => {
+        const sheet = e.target && e.target.closest ? e.target.closest(".spotlight-sheet") : null;
+        if (!sheet) return;
+        const rect = sheet.getBoundingClientRect();
+        sheet.style.setProperty("--mx", `${((e.clientX - rect.left) / Math.max(1, rect.width)) * 100}%`);
+        sheet.style.setProperty("--my", `${((e.clientY - rect.top) / Math.max(1, rect.height)) * 100}%`);
+      },
+      { passive: true }
+    );
 
     if (reduced) {
       if (webglStage) webglStage.render(0);
@@ -1579,11 +1726,12 @@
         if (stageAnim.active) {
           const raw = clamp((now - stageAnim.startTime) / stageAnim.duration, 0, 1);
           const eased = easeInOutCubic(raw);
-          const vel = Math.sin(raw * Math.PI) * 14;
-          webglStage.setTransition(stageAnim.fromIdx, stageAnim.toIdx, eased, stageAnim.mode, 0.5, 0.5, vel);
+          const vel = Math.sin(raw * Math.PI) * 26;
+          webglStage.setTransition(stageAnim.fromIdx, stageAnim.toIdx, eased, stageAnim.mode, stageAnim.cx, stageAnim.cy, vel);
           if (raw >= 1) {
             stageAnim.active = false;
             webglStage.setTransition(stageAnim.toIdx, stageAnim.toIdx, 0, stageAnim.mode, 0.5, 0.5, 0);
+            if (ambientCanvas) ambientCanvas.setTimeScale(1.0);
           }
         }
         webglStage.render(now);
@@ -1595,34 +1743,71 @@
     requestAnimationFrame(frame);
   }
 
-  function transitionRealmToChamber(chamberKey) {
-    const nextIdx = Math.max(0, CHAMBER_ORDER.indexOf(chamberKey));
-    const theme = CHAMBER_THEME[chamberKey] || "stardust";
-    if (ambientCanvas) ambientCanvas.setTheme(theme);
+  function triggerRealmShaderTransition(nextIdx, theme, modeOverride) {
+    if (ambientCanvas) {
+      ambientCanvas.setTheme(theme || "stardust");
+      ambientCanvas.setTimeScale(2.7);
+      setTimeout(() => ambientCanvas && ambientCanvas.setTimeScale(1.0), 820);
+    }
 
-    const realms =
-      Array.isArray(window.__TERTIA_REALMS__) && window.__TERTIA_REALMS__.length >= 3
-        ? window.__TERTIA_REALMS__
-        : [
-            "../assets/realm-1-stardust.jpg",
-            "../assets/realm-3-forest.jpg",
-            "../assets/realm-4-grotto.jpg"
-          ];
+    const realms = getRealmPaths();
+    const clickNorm = celestialLayer ? celestialLayer.lastClickNorm : { x: 0.5, y: 0.48 };
+    const veil = document.getElementById("chamber-veil");
+    if (veil) {
+      veil.style.setProperty("--veil-x", `${(clickNorm.x * 100).toFixed(1)}%`);
+      veil.style.setProperty("--veil-y", `${(clickNorm.y * 100).toFixed(1)}%`);
+    }
+
+    if (ambientCanvas && celestialLayer) {
+      ambientCanvas.triggerShockwave(clickNorm.x * window.innerWidth, clickNorm.y * window.innerHeight);
+    }
 
     if (webglStage && webglStage.gl) {
       const prevIdx = stageAnim.toIdx;
-      if (prevIdx !== nextIdx) {
+      if (prevIdx !== nextIdx || modeOverride === 4) {
         stageAnim.fromIdx = prevIdx;
         stageAnim.toIdx = nextIdx;
         stageAnim.startTime = performance.now();
-        stageAnim.mode = nextIdx === 2 ? 2 : 3;
+        stageAnim.duration = modeOverride === 4 ? 580 : 1220;
+        // Mode 1: Vertigo Vortex + Frosted Iris | Mode 2: Liquid Submersion | Mode 3: Astral Warp | Mode 4: Door Suction
+        if (typeof modeOverride === "number") {
+          stageAnim.mode = modeOverride;
+        } else if ((prevIdx === 0 && nextIdx === 1) || (prevIdx === 1 && nextIdx === 0)) {
+          stageAnim.mode = 1;
+        } else if (nextIdx === 2 || prevIdx === 2) {
+          stageAnim.mode = prevIdx === 0 || nextIdx === 0 ? 3 : 2;
+        } else {
+          stageAnim.mode = 2;
+        }
+        stageAnim.cx = clickNorm.x;
+        stageAnim.cy = clickNorm.y;
         stageAnim.active = true;
       }
     } else {
       stageAnim.toIdx = nextIdx;
       const fb = document.getElementById("webgl-fallback-bg");
-      if (fb) fb.style.backgroundImage = `url("${realms[nextIdx]}")`;
+      if (fb) fb.style.backgroundImage = `url("${realms[nextIdx] || realms[0]}")`;
     }
+  }
+
+  function transitionRealmToChamber(chamberKey) {
+    const nextIdx = Math.max(0, CHAMBER_ORDER.indexOf(chamberKey));
+    const theme = CHAMBER_THEME[chamberKey] || "stardust";
+    triggerRealmShaderTransition(nextIdx, theme);
+  }
+
+  function navigateWithPortalWarp(targetUrl) {
+    if (!targetUrl || targetUrl.startsWith("#")) return;
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      window.location.href = targetUrl;
+      return;
+    }
+    document.body.classList.add("portal-warping");
+    triggerRealmShaderTransition(0, "stardust", 4);
+    setTimeout(() => {
+      window.location.href = targetUrl;
+    }, 480);
   }
 
   /* --------------------------------------------------------------------------
@@ -1924,7 +2109,7 @@
       const veil = document.getElementById("chamber-veil");
       if (veil) {
         veil.classList.add("is-flashing");
-        setTimeout(() => veil.classList.remove("is-flashing"), 240);
+        setTimeout(() => veil.classList.remove("is-flashing"), 420);
       }
       transitionRealmToChamber(chamberKey);
     }
@@ -1943,7 +2128,7 @@
     });
 
     if (chamberKey === "deepdive" && options.subtab) {
-      switchChamber2Subtab(options.subtab);
+      switchChamber2Subtab(options.subtab, true);
     }
     if (chamberKey === "studio") {
       if (options.synthesizeFresh || !state.activeStrategy) {
@@ -1958,7 +2143,8 @@
     }
   }
 
-  function switchChamber2Subtab(tabKey) {
+  function switchChamber2Subtab(tabKey, skipRealmShift = false) {
+    const changed = state.c2Subtab !== tabKey;
     state.c2Subtab = tabKey;
     document.querySelectorAll("#c2-subtabs .ed-tab").forEach((btn) => {
       const active = btn.dataset.c2Tab === tabKey;
@@ -1972,6 +2158,9 @@
     if (tabKey === "verification") {
       renderSignalDensityChart();
       renderConfirmationArchive();
+    }
+    if (!skipRealmShift && changed && state.activeChamber === "deepdive") {
+      triggerRealmShaderTransition(tabKey === "verification" ? 3 : 1, tabKey === "verification" ? "grotto" : "forest", 2);
     }
   }
 
@@ -1989,7 +2178,8 @@
   }
 
   async function detectLocalStudioProxy() {
-    if (window.location.protocol === "file:") return;
+    const host = window.location.hostname || "";
+    if (window.location.protocol === "file:" || (host !== "localhost" && host !== "127.0.0.1")) return;
     try {
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 1400);
@@ -4293,6 +4483,15 @@ Return ONLY valid JSON matching this schema:
       btn.addEventListener("click", () => switchChamber(btn.dataset.chamber));
     });
     document.getElementById("btn-brand-overview")?.addEventListener("click", () => switchChamber("overview"));
+
+    // Cross-page WebGL Mode-4 Door-Suction Portal Warp when returning to Brand Homepage
+    document.querySelectorAll('a[href^="../index.html"]').forEach((link) => {
+      link.addEventListener("click", (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        navigateWithPortalWarp(`../index.html?lang=${state.lang}`);
+      });
+    });
 
     // Language toggle EN | 中文
     document.getElementById("btn-lang-en")?.addEventListener("click", () => setLanguage("en"));

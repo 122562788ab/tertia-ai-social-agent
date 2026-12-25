@@ -3649,3 +3649,16 @@ html[lang="zh-CN"] .mind-bubble strong {
   }
 }
 
+/* Seamless cross-page WebGL portal warp transition */
+body.portal-warping #smooth-content,
+body.portal-warping .editorial-masthead,
+body.portal-warping .scrolly-hud,
+body.portal-warping .snap-toggle-dock,
+body.portal-warping .constellation-rail {
+  opacity: 0;
+  transform: scale(1.022);
+  filter: blur(6px);
+  transition: opacity 0.44s ease, transform 0.48s ease, filter 0.44s ease;
+}
+
+

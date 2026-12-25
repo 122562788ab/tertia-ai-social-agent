@@ -1300,6 +1300,35 @@
         return;
       }
 
+      const labLink = e.target.closest("#nav-ai-lab-link, #epilogue-ai-lab-cta, #footer-lab-link");
+      if (labLink && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+        const href = labLink.getAttribute("href");
+        if (href && !href.startsWith("#")) {
+          e.preventDefault();
+          const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (reduced) {
+            window.location.href = href;
+            return;
+          }
+          document.body.classList.add("portal-warping");
+          if (stateRef?.ambient) stateRef.ambient.setTimeScale(2.8);
+          if (stateRef?.webgl && stateRef.webgl.gl) {
+            const start = performance.now();
+            const fromIdx = stateRef.webgl.state?.texAIndex ?? 0;
+            const warpStep = (now) => {
+              const p = Math.min(1, (now - start) / 480);
+              stateRef.webgl.setTransition(fromIdx, 0, p, 4, 0.5, 0.5, Math.sin(p * Math.PI) * 32);
+              if (p < 1) requestAnimationFrame(warpStep);
+            };
+            requestAnimationFrame(warpStep);
+          }
+          setTimeout(() => {
+            window.location.href = href;
+          }, 460);
+          return;
+        }
+      }
+
       const scrollLink = e.target.closest("[data-scroll-to]");
       if (scrollLink) {
         e.preventDefault();
@@ -1553,6 +1582,8 @@
 
     const stateRef = {
       activeChapter: 0,
+      webgl,
+      ambient,
       orb,
       compass,
       bubbles,
@@ -1662,7 +1693,9 @@
     });
 
     function loop(now) {
-      scrolly.update(now);
+      if (!document.body.classList.contains("portal-warping")) {
+        scrolly.update(now);
+      }
       webgl.render(now);
       ambient.render(now);
       interactionFx.render(now);

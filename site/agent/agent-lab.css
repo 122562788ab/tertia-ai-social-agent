@@ -121,15 +121,15 @@ body.webgl-fallback #webgl-fallback-bg {
   display: block;
 }
 
-/* Calm chiaroscuro atmospheric scrim keeping dark text luminous and paper crisp */
+/* Delicate breathable atmospheric vignette — lets full WebGL oil paintings & transitions shine vividly like the Brand Homepage */
 .stage-scrim {
   position: fixed;
   inset: 0;
   z-index: 1;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 85% 60% at 50% 10%, rgba(9, 23, 20, 0.48) 0%, rgba(7, 18, 15, 0.76) 72%, rgba(6, 15, 13, 0.88) 100%),
-    linear-gradient(180deg, rgba(8, 20, 17, 0.68) 0%, rgba(8, 20, 17, 0.56) 45%, rgba(6, 16, 14, 0.82) 100%);
+    radial-gradient(ellipse 86% 64% at 50% 18%, rgba(9, 23, 20, 0.14) 0%, rgba(7, 18, 15, 0.34) 68%, rgba(6, 15, 13, 0.54) 100%),
+    linear-gradient(180deg, rgba(8, 20, 17, 0.36) 0%, rgba(8, 20, 17, 0.18) 42%, rgba(6, 16, 14, 0.48) 100%);
 }
 
 #ambient-canvas {
@@ -161,18 +161,34 @@ body.webgl-fallback #webgl-fallback-bg {
   background-size: 180px 180px;
 }
 
+/* Luminous Pearl-Frost / Astral shimmer during WebGL optical transitions (never hides the shader!) */
 .chamber-veil {
   position: fixed;
   inset: 0;
   z-index: 70;
   pointer-events: none;
-  background: rgba(9, 23, 20, 0.44);
+  background: radial-gradient(
+    circle at var(--veil-x, 50%) var(--veil-y, 45%),
+    rgba(244, 239, 230, 0.24) 0%,
+    rgba(200, 164, 107, 0.1) 36%,
+    rgba(9, 23, 20, 0.16) 100%
+  );
+  backdrop-filter: blur(5px) saturate(1.12);
+  -webkit-backdrop-filter: blur(5px) saturate(1.12);
   opacity: 0;
-  transition: opacity 0.32s var(--ease-editorial);
+  transition: opacity 0.46s var(--ease-editorial);
 }
 
 .chamber-veil.is-flashing {
   opacity: 1;
+}
+
+body.portal-warping .lab-main,
+body.portal-warping .editorial-masthead {
+  opacity: 0;
+  transform: scale(1.025);
+  filter: blur(6px);
+  transition: opacity 0.48s var(--ease-editorial), transform 0.52s var(--ease-editorial), filter 0.48s ease;
 }
 
 /* ============================================================================
@@ -581,19 +597,21 @@ body.webgl-fallback #webgl-fallback-bg {
   color: var(--c-ink-soft);
 }
 
-/* Chamber transition motion */
+/* Chamber cinema entrance motion synchronized with WebGL optical warp */
 .chamber-stage {
-  animation: chamberEnter 0.48s var(--ease-editorial) both;
+  animation: chamberEnter 0.72s var(--ease-editorial) both;
 }
 
 @keyframes chamberEnter {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(18px) scale(0.986);
+    filter: blur(4px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
+    filter: blur(0);
   }
 }
 
@@ -614,6 +632,7 @@ body.webgl-fallback #webgl-fallback-bg {
   line-height: 1.03;
   color: var(--c-ivory);
   margin-bottom: 12px;
+  text-shadow: 0 2px 28px rgba(4, 14, 12, 0.72);
 }
 
 .overview-headline em {
@@ -622,10 +641,11 @@ body.webgl-fallback #webgl-fallback-bg {
 }
 
 .overview-lead {
-  color: var(--c-ivory-soft);
+  color: rgba(244, 239, 230, 0.88);
   max-width: 580px;
   margin-bottom: 20px;
   font-size: 1.02rem;
+  text-shadow: 0 1px 18px rgba(4, 14, 12, 0.78);
 }
 
 .portal-actions {
@@ -753,8 +773,9 @@ body.webgl-fallback #webgl-fallback-bg {
   border-top: 1px solid var(--c-ivory-line);
   border-bottom: 1px solid var(--c-ivory-line);
   margin-bottom: 24px;
-  background: rgba(9, 23, 20, 0.42);
-  backdrop-filter: blur(8px);
+  background: rgba(9, 23, 20, 0.54);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .kpi-hairline-cell {
