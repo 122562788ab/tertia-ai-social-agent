@@ -1,0 +1,202 @@
+{
+  "brand_name": "Tertia",
+  "founder": {
+    "full_name": "Mianhua Wei",
+    "student_id": "0005927",
+    "role": "Founder & Creative Director, Tertia"
+  },
+  "tagline": "Beyond Meat & Vegan, The Third Taste.",
+  "positioning": "Michelin 1-Star & Green Star plant-based fine dining (expanding to casual neighborhood Tertia Bistro) that stops imitating meat to unlock bold, original plant and wild mushroom flavors inside a candlelit oil-painting sanctuary.",
+  "core_pillars": [
+    {
+      "id": "the_third_taste",
+      "title": "The Third Taste",
+      "summary": "Never copy meat. Roast, age, and ferment real plants and 30,000+ edible botanicals and wild mushrooms to create savory, smoky, nutty depth that meat cannot produce."
+    },
+    {
+      "id": "dine_in_a_painting",
+      "title": "Dining Inside a Painting",
+      "summary": "Candlelit deep-forest room, aged walnut doors, hand-thrown stoneware, and cotton tasting menus turning dinner into a warm two-hour escape from city rush."
+    },
+    {
+      "id": "mainstream_breakout",
+      "title": "Curiosity Over Preaching",
+      "summary": "Welcoming the 96% mainstream flexitarian diners alongside French bistros, steakhouses, and Japanese omakase—leading with pure appetite and zero guilt."
+    }
+  ],
+  "visual_palette": [
+    { "name": "Truffle Night", "hex": "#081F1B", "mood": "Deep evening sanctuary walls" },
+    { "name": "Warm Apricot", "hex": "#EED5C5", "mood": "Candle reflection & amber kombucha" },
+    { "name": "Forest Moss", "hex": "#354F36", "mood": "Wild herbs & stoneware glazes" },
+    { "name": "Roasted Gold", "hex": "#C8A46B", "mood": "Charcoal-roasted edges & brass spoons" },
+    { "name": "Soft Linen Paper", "hex": "#F3EEE4", "mood": "Cotton tasting menus under candlelight" }
+  ],
+  "personas": [
+    {
+      "id": "persona_a",
+      "name": "Curious Food & Art Lovers (Ages 22–35)",
+      "revenue_share_pct": 55,
+      "motivation": "Seeking an unforgettable Friday date-night alternative beyond standard steakhouses, bistros, or omakase; drawn by candlelit aesthetics and surprising flavors."
+    },
+    {
+      "id": "persona_b",
+      "name": "Busy Professionals Seeking Lighter Dinners (Ages 26–42)",
+      "revenue_share_pct": 30,
+      "motivation": "Want a warm, deeply satisfying fine-dining dinner after work without the sluggish heavy stomach feeling of rich meat courses."
+    },
+    {
+      "id": "persona_c",
+      "name": "Food Critics & Mindful Tastemakers",
+      "revenue_share_pct": 15,
+      "motivation": "Dislike ultra-processed mock meats; champion authentic culinary craft, Michelin Green Star zero-waste technique, and original flavor discovery."
+    }
+  ],
+  "signature_dishes": [
+    {
+      "id": "plate_1",
+      "name": "Charcoal-Roasted Maitake & Black Truffle Glaze",
+      "craft": "72-hour aged wild mountain maitake roasted crisp over white charcoal, finished tableside with warm black-garlic and pine-truffle glaze from a brass spoon.",
+      "counters_pain_points": ["FAKE_MEAT_FATIGUE", "COLD_SALAD_STEREOTYPE", "DATE_NIGHT_DOUBT"],
+      "proof_point": "94% loved by meat-eaters in blind tastings; 15s pouring Reel reached 620K views with zero vegan hashtags."
+    },
+    {
+      "id": "plate_2",
+      "name": "Roasted Beetroot Rose over Toasted-Hazelnut Cream",
+      "craft": "Slow-roasted ruby and golden beetroot ribbons folded like a rose over warm toasted-hazelnut cream, anchoring the #DineInAPainting Friday date-night ritual.",
+      "counters_pain_points": ["COLD_SALAD_STEREOTYPE", "DATE_NIGHT_DOUBT", "PREACHY_LABEL_BACKLASH"],
+      "proof_point": "76% of first-time guests are regular meat-eaters; 9.4% average post save rate."
+    },
+    {
+      "id": "plate_3",
+      "name": "Crispy Artichoke in Glowing Saffron Broth",
+      "craft": "Pan-seared baby artichoke heart poured tableside with aromatic saffron broth in hand-thrown ceramic bowls.",
+      "counters_pain_points": ["PRICE_VALUE_CONCERN", "FLAVOR_WONDER_PRAISE", "COLD_SALAD_STEREOTYPE"],
+      "proof_point": "Benchmarked against Plates London (UK's first plant-based Michelin 1-Star, 2025) to show true Michelin-grade craft."
+    },
+    {
+      "id": "plate_4",
+      "name": "Roasted Fig & Pear Tart with Upcycled Sparkling Kombucha",
+      "craft": "Caramelized pear, roasted fig, and vanilla-oat cream paired with crystal-glass sparkling kombucha fermented from leftover pear skins and berry pulp.",
+      "counters_pain_points": ["PRICE_VALUE_CONCERN", "FLAVOR_WONDER_PRAISE", "PREACHY_LABEL_BACKLASH"],
+      "proof_point": "98.5% whole-plant utilization earning Michelin Green Star; full 8-course dinner emits just 0.85 kg CO2e."
+    }
+  ],
+  "verified_facts": [
+    {
+      "fact": "96% of plant-based food buyers also eat meat and spend 20% more on food overall.",
+      "citation": "The Good Food Institute (2025)"
+    },
+    {
+      "fact": "61.7% of young adults avoid strict vegan diet labels, yet 48% eat meat-free meals weekly.",
+      "citation": "Opeepl (2026)"
+    },
+    {
+      "fact": "Choosing a plant-based meal cuts dietary greenhouse gas emissions by 75%, wildlife loss by 66%, and water use by 54%.",
+      "citation": "Scarborough et al. (2023)"
+    },
+    {
+      "fact": "Livestock uses 83% of global farmland while supplying only 18% of global calories.",
+      "citation": "Poore & Nemecek (2018)"
+    },
+    {
+      "fact": "Plates London became the UK's first plant-based restaurant to win a Michelin Star in February 2025 by putting flavor first.",
+      "citation": "Ferrier (2025)"
+    }
+  ],
+  "voice_guardrails": {
+    "do": [
+      "Lead with sensory appetite: sizzling charcoal crusts, dripping amber truffle glaze, toasted hazelnut warmth, candlelit ceramics.",
+      "Name real culinary stars: Charcoal-Roasted Maitake, Saffron Artichoke Broth, 72-Hour Fermentation.",
+      "Frame dinner as a romantic two-hour escape (#DineInAPainting) comparable to French bistros and Japanese omakase.",
+      "Let diners feel curious, welcome, and physically light after dinner—never judged."
+    ],
+    "dont": [
+      "Never use preachy eco-guilt or scold meat-eaters.",
+      "Never use fake-meat comparison words or diet-segregation hashtags."
+    ],
+    "banned_terms": [
+      "vegan",
+      "#vegan",
+      "#veganfood",
+      "#plantbaseddiet",
+      "vegan steak",
+      "fake meat",
+      "fake bacon",
+      "mock meat",
+      "imitation meat",
+      "tastes just like beef",
+      "tastes like meat",
+      "vegetarians only",
+      "cruelty-free",
+      "cruelty free",
+      "save the planet",
+      "guilt-free",
+      "guilt free",
+      "stop eating meat",
+      "meat alternative",
+      "meat substitute"
+    ],
+    "allowed_hashtags": [
+      "#TheThirdTaste",
+      "#DineInAPainting",
+      "#TertiaDining",
+      "#FineDining",
+      "#FoodASMR",
+      "#DateNightDining",
+      "#WildMushrooms",
+      "#CulinaryCraft",
+      "#TastingMenu",
+      "#MichelinCraft"
+    ]
+  },
+  "pain_point_taxonomy": [
+    {
+      "tag": "FAKE_MEAT_FATIGUE",
+      "description": "Dislike of ultra-processed mock meats, imitation steaks, soy/pea meat substitutes, or restaurants trying too hard to copy meat texture."
+    },
+    {
+      "tag": "COLD_SALAD_STEREOTYPE",
+      "description": "Belief that plant-based/vegetarian dining is just cold salads, unsatisfying portions, leaves diners hungry, or lacks warmth and richness."
+    },
+    {
+      "tag": "PREACHY_LABEL_BACKLASH",
+      "description": "Irritation with moralizing eco-guilt, preachy vegan branding, strict diet labels, or feeling judged as a meat-eater."
+    },
+    {
+      "tag": "DATE_NIGHT_DOUBT",
+      "description": "Hesitation about taking a meat-loving partner, friends, or clients to a plant-forward restaurant for Friday night or anniversaries."
+    },
+    {
+      "tag": "PRICE_VALUE_CONCERN",
+      "description": "Skepticism about paying fine-dining prices for vegetables/mushrooms compared to steak or seafood."
+    },
+    {
+      "tag": "FLAVOR_WONDER_PRAISE",
+      "description": "Genuine excitement or surprise about creative vegetable/mushroom/fermentation cooking, tasting menus, or meat-eaters loving real plant dishes."
+    },
+    {
+      "tag": "OTHER_IRRELEVANT",
+      "description": "Off-topic spam, unrelated recipes, political rants, or generic one-word comments with no actionable dining insight."
+    }
+  ],
+  "target_channels": {
+    "ig_reels": {
+      "name": "Instagram Reels",
+      "format": "15-second Food ASMR video script (3-beat shot list + sound design + appetite-first caption + 4-5 clean hashtags)",
+      "kpi_target": ">= 8.5% post save rate, 70%+ non-vegan reach",
+      "utm_source": "ig_reels"
+    },
+    "red_xiaohongshu": {
+      "name": "RED / Lifestyle Guide",
+      "format": "Date-night & visual aesthetic carousel post around #DineInAPainting (click-worthy title + warm story body + 4-frame photo checklist + hashtags)",
+      "kpi_target": "Friday/weekend booking clicks & high saves",
+      "utm_source": "red_lifestyle"
+    },
+    "threads": {
+      "name": "Threads",
+      "format": "Candid test-kitchen micro-note from the chef/founder (Batch #, aging/fermentation detail, conversational question under 450 characters)",
+      "kpi_target": "Organic reply threads from food lovers",
+      "utm_source": "threads"
+    }
+  }
+}

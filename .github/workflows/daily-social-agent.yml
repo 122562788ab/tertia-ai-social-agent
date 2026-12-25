@@ -1,0 +1,81 @@
+name: Tertia Muse — Daily Social Listening & Marketing Agent
+
+on:
+  schedule:
+    # Runs daily at 01:00 UTC (09:00 CST / 12:00 AEDT)
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+    inputs:
+      analyst_provider:
+        description: "Stage 1 Analyst Provider (gemini / openai / openai_compatible / anthropic)"
+        required: false
+        default: "gemini"
+      analyst_model:
+        description: "Stage 1 Analyst Model ID"
+        required: false
+        default: "gemini-4-hydrogen"
+      creative_provider:
+        description: "Stage 2 Creative Provider (gemini / openai / openai_compatible / anthropic)"
+        required: false
+        default: "gemini"
+      creative_model:
+        description: "Stage 2 Creative Model ID (e.g. gemini-4-hydrogen or gemini-4-neon)"
+        required: false
+        default: "gemini-4-hydrogen"
+      compare_prompts:
+        description: "Also run Prompt v1 baseline comparison for Analytical Confirmation"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  run-daily-agent:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run unit tests before live run
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Execute Tertia Muse closed-loop pipeline
+        env:
+          ANALYST_PROVIDER: ${{ inputs.analyst_provider || vars.ANALYST_PROVIDER || 'gemini' }}
+          ANALYST_MODEL: ${{ inputs.analyst_model || vars.ANALYST_MODEL || 'gemini-4-hydrogen' }}
+          CREATIVE_PROVIDER: ${{ inputs.creative_provider || vars.CREATIVE_PROVIDER || 'gemini' }}
+          CREATIVE_MODEL: ${{ inputs.creative_model || vars.CREATIVE_MODEL || 'gemini-4-hydrogen' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_BASE_URL: ${{ vars.OPENAI_BASE_URL || 'https://api.openai.com/v1' }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+          TERTIA_SITE_DOMAIN: ${{ vars.TERTIA_SITE_DOMAIN || 'https://tertia-dining.example.com' }}
+        run: |
+          ARGS=""
+          if [ "${{ inputs.compare_prompts }}" = "true" ]; then
+            ARGS="--compare-prompts"
+          fi
+          python3 -m agent.run_pipeline $ARGS
+
+      - name: Commit refreshed live report & anonymized dataset
+        run: |
+          git config user.name "Tertia Muse Bot"
+          git config user.email "bot@tertia-muse.local"
+          git add data/raw data/processed data/audit site/data/latest-report.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore(agent): daily social listening & targeted campaign update ($(date -u +%Y-%m-%d))"
+            git push
+          fi

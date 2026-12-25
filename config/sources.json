@@ -1,0 +1,87 @@
+{
+  "cadence": "daily",
+  "max_posts_per_run": 90,
+  "min_text_length": 35,
+  "hn_algolia": {
+    "enabled": true,
+    "endpoint": "https://hn.algolia.com/api/v1/search",
+    "hits_per_query": 12,
+    "queries": [
+      "fake meat restaurant",
+      "vegan fine dining",
+      "plant-based tasting menu",
+      "vegetarian restaurant date night",
+      "mushroom steak fine dining"
+    ]
+  },
+  "mastodon": {
+    "enabled": true,
+    "instance": "https://mastodon.social",
+    "language": "en",
+    "limit_per_tag": 15,
+    "tags": [
+      "finedining",
+      "plantbased",
+      "veganfood",
+      "mushrooms",
+      "dining"
+    ]
+  },
+  "food_rss": {
+    "enabled": true,
+    "max_items_per_feed": 12,
+    "filter_keywords": [
+      "plant",
+      "vegan",
+      "vegetarian",
+      "mushroom",
+      "michelin",
+      "tasting menu",
+      "fine dining",
+      "meat",
+      "bistro",
+      "restaurant",
+      "ferment",
+      "dining"
+    ],
+    "feeds": [
+      {
+        "name": "The Guardian Food",
+        "url": "https://www.theguardian.com/food/rss"
+      },
+      {
+        "name": "Eater",
+        "url": "https://www.eater.com/rss/index.xml"
+      }
+    ]
+  },
+  "youtube": {
+    "enabled": true,
+    "note": "Runs automatically when YOUTUBE_API_KEY is configured in .env or GitHub Secrets (free 10,000 units/day).",
+    "max_comments_per_video": 25,
+    "search_queries": [
+      "Plates London Michelin vegan review",
+      "Eleven Madison Park plant based review",
+      "vegan fine dining worth it review"
+    ],
+    "seed_video_ids": []
+  },
+  "bluesky": {
+    "enabled": true,
+    "note": "Runs automatically when BLUESKY_HANDLE + BLUESKY_APP_PASSWORD are set (anonymous searchPosts returns HTTP 403).",
+    "pds_host": "https://bsky.social",
+    "limit_per_query": 12,
+    "queries": [
+      "vegan fine dining",
+      "fake meat restaurant",
+      "plant-based tasting menu"
+    ]
+  },
+  "reddit": {
+    "enabled": false,
+    "note": "Optional pluggable OAuth source. Set enabled=true and provide REDDIT_CLIENT_ID + REDDIT_CLIENT_SECRET.",
+    "subreddits": ["finedining", "AskCulinary", "food"],
+    "queries": ["plant-based tasting menu", "fake meat", "vegan fine dining"],
+    "limit_per_query": 10
+  }
+}
