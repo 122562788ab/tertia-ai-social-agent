@@ -2,38 +2,38 @@
   "schema_version": "1.1",
   "brand": "Tertia",
   "agent_name": "Tertia Muse",
-  "run_date": "2026-12-25",
-  "generated_at_utc": "2026-12-25T10:41:22.891663+00:00",
+  "run_date": "2026-12-26",
+  "generated_at_utc": "2026-12-26T01:18:35.049293+00:00",
   "site_domain": "https://tertia-dining.github.io",
   "cadence": "daily",
-  "ingest_mode": "30d_window",
+  "ingest_mode": "daily_incremental",
   "is_mock_run": false,
   "archive_database": {
-    "total_archived": 1849,
-    "analyzed_count": 1849,
+    "total_archived": 1869,
+    "analyzed_count": 1869,
     "pending_analysis_count": 0,
-    "new_added_this_run": 0,
+    "new_added_this_run": 20,
     "date_coverage": {
       "earliest_published_date": "2026-01-01",
-      "latest_published_date": "2026-12-25"
+      "latest_published_date": "2026-12-26"
     },
     "source_counts": {
-      "mastodon": 466,
-      "hn_algolia": 515,
-      "lemmy": 790,
-      "food_rss": 78
+      "mastodon": 473,
+      "lemmy": 795,
+      "hn_algolia": 519,
+      "food_rss": 82
     },
     "prompt_version_counts": {
-      "v3.0": 1849
+      "v3.0": 1869
     }
   },
   "model_routing": {
     "stage_1_analyst": {
-      "provider": "gemini",
-      "configured_model": "gemini-3-flash-preview",
-      "model": "gemini-3-flash-preview",
+      "provider": "antigravity",
+      "configured_model": "antigravity-agent",
+      "model": "antigravity-agent",
       "prompt_version": "v3.0",
-      "newly_analyzed_posts": 0,
+      "newly_analyzed_posts": 20,
       "input_tokens": 0,
       "output_tokens": 0,
       "latency_ms": 0
@@ -42,41 +42,47 @@
       "provider": "gemini",
       "configured_model": "gemini-3-flash-preview",
       "model": "gemini-3-flash-preview",
-      "input_tokens": 5189,
-      "output_tokens": 1435,
-      "latency_ms": 11187
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0
     }
   },
   "data_sources": [
     {
       "source": "hn_algolia",
       "status": "ok",
-      "fetched": 32,
-      "note": "Fetched 32 diner/professional comments across 5 queries"
+      "fetched": 217,
+      "note": "Fetched 217 raw comments across 12 queries (paginated)"
     },
     {
       "source": "mastodon",
       "status": "ok",
-      "fetched": 61,
-      "note": "Fetched 61 public English posts across 5 hashtag(s)"
+      "fetched": 89,
+      "note": "Fetched 89 raw English posts across 6 hashtag(s) (paginated)"
+    },
+    {
+      "source": "lemmy",
+      "status": "ok",
+      "fetched": 18,
+      "note": "Fetched 18 raw forum posts/comments across 7 queries"
     },
     {
       "source": "food_rss",
       "status": "ok",
-      "fetched": 18,
-      "note": "Fetched 18 culinary media items from 2 RSS feed(s)"
+      "fetched": 7,
+      "note": "Fetched 7 culinary media items from 4 RSS feed(s)"
     },
     {
       "source": "youtube",
       "status": "skipped",
       "fetched": 0,
-      "note": "Skipped (set optional free YOUTUBE_API_KEY in .env or GitHub Secrets to enable)"
+      "note": "Skipped (optional free YOUTUBE_API_KEY not set)"
     },
     {
       "source": "bluesky",
       "status": "skipped",
       "fetched": 0,
-      "note": "Skipped (Bluesky searchPosts requires free BLUESKY_HANDLE + BLUESKY_APP_PASSWORD)"
+      "note": "Skipped (optional free BLUESKY_HANDLE + BLUESKY_APP_PASSWORD not set)"
     },
     {
       "source": "reddit",
@@ -86,44 +92,44 @@
     }
   ],
   "listening_analytics": {
-    "total_posts_fetched": 1849,
-    "relevant_posts": 882,
-    "irrelevant_filtered": 967,
-    "noise_ratio_pct": 52.3,
+    "total_posts_fetched": 1869,
+    "relevant_posts": 886,
+    "irrelevant_filtered": 983,
+    "noise_ratio_pct": 52.6,
     "sarcasm_detected_count": 21,
     "sarcasm_rate_pct": 2.4,
     "sentiment_distribution": {
       "positive": {
-        "count": 286,
-        "pct": 32.4
+        "count": 290,
+        "pct": 32.7
       },
       "neutral": {
         "count": 252,
-        "pct": 28.6
+        "pct": 28.4
       },
       "negative": {
         "count": 344,
-        "pct": 39.0
+        "pct": 38.8
       }
     },
     "source_distribution": {
-      "mastodon": 466,
-      "hn_algolia": 515,
-      "lemmy": 790,
-      "food_rss": 78
+      "mastodon": 473,
+      "lemmy": 795,
+      "hn_algolia": 519,
+      "food_rss": 82
     },
     "engagement_summary": {
-      "mean": 9.24,
+      "mean": 9.2,
       "median": 2.0,
       "max": 881,
-      "mean_to_median_ratio": 4.62
+      "mean_to_median_ratio": 4.6
     },
     "tag_breakdown": [
       {
         "tag": "FLAVOR_WONDER_PRAISE",
-        "count": 263,
-        "share_of_relevant_pct": 29.8,
-        "mean_engagement": 7.64,
+        "count": 267,
+        "share_of_relevant_pct": 30.1,
+        "mean_engagement": 7.53,
         "median_engagement": 3,
         "top_quotes": [
           {
@@ -171,7 +177,7 @@
       {
         "tag": "FAKE_MEAT_FATIGUE",
         "count": 252,
-        "share_of_relevant_pct": 28.6,
+        "share_of_relevant_pct": 28.4,
         "mean_engagement": 8.28,
         "median_engagement": 2.0,
         "top_quotes": [
@@ -220,7 +226,7 @@
       {
         "tag": "PRICE_VALUE_CONCERN",
         "count": 133,
-        "share_of_relevant_pct": 15.1,
+        "share_of_relevant_pct": 15.0,
         "mean_engagement": 15.62,
         "median_engagement": 2,
         "top_quotes": [
@@ -269,7 +275,7 @@
       {
         "tag": "PREACHY_LABEL_BACKLASH",
         "count": 120,
-        "share_of_relevant_pct": 13.6,
+        "share_of_relevant_pct": 13.5,
         "mean_engagement": 10.13,
         "median_engagement": 3.0,
         "top_quotes": [
@@ -422,7 +428,7 @@
       {
         "tag": "FAKE_MEAT_FATIGUE",
         "count": 252,
-        "share_of_relevant_pct": 28.6,
+        "share_of_relevant_pct": 28.4,
         "mean_engagement": 8.28,
         "median_engagement": 2.0,
         "top_quotes": [
@@ -471,7 +477,7 @@
       {
         "tag": "PRICE_VALUE_CONCERN",
         "count": 133,
-        "share_of_relevant_pct": 15.1,
+        "share_of_relevant_pct": 15.0,
         "mean_engagement": 15.62,
         "median_engagement": 2,
         "top_quotes": [
@@ -520,7 +526,7 @@
       {
         "tag": "PREACHY_LABEL_BACKLASH",
         "count": 120,
-        "share_of_relevant_pct": 13.6,
+        "share_of_relevant_pct": 13.5,
         "mean_engagement": 10.13,
         "median_engagement": 3.0,
         "top_quotes": [
@@ -4972,45 +4978,71 @@
     },
     {
       "date": "2026-12-23",
-      "total": 31,
-      "relevant": 5,
+      "total": 34,
+      "relevant": 7,
       "negative": 1,
-      "positive": 2,
+      "positive": 4,
       "fake_meat": 1,
       "cold_salad": 2,
       "date_night": 1,
       "price_value": 0,
       "preachy": 0,
-      "flavor_praise": 1
+      "flavor_praise": 3
     },
     {
       "date": "2026-12-24",
-      "total": 30,
-      "relevant": 5,
+      "total": 32,
+      "relevant": 6,
       "negative": 2,
-      "positive": 1,
+      "positive": 2,
       "fake_meat": 2,
       "cold_salad": 1,
       "date_night": 0,
       "price_value": 0,
       "preachy": 1,
-      "flavor_praise": 1
+      "flavor_praise": 2
     },
     {
       "date": "2026-12-25",
-      "total": 8,
-      "relevant": 2,
+      "total": 21,
+      "relevant": 3,
+      "negative": 0,
+      "positive": 1,
+      "fake_meat": 0,
+      "cold_salad": 0,
+      "date_night": 0,
+      "price_value": 0,
+      "preachy": 2,
+      "flavor_praise": 1
+    },
+    {
+      "date": "2026-12-26",
+      "total": 2,
+      "relevant": 0,
       "negative": 0,
       "positive": 0,
       "fake_meat": 0,
       "cold_salad": 0,
       "date_night": 0,
       "price_value": 0,
-      "preachy": 2,
+      "preachy": 0,
       "flavor_praise": 0
     }
   ],
   "recent_samples": [
+    {
+      "post_id": "mstdn_117847705592770088",
+      "source": "mastodon",
+      "published_date": "2026-12-25",
+      "author_anon": "mstdn_fdc41239",
+      "sentiment": "positive",
+      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "is_sarcasm": false,
+      "evidence_quote": "impressive in terms of flavor and can easily pass as cheese.",
+      "evidence_grounded": true,
+      "engagement_total": 1,
+      "text": "New find: Nutty has good plant-based #cheese . Both the #bluecheese and the #goatcheese are impressive in terms of flavor and can easily pass as cheese. The texture is maybe a bit more grainy than creamy, though. Available in several cities: www.nuttyartisanfoods.com/encuentranos/ #plantbased #vegan"
+    },
     {
       "post_id": "mstdn_117844306677960496",
       "source": "mastodon",
@@ -5090,6 +5122,19 @@
       "text": "This Is the World’s Best Vegetable-Forward Restaurant, According to a New 2026 Ranking - Yahoo Lifestyle Singapore. This Is the World’s Best Vegetable-Forward Restaurant, According to a New 2026 Ranking Yahoo Lifestyle Singapore"
     },
     {
+      "post_id": "rss_99ed0c6151",
+      "source": "food_rss",
+      "published_date": "2026-12-24",
+      "author_anon": "media_google_news_plant_dining_30d",
+      "sentiment": "positive",
+      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "is_sarcasm": false,
+      "evidence_quote": "Chester Fika owners plan new plant-based restaurant and bar in Hoole",
+      "evidence_grounded": true,
+      "engagement_total": 0,
+      "text": "Chester Fika owners plan new plant-based restaurant and bar in Hoole - Chester Standard. Chester Fika owners plan new plant-based restaurant and bar in Hoole Chester Standard"
+    },
+    {
       "post_id": "hn_51031611",
       "source": "hn_algolia",
       "published_date": "2026-12-24",
@@ -5153,6 +5198,32 @@
       "evidence_grounded": true,
       "engagement_total": 1,
       "text": "On Food and Cooking: The Science and Lore of the Kitchen by Harold McGee Back when I was a line cook in fine dining I kept a copy of it above my station. I'd read it every chance I got. I still pick it up and read sections occasionally. The density and conciseness of the information while still being clear and understandable is really something to be respect"
+    },
+    {
+      "post_id": "rss_8bb5b77533",
+      "source": "food_rss",
+      "published_date": "2026-12-23",
+      "author_anon": "media_google_news_michelin_plant_based_30d",
+      "sentiment": "positive",
+      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "is_sarcasm": false,
+      "evidence_quote": "4 months after opening full-time in Birmingham, the 8-seat restaurant is in the MICHELIN Guide",
+      "evidence_grounded": true,
+      "engagement_total": 0,
+      "text": "In 2023, Sǣl started as a roving pop-up; 4 months after opening full-time in Birmingham, the 8-seat restaurant is in the MICHELIN Guide - Secret Birmingham. In 2023, Sǣl started as a roving pop-up; 4 months after opening full-time in Birmingham, the 8-seat restaurant is in the MICHELIN Guide Secret Birmingham"
+    },
+    {
+      "post_id": "rss_4445d4d402",
+      "source": "food_rss",
+      "published_date": "2026-12-23",
+      "author_anon": "media_google_news_plant_dining_30d",
+      "sentiment": "positive",
+      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
+      "is_sarcasm": false,
+      "evidence_quote": "13 best vegan restaurants and cafes in Singapore for plant-based food",
+      "evidence_grounded": true,
+      "engagement_total": 0,
+      "text": "13 best vegan restaurants and cafes in Singapore for plant-based food - Honeycombers. 13 best vegan restaurants and cafes in Singapore for plant-based food Honeycombers"
     },
     {
       "post_id": "mstdn_117832746420066073",
@@ -5543,64 +5614,12 @@
       "evidence_grounded": true,
       "engagement_total": 3,
       "text": "Mushrooms made from acorn cupules and orange peels. Not shown but equally wonderful were the pomegranate mushroom and the sowbug. Whoever made these had a lot of fun. Stoneleigh estate, Villanova, Pennsylvania. # mushrooms # fungus # fungi # craft # oaks # oranges"
-    },
-    {
-      "post_id": "hn_50941958",
-      "source": "hn_algolia",
-      "published_date": "2026-12-17",
-      "author_anon": "hn_f48d2e7d",
-      "sentiment": "negative",
-      "pain_point_tag": "PREACHY_LABEL_BACKLASH",
-      "is_sarcasm": false,
-      "evidence_quote": "Imagine the self righteousness to feel oppressed",
-      "evidence_grounded": true,
-      "engagement_total": 1,
-      "text": "It did affect them, No it didn't. Global warming affects us all, and running an intensely energy-consuming process Imagine the self righteousness to feel oppressed by someone doing something trivial you don't like. I guess you and everyone you know is totally off the grid and never use a space heater, uses a car, takes a flight, heats their house with gas or"
-    },
-    {
-      "post_id": "hn_50934860",
-      "source": "hn_algolia",
-      "published_date": "2026-12-17",
-      "author_anon": "hn_e5c6a605",
-      "sentiment": "neutral",
-      "pain_point_tag": "PREACHY_LABEL_BACKLASH",
-      "is_sarcasm": false,
-      "evidence_quote": "restaurants not serving vegan, halal or gluten free food",
-      "evidence_grounded": true,
-      "engagement_total": 1,
-      "text": ">I totally follow not caring You said that, not me. Obviously I do care, or wouldn't have asked. I actually use age related \"accessibility\" features like bigger text, but that's so trivial I was pretty sure that's not the topic here. Honestly, I don't get the offense people are taking in my comment above. It's not like they make mental notes of restaurants n"
-    },
-    {
-      "post_id": "mstdn_117802347016424942",
-      "source": "mastodon",
-      "published_date": "2026-12-17",
-      "author_anon": "mstdn_737638c1",
-      "sentiment": "positive",
-      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
-      "is_sarcasm": false,
-      "evidence_quote": "massive D. rex fungus ruled the woods",
-      "evidence_grounded": false,
-      "engagement_total": 0,
-      "text": "After the # dinosaurs died, the massive D. rex # fungus ruled the woods Dianjunus rex’s # mushrooms can be half a meter tall and weigh over two kilograms Fittingly, D. rex is part of a lineage that split off from other # fungi right after the dinosaurs — like T. rex — went extinct. The team gave the new species the name Dianjunus rex, referencing both the La"
-    },
-    {
-      "post_id": "mstdn_117798248012536241",
-      "source": "mastodon",
-      "published_date": "2026-12-16",
-      "author_anon": "mstdn_19884a76",
-      "sentiment": "positive",
-      "pain_point_tag": "FLAVOR_WONDER_PRAISE",
-      "is_sarcasm": false,
-      "evidence_quote": "Pair of logs fused together by a shelf mushroom",
-      "evidence_grounded": true,
-      "engagement_total": 49,
-      "text": "Pair of logs fused together by a shelf mushroom, possibly turkey tail (Trametes versicolor). Part of a Christmas display at the Stoneleigh estate, Villanova, Pennsylvania. # mushrooms # fungus # fungi # trametes # villanova"
     }
   ],
   "analytical_confirmation": {
     "evidence_grounding": {
-      "quotes_checked": 1144,
-      "quotes_grounded_verbatim": 1121,
+      "quotes_checked": 1152,
+      "quotes_grounded_verbatim": 1129,
       "grounding_rate_pct": 98.0,
       "hallucination_rate_pct": 2.0,
       "passed": true,
@@ -5633,7 +5652,7 @@
       ]
     },
     "engagement_skew": {
-      "mean": 9.24,
+      "mean": 9.2,
       "median": 2.0,
       "skew_detected": true,
       "outlier_count": 76,
@@ -5702,7 +5721,7 @@
     },
     "human_audit": {
       "status": "pending_human_review",
-      "audit_csv": "data/audit/audit_sample_2026-12-25.csv",
+      "audit_csv": "data/audit/audit_sample_2026-12-26.csv",
       "note": "30-post stratified audit sheet exported for human verification."
     }
   },

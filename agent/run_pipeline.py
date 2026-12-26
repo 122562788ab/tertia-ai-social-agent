@@ -474,16 +474,17 @@ def run_pipeline(args: argparse.Namespace) -> int:
     use_existing_campaign = bool(args.keep_campaign) or (
         bool(args.import_tags) and not args.import_campaign and not args.creative_provider and not args.creative_model
     )
+    banned_terms = brand_bible.get("voice_guardrails", {}).get("banned_terms", [])
     if args.import_campaign:
         campaign = json.loads(Path(args.import_campaign).read_text(encoding="utf-8"))
-        lint = lint_brand_guardrails(campaign, brand_bible["forbidden_terms"])
+        lint = lint_brand_guardrails(campaign, banned_terms)
         guardrail_report = {
             "initial_passed": lint["passed"],
             "initial_violations": lint["violations"],
             "auto_repair_triggered": False,
             "final_passed": lint["passed"],
             "final_violations": lint["violations"],
-            "banned_terms_checked": len(brand_bible["forbidden_terms"]),
+            "banned_terms_checked": lint["banned_terms_checked"],
         }
         creative_cfg = ModelConfig(provider="antigravity", model="antigravity-agent", temperature=0.65)
         creative_active_model = "antigravity-agent"
@@ -491,14 +492,14 @@ def run_pipeline(args: argparse.Namespace) -> int:
         print(f"[4/4] Imported verified Stage 2 campaign from {args.import_campaign}", flush=True)
     elif use_existing_campaign and isinstance(prev_report.get("targeted_marketing_campaign"), dict):
         campaign = prev_report["targeted_marketing_campaign"]
-        lint = lint_brand_guardrails(campaign, brand_bible["forbidden_terms"])
+        lint = lint_brand_guardrails(campaign, banned_terms)
         guardrail_report = {
             "initial_passed": lint["passed"],
             "initial_violations": lint["violations"],
             "auto_repair_triggered": False,
             "final_passed": lint["passed"],
             "final_violations": lint["violations"],
-            "banned_terms_checked": len(brand_bible["forbidden_terms"]),
+            "banned_terms_checked": lint["banned_terms_checked"],
         }
         prev_c = prev_report.get("model_routing", {}).get("stage_2_creative", {})
         creative_cfg = ModelConfig(

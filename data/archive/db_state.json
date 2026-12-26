@@ -1,8 +1,8 @@
 {
-  "updated_at_utc": "2026-12-26T01:17:25.454356+00:00",
+  "updated_at_utc": "2026-12-26T01:18:34.923253+00:00",
   "total_archived": 1869,
-  "analyzed_count": 1849,
-  "pending_analysis_count": 20,
+  "analyzed_count": 1869,
+  "pending_analysis_count": 0,
   "date_coverage": {
     "earliest_published_date": "2026-01-01",
     "latest_published_date": "2026-12-26"
@@ -19,27 +19,27 @@
     "historical_backfill": 1175
   },
   "prompt_version_counts": {
-    "v3.0": 1849
+    "v3.0": 1869
   },
   "tag_counts_all_analyzed": {
-    "OTHER_IRRELEVANT": 967,
+    "OTHER_IRRELEVANT": 983,
+    "FLAVOR_WONDER_PRAISE": 267,
     "PREACHY_LABEL_BACKLASH": 120,
-    "FLAVOR_WONDER_PRAISE": 263,
     "FAKE_MEAT_FATIGUE": 252,
     "COLD_SALAD_STEREOTYPE": 71,
     "DATE_NIGHT_DOUBT": 43,
     "PRICE_VALUE_CONCERN": 133
   },
   "topic_tag_counts": {
-    "HOME_RECIPE_DIY": 203,
-    "PREACHY_LABELS": 122,
-    "MUSHROOM_CRAFT": 102,
+    "MUSHROOM_CRAFT": 104,
+    "HOME_RECIPE_DIY": 206,
+    "PREACHY_LABELS": 123,
+    "HEALTH_LIGHTNESS": 230,
+    "PRICE_VALUE": 170,
     "MOCK_MEAT": 401,
-    "HEALTH_LIGHTNESS": 229,
-    "DINING_AMBIANCE": 126,
+    "DINING_AMBIANCE": 129,
     "DATE_SOCIAL_FIT": 68,
     "MONOTONOUS_MENU": 39,
-    "BLAND_FLAVOR": 66,
-    "PRICE_VALUE": 169
+    "BLAND_FLAVOR": 66
   }
 }
