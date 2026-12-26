@@ -773,141 +773,136 @@
             </div>
 
             <div class="optin-body" id="video-studio-body" hidden>
-              <div class="submode-tabs" id="video-provider-tabs" role="tablist">
-                <button type="button" class="submode-btn is-active" data-vid-provider="omni" role="tab" aria-selected="true" data-i18n="vid.provOmni">
-                  Gemini Omni · Paid
-                </button>
-                <button type="button" class="submode-btn" data-vid-provider="muse" role="tab" aria-selected="false" data-i18n="vid.provMuse">
-                  Meta Muse 2 · Paid
-                </button>
-                <button type="button" class="submode-btn" data-vid-provider="custom" role="tab" aria-selected="false" data-i18n="vid.provCustom">
-                  Custom API
-                </button>
+              <!-- Compact Single-Row Video Provider + Key + Global Parameters Bar -->
+              <div class="vid-top-toolbar">
+                <div class="submode-tabs vid-provider-tabs-compact" id="video-provider-tabs" role="tablist">
+                  <button type="button" class="submode-btn is-active" data-vid-provider="omni" role="tab" aria-selected="true" data-i18n="vid.provOmni">
+                    Gemini Omni · Paid
+                  </button>
+                  <button type="button" class="submode-btn" data-vid-provider="muse" role="tab" aria-selected="false" data-i18n="vid.provMuse">
+                    Meta Muse 2 · Paid
+                  </button>
+                  <button type="button" class="submode-btn" data-vid-provider="custom" role="tab" aria-selected="false" data-i18n="vid.provCustom">
+                    Custom API
+                  </button>
+                </div>
+
+                <div class="inline-key-bar vid-toolbar-key" id="vid-inline-key-bar">
+                  <label for="vid-inline-key-input" class="field-caption" data-i18n="c3.apiKeyLabel">Gemini API Key</label>
+                  <input type="password" id="vid-inline-key-input" class="editorial-input inline-key-input" placeholder="AIza..." autocomplete="off" />
+                  <span class="inline-key-state mono-stamp ink-stamp" id="vid-inline-key-state">—</span>
+                </div>
               </div>
 
-              <div class="media-workbench-grid">
-                <div class="media-controls-col">
-                  <!-- Compact inline Gemini Key bar (shared with Text & Banana Image) -->
-                  <div class="inline-key-bar" id="vid-inline-key-bar">
-                    <label for="vid-inline-key-input" class="field-caption" data-i18n="c3.apiKeyLabel">Gemini API Key</label>
-                    <input type="password" id="vid-inline-key-input" class="editorial-input inline-key-input" placeholder="AIza..." autocomplete="off" />
-                    <span class="inline-key-state mono-stamp ink-stamp" id="vid-inline-key-state">—</span>
-                  </div>
+              <!-- Compact Global Video Parameters Strip -->
+              <div class="vid-params-strip">
+                <label class="light-field vid-param-model" id="vid-omni-model-wrap">
+                  <span class="field-label-row">
+                    <span class="field-caption" data-i18n="vid.modelLabel">Model</span>
+                    <span class="model-tier-pill is-paid" id="vid-model-tier-pill">PAID</span>
+                  </span>
+                  <select id="vid-model-select" class="editorial-input editorial-select">
+                    <option value="gemini-omni-1.2-flash" selected>Gemini Omni 1.2 Flash [Paid]</option>
+                    <option value="gemini-omni-1.1-flash">Gemini Omni 1.1 Flash [Paid]</option>
+                  </select>
+                </label>
 
-                  <!-- Gemini Omni Model Picker -->
-                  <div class="omni-model-row" id="vid-omni-model-wrap">
-                    <label class="light-field">
-                      <span class="field-label-row">
-                        <span class="field-caption" data-i18n="vid.modelLabel">Model</span>
-                        <span class="model-tier-pill is-paid" id="vid-model-tier-pill">PAID</span>
-                      </span>
-                      <select id="vid-model-select" class="editorial-input editorial-select">
-                        <option value="gemini-omni-1.2-flash" selected>Gemini Omni 1.2 Flash [Paid]</option>
-                        <option value="gemini-omni-1.1-flash">Gemini Omni 1.1 Flash [Paid]</option>
-                      </select>
-                    </label>
-                  </div>
+                <label class="light-field vid-param-compact">
+                  <span class="field-caption" data-i18n="vid.durationLabel">Duration</span>
+                  <select id="vid-duration-select" class="editorial-input editorial-select">
+                    <option value="3" selected>3s</option>
+                    <option value="6">6s</option>
+                    <option value="10">10s</option>
+                    <option value="15">15s</option>
+                  </select>
+                </label>
 
-                  <!-- External Gateway Settings (Muse 2 & Custom) -->
-                  <div class="gateway-config-box" id="vid-gateway-box" hidden>
-                    <div class="control-double-row">
-                      <label class="light-field">
-                        <span class="field-caption" data-i18n="vid.gatewayUrlLabel">Base URL</span>
-                        <input type="url" id="vid-gateway-url" class="editorial-input" placeholder="https://api.meta.ai" />
-                      </label>
-                      <label class="light-field">
-                        <span class="field-caption" data-i18n="vid.gatewayKeyLabel">Token</span>
-                        <input type="password" id="vid-gateway-key" class="editorial-input" placeholder="sk-..." autocomplete="off" />
-                      </label>
-                    </div>
-                    <div class="control-double-row" id="vid-muse-preset-row">
-                      <label class="light-field">
-                        <span class="field-caption" data-i18n="vid.skillPresetLabel">Preset</span>
-                        <select id="vid-skill-preset" class="editorial-input editorial-select">
-                          <option value="tvc_product_hero">tvc_product_hero</option>
-                          <option value="dolly_zoom_oner">dolly_zoom_oner</option>
-                          <option value="match_cut">match_cut</option>
-                          <option value="cut_on_action">cut_on_action</option>
-                        </select>
-                      </label>
-                      <label class="light-field" id="vid-custom-model-wrap" hidden>
-                        <span class="field-caption" data-i18n="vid.customModelLabel">Model</span>
-                        <input type="text" id="vid-custom-model" class="editorial-input" value="kling-4.5" />
-                      </label>
-                    </div>
-                  </div>
+                <label class="light-field vid-param-compact">
+                  <span class="field-caption" data-i18n="vid.aspectLabel">Ratio</span>
+                  <select id="vid-aspect-select" class="editorial-input editorial-select">
+                    <option value="9:16" selected>9:16</option>
+                    <option value="16:9">16:9</option>
+                  </select>
+                </label>
 
-                  <div class="control-triple-row">
-                    <label class="light-field">
-                      <span class="field-caption" data-i18n="vid.durationLabel">Duration</span>
-                      <select id="vid-duration-select" class="editorial-input editorial-select">
-                        <option value="3">3s</option>
-                        <option value="6" selected>6s</option>
-                        <option value="10">10s</option>
-                        <option value="15">15s</option>
-                      </select>
-                    </label>
-                    <label class="light-field">
-                      <span class="field-caption" data-i18n="vid.aspectLabel">Ratio</span>
-                      <select id="vid-aspect-select" class="editorial-input editorial-select">
-                        <option value="9:16" selected>9:16</option>
-                        <option value="16:9">16:9</option>
-                      </select>
-                    </label>
-                    <label class="light-field">
-                      <span class="field-caption" data-i18n="vid.resLabel">Size</span>
-                      <select id="vid-res-select" class="editorial-input editorial-select">
-                        <option value="360p">360p</option>
-                        <option value="720p" selected>720p</option>
-                        <option value="1080p">1080p</option>
-                      </select>
-                    </label>
-                  </div>
+                <label class="light-field vid-param-compact">
+                  <span class="field-caption" data-i18n="vid.resLabel">Size</span>
+                  <select id="vid-res-select" class="editorial-input editorial-select">
+                    <option value="360p">360p</option>
+                    <option value="720p" selected>720p</option>
+                    <option value="1080p">1080p</option>
+                  </select>
+                </label>
 
-                  <div class="prompt-field-head">
-                    <label for="vid-prompt-input" class="field-caption" data-i18n="vid.promptLabel">Prompt</label>
-                    <div class="prompt-head-actions">
-                      <button type="button" class="inline-text-link prompt-ai-draft-link" id="btn-ai-draft-vid-prompt" data-i18n="vid.aiDraftPrompt">AI Draft Prompt</button>
-                      <button type="button" class="inline-text-link" id="btn-sync-vid-prompt" data-i18n="vid.syncPrompt">Sync Agent</button>
-                    </div>
-                  </div>
-                  <textarea id="vid-prompt-input" class="editorial-textarea editorial-textarea-sm" rows="4"></textarea>
+                <label class="clean-toggle-label i2v-toggle vid-param-i2v" id="vid-i2v-wrap">
+                  <input type="checkbox" id="vid-use-image-ref" disabled />
+                  <span id="vid-i2v-label" data-i18n="vid.i2vLabel">Image-to-Video</span>
+                </label>
+              </div>
 
-                  <label class="clean-toggle-label i2v-toggle" id="vid-i2v-wrap">
-                    <input type="checkbox" id="vid-use-image-ref" disabled />
-                    <span id="vid-i2v-label" data-i18n="vid.i2vLabel">Image-to-Video</span>
+              <!-- External Gateway Settings (Muse 2 & Custom, hidden in Omni mode) -->
+              <div class="gateway-config-box" id="vid-gateway-box" hidden>
+                <div class="control-double-row">
+                  <label class="light-field">
+                    <span class="field-caption" data-i18n="vid.gatewayUrlLabel">Base URL</span>
+                    <input type="url" id="vid-gateway-url" class="editorial-input" placeholder="https://api.meta.ai" />
                   </label>
-
-                  <div class="media-action-row">
-                    <button type="button" class="ink-primary-btn" id="btn-generate-video" data-i18n="vid.generateBtn">
-                      Generate
-                    </button>
-                    <button type="button" class="editorial-outline-btn" id="btn-load-sample-video" data-i18n="vid.sampleBtn">
-                      Sample
-                    </button>
-                  </div>
-                  <p class="media-status-line" id="vid-status-line"></p>
+                  <label class="light-field">
+                    <span class="field-caption" data-i18n="vid.gatewayKeyLabel">Token</span>
+                    <input type="password" id="vid-gateway-key" class="editorial-input" placeholder="sk-..." autocomplete="off" />
+                  </label>
                 </div>
-
-                <div class="media-stage-col">
-                  <div class="media-frame media-frame-video" id="vid-output-frame">
-                    <div class="media-loading-overlay" id="vid-loading-overlay" hidden>
-                      <span class="loading-ring" aria-hidden="true"></span>
-                      <span class="mono-stamp brass-stamp" id="vid-loading-text">...</span>
-                    </div>
-                    <div class="media-placeholder" id="vid-placeholder">
-                      <span class="eyebrow-ui" data-i18n="vid.stageEmptyTitle">Preview</span>
-                    </div>
-                    <figure class="media-figure" id="vid-figure" hidden>
-                      <video id="vid-output-el" controls playsinline loop></video>
-                      <figcaption class="media-caption">
-                        <span id="vid-caption-text"></span>
-                        <a id="vid-download-link" class="inline-text-link" download="tertia_reel.mp4" data-i18n="media.download">Save</a>
-                      </figcaption>
-                    </figure>
-                  </div>
+                <div class="control-double-row" id="vid-muse-preset-row">
+                  <label class="light-field">
+                    <span class="field-caption" data-i18n="vid.skillPresetLabel">Preset</span>
+                    <select id="vid-skill-preset" class="editorial-input editorial-select">
+                      <option value="tvc_product_hero">tvc_product_hero</option>
+                      <option value="dolly_zoom_oner">dolly_zoom_oner</option>
+                      <option value="match_cut">match_cut</option>
+                      <option value="cut_on_action">cut_on_action</option>
+                    </select>
+                  </label>
+                  <label class="light-field" id="vid-custom-model-wrap" hidden>
+                    <span class="field-caption" data-i18n="vid.customModelLabel">Model</span>
+                    <input type="text" id="vid-custom-model" class="editorial-input" value="kling-4.5" />
+                  </label>
                 </div>
               </div>
+
+              <!-- Auto-Detected Storyboard Ribbon & Continuity Controls -->
+              <div class="sb-control-bar" id="vid-storyboard-bar">
+                <div class="sb-detect-meta">
+                  <span class="sb-detect-pill mono-stamp" id="vid-sb-detect-badge">—</span>
+                  <span class="media-status-line sb-status-inline" id="vid-status-line"></span>
+                </div>
+
+                <div class="sb-control-actions">
+                  <button type="button" class="ink-primary-btn sb-btn-sm" id="btn-generate-all-shots" data-i18n="vid.generateAllBtn">
+                    Generate All
+                  </button>
+                  <button type="button" class="editorial-outline-btn sb-btn-sm sb-btn-stop" id="btn-stop-all-shots" hidden data-i18n="vid.stopQueueBtn">
+                    Stop
+                  </button>
+                  <button type="button" class="editorial-outline-btn sb-btn-sm sb-btn-playseq" id="btn-play-sequence" data-i18n="vid.playSeqBtn">
+                    Play All
+                  </button>
+                  <button type="button" class="editorial-outline-btn sb-btn-sm" id="btn-ai-draft-vid-prompt" data-i18n="vid.aiDraftAllBtn">
+                    AI Draft All
+                  </button>
+                  <button type="button" class="inline-text-link" id="btn-sync-vid-prompt" data-i18n="vid.syncPrompt">
+                    Sync Script
+                  </button>
+                  <button type="button" class="inline-text-link" id="btn-load-sample-video" data-i18n="vid.sampleBtn">
+                    Sample
+                  </button>
+                </div>
+              </div>
+
+              <!-- Continuity Timeline Rail (highlights active playing shot during sequential check) -->
+              <div class="sb-continuity-rail" id="vid-continuity-rail" aria-label="Storyboard Continuity Sequence"></div>
+
+              <!-- Single-Screen Multi-Shot Filmstrip Grid (auto-expands to 4, 5, etc. columns to fit 1 screen) -->
+              <div class="sb-filmstrip-grid" id="vid-storyboard-grid" style="--shot-cols: 5;"></div>
             </div>
           </article>
         </div>

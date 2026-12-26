@@ -271,16 +271,46 @@
         aspectLabel: "Ratio",
         resLabel: "Size",
         promptLabel: "Prompt",
-        syncPrompt: "Sync Agent",
+        promptShortLabel: "Shot Prompt",
+        syncPrompt: "Sync Script",
         aiDraftPrompt: "AI Draft Prompt",
+        aiDraftAllBtn: "✨ AI Draft All",
         aiDrafting: (m) => `AI Agent drafting video prompt (${m})...`,
+        aiDraftAllStart: (m, n) => `AI Agent drafting ${n} continuous shot prompts (${m})...`,
         aiDraftDone: (m) => `Video prompt crafted by ${m} from filtered posts + brief.`,
+        aiDraftAllDone: (m, n) => `${n} continuous shot prompts drafted by ${m}.`,
+        aiDraftOneStart: (label, m) => `Drafting ${label} prompt (${m})...`,
+        aiDraftOneDone: (label, m) => `${label} prompt refined by ${m}.`,
         i2vLabel: "Image-to-Video",
         i2vReady: "Image-to-Video (Ready)",
         generateBtn: "Generate",
+        generateAllBtn: "Generate All",
+        generateAllCount: (n) => `Generate All (${n})`,
+        stopQueueBtn: "Stop Queue",
+        playSeqBtn: "▶ Play All",
+        stopSeqBtn: "■ Stop Play",
+        genOneBtn: "Generate",
+        redoOneBtn: "Redo",
+        aiOneBtn: "✨ AI",
+        resetOneBtn: "Reset",
+        hookRole: "HOOK",
+        shotRole: (n) => `SHOT 0${n}`,
+        detectSummary: (hooks, shots, total) =>
+          hooks ? `Detected: ${hooks} Hook + ${shots} Shots = ${total} Clips` : `Detected: ${shots} Shots = ${total} Clips`,
+        stateIdle: "Ready",
+        stateReady: "✓ Ready",
+        stateError: "Failed",
+        batchProgress: (done, total) => `Rendering queue: ${done}/${total} ready...`,
+        batchDone: (ok, total) => `${ok}/${total} clips ready — click ▶ Play All to inspect flow.`,
+        batchStopped: (done, total) => `Queue stopped (${done}/${total} clips ready).`,
+        noReadyToPlay: "Generate at least 1 clip (or click Sample) to preview sequence.",
+        seqPlaying: (label, idx, total) => `Playing ${idx}/${total} · ${label}`,
+        seqFinished: "Sequence complete — review transitions across all frames.",
         sampleBtn: "Sample",
+        sampleLoaded: (n) => `Sample loaded across ${n} slots — click ▶ Play All to preview continuity.`,
         stageEmptyTitle: "Preview",
         generating: (p, sec) => `Rendering (${p}) · ${sec}s...`,
+        renderingShort: (sec) => `${sec}s...`,
         polling: (id, step) => `Rendering ${id} (${step})...`,
         sampleCaption: "Sample · gemini-omni-1.2-flash · 9:16",
         liveCaption: (p, sec, res) => `${p} · ${sec}s · ${res}`,
@@ -534,16 +564,46 @@
         aspectLabel: "比例",
         resLabel: "画质",
         promptLabel: "提示词",
-        syncPrompt: "同步 Agent",
+        promptShortLabel: "分镜提示词",
+        syncPrompt: "同步脚本",
         aiDraftPrompt: "✨ AI 结合留言生成",
+        aiDraftAllBtn: "✨ AI 写全部分镜",
         aiDrafting: (m) => `AI Agent 正在结合留言编写视频 Prompt (${m})...`,
+        aiDraftAllStart: (m, n) => `AI Agent 正在编写全部 ${n} 个连贯分镜 Prompt (${m})...`,
         aiDraftDone: (m) => `已由 ${m} 结合当前社媒留言与指令生成专属视频 Prompt。`,
+        aiDraftAllDone: (m, n) => `已由 ${m} 生成全部 ${n} 个连贯分镜 Prompt。`,
+        aiDraftOneStart: (label, m) => `正在重写「${label}」分镜 Prompt (${m})...`,
+        aiDraftOneDone: (label, m) => `已由 ${m} 更新「${label}」分镜 Prompt。`,
         i2vLabel: "图生视频",
         i2vReady: "图生视频（就绪）",
         generateBtn: "生成视频",
+        generateAllBtn: "一键生成全部",
+        generateAllCount: (n) => `一键生成全部 (${n}镜)`,
+        stopQueueBtn: "停止队列",
+        playSeqBtn: "▶ 连播检验",
+        stopSeqBtn: "■ 停止连播",
+        genOneBtn: "单独生成",
+        redoOneBtn: "重拍此镜",
+        aiOneBtn: "✨ AI微调",
+        resetOneBtn: "还原",
+        hookRole: "钩子",
+        shotRole: (n) => `分镜 0${n}`,
+        detectSummary: (hooks, shots, total) =>
+          hooks ? `已识别脚本：${hooks} 钩子 + ${shots} 分镜 = ${total} 镜` : `已识别脚本：${shots} 分镜 = ${total} 镜`,
+        stateIdle: "待生成",
+        stateReady: "✓ 就绪",
+        stateError: "失败",
+        batchProgress: (done, total) => `批量生成中：已完成 ${done}/${total} 镜...`,
+        batchDone: (ok, total) => `已完成 ${ok}/${total} 镜 · 点「▶ 连播检验」同屏核对流畅度。`,
+        batchStopped: (done, total) => `已停止队列（已生成 ${done}/${total} 镜）。`,
+        noReadyToPlay: "请先生成至少 1 个分镜（或点「查看样片」）再连播检验。",
+        seqPlaying: (label, idx, total) => `连播检验 ${idx}/${total} · ${label}`,
+        seqFinished: "全部分镜连播完毕，可同屏核对转场与节奏是否连贯。",
         sampleBtn: "查看样片",
+        sampleLoaded: (n) => `已载入样片至 ${n} 个分镜栏位，点「▶ 连播检验」即可同屏预览连贯效果。`,
         stageEmptyTitle: "预览",
         generating: (p, sec) => `渲染中 (${p}) · ${sec}s...`,
+        renderingShort: (sec) => `渲染 ${sec}s`,
         polling: (id, step) => `渲染 ${id} (${step})...`,
         sampleCaption: "样片 · gemini-omni-1.2-flash · 9:16",
         liveCaption: (p, sec, res) => `${p} · ${sec}秒 · ${res}`,
@@ -1274,7 +1334,13 @@
     // Opt-In Video Studio (STRICTLY DEFAULTS TO OFF!)
     videoStudioEnabled: false,
     videoProvider: "omni", // "omni" | "muse" | "custom"
-    videoPromptEdited: false
+    videoPromptEdited: false,
+    videoStoryboard: [],
+    videoStoryboardSignature: "",
+    videoBatchRunning: false,
+    videoBatchCancelled: false,
+    videoSeqPlaying: false,
+    videoSeqActiveIdx: -1
   };
 
   /* --------------------------------------------------------------------------
@@ -1864,6 +1930,8 @@
 
     updateVideoProviderUI();
     updateI2VAvailability();
+    setMediaStatus("vid-status-line", "", false);
+    if (state.videoStoryboard.length) renderVideoStoryboard();
   }
 
   /* --------------------------------------------------------------------------
@@ -3146,7 +3214,7 @@
           hook_first_2s: pInfo.hook,
           audio_cue: pInfo.audio,
           shot_list_15s: [
-            `00–03秒：${pInfo.hook}`,
+            `00–03秒：近景特写推近白炭明火与热气，定格「${pInfo.plate}」在 2700K 烛光下的第一帧质感。`,
             `03–08秒：主理人魏绵华在 2700K 烛光出餐台完成「${pInfo.plate}」的最后淋釉与摆盘。`,
             `08–12秒：${isCombo ? `镜头顺滑切至桌边呈上的「${sInfo.plate}」，粗陶肌理与温热蒸汽清晰可见。` : "复古黄铜勺轻划餐盘，温热香气在亚麻桌布与手工粗陶之间自然升腾。"}`,
             `12–15秒：${steer.dateNight ? "约会情侣在松露夜烛光席举杯微醺，屏幕浮现文字：推开核桃木门，遇见第三种风味。" : "食客入口瞬间露出会心笑意，浮现极简衬线字幕：Tertia · 第三种风味。"}`
@@ -3205,7 +3273,7 @@
           hook_first_2s: pInfo.hook,
           audio_cue: pInfo.audio,
           shot_list_15s: [
-            `00–03s: ${pInfo.hook}`,
+            `00–03s: Tight macro push-in over glowing white binchotan embers as fragrant steam lifts off ${pInfo.plate} in warm 2700K candlelight.`,
             `03–08s: Chef Mianhua Wei finishing ${pInfo.plate} under warm 2700K kitchen-pass light.`,
             `08–12s: ${isCombo ? `Tableside transition presenting ${sInfo.plate} in hand-thrown moss stoneware.` : "Heavy brass spoon drawing a clean ribbon of reduction across warm stoneware and raw linen."}`,
             `12–15s: ${steer.dateNight ? "A Friday date-night couple clinking crystal glasses in the candlelit Truffle Night room. Title: Discover The Third Taste." : "A curious omnivore pausing in quiet delight at the first warm bite. Title: Tertia · The Third Taste."}`
@@ -3625,12 +3693,12 @@ CRITICAL COPYWRITING & VISUAL AGENT RULES:
 2. Substantively REWRITE the headlines, hooks, angles, value framing, featured dish/offering (for example: if asked to emphasize affordability/value, spotlight accessible Tertia Bistro plates, lunch courses, cellar pantry jars, and transparent craft-per-dollar value!), and CTAs across ALL THREE channels so the change is unmistakably tailored to BOTH the filtered diner comments AND the Director's instruction.
 3. Also act as Visual Director: synthesize BOTH the filtered diner comments AND the Director's instruction AND the copy you just wrote into bespoke, production-ready English prompts for:
    - Nano Banana photorealistic editorial food photography ("media_prompts.image_prompt": Leica SL2-S 50mm f/1.4 documentary realism, lighting/setting matching the brief, authentic textures, zero CGI plastic sheen), and
-   - Gemini Omni 1.2 / Meta Muse 2 9:16 vertical short-form video ("media_prompts.video_prompt": concrete camera motion, culinary action, warm atmosphere, and authentic ASMR soundscape matching the IG Reels 0-2s hook and user brief).
+   - Gemini Omni 1.2 / Meta Muse 2 9:16 vertical short-form video ("media_prompts.video_prompt" AND "media_prompts.storyboard_prompts": an array of continuous cinematic English 9:16 video + ASMR prompts with EXACTLY 1 + ig_reels.shot_list_15s.length items: index 0 = opening Hook visual, index 1..N = each Shot in shot_list_15s, sharing identical candlelit color grade & lens so clips cut seamlessly together). If the Director asks for a specific number of shots (e.g. 3 shots or 5 shots), set shot_list_15s to that exact length.
 4. In "agent_note", write 1-2 short sentences addressed directly to the user explaining how you reshaped the copy and visual prompts for the filtered comments + instruction (this is displayed in the Agent reply box, NOT inside the posts).
 
 OUTPUT LANGUAGE:
 - Write "agent_note", "theme", "rationale", "channels", "media_prompts.image_concept", "media_prompts.video_concept", and "media_prompts.shoot_tip" 100% in pure ${isZh ? "refined editorial Simplified Chinese (简体中文)" : "refined editorial English (ZERO Chinese characters)"}.
-- Write "media_prompts.image_prompt" and "media_prompts.video_prompt" in vivid, precise cinematic English for optimal Nano Banana & Gemini Omni rendering.
+- Write "media_prompts.image_prompt", "media_prompts.video_prompt", and every string in "media_prompts.storyboard_prompts" in vivid, precise cinematic English for optimal Nano Banana & Gemini Omni rendering.
 
 STRICT BRAND FIREWALL: NEVER use ANY of these 20 banned terms anywhere: ${BANNED_TERMS.join(", ")}.
 
@@ -3672,6 +3740,7 @@ Return ONLY valid JSON matching this schema:
     "image_prompt": "Detailed photorealistic English Leica SL2-S 50mm f/1.4 prompt ready for Nano Banana",
     "video_concept": "1-sentence rationale in UI language explaining the 9:16 video motion + ASMR sound",
     "video_prompt": "Detailed cinematic 9:16 English video + ASMR audio prompt ready for Gemini Omni",
+    "storyboard_prompts": ["Hook English 9:16 prompt", "Shot 1 English 9:16 prompt", "Shot 2 English 9:16 prompt", "Shot 3 English 9:16 prompt", "Shot 4 English 9:16 prompt"],
     "shoot_tip": "1-sentence practical shooting tip in UI language"
   }
 }`;
@@ -3728,6 +3797,9 @@ Return ONLY valid JSON matching this schema:
             ? `AI Agent 已结合 Reels 分镜与食客留言生成专属 9:16 音视频 Prompt。`
             : `AI Agent crafted a custom 9:16 video & ASMR prompt aligned with your Reels hook + diner voices.`),
         video_prompt: rawMp.video_prompt || bp.videoPrompt,
+        storyboard_prompts: Array.isArray(rawMp.storyboard_prompts)
+          ? rawMp.storyboard_prompts.map((s) => sanitizeFirewallTerms(String(s || "").trim())).filter(Boolean)
+          : [],
         shoot_tip: rawMp.shoot_tip || ""
       };
 
@@ -4082,14 +4154,14 @@ Return ONLY valid JSON matching this schema:
     setVideoStudioEnabled(true);
     syncAllKeyInputs();
     state.videoPromptEdited = false;
-    syncVideoPromptFromCampaign();
+    syncVideoPromptFromCampaign({ force: true });
     const card = document.getElementById("video-studio-card");
-    const ta = document.getElementById("vid-prompt-input");
     card?.scrollIntoView({ behavior: "smooth", block: "start" });
-    pulsePromptInput(ta);
+    const firstTa = document.querySelector("#vid-storyboard-grid .sb-prompt-textarea");
+    pulsePromptInput(firstTa);
     setMediaStatus("vid-status-line", dict().c3.handoffSentVid, false);
-    if (autoGenerate) {
-      await generateMotionVideo();
+    if (autoGenerate && state.videoStoryboard.length) {
+      await generateSingleStoryboardClip(0);
     }
   }
 
@@ -4097,7 +4169,6 @@ Return ONLY valid JSON matching this schema:
     const isImg = mediaType === "image";
     const statusId = isImg ? "img-status-line" : "vid-status-line";
     const btnId = isImg ? "btn-ai-draft-img-prompt" : "btn-ai-draft-vid-prompt";
-    const taId = isImg ? "img-prompt-input" : "vid-prompt-input";
     const apiKey = getSessionGeminiKey();
 
     if (!state.localProxyAvailable && !apiKey) {
@@ -4109,19 +4180,112 @@ Return ONLY valid JSON matching this schema:
     const model = document.getElementById("gemini-model-select")?.value || "gemini-helium";
     const btn = document.getElementById(btnId);
     if (btn) btn.disabled = true;
-    setMediaStatus(statusId, isImg ? dict().img.aiDrafting(model) : dict().vid.aiDrafting(model), false);
+
+    if (!isImg) {
+      if (!state.videoStoryboard.length) syncVideoPromptFromCampaign({ force: true });
+      const slots = state.videoStoryboard;
+      setMediaStatus(statusId, dict().vid.aiDraftAllStart(model, slots.length), false);
+      try {
+        const ctx = buildFilteredSliceContext(12);
+        const isZh = state.lang === "zh";
+        const steeringText = (document.getElementById("director-steering-input")?.value || "").trim();
+        const reels = state.activeStrategy?.channels?.ig_reels || {};
+        const shotSpec = slots.map((s, idx) => ({
+          slot: idx + 1,
+          role: s.role === "hook" ? "HOOK" : `SHOT_${s.shotNum}`,
+          timecode: s.timecode,
+          script: s.scriptLine
+        }));
+
+        const prompt = `You are Tertia Muse's Motion Director Agent for Tertia (Michelin 1-Star & Green Star plant-forward fine dining by Mianhua Wei).
+Based on these real filtered social media comments (${ctx.matchN} posts, topics: ${ctx.tagLabels.join(", ")}):
+${JSON.stringify(ctx.topPosts)}
+Director's instruction: "${steeringText || "Warm candlelit 9:16 editorial culinary short film with real ASMR audio"}"
+Featured dish: "${reels.featured_plate || activeBlueprint().dish}"
+Audio mood: "${reels.audio_cue || "Warm hearth sizzle, subtle porcelain and crystal resonance"}"
+
+The active short-video script has EXACTLY ${slots.length} sequential segments:
+${JSON.stringify(shotSpec, null, 2)}
+
+Write EXACTLY ${slots.length} cohesive, production-ready English 9:16 video + ASMR prompts (one per segment in order) for Gemini Omni 1.2 / Meta Muse 2.
+CONTINUITY RULE: Keep identical lighting (warm 2700K candlelight + dark emerald Flemish sanctuary), matching 35mm Leica documentary realism, natural film grain, and smooth visual handoff from shot ${1} through shot ${slots.length} so all clips edit together seamlessly without jarring jumps. Zero CGI plastic sheen.
+STRICT BRAND FIREWALL: Never use: ${BANNED_TERMS.join(", ")}.
+Return ONLY valid JSON:
+{
+  "concept": "1-sentence overall continuity rationale in ${isZh ? "Simplified Chinese" : "English"}",
+  "storyboard_prompts": ["English prompt for slot 1", "English prompt for slot 2", ...]
+}`;
+
+        let parsed = null;
+        if (state.localProxyAvailable && !apiKey) {
+          const resp = await fetch("/api/studio/strategy", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              selected_tags: ctx.tags.map((t) => t.code),
+              top_quotes: ctx.topPosts,
+              user_prompt: steeringText,
+              language: state.lang,
+              model,
+              previous_strategy: state.activeStrategy?.channels || null,
+              site_domain: state.report?.site_domain || "https://tertia-dining.github.io"
+            })
+          });
+          const data = await resp.json();
+          if (!resp.ok || data.ok === false) throw new Error(data.error || `HTTP ${resp.status}`);
+          const mp = data.strategy?.media_prompts || data.media_prompts || {};
+          parsed = {
+            concept: mp.video_concept || "",
+            storyboard_prompts: Array.isArray(mp.storyboard_prompts) && mp.storyboard_prompts.length
+              ? mp.storyboard_prompts
+              : slots.map((s) => mp.video_prompt ? `${mp.video_prompt} Beat focus: ${s.scriptLine}` : s.defaultPrompt)
+          };
+        } else {
+          parsed = await callGeminiTextJson(model, prompt, apiKey);
+        }
+
+        const arr = Array.isArray(parsed?.storyboard_prompts)
+          ? parsed.storyboard_prompts.map((x) => sanitizeFirewallTerms(String(x || "").trim())).filter(Boolean)
+          : [];
+        if (!arr.length) throw new Error("Agent returned empty storyboard prompts.");
+
+        slots.forEach((slot, i) => {
+          const nextP = arr[i] || slot.defaultPrompt;
+          slot.prompt = nextP;
+          slot.defaultPrompt = nextP;
+          slot.edited = false;
+        });
+
+        if (state.activeStrategy) {
+          state.activeStrategy.mediaPrompts = state.activeStrategy.mediaPrompts || {};
+          state.activeStrategy.mediaPrompts.source = "agent";
+          state.activeStrategy.mediaPrompts.video_prompt = slots[0]?.prompt || state.activeStrategy.mediaPrompts.video_prompt;
+          state.activeStrategy.mediaPrompts.storyboard_prompts = slots.map((s) => s.prompt);
+          if (parsed?.concept) state.activeStrategy.mediaPrompts.video_concept = sanitizeFirewallTerms(String(parsed.concept).trim());
+          renderAgentMediaHandoff();
+        }
+
+        renderVideoStoryboard();
+        document.querySelectorAll("#vid-storyboard-grid .sb-prompt-textarea").forEach((el) => pulsePromptInput(el));
+        setMediaStatus(statusId, dict().vid.aiDraftAllDone(model, slots.length), false);
+      } catch (err) {
+        setMediaStatus(statusId, `ERROR: ${err.message}`, true);
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+      return;
+    }
+
+    setMediaStatus(statusId, dict().img.aiDrafting(model), false);
 
     try {
       const ctx = buildFilteredSliceContext(12);
       const isZh = state.lang === "zh";
       const steeringText = (document.getElementById("director-steering-input")?.value || "").trim();
       const ch = state.activeStrategy?.channels || {};
-      const activeCopy = isImg
-        ? `${ch.red_xiaohongshu?.title || ""} ${ch.red_xiaohongshu?.body || ""}`.slice(0, 600)
-        : `${ch.ig_reels?.hook_first_2s || ""} ${(ch.ig_reels?.shot_list_15s || []).join(" ")}`.slice(0, 600);
+      const activeCopy = `${ch.red_xiaohongshu?.title || ""} ${ch.red_xiaohongshu?.body || ""}`.slice(0, 600);
 
-      const prompt = isImg
-        ? `You are Tertia Muse's Visual Director Agent for Tertia (Michelin 1-Star & Green Star plant-forward fine dining by Mianhua Wei).
+      const prompt = `You are Tertia Muse's Visual Director Agent for Tertia (Michelin 1-Star & Green Star plant-forward fine dining by Mianhua Wei).
 Based on these real filtered social media comments (${ctx.matchN} posts, topics: ${ctx.tagLabels.join(", ")}):
 ${JSON.stringify(ctx.topPosts)}
 And the Director's custom instruction: "${steeringText || "Warm candlelit editorial appetite appeal"}"
@@ -4129,16 +4293,7 @@ And the active post copy: "${activeCopy}"
 
 Craft a bespoke, ultra-realistic English Nano Banana editorial food photography prompt (Leica SL2-S 50mm f/1.4, organic Kodak Portra 400 grain, authentic setting/lighting/plating directly answering the diner comments & Director's instruction, zero CGI plastic sheen).
 STRICT BRAND FIREWALL: Never use: ${BANNED_TERMS.join(", ")}.
-Return ONLY JSON: { "concept": "1-sentence rationale in ${isZh ? "Simplified Chinese" : "English"}", "prompt": "Detailed English photography prompt" }`
-        : `You are Tertia Muse's Motion Director Agent for Tertia (Michelin 1-Star & Green Star plant-forward fine dining by Mianhua Wei).
-Based on these real filtered social media comments (${ctx.matchN} posts, topics: ${ctx.tagLabels.join(", ")}):
-${JSON.stringify(ctx.topPosts)}
-And the Director's custom instruction: "${steeringText || "Warm candlelit 9:16 editorial culinary short film with real ASMR audio"}"
-And the active Reels storyboard: "${activeCopy}"
-
-Craft a bespoke, production-ready English 9:16 short-form video + native ASMR soundscape prompt for Gemini Omni 1.2 / Meta Muse 2 directly answering the diner comments & Director's instruction (concrete camera move, culinary action, natural warm light, tactile real sound, zero glossy CGI look).
-STRICT BRAND FIREWALL: Never use: ${BANNED_TERMS.join(", ")}.
-Return ONLY JSON: { "concept": "1-sentence rationale in ${isZh ? "Simplified Chinese" : "English"}", "prompt": "Detailed English 9:16 video + ASMR prompt" }`;
+Return ONLY JSON: { "concept": "1-sentence rationale in ${isZh ? "Simplified Chinese" : "English"}", "prompt": "Detailed English photography prompt" }`;
 
       let parsed = null;
       if (state.localProxyAvailable && !apiKey) {
@@ -4158,9 +4313,7 @@ Return ONLY JSON: { "concept": "1-sentence rationale in ${isZh ? "Simplified Chi
         const data = await resp.json();
         if (!resp.ok || data.ok === false) throw new Error(data.error || `HTTP ${resp.status}`);
         const mp = data.strategy?.media_prompts || data.media_prompts || {};
-        parsed = isImg
-          ? { concept: mp.image_concept || "", prompt: mp.image_prompt || "" }
-          : { concept: mp.video_concept || "", prompt: mp.video_prompt || "" };
+        parsed = { concept: mp.image_concept || "", prompt: mp.image_prompt || "" };
       } else {
         parsed = await callGeminiTextJson(model, prompt, apiKey);
       }
@@ -4172,28 +4325,19 @@ Return ONLY JSON: { "concept": "1-sentence rationale in ${isZh ? "Simplified Chi
       if (state.activeStrategy) {
         state.activeStrategy.mediaPrompts = state.activeStrategy.mediaPrompts || {};
         state.activeStrategy.mediaPrompts.source = "agent";
-        if (isImg) {
-          state.activeStrategy.mediaPrompts.image_prompt = cleanPrompt;
-          if (cleanConcept) state.activeStrategy.mediaPrompts.image_concept = cleanConcept;
-        } else {
-          state.activeStrategy.mediaPrompts.video_prompt = cleanPrompt;
-          if (cleanConcept) state.activeStrategy.mediaPrompts.video_concept = cleanConcept;
-        }
+        state.activeStrategy.mediaPrompts.image_prompt = cleanPrompt;
+        if (cleanConcept) state.activeStrategy.mediaPrompts.image_concept = cleanConcept;
         renderAgentMediaHandoff();
       }
 
-      const ta = document.getElementById(taId);
+      const ta = document.getElementById("img-prompt-input");
       if (ta) {
         ta.value = cleanPrompt;
         pulsePromptInput(ta);
       }
-      if (isImg) {
-        state.imagePromptEdited = false;
-        state.lastImageInteractionId = "";
-      } else {
-        state.videoPromptEdited = false;
-      }
-      setMediaStatus(statusId, isImg ? dict().img.aiDraftDone(model) : dict().vid.aiDraftDone(model), false);
+      state.imagePromptEdited = false;
+      state.lastImageInteractionId = "";
+      setMediaStatus(statusId, dict().img.aiDraftDone(model), false);
     } catch (err) {
       setMediaStatus(statusId, `ERROR: ${err.message}`, true);
     } finally {
@@ -4638,22 +4782,320 @@ Return ONLY JSON: { "concept": "1-sentence rationale in ${isZh ? "Simplified Chi
   }
 
   /* --------------------------------------------------------------------------
-   * OPT-IN VIDEO STUDIO (DEFAULTS TO OFF!) — OMNI 1.2 / MUSE VIDEO 2 / CUSTOM
+   * OPT-IN MULTI-SHOT STORYBOARD VIDEO STUDIO (DEFAULTS TO OFF!)
+   * Auto-detects Hook + N Shots from IG Reels script -> expands N+1 columns
+   * in a single-screen filmstrip with per-shot prompt tuning, single/batch
+   * generation, and sequential continuity playback.
    * -------------------------------------------------------------------------- */
-  function syncVideoPromptFromCampaign() {
-    const ta = document.getElementById("vid-prompt-input");
-    if (!ta) return;
-    const agentPrompt = (state.activeStrategy?.mediaPrompts?.video_prompt || "").trim();
-    if (agentPrompt) {
-      ta.value = agentPrompt;
-    } else {
-      const bp = activeBlueprint();
-      const reels = state.activeStrategy?.channels?.ig_reels;
-      ta.value = reels?.hook_first_2s
-        ? `${bp.videoPrompt} Editorial cue: ${reels.hook_first_2s}`
-        : bp.videoPrompt;
+  function extractScriptSegments(strategy = state.activeStrategy) {
+    const reels = strategy?.channels?.ig_reels || {};
+    const segments = [];
+    const hookText = String(reels.hook_first_2s || "").trim();
+    if (hookText) {
+      segments.push({
+        id: "hook",
+        role: "hook",
+        shotNum: 0,
+        timecode: state.lang === "zh" ? "00–02秒" : "00–02s",
+        scriptLine: hookText
+      });
     }
-    state.videoPromptEdited = false;
+    const rawShots = Array.isArray(reels.shot_list_15s) ? reels.shot_list_15s : [];
+    let shotIdx = 0;
+    rawShots.forEach((rawLine) => {
+      const cleaned = String(rawLine || "").trim();
+      if (!cleaned) return;
+      shotIdx += 1;
+      const m = cleaned.match(/^([^:：]{1,18})[:：]\s*(.*)$/);
+      const tc = m ? m[1].trim() : `${String((shotIdx - 1) * 4).padStart(2, "0")}–${String(shotIdx * 4).padStart(2, "0")}s`;
+      const body = m ? m[2].trim() : cleaned;
+      segments.push({
+        id: `shot_${shotIdx}`,
+        role: "shot",
+        shotNum: shotIdx,
+        timecode: tc,
+        scriptLine: body || cleaned
+      });
+    });
+
+    // Fallback if strategy hasn't loaded yet
+    if (!segments.length) {
+      const bp = activeBlueprint();
+      segments.push({
+        id: "hook",
+        role: "hook",
+        shotNum: 0,
+        timecode: state.lang === "zh" ? "00–02秒" : "00–02s",
+        scriptLine: bp.dish || "Tertia candlelit culinary hero moment"
+      });
+    }
+    return segments;
+  }
+
+  function buildDefaultShotPrompt(seg, idx, total, strategy = state.activeStrategy) {
+    const agentArr = strategy?.mediaPrompts?.storyboard_prompts;
+    if (Array.isArray(agentArr) && agentArr[idx] && String(agentArr[idx]).trim()) {
+      return sanitizeFirewallTerms(String(agentArr[idx]).trim());
+    }
+
+    const bp = activeBlueprint();
+    const reels = strategy?.channels?.ig_reels || {};
+    const ratio = document.getElementById("vid-aspect-select")?.value || "9:16";
+    const dish = reels.featured_plate || bp.dish || "charred wild maitake mushroom";
+    const audioCue = reels.audio_cue || "subtle hearth sizzle, quiet porcelain and crystal clink, intimate room tone";
+    const continuityAnchor =
+      `${ratio} vertical documentary cinema, Leica 35mm macro lens, consistent 2700K warm candlelit dark-emerald Flemish dining room, natural organic 35mm film grain, zero CGI sheen.`;
+
+    let cameraMotion = "";
+    if (seg.role === "hook") {
+      cameraMotion = `Opening stop-scroll extreme close-up macro push-in (Slot 1/${total}): immediate kinetic culinary reveal of ${dish}, crisp rising steam and glistening dark glaze catching candlelight, authentic ASMR audio (${audioCue}).`;
+    } else if (idx === total - 1) {
+      cameraMotion = `Closing smooth pullback hero shot (Slot ${idx + 1}/${total}): warm candlelit table silhouette, unhurried fine-dining serenity and soft golden bokeh holding cleanly for end title.`;
+    } else if (seg.shotNum === 1) {
+      cameraMotion = `Establishing slow dolly-in at the chef's pass (Slot ${idx + 1}/${total}): precise artisanal plating and finishing of ${dish} under warm amber spotlight, continuous lighting match from opening hook.`;
+    } else if (seg.shotNum === 2) {
+      cameraMotion = `Tactile mid-close tracking shot (Slot ${idx + 1}/${total}): slow-motion glaze ribbon, handmade dark stoneware texture, and natural culinary steam rising cleanly across frame.`;
+    } else {
+      cameraMotion = `Intimate tableside continuity shot (Slot ${idx + 1}/${total}): seamless cut on motion showing genuine diner enjoyment and warm hospitality ritual around ${dish}.`;
+    }
+
+    return sanitizeFirewallTerms(`${cameraMotion} Script cue: ${seg.scriptLine} | Visual style: ${continuityAnchor}`);
+  }
+
+  function revokeStoryboardObjectUrls(slots) {
+    (slots || []).forEach((s) => {
+      if (s?.isObjectUrl && s.videoUrl) {
+        try {
+          URL.revokeObjectURL(s.videoUrl);
+        } catch (_) {}
+      }
+    });
+  }
+
+  function syncVideoPromptFromCampaign({ force = false } = {}) {
+    const segments = extractScriptSegments(state.activeStrategy);
+    const sig = segments.map((s) => `${s.id}|${s.timecode}|${s.scriptLine}`).join("||");
+    const prevSlots = state.videoStoryboard || [];
+    const sameShape = !force && prevSlots.length === segments.length;
+
+    const nextSlots = segments.map((seg, idx) => {
+      const defPrompt = buildDefaultShotPrompt(seg, idx, segments.length, state.activeStrategy);
+      const prev = sameShape ? prevSlots[idx] : null;
+      const keepPrompt = Boolean(prev && prev.edited && !force);
+      const keepVideo = Boolean(prev && prev.videoUrl && !force);
+      return {
+        id: seg.id,
+        index: idx,
+        role: seg.role,
+        shotNum: seg.shotNum,
+        timecode: seg.timecode,
+        scriptLine: seg.scriptLine,
+        defaultPrompt: defPrompt,
+        prompt: keepPrompt ? prev.prompt : defPrompt,
+        edited: keepPrompt ? prev.edited : false,
+        status: keepVideo ? prev.status : "idle", // "idle" | "loading" | "ready" | "error"
+        elapsedSec: 0,
+        statusDetail: "",
+        error: "",
+        videoUrl: keepVideo ? prev.videoUrl : "",
+        isObjectUrl: keepVideo ? prev.isObjectUrl : false,
+        caption: keepVideo ? prev.caption : "",
+        generating: false
+      };
+    });
+
+    if (!sameShape || force) {
+      // Only revoke object URLs that are no longer retained
+      const retained = new Set(nextSlots.map((s) => s.videoUrl).filter(Boolean));
+      prevSlots.forEach((s) => {
+        if (s?.isObjectUrl && s.videoUrl && !retained.has(s.videoUrl)) {
+          try {
+            URL.revokeObjectURL(s.videoUrl);
+          } catch (_) {}
+        }
+      });
+      stopSequentialPlayback(false);
+    }
+
+    state.videoStoryboard = nextSlots;
+    state.videoStoryboardSignature = sig;
+    state.videoPromptEdited = nextSlots.some((s) => s.edited);
+    renderVideoStoryboard();
+  }
+
+  function formatShotRoleLabel(slot) {
+    const d = dict().vid;
+    return slot.role === "hook" ? d.hookRole : d.shotRole(slot.shotNum);
+  }
+
+  function updateStoryboardToolbarUI() {
+    const d = dict().vid;
+    const slots = state.videoStoryboard || [];
+    const hookCount = slots.filter((s) => s.role === "hook").length;
+    const shotCount = slots.filter((s) => s.role !== "hook").length;
+    const readyCount = slots.filter((s) => s.status === "ready" && s.videoUrl).length;
+
+    const badge = document.getElementById("vid-sb-detect-badge");
+    if (badge) badge.textContent = d.detectSummary(hookCount, shotCount, slots.length);
+
+    const genAllBtn = document.getElementById("btn-generate-all-shots");
+    if (genAllBtn) {
+      genAllBtn.textContent = d.generateAllCount(slots.length);
+      genAllBtn.disabled = state.videoBatchRunning || !slots.length;
+    }
+
+    const stopBtn = document.getElementById("btn-stop-all-shots");
+    if (stopBtn) {
+      stopBtn.hidden = !state.videoBatchRunning;
+      stopBtn.textContent = d.stopQueueBtn;
+    }
+
+    const playBtn = document.getElementById("btn-play-sequence");
+    if (playBtn) {
+      playBtn.textContent = state.videoSeqPlaying ? d.stopSeqBtn : `${d.playSeqBtn}${readyCount ? ` (${readyCount}/${slots.length})` : ""}`;
+      playBtn.classList.toggle("is-playing", state.videoSeqPlaying);
+    }
+  }
+
+  function renderContinuityRail() {
+    const rail = document.getElementById("vid-continuity-rail");
+    if (!rail) return;
+    const slots = state.videoStoryboard || [];
+    const cols = Math.max(1, Math.min(slots.length, 6));
+    rail.style.setProperty("--shot-cols", String(cols));
+
+    rail.innerHTML = slots
+      .map((slot, idx) => {
+        const cls = [
+          "sb-rail-seg",
+          slot.status === "ready" && slot.videoUrl ? "is-ready" : "",
+          slot.generating ? "is-loading" : "",
+          state.videoSeqActiveIdx === idx ? "is-active" : ""
+        ]
+          .filter(Boolean)
+          .join(" ");
+        return `
+          <button type="button" class="${cls}" data-rail-idx="${idx}" title="${escapeHtml(slot.scriptLine)}">
+            <span class="mono-stamp">${escapeHtml(formatShotRoleLabel(slot))}</span>
+            <span class="sb-tc">${escapeHtml(slot.timecode)}</span>
+            <span class="sb-rail-dot" aria-hidden="true"></span>
+          </button>`;
+      })
+      .join("");
+  }
+
+  function renderVideoStoryboard() {
+    const grid = document.getElementById("vid-storyboard-grid");
+    if (!grid) return;
+    const d = dict().vid;
+    const slots = state.videoStoryboard || [];
+    const cols = Math.max(1, Math.min(slots.length, 6));
+    const isLandscape = (document.getElementById("vid-aspect-select")?.value || "9:16") === "16:9";
+
+    grid.style.setProperty("--shot-cols", String(cols));
+    updateStoryboardToolbarUI();
+    renderContinuityRail();
+
+    grid.innerHTML = slots
+      .map((slot, idx) => {
+        const roleLabel = formatShotRoleLabel(slot);
+        const isReady = slot.status === "ready" && Boolean(slot.videoUrl);
+        const stateText = slot.generating
+          ? slot.statusDetail || d.renderingShort(slot.elapsedSec)
+          : isReady
+            ? d.stateReady
+            : slot.status === "error"
+              ? d.stateError
+              : d.stateIdle;
+        const stateCls = slot.generating
+          ? "is-loading"
+          : isReady
+            ? "is-ready"
+            : slot.status === "error"
+              ? "is-error"
+              : "";
+        const cardCls = [
+          "sb-shot-card",
+          state.videoSeqActiveIdx === idx ? "is-seq-playing" : "",
+          slot.status === "error" ? "is-error" : ""
+        ]
+          .filter(Boolean)
+          .join(" ");
+
+        return `
+          <div class="${cardCls}" data-shot-card="${idx}">
+            <div class="sb-shot-head">
+              <div class="sb-shot-id-wrap">
+                <span class="sb-role-badge ${slot.role === "hook" ? "is-hook" : "is-shot"}">${escapeHtml(roleLabel)}</span>
+                <span class="sb-tc mono-stamp">${escapeHtml(slot.timecode)}</span>
+              </div>
+              <span class="sb-shot-state mono-stamp ${stateCls}" data-slot-state="${idx}">${escapeHtml(stateText)}</span>
+            </div>
+
+            <div class="sb-video-stage ${isLandscape ? "is-landscape" : ""}" data-slot-stage="${idx}">
+              <div class="sb-loading-overlay" data-slot-loading="${idx}" ${slot.generating ? "" : "hidden"}>
+                <span class="loading-ring" aria-hidden="true"></span>
+                <span class="mono-stamp brass-stamp" data-slot-loading-txt="${idx}">${escapeHtml(slot.statusDetail || d.renderingShort(slot.elapsedSec))}</span>
+              </div>
+              ${
+                isReady
+                  ? `<video class="sb-video-el" data-slot-video="${idx}" src="${escapeHtml(slot.videoUrl)}" controls playsinline preload="metadata"></video>
+                     <div class="sb-video-overlay-actions">
+                       <a class="sb-mini-pill" href="${escapeHtml(slot.videoUrl)}" download="tertia_${escapeHtml(slot.id)}.mp4">${escapeHtml(dict().media.download)}</a>
+                     </div>`
+                  : `<div class="sb-empty-stage">
+                       <span class="sb-empty-num">0${idx + 1}</span>
+                       <span class="sb-empty-cue">${escapeHtml(slot.scriptLine)}</span>
+                     </div>`
+              }
+            </div>
+
+            <p class="sb-script-cue" title="${escapeHtml(slot.scriptLine)}">${escapeHtml(slot.scriptLine)}</p>
+
+            <div class="sb-prompt-wrap">
+              <div class="sb-prompt-label-row">
+                <span class="field-caption">${escapeHtml(d.promptShortLabel)}</span>
+                <div class="sb-prompt-tools">
+                  <button type="button" class="sb-icon-link" data-shot-ai="${idx}" ${slot.generating ? "disabled" : ""}>${escapeHtml(d.aiOneBtn)}</button>
+                  <button type="button" class="sb-icon-link" data-shot-reset="${idx}" ${slot.generating ? "disabled" : ""}>${escapeHtml(d.resetOneBtn)}</button>
+                </div>
+              </div>
+              <textarea class="sb-prompt-textarea" data-shot-prompt="${idx}" rows="3">${escapeHtml(slot.prompt)}</textarea>
+            </div>
+
+            ${slot.error ? `<p class="sb-card-err" data-slot-err="${idx}">${escapeHtml(slot.error)}</p>` : ""}
+
+            <div class="sb-card-footer">
+              <button type="button" class="${isReady ? "editorial-outline-btn" : "ink-primary-btn"} sb-gen-one-btn" data-shot-gen="${idx}" ${slot.generating ? "disabled" : ""}>
+                ${escapeHtml(isReady ? d.redoOneBtn : d.genOneBtn)}
+              </button>
+            </div>
+          </div>`;
+      })
+      .join("");
+  }
+
+  // Lightweight live DOM update during rendering (avoids stealing focus from other shot prompt textareas!)
+  function updateStoryboardSlotProgressDOM(idx) {
+    const slot = state.videoStoryboard[idx];
+    if (!slot) return;
+    const d = dict().vid;
+    const stateEl = document.querySelector(`[data-slot-state="${idx}"]`);
+    const loadEl = document.querySelector(`[data-slot-loading="${idx}"]`);
+    const loadTxt = document.querySelector(`[data-slot-loading-txt="${idx}"]`);
+    const genBtn = document.querySelector(`[data-shot-gen="${idx}"]`);
+    const label = slot.statusDetail || d.renderingShort(slot.elapsedSec);
+
+    if (stateEl) {
+      stateEl.textContent = slot.generating ? label : slot.status === "ready" ? d.stateReady : slot.status === "error" ? d.stateError : d.stateIdle;
+      stateEl.classList.toggle("is-loading", slot.generating);
+      stateEl.classList.toggle("is-ready", !slot.generating && slot.status === "ready");
+      stateEl.classList.toggle("is-error", !slot.generating && slot.status === "error");
+    }
+    if (loadEl) loadEl.hidden = !slot.generating;
+    if (loadTxt && slot.generating) loadTxt.textContent = label;
+    if (genBtn) genBtn.disabled = slot.generating;
+    renderContinuityRail();
   }
 
   function setVideoStudioEnabled(enabled) {
@@ -4665,9 +5107,11 @@ Return ONLY JSON: { "concept": "1-sentence rationale in ${isZh ? "Simplified Chi
     if (stEl) stEl.textContent = state.videoStudioEnabled ? "ON" : "OFF";
     if (body) body.hidden = !state.videoStudioEnabled;
     if (state.videoStudioEnabled) {
-      if (!state.videoPromptEdited) syncVideoPromptFromCampaign();
+      syncVideoPromptFromCampaign({ force: false });
       updateVideoProviderUI();
       updateI2VAvailability();
+    } else {
+      stopSequentialPlayback(false);
     }
   }
 
@@ -4703,31 +5147,6 @@ Return ONLY JSON: { "concept": "1-sentence rationale in ${isZh ? "Simplified Chi
     if (lbl) lbl.textContent = hasImg ? dict().vid.i2vReady : dict().vid.i2vLabel;
   }
 
-  function showVideoResult(srcUrl, captionText, isObjectUrl = false) {
-    const ph = document.getElementById("vid-placeholder");
-    const fig = document.getElementById("vid-figure");
-    const vidEl = document.getElementById("vid-output-el");
-    const capEl = document.getElementById("vid-caption-text");
-    const dlEl = document.getElementById("vid-download-link");
-
-    if (activeVideoObjectUrl && activeVideoObjectUrl !== srcUrl) {
-      try {
-        URL.revokeObjectURL(activeVideoObjectUrl);
-      } catch (_) {}
-      activeVideoObjectUrl = "";
-    }
-    if (isObjectUrl) activeVideoObjectUrl = srcUrl;
-
-    if (ph) ph.hidden = true;
-    if (fig) fig.hidden = false;
-    if (vidEl) {
-      vidEl.src = srcUrl;
-      vidEl.load();
-    }
-    if (capEl) capEl.textContent = captionText;
-    if (dlEl) dlEl.href = srcUrl;
-  }
-
   async function resolveCurrentImageBase64() {
     if (state.lastImageBase64) return { b64: state.lastImageBase64, mime: state.lastImageMime || "image/jpeg" };
     if (!state.lastImageDataUrl) return null;
@@ -4746,18 +5165,9 @@ Return ONLY JSON: { "concept": "1-sentence rationale in ${isZh ? "Simplified Chi
     }
   }
 
-  async function generateMotionVideo() {
-    const btn = document.getElementById("btn-generate-video");
-    const promptText = (document.getElementById("vid-prompt-input")?.value || "").trim();
-    const duration = Number(document.getElementById("vid-duration-select")?.value || 6);
-    const aspect_ratio = document.getElementById("vid-aspect-select")?.value || "9:16";
-    const resolution = document.getElementById("vid-res-select")?.value || "720p";
-    const useI2V = Boolean(document.getElementById("vid-use-image-ref")?.checked);
-    if (!promptText) return;
-
+  function validateVideoProviderCredentials() {
     const prov = state.videoProvider;
     if (prov === "omni") {
-      const omniModel = document.getElementById("vid-model-select")?.value || "gemini-omni-1.2-flash";
       const apiKey = getSessionGeminiKey();
       if (!state.localProxyAvailable && !apiKey) {
         setMediaStatus("vid-status-line", dict().img.needKey, true);
@@ -4767,126 +5177,115 @@ Return ONLY JSON: { "concept": "1-sentence rationale in ${isZh ? "Simplified Chi
           bar.classList.add("is-missing");
         }
         document.getElementById("vid-inline-key-input")?.focus();
-        return;
+        return false;
+      }
+      return true;
+    }
+    const gwUrl = (document.getElementById("vid-gateway-url")?.value || "").trim();
+    const gwKey = (document.getElementById("vid-gateway-key")?.value || "").trim();
+    if (!state.localProxyAvailable && (!gwUrl || !gwKey)) {
+      setMediaStatus("vid-status-line", dict().vid.needGateway, true);
+      document.getElementById(!gwUrl ? "vid-gateway-url" : "vid-gateway-key")?.focus();
+      return false;
+    }
+    return true;
+  }
+
+  // Core reusable video API runner shared by single-shot & batch storyboard generation
+  async function requestVideoGeneration({ promptText, duration, aspect_ratio, resolution, useI2V, onStatus }) {
+    const prov = state.videoProvider;
+    if (prov === "omni") {
+      const omniModel = document.getElementById("vid-model-select")?.value || "gemini-omni-1.2-flash";
+      const apiKey = getSessionGeminiKey();
+
+      let inputPart = promptText;
+      let refDataUri = null;
+      if (useI2V) {
+        const imgObj = await resolveCurrentImageBase64();
+        if (imgObj && imgObj.b64) {
+          refDataUri = `data:${imgObj.mime};base64,${imgObj.b64}`;
+          inputPart = [
+            { type: "image", mime_type: imgObj.mime, data: imgObj.b64 },
+            { type: "text", text: promptText }
+          ];
+        }
       }
 
-      if (btn) btn.disabled = true;
-      let elapsed = 0;
-      const tickLabel = () => {
-        const msg = dict().vid.generating(omniModel, elapsed);
-        setMediaStatus("vid-status-line", msg, false);
-        setVideoLoading(true, msg);
-      };
-      tickLabel();
-      const timerId = setInterval(() => {
-        elapsed += 1;
-        tickLabel();
-      }, 1000);
-
-      try {
-        let inputPart = promptText;
-        let refDataUri = null;
-        if (useI2V) {
-          const imgObj = await resolveCurrentImageBase64();
-          if (imgObj && imgObj.b64) {
-            refDataUri = `data:${imgObj.mime};base64,${imgObj.b64}`;
-            inputPart = [
-              { type: "image", mime_type: imgObj.mime, data: imgObj.b64 },
-              { type: "text", text: promptText }
-            ];
-          }
-        }
-
-        const bodyPayload = {
-          model: omniModel,
-          input: inputPart,
-          response_format: {
-            type: "video",
-            aspect_ratio,
-            resolution,
-            duration: `${duration}s`
-          }
-        };
-
-        if (state.localProxyAvailable) {
-          const headers = { "Content-Type": "application/json" };
-          if (apiKey) headers["X-Studio-Key"] = apiKey;
-          const resp = await fetch("/api/studio/video", {
-            method: "POST",
-            headers,
-            body: JSON.stringify({
-              provider: "gemini_omni",
-              prompt: promptText,
-              model: omniModel,
-              aspect_ratio,
-              duration_seconds: duration,
-              resolution,
-              reference_image_data_uri: refDataUri
-            })
-          });
-          const data = await resp.json();
-          if (!resp.ok || data.ok === false) throw new Error(data.error || `HTTP ${resp.status}`);
-          const src = data.video_data_uri || data.video_url;
-          if (!src) throw new Error("No video payload returned by studio proxy.");
-          let displaySrc = src;
-          let isObj = false;
-          if (src.startsWith("data:") && src.includes(",")) {
-            displaySrc = base64ToObjectUrl(src.split(",")[1], data.mime_type || "video/mp4");
-            isObj = true;
-          }
-          const caption = dict().vid.liveCaption(omniModel, duration, resolution);
-          showVideoResult(displaySrc, caption, isObj);
-          setMediaStatus("vid-status-line", caption, false);
-          return;
-        }
-
-        const resp = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+      if (state.localProxyAvailable) {
+        const headers = { "Content-Type": "application/json" };
+        if (apiKey) headers["X-Studio-Key"] = apiKey;
+        const resp = await fetch("/api/studio/video", {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-goog-api-key": apiKey
-          },
-          body: JSON.stringify(bodyPayload)
+          headers,
+          body: JSON.stringify({
+            provider: "gemini_omni",
+            prompt: promptText,
+            model: omniModel,
+            aspect_ratio,
+            duration_seconds: duration,
+            resolution,
+            reference_image_data_uri: refDataUri
+          })
         });
-        if (!resp.ok) {
-          const errTxt = await resp.text();
-          throw new Error(`HTTP ${resp.status}: ${errTxt.slice(0, 140)}`);
+        const data = await resp.json();
+        if (!resp.ok || data.ok === false) throw new Error(data.error || `HTTP ${resp.status}`);
+        const src = data.video_data_uri || data.video_url;
+        if (!src) throw new Error("No video payload returned by studio proxy.");
+        let displaySrc = src;
+        let isObj = false;
+        if (src.startsWith("data:") && src.includes(",")) {
+          displaySrc = base64ToObjectUrl(src.split(",")[1], data.mime_type || "video/mp4");
+          isObj = true;
         }
-        const payload = await resp.json();
-
-        let media = extractMediaFromInteractionsPayload(payload, "video");
-        if (!media && payload.id) {
-          for (let step = 1; step <= 24; step++) {
-            const pMsg = dict().vid.polling(payload.id.slice(0, 12), step);
-            setMediaStatus("vid-status-line", pMsg, false);
-            setVideoLoading(true, pMsg);
-            await new Promise((r) => setTimeout(r, 3500));
-            const pollResp = await fetch(
-              `https://generativelanguage.googleapis.com/v1beta/interactions/${encodeURIComponent(payload.id)}`,
-              { headers: { "x-goog-api-key": apiKey } }
-            );
-            if (!pollResp.ok) break;
-            const pollData = await pollResp.json();
-            media = extractMediaFromInteractionsPayload(pollData, "video");
-            if (media || pollData.status === "failed") break;
-          }
-        }
-
-        if (!media || (!media.b64 && !media.uri)) {
-          throw new Error("No video payload returned.");
-        }
-        const videoSrc = media.b64 ? base64ToObjectUrl(media.b64, media.mime || "video/mp4") : media.uri;
-        const caption = dict().vid.liveCaption(omniModel, duration, resolution);
-        showVideoResult(videoSrc, caption, Boolean(media.b64));
-        setMediaStatus("vid-status-line", caption, false);
-      } catch (err) {
-        setMediaStatus("vid-status-line", `ERROR: ${err.message}`, true);
-      } finally {
-        clearInterval(timerId);
-        setVideoLoading(false);
-        if (btn) btn.disabled = false;
+        return { srcUrl: displaySrc, isObjectUrl: isObj, caption: dict().vid.liveCaption(omniModel, duration, resolution) };
       }
-      return;
+
+      const bodyPayload = {
+        model: omniModel,
+        input: inputPart,
+        response_format: {
+          type: "video",
+          aspect_ratio,
+          resolution,
+          duration: `${duration}s`
+        }
+      };
+
+      const resp = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey
+        },
+        body: JSON.stringify(bodyPayload)
+      });
+      if (!resp.ok) {
+        const errTxt = await resp.text();
+        throw new Error(`HTTP ${resp.status}: ${errTxt.slice(0, 140)}`);
+      }
+      const payload = await resp.json();
+
+      let media = extractMediaFromInteractionsPayload(payload, "video");
+      if (!media && payload.id) {
+        for (let step = 1; step <= 28; step++) {
+          if (onStatus) onStatus(dict().vid.polling(payload.id.slice(0, 8), step));
+          await new Promise((r) => setTimeout(r, 3500));
+          const pollResp = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/interactions/${encodeURIComponent(payload.id)}`,
+            { headers: { "x-goog-api-key": apiKey } }
+          );
+          if (!pollResp.ok) break;
+          const pollData = await pollResp.json();
+          media = extractMediaFromInteractionsPayload(pollData, "video");
+          if (media || pollData.status === "failed") break;
+        }
+      }
+
+      if (!media || (!media.b64 && !media.uri)) {
+        throw new Error("No video payload returned.");
+      }
+      const videoSrc = media.b64 ? base64ToObjectUrl(media.b64, media.mime || "video/mp4") : media.uri;
+      return { srcUrl: videoSrc, isObjectUrl: Boolean(media.b64), caption: dict().vid.liveCaption(omniModel, duration, resolution) };
     }
 
     // Async /v1/videos provider (Meta Muse Video 2 or Custom)
@@ -4903,130 +5302,392 @@ Return ONLY JSON: { "concept": "1-sentence rationale in ${isZh ? "Simplified Chi
       } catch (_) {}
     }
 
-    if (!state.localProxyAvailable && (!gwUrl || !gwKey)) {
-      setMediaStatus("vid-status-line", dict().vid.needGateway, true);
-      document.getElementById(!gwUrl ? "vid-gateway-url" : "vid-gateway-key")?.focus();
-      return;
+    let refDataUri = null;
+    if (useI2V) {
+      const imgObj = await resolveCurrentImageBase64();
+      if (imgObj && imgObj.b64) refDataUri = `data:${imgObj.mime};base64,${imgObj.b64}`;
     }
 
-    if (btn) btn.disabled = true;
-    let elapsed = 0;
-    const tickLabel = () => {
-      const msg = dict().vid.generating(modelId, elapsed);
-      setMediaStatus("vid-status-line", msg, false);
-      setVideoLoading(true, msg);
-    };
-    tickLabel();
-    const timerId = setInterval(() => {
-      elapsed += 1;
-      tickLabel();
-    }, 1000);
-
-    try {
-      let refDataUri = null;
-      if (useI2V) {
-        const imgObj = await resolveCurrentImageBase64();
-        if (imgObj && imgObj.b64) refDataUri = `data:${imgObj.mime};base64,${imgObj.b64}`;
-      }
-
-      let job;
-      if (state.localProxyAvailable) {
-        const headers = { "Content-Type": "application/json" };
-        if (gwKey) headers["X-Video-Key"] = gwKey;
-        const createResp = await fetch("/api/studio/video", {
-          method: "POST",
-          headers,
-          body: JSON.stringify({
-            provider: proxyProv,
-            prompt: promptText,
-            model: modelId,
-            aspect_ratio,
-            duration_seconds: duration,
-            resolution,
-            skill_preset: skillPreset,
-            reference_image_data_uri: refDataUri,
-            gateway_base_url: gwUrl || null
-          })
-        });
-        job = await createResp.json();
-        if (!createResp.ok || job.ok === false) throw new Error(job.error || `HTTP ${createResp.status}`);
-        let videoUrl = job.video_url || job.video_data_uri || "";
-        if (!videoUrl && job.poll_endpoint) {
-          for (let step = 1; step <= 30; step++) {
-            const pMsg = dict().vid.polling(String(job.task_id || "job").slice(0, 14), step);
-            setMediaStatus("vid-status-line", pMsg, false);
-            setVideoLoading(true, pMsg);
-            await new Promise((r) => setTimeout(r, 3500));
-            const pResp = await fetch("/api/studio/video/poll", {
-              method: "POST",
-              headers,
-              body: JSON.stringify({ poll_endpoint: job.poll_endpoint })
-            });
-            if (!pResp.ok) break;
-            job = await pResp.json();
-            videoUrl = job.video_url || "";
-            if (videoUrl || job.status === "failed" || job.status === "error") break;
-          }
-        }
-        if (!videoUrl) throw new Error(job.error || "Video generation did not return a playable URL.");
-        const caption = dict().vid.liveCaption(modelId, duration, resolution);
-        showVideoResult(videoUrl, caption, false);
-        setMediaStatus("vid-status-line", caption, false);
-        return;
-      }
-
-      const createBody = {
-        model: modelId,
-        prompt: promptText,
-        seconds: duration,
-        aspect_ratio,
-        resolution
-      };
-      if (prov === "muse") createBody.skill_preset = skillPreset;
-      if (refDataUri) createBody.image = refDataUri;
-
-      const endpoint = `${gwUrl}/v1/videos`;
-      const headers = { "Content-Type": "application/json", Authorization: `Bearer ${gwKey}` };
-      const createResp = await fetch(endpoint, { method: "POST", headers, body: JSON.stringify(createBody) });
-      if (!createResp.ok) {
-        const errTxt = await createResp.text();
-        throw new Error(`HTTP ${createResp.status}: ${errTxt.slice(0, 140)}`);
-      }
+    let job;
+    if (state.localProxyAvailable) {
+      const headers = { "Content-Type": "application/json" };
+      if (gwKey) headers["X-Video-Key"] = gwKey;
+      const createResp = await fetch("/api/studio/video", {
+        method: "POST",
+        headers,
+        body: JSON.stringify({
+          provider: proxyProv,
+          prompt: promptText,
+          model: modelId,
+          aspect_ratio,
+          duration_seconds: duration,
+          resolution,
+          skill_preset: skillPreset,
+          reference_image_data_uri: refDataUri,
+          gateway_base_url: gwUrl || null
+        })
+      });
       job = await createResp.json();
-      let videoUrl = job.url || job.video_url || job.output?.url || "";
-
-      if (!videoUrl && job.id) {
-        const pollBase = `${gwUrl}/v1/videos/${encodeURIComponent(job.id)}`;
+      if (!createResp.ok || job.ok === false) throw new Error(job.error || `HTTP ${createResp.status}`);
+      let videoUrl = job.video_url || job.video_data_uri || "";
+      if (!videoUrl && job.poll_endpoint) {
         for (let step = 1; step <= 30; step++) {
-          const pMsg = dict().vid.polling(job.id.slice(0, 14), step);
-          setMediaStatus("vid-status-line", pMsg, false);
-          setVideoLoading(true, pMsg);
+          if (onStatus) onStatus(dict().vid.polling(String(job.task_id || "job").slice(0, 10), step));
           await new Promise((r) => setTimeout(r, 3500));
-          const pResp = await fetch(pollBase, { headers });
+          const pResp = await fetch("/api/studio/video/poll", {
+            method: "POST",
+            headers,
+            body: JSON.stringify({ poll_endpoint: job.poll_endpoint })
+          });
           if (!pResp.ok) break;
           job = await pResp.json();
-          videoUrl = job.url || job.video_url || job.output?.url || "";
+          videoUrl = job.video_url || "";
           if (videoUrl || job.status === "failed" || job.status === "error") break;
         }
       }
+      if (!videoUrl) throw new Error(job.error || "Video generation did not return a playable URL.");
+      return { srcUrl: videoUrl, isObjectUrl: false, caption: dict().vid.liveCaption(modelId, duration, resolution) };
+    }
 
-      if (!videoUrl) throw new Error(job.error?.message || "Video generation did not return a playable URL.");
-      const caption = dict().vid.liveCaption(modelId, duration, resolution);
-      showVideoResult(videoUrl, caption, false);
-      setMediaStatus("vid-status-line", caption, false);
+    const createBody = {
+      model: modelId,
+      prompt: promptText,
+      seconds: duration,
+      aspect_ratio,
+      resolution
+    };
+    if (prov === "muse") createBody.skill_preset = skillPreset;
+    if (refDataUri) createBody.image = refDataUri;
+
+    const endpoint = `${gwUrl}/v1/videos`;
+    const headers = { "Content-Type": "application/json", Authorization: `Bearer ${gwKey}` };
+    const createResp = await fetch(endpoint, { method: "POST", headers, body: JSON.stringify(createBody) });
+    if (!createResp.ok) {
+      const errTxt = await createResp.text();
+      throw new Error(`HTTP ${createResp.status}: ${errTxt.slice(0, 140)}`);
+    }
+    job = await createResp.json();
+    let videoUrl = job.url || job.video_url || job.output?.url || "";
+
+    if (!videoUrl && job.id) {
+      const pollBase = `${gwUrl}/v1/videos/${encodeURIComponent(job.id)}`;
+      for (let step = 1; step <= 30; step++) {
+        if (onStatus) onStatus(dict().vid.polling(job.id.slice(0, 10), step));
+        await new Promise((r) => setTimeout(r, 3500));
+        const pResp = await fetch(pollBase, { headers });
+        if (!pResp.ok) break;
+        job = await pResp.json();
+        videoUrl = job.url || job.video_url || job.output?.url || "";
+        if (videoUrl || job.status === "failed" || job.status === "error") break;
+      }
+    }
+    if (!videoUrl) throw new Error(job.error?.message || "Video generation did not return a playable URL.");
+    return { srcUrl: videoUrl, isObjectUrl: false, caption: dict().vid.liveCaption(modelId, duration, resolution) };
+  }
+
+  async function generateSingleStoryboardClip(idx, { skipKeyCheck = false, quietGlobalStatus = false } = {}) {
+    const slot = state.videoStoryboard[idx];
+    if (!slot || slot.generating) return false;
+
+    const ta = document.querySelector(`[data-shot-prompt="${idx}"]`);
+    const promptText = String(ta ? ta.value : slot.prompt || "").trim();
+    if (!promptText) return false;
+    slot.prompt = promptText;
+
+    if (!skipKeyCheck && !validateVideoProviderCredentials()) return false;
+
+    const duration = Number(document.getElementById("vid-duration-select")?.value || 3);
+    const aspect_ratio = document.getElementById("vid-aspect-select")?.value || "9:16";
+    const resolution = document.getElementById("vid-res-select")?.value || "720p";
+    const useI2V = Boolean(document.getElementById("vid-use-image-ref")?.checked);
+
+    slot.generating = true;
+    slot.status = "loading";
+    slot.error = "";
+    slot.elapsedSec = 0;
+    slot.statusDetail = dict().vid.renderingShort(0);
+    updateStoryboardSlotProgressDOM(idx);
+
+    const timerId = setInterval(() => {
+      slot.elapsedSec += 1;
+      slot.statusDetail = dict().vid.renderingShort(slot.elapsedSec);
+      updateStoryboardSlotProgressDOM(idx);
+    }, 1000);
+
+    try {
+      const result = await requestVideoGeneration({
+        promptText,
+        duration,
+        aspect_ratio,
+        resolution,
+        useI2V,
+        onStatus: (msg) => {
+          slot.statusDetail = msg;
+          updateStoryboardSlotProgressDOM(idx);
+        }
+      });
+
+      if (slot.isObjectUrl && slot.videoUrl && slot.videoUrl !== result.srcUrl) {
+        try {
+          URL.revokeObjectURL(slot.videoUrl);
+        } catch (_) {}
+      }
+      slot.videoUrl = result.srcUrl;
+      slot.isObjectUrl = result.isObjectUrl;
+      slot.caption = result.caption;
+      slot.status = "ready";
+      slot.error = "";
+      if (!quietGlobalStatus) {
+        setMediaStatus("vid-status-line", `${formatShotRoleLabel(slot)} · ${result.caption}`, false);
+      }
+      return true;
+    } catch (err) {
+      slot.status = "error";
+      slot.error = String(err.message || err);
+      if (!quietGlobalStatus) {
+        setMediaStatus("vid-status-line", `${formatShotRoleLabel(slot)} ERROR: ${slot.error}`, true);
+      }
+      return false;
+    } finally {
+      clearInterval(timerId);
+      slot.generating = false;
+      slot.statusDetail = "";
+      renderVideoStoryboard();
+    }
+  }
+
+  async function generateAllStoryboardClips() {
+    if (state.videoBatchRunning) return;
+    if (!state.videoStoryboard.length) syncVideoPromptFromCampaign({ force: true });
+    if (!validateVideoProviderCredentials()) return;
+
+    const slots = state.videoStoryboard;
+    if (!slots.length) return;
+
+    // Render all ungenerated clips first; if all clips are already ready, regenerate the full storyboard
+    let targetIndices = slots.map((s, i) => (s.status !== "ready" || !s.videoUrl ? i : -1)).filter((i) => i >= 0);
+    if (!targetIndices.length) {
+      targetIndices = slots.map((_, i) => i);
+    }
+
+    state.videoBatchRunning = true;
+    state.videoBatchCancelled = false;
+    stopSequentialPlayback(false);
+    updateStoryboardToolbarUI();
+
+    const total = targetIndices.length;
+    let finished = 0;
+    let succeeded = 0;
+    let cursor = 0;
+    setMediaStatus("vid-status-line", dict().vid.batchProgress(0, total), false);
+
+    // Safe 2-way concurrency avoids burst rate limits while rendering 4–5 clips quickly
+    const worker = async () => {
+      while (!state.videoBatchCancelled) {
+        const nextPos = cursor++;
+        if (nextPos >= targetIndices.length) break;
+        const slotIdx = targetIndices[nextPos];
+        const ok = await generateSingleStoryboardClip(slotIdx, { skipKeyCheck: true, quietGlobalStatus: true });
+        finished += 1;
+        if (ok) succeeded += 1;
+        if (!state.videoBatchCancelled) {
+          setMediaStatus("vid-status-line", dict().vid.batchProgress(finished, total), false);
+        }
+      }
+    };
+
+    const concurrency = Math.min(2, targetIndices.length);
+    await Promise.all(Array.from({ length: concurrency }, () => worker()));
+
+    const wasCancelled = state.videoBatchCancelled;
+    state.videoBatchRunning = false;
+    state.videoBatchCancelled = false;
+    updateStoryboardToolbarUI();
+
+    const readyNow = slots.filter((s) => s.status === "ready" && s.videoUrl).length;
+    if (wasCancelled) {
+      setMediaStatus("vid-status-line", dict().vid.batchStopped(readyNow, slots.length), false);
+    } else {
+      setMediaStatus("vid-status-line", dict().vid.batchDone(readyNow, slots.length), succeeded === 0);
+    }
+  }
+
+  function stopStoryboardBatch() {
+    if (!state.videoBatchRunning) return;
+    state.videoBatchCancelled = true;
+    const readyNow = state.videoStoryboard.filter((s) => s.status === "ready" && s.videoUrl).length;
+    setMediaStatus("vid-status-line", dict().vid.batchStopped(readyNow, state.videoStoryboard.length), false);
+  }
+
+  async function draftSingleShotPromptWithAgent(idx) {
+    const slot = state.videoStoryboard[idx];
+    if (!slot) return;
+    const apiKey = getSessionGeminiKey();
+    if (!state.localProxyAvailable && !apiKey) {
+      setMediaStatus("vid-status-line", dict().img.needKey, true);
+      showNeedKeyAgentPrompt();
+      return;
+    }
+
+    const model = document.getElementById("gemini-model-select")?.value || "gemini-helium";
+    const label = formatShotRoleLabel(slot);
+    const btn = document.querySelector(`[data-shot-ai="${idx}"]`);
+    if (btn) btn.disabled = true;
+    setMediaStatus("vid-status-line", dict().vid.aiDraftOneStart(label, model), false);
+
+    try {
+      const prevCue = state.videoStoryboard[idx - 1]?.scriptLine || "Opening frame";
+      const nextCue = state.videoStoryboard[idx + 1]?.scriptLine || "Final end card";
+      const curPrompt = (document.querySelector(`[data-shot-prompt="${idx}"]`)?.value || slot.prompt || "").trim();
+      const steeringText = (document.getElementById("director-steering-input")?.value || "").trim();
+
+      const prompt = `You are Tertia Muse's Motion Director Agent refining ONE single shot in a ${state.videoStoryboard.length}-shot 9:16 vertical short film for Tertia (Michelin 1-Star plant-forward fine dining).
+Target shot: ${label} (${slot.timecode}) — Script beat: "${slot.scriptLine}"
+Previous shot beat: "${prevCue}"
+Next shot beat: "${nextCue}"
+Current shot prompt draft: "${curPrompt}"
+Director's custom brief: "${steeringText || "Warm candlelit editorial appetite appeal with real ASMR sound"}"
+
+Rewrite ONLY this single shot's English cinematic video + ASMR prompt so it flows seamlessly from the previous shot into the next shot (matching 2700K candlelit dark-emerald room, Leica 35mm documentary realism, natural film grain, concrete motion, zero CGI sheen).
+STRICT BRAND FIREWALL: Never use: ${BANNED_TERMS.join(", ")}.
+Return ONLY JSON: { "prompt": "Refined English video prompt for this single shot" }`;
+
+      const parsed = await callGeminiTextJson(model, prompt, apiKey);
+      const refined = sanitizeFirewallTerms(String(parsed?.prompt || "").trim());
+      if (!refined) throw new Error("Empty prompt returned.");
+
+      slot.prompt = refined;
+      slot.edited = true;
+      const ta = document.querySelector(`[data-shot-prompt="${idx}"]`);
+      if (ta) {
+        ta.value = refined;
+        pulsePromptInput(ta);
+      }
+      setMediaStatus("vid-status-line", dict().vid.aiDraftOneDone(label, model), false);
     } catch (err) {
       setMediaStatus("vid-status-line", `ERROR: ${err.message}`, true);
     } finally {
-      clearInterval(timerId);
-      setVideoLoading(false);
       if (btn) btn.disabled = false;
     }
   }
 
+  function highlightSequenceIndex(activeIdx) {
+    state.videoSeqActiveIdx = activeIdx;
+    document.querySelectorAll("#vid-storyboard-grid [data-shot-card]").forEach((card) => {
+      card.classList.toggle("is-seq-playing", Number(card.dataset.shotCard) === activeIdx);
+    });
+    document.querySelectorAll("#vid-continuity-rail [data-rail-idx]").forEach((seg) => {
+      seg.classList.toggle("is-active", Number(seg.dataset.railIdx) === activeIdx);
+    });
+  }
+
+  function stopSequentialPlayback(showNotice = false) {
+    state.videoSeqPlaying = false;
+    highlightSequenceIndex(-1);
+    document.querySelectorAll("#vid-storyboard-grid video[data-slot-video]").forEach((v) => {
+      v.onended = null;
+      try {
+        v.pause();
+      } catch (_) {}
+    });
+    updateStoryboardToolbarUI();
+    if (showNotice) {
+      setMediaStatus("vid-status-line", dict().vid.seqFinished, false);
+    }
+  }
+
+  function playSequenceFrom(startIdx = 0) {
+    const slots = state.videoStoryboard || [];
+    const readyIndices = slots.map((s, i) => (s.status === "ready" && s.videoUrl ? i : -1)).filter((i) => i >= 0);
+    if (!readyIndices.length) {
+      setMediaStatus("vid-status-line", dict().vid.noReadyToPlay, true);
+      return;
+    }
+
+    stopSequentialPlayback(false);
+    const startPos = readyIndices.findIndex((i) => i >= startIdx);
+    let queuePos = startPos >= 0 ? startPos : 0;
+    state.videoSeqPlaying = true;
+    updateStoryboardToolbarUI();
+
+    const stepNext = () => {
+      if (!state.videoSeqPlaying) return;
+      if (queuePos >= readyIndices.length) {
+        stopSequentialPlayback(true);
+        return;
+      }
+      const idx = readyIndices[queuePos];
+      const slot = slots[idx];
+      const vidEl = document.querySelector(`video[data-slot-video="${idx}"]`);
+      if (!vidEl) {
+        queuePos += 1;
+        stepNext();
+        return;
+      }
+
+      // Pause all other clips cleanly
+      document.querySelectorAll("#vid-storyboard-grid video[data-slot-video]").forEach((v) => {
+        if (v !== vidEl) {
+          v.onended = null;
+          try {
+            v.pause();
+            v.currentTime = 0;
+          } catch (_) {}
+        }
+      });
+
+      highlightSequenceIndex(idx);
+      setMediaStatus("vid-status-line", dict().vid.seqPlaying(formatShotRoleLabel(slot), queuePos + 1, readyIndices.length), false);
+
+      try {
+        vidEl.currentTime = 0;
+      } catch (_) {}
+      vidEl.onended = () => {
+        vidEl.onended = null;
+        queuePos += 1;
+        stepNext();
+      };
+      const playPromise = vidEl.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {
+          // If autoplay with audio is blocked by browser policy, retry muted gracefully
+          vidEl.muted = true;
+          vidEl.play().catch(() => {
+            queuePos += 1;
+            stepNext();
+          });
+        });
+      }
+    };
+
+    stepNext();
+  }
+
+  function toggleSequentialPlayback() {
+    if (state.videoSeqPlaying) {
+      stopSequentialPlayback(false);
+    } else {
+      playSequenceFrom(0);
+    }
+  }
+
   function loadSampleVideoProof() {
+    if (!state.videoStoryboard.length) syncVideoPromptFromCampaign({ force: true });
     const src = window.__TERTIA_SAMPLE_VIDEO__ || DEFAULT_SAMPLE_VIDEO;
-    showVideoResult(src, dict().vid.sampleCaption, false);
-    setMediaStatus("vid-status-line", dict().vid.sampleCaption, false);
+    state.videoStoryboard.forEach((slot) => {
+      if (slot.isObjectUrl && slot.videoUrl) {
+        try {
+          URL.revokeObjectURL(slot.videoUrl);
+        } catch (_) {}
+      }
+      slot.videoUrl = src;
+      slot.isObjectUrl = false;
+      slot.status = "ready";
+      slot.error = "";
+      slot.caption = dict().vid.sampleCaption;
+    });
+    renderVideoStoryboard();
+    setMediaStatus("vid-status-line", dict().vid.sampleLoaded(state.videoStoryboard.length), false);
   }
 
   /* --------------------------------------------------------------------------
@@ -5298,7 +5959,7 @@ Return ONLY JSON: { "concept": "1-sentence rationale in ${isZh ? "Simplified Chi
     document.getElementById("btn-edit-image")?.addEventListener("click", () => generatePhotorealisticImage(true));
     document.getElementById("btn-load-sample-photo")?.addEventListener("click", loadSamplePhotoProof);
 
-    // Opt-In Video Studio Events (Defaults OFF!)
+    // Opt-In Multi-Shot Video Studio Events (Defaults OFF!)
     document.getElementById("toggle-video-studio")?.addEventListener("click", () => {
       setVideoStudioEnabled(!state.videoStudioEnabled);
       if (state.videoStudioEnabled) syncAllKeyInputs();
@@ -5309,18 +5970,66 @@ Return ONLY JSON: { "concept": "1-sentence rationale in ${isZh ? "Simplified Chi
         updateVideoProviderUI();
       });
     });
-    document.getElementById("vid-prompt-input")?.addEventListener("input", () => {
-      state.videoPromptEdited = true;
+    document.getElementById("vid-aspect-select")?.addEventListener("change", () => {
+      if (state.videoStoryboard.length) renderVideoStoryboard();
     });
+    document.getElementById("btn-generate-all-shots")?.addEventListener("click", generateAllStoryboardClips);
+    document.getElementById("btn-stop-all-shots")?.addEventListener("click", stopStoryboardBatch);
+    document.getElementById("btn-play-sequence")?.addEventListener("click", toggleSequentialPlayback);
     document.getElementById("btn-ai-draft-vid-prompt")?.addEventListener("click", () => {
       draftMediaPromptWithAgent("video");
     });
     document.getElementById("btn-sync-vid-prompt")?.addEventListener("click", () => {
-      syncVideoPromptFromCampaign();
-      pulsePromptInput(document.getElementById("vid-prompt-input"));
+      syncVideoPromptFromCampaign({ force: true });
+      document.querySelectorAll("#vid-storyboard-grid .sb-prompt-textarea").forEach((el) => pulsePromptInput(el));
     });
-    document.getElementById("btn-generate-video")?.addEventListener("click", generateMotionVideo);
     document.getElementById("btn-load-sample-video")?.addEventListener("click", loadSampleVideoProof);
+
+    // Delegated per-shot prompt editing, single-shot generate, single-shot AI tune, and reset
+    const sbGrid = document.getElementById("vid-storyboard-grid");
+    sbGrid?.addEventListener("input", (evt) => {
+      const ta = evt.target.closest("[data-shot-prompt]");
+      if (!ta) return;
+      const idx = Number(ta.dataset.shotPrompt);
+      const slot = state.videoStoryboard[idx];
+      if (!slot) return;
+      slot.prompt = ta.value;
+      slot.edited = true;
+      state.videoPromptEdited = true;
+    });
+    sbGrid?.addEventListener("click", (evt) => {
+      const genBtn = evt.target.closest("[data-shot-gen]");
+      if (genBtn) {
+        generateSingleStoryboardClip(Number(genBtn.dataset.shotGen));
+        return;
+      }
+      const aiBtn = evt.target.closest("[data-shot-ai]");
+      if (aiBtn) {
+        draftSingleShotPromptWithAgent(Number(aiBtn.dataset.shotAi));
+        return;
+      }
+      const resetBtn = evt.target.closest("[data-shot-reset]");
+      if (resetBtn) {
+        const idx = Number(resetBtn.dataset.shotReset);
+        const slot = state.videoStoryboard[idx];
+        if (!slot) return;
+        slot.prompt = slot.defaultPrompt;
+        slot.edited = false;
+        const ta = document.querySelector(`[data-shot-prompt="${idx}"]`);
+        if (ta) {
+          ta.value = slot.defaultPrompt;
+          pulsePromptInput(ta);
+        }
+        state.videoPromptEdited = state.videoStoryboard.some((s) => s.edited);
+      }
+    });
+
+    // Click any segment in continuity rail to jump playback from that shot
+    document.getElementById("vid-continuity-rail")?.addEventListener("click", (evt) => {
+      const segBtn = evt.target.closest("[data-rail-idx]");
+      if (!segBtn) return;
+      playSequenceFrom(Number(segBtn.dataset.railIdx));
+    });
   }
 
   // Expose lightweight verification hook for automated firewall/state checks
@@ -5329,7 +6038,10 @@ Return ONLY JSON: { "concept": "1-sentence rationale in ${isZh ? "Simplified Chi
     topicTags: TOPIC_TAGS,
     bannedTerms: BANNED_TERMS,
     scanBrandFirewall,
-    buildOfflineStrategy
+    buildOfflineStrategy,
+    extractScriptSegments,
+    syncVideoPromptFromCampaign,
+    renderStrategySheet
   };
 
   document.addEventListener("DOMContentLoaded", () => {
