@@ -1,143 +1,132 @@
-# Tertia Muse — 3.5 Min Ultra-Simple Presentation Script (9 步实操流 · 极简口语版)
+# Tertia Muse — 3.5 Min Ultra-Simple Presentation Script (日常口语 · 带观众同屏逛网页版)
 
-> **目标时长 / Target Time**：**3 分 30 秒（3.5 min）**（英文连同 Step 标题共 **478 词**，轻松语速刚好 3.5 分钟，在 5 分钟上限内留出 **1 分 30 秒** 课堂讨论）
-> **演示网址 / Live Links**：品牌主站 `https://tertia-dining.github.io/` ⇄ AI 看板 `https://tertia-dining.github.io/agent/`
-> **结构说明 / Flow**：严格按「1 抓多平台帖子 → 2 打标分析 → 3 首页选时间看舆论重点 → 4 看具体评论原文 → 5 按 Tag 筛选 → 6 自动生成社媒文案 → 7 加自己想法微调 → 8 配图建议与短视频脚本 → 9 AI 生图/生视频低成本打造矩阵号、制造声量」9 步顺着讲，用词最简单、短句好背、不看稿也能直接说。
+> **目标时长 / Target Time**：**3 分 20 秒 – 3 分 30 秒**（英文约 **430 词**，全是日常短句，无长难句，边点网页边聊天式分享）
+> **现场互动网址 / Live Link**：`https://tertia-dining.github.io/agent/`
 
 ---
 
-## 开场 Intro（0:00 – 0:15 · 15s）
+## 1. 自我介绍 + 一句话概括 + 邀大家一起打开（0:00 – 0:20 · 20s）
 
 **English**
 Hi everyone! I'm Mianhua Wei, student ID 0005927.
-I built an AI marketing agent for my midterm brand, **Tertia**, live at **tertia-dining.github.io/agent/**.
-Let me walk you through how it works in 9 quick steps.
+I built an AI marketing agent for my brand, **Tertia**. It listens to real posts online and turns them into social media content.
+Feel free to open the link on the screen — **tertia-dining.github.io/agent/** — and try it with me!
 
 **中文**
 大家好！我是魏绵华，学号 0005927。
-我给期中品牌 **Tertia** 做了一个 AI 营销 Agent，已上线在 **tertia-dining.github.io/agent/**。
-下面我用 9 个简单步骤，带大家快速走一遍。
+我给自己的品牌 **Tertia** 做了一个 AI 营销 Agent，它能听取网上的真实讨论，并帮我们产出社媒内容。
+欢迎大家直接打开屏幕上的网址 **tertia-dining.github.io/agent/**，跟我一起边看边试！
 
 ---
 
-## Step 1 & 2 · 抓多平台帖子 → 打标与分析核查（0:15 – 0:50 · 35s）
+## 2. 首页宏观概览 → 比例趋势 → 点进看帖子（0:20 – 0:50 · 30s）
+
+*(停留在 `I. Overview / 总览` 首页，顺手往下拉一下)*
 
 **English**
-**Step 1: Collect real posts.**
-First, we collected **1,849 real public posts** across Lemmy, Hacker News, Mastodon, and food news, with all usernames hidden.
-
-**Step 2: Tag and analyze the data.**
-Next, our AI reads every post and adds **10 clear tags** — like fake meat, high price, bland taste, and date night.
-We also checked the AI's work: we used the middle number so **76 viral posts** don't mess up the average, **98%** of AI quotes matched the real posts word for word, and we checked 30 posts by hand.
+Let's look at the home page first.
+It shows the big picture: how many posts we got in a time range, and what people are talking about.
+If you scroll down, you can see the share of each topic and how the trend changes over time.
+Want to see what people actually wrote? Just click in.
 
 **中文**
-**第 1 步：抓取多平台真实帖子。**
-我们从 Lemmy、Hacker News、Mastodon 和美食资讯抓了 **1,849 条**公开帖子，并隐藏了所有用户名保护隐私。
-
-**第 2 步：打上标签并分析核查。**
-接着 AI 读完每条帖子，打上 **10 个清晰标签**（如假肉、价格贵、味道淡、约会等）。
-我们也核查了 AI 的结果：用中位数避免 **76 条**爆款拉偏均值，**98%** 的引用和原文一字不差，还人工抽查了 30 条帖子。
+我们先看首页。
+首页主要展示宏观数据：在某个时间段里有多少条帖子，大家都在聊些什么。
+往下拉，可以看到各种话题分别占了多少比例、趋势是怎么变化的。
+如果想看大家具体发了什么，直接点进去就行。
 
 ---
 
-## Step 3, 4 & 5 · 看板选时间看重点 → 看原话 → 按 Tag 筛选（0:50 – 1:30 · 40s）
+## 3. 详情筛选 + 每日自动抓取 + 脱敏与三道核查（0:50 – 1:45 · 55s）
 
-*(此时切到浏览器 `https://tertia-dining.github.io/agent/` 边点边讲)*
+*(点进 `II. Posts / 详情`，顺手点一两个 Tag 或时间筛选)*
 
 **English**
-**Step 3: Pick a time range on the home page.**
-On the **Overview** tab, I switch between 30 days, 90 days, or all year to see what diners talk about most — mainly fake meat and high price.
-
-**Step 4: Read the real comments.**
-I click **Posts** to read the exact words people wrote, along with their likes and mood.
-
-**Step 5: Filter by tags.**
-I can also pick any tags — like **Price** and **Date Night** — and see just those exact voices in one second.
+Now we're on the **Posts** page. There are lots of filters here, so you can pick the time, platform, or tags you want.
+Right now, we have **1,869 posts** from this whole year. Every day, the agent automatically grabs new posts, tags them, and syncs them to this dashboard.
+We hid all usernames for privacy, and we added three checks to keep the data reliable.
+First, we check AI quotes word for word against the real posts. **98%** match, so there's no AI making things up.
+Second, we compare the middle number with the average to catch viral outliers. That way, a few viral posts won't mislead us.
+And third, we also check random posts by hand to be extra sure.
 
 **中文**
-*（切到浏览器看板边点边演示）*
-
-**第 3 步：在首页选时间区间，看舆论重点。**
-在「总览」页，可以切换近 30 天、近 90 天或全年，一眼看到食客最常聊的重点——主要是假肉疲劳和价格贵。
-
-**第 4 步：进一步看具体评论原文。**
-点进「详情」页，就能直接看到真实食客的原话、点赞数和情绪正负。
-
-**第 5 步：通过 Tag 筛选。**
-还可以自由勾选标签，比如「价格 + 约会」，一秒筛出这批人的真实评论。
+点进来就是「详情」页，里面有很多筛选项，你可以按时间、平台或标签挑自己想看的内容。
+目前我们收录了今年一整年的 **1,869 条**帖子。而且每天这个 Agent 都会自动去抓新帖、打标签，再同步到这个看板上。
+所有数据我们都做了脱敏，还加了三道验证保证数据可靠：
+第一，用逐字核对查 AI 引用的原话，**98%** 一字不差，防止 AI 幻觉；
+第二，对比中位数和平均数，筛出爆款离群值，不让几条超级爆款带偏整体结论；
+第三，再加上随机人工抽验，做进一步把关。
 
 ---
 
-## Step 6 & 7 · 自动生成社媒文案 → 加入自己想法微调（1:30 – 2:15 · 45s）
+## 4. AI 洞察 + 自动写各平台文案 + 自主微调（1:45 – 2:20 · 35s）
 
-*(点击看板 `III. Studio / 策略`，同屏演示)*
+*(切到 `III. Studio / 策略`，展示左栏输入想法微调 + 右栏三平台文案)*
 
 **English**
-**Step 6: Auto-write social media copy.**
-Now I click **Studio**. Based on those comments, the AI writes ready-to-post copy for **Instagram Reels, RED, and Threads**.
-Our prompt also blocks **20 banned words** — like "#vegan" or "fake meat" — with zero mistakes, so our brand stays clean.
-
-**Step 7: Add my own ideas to tweak it.**
-What if I'm not happy with the draft? Right on the left side, I type my own idea — like *"show we are good value"* — pick a free or paid Gemini model, click **Refine**, and the AI rewrites all three platforms live.
+Once we have the data, let's open **Studio**.
+Here, the AI gives us key insights. You can write your own posts from these, or let the agent do it.
+It writes ready-to-post copy for Instagram, RED, and Threads.
+Want to change the style? Just type your own idea on the left, and it updates right away.
 
 **中文**
-*（点进看板「策略」页同屏演示）*
-
-**第 6 步：根据聆听结果，自动生成社媒文案。**
-切到「策略」页，AI 会根据刚筛出的评论，自动写出 **IG Reels、小红书、Threads** 三平台成品文案。提示词里还锁了 **20 个品牌禁用词**（像 `#vegan`、假肉），0 违规，保证品牌调性统一。
-
-**第 7 步：不满意就加自己的想法微调。**
-不满意初稿怎么办？直接在同屏左侧输入自己的想法——比如「强调我们性价比高」，选一个免费或付费 Gemini 模型点「微调文案」，右边当场重写全部平台。
+有了这些数据后，我们点进「策略」页。
+AI 会给出对应的洞察，你可以照着自己写，也可以直接让 Agent 产出。
+它会自动生成 IG、小红书、Threads 等各个平台的文案；想改风格的话，在左侧输入你的想法就能立刻微调。
 
 ---
 
-## Step 8 & 9 · 配图建议与短视频脚本 → AI 生图/视频低成本造矩阵号（2:15 – 3:05 · 50s）
+## 5. 图文平台：拍摄指南 / 布光图 / AI 生图（2:20 – 2:40 · 20s）
 
-*(向下滑动展示实拍布光图 + Agent 视觉提示词交接 + Banana / Omni 开关)*
+*(往下划到「视觉工坊 · Banana」，展示拍摄布光图 & AI 生图开关)*
 
 **English**
-**Step 8: Photo guide and short video scripts.**
-It doesn't stop at text. It also gives a **4-photo plan**, a **15-second video script**, and a free **lighting and camera guide** so our team can shoot right away.
-
-**Step 9: Make AI photos and videos for a low-cost matrix.**
-Even better, the AI turns those comments and my idea into photo and video prompts.
-With one click, I send them to **Banana** for realistic food photos, or **Omni** for short videos with real sound.
-Both switches stay **OFF** by default to save money. When turned on, one person can make posts, photos, and videos at very low cost — making it easy to run multiple accounts as a social matrix and grow buzz fast.
+It doesn't stop at text.
+For photo platforms, it gives a shooting guide and a free lighting and set layout.
+You can even turn on the AI switch to make realistic photos directly.
 
 **中文**
-*（下划展示分镜、实拍布光图和 Banana / Omni 开关）*
-
-**第 8 步：给出配图拍摄建议和短视频脚本。**
-它不止写文字，还会给**四图配图方案、15 秒短视频脚本**，以及免费的**实拍布光与机位图**，团队照着就能拍。
-
-**第 9 步：生成 AI 图片和 AI 视频，低成本打造矩阵号、制造声量。**
-更进一步，AI 会结合筛选留言和我的想法，自动写好图片和视频 Prompt，一键递给 **Banana** 生成写实美食图，或递给 **Omni** 生成带真实音效的短视频。两个开关默认关闭省费用；打开后一个人就能极低成本批量产图文和视频，轻松跑起矩阵号，快速放大社交声量。
+除了文字，针对图文平台，它还会给出拍摄指南和免费的布景布光图；你甚至可以打开开关，直接让 AI 生成写实配图。
 
 ---
 
-## 结尾 + 讨论（3:05 – 3:30 · 25s）
+## 6. 视频平台：分镜脚本 → 自动拆分生视频 + 同屏检验（2:40 – 3:05 · 25s）
+
+*(往下划到「视频工坊 · Omni」，拨开开关展示自动展开的 5 个分镜栏位)*
 
 **English**
-My main takeaway is simple:
-**AI makes content so fast and cheap that one person can run a whole social matrix — while simple human checks keep the brand real.**
+For video platforms, it writes a shot-by-shot script.
+When you open the Video Studio, it reads the script and splits it into matching video slots automatically.
+You can tweak each prompt and make one clip, or all of them at once.
+Then play them together on one screen to check if they flow smoothly.
+
+**中文**
+对于视频平台，它会自动写好分镜脚本。
+打开视频工坊后，它会自动识别脚本分了几块、展开对应数量的视频栏位。你可以微调每镜的 Prompt，单镜生成或一键全生成；再在同一屏里连播，检查画面是不是流畅连贯。
+
+---
+
+## 7. 总结 + 创业小团队矩阵化价值 + 互动结尾（3:05 – 3:30 · 25s）
+
+**English**
+Overall, this agent makes social media marketing faster and cheaper for **Tertia**.
+More importantly, small startup teams can run a social media matrix too. Big companies shouldn't be the only ones controlling social media.
 All APA 7th references are on the last slide.
-Thank you everyone! Any questions?
+Thanks everyone! Feel free to try the site, and let me know if you have any questions.
 
 **中文**
-我最大的收获很简单：
-**AI 把内容成本降到极低，让一个人也能跑起品牌矩阵号；而简单的人工把关，让品牌始终保持真实。**
-最后一页附了完整的 APA 第七版参考文献。谢谢大家，欢迎提问交流！
+总的来说，这个 Agent 让 **Tertia** 在新媒体运营上更高效、成本更低。
+更重要的是，它让小型创业团队也能低成本实现矩阵化营销，不再让预算庞大的大公司矩阵号垄断社交媒体。
+最后一页附了 APA 第七版参考文献。谢谢大家，欢迎大家上手试试，有问题随时问我！
 
 ---
 
-## 脱稿小抄（9 个关键词，看一眼就能顺到底）
+## 上台小抄（7 步顺口溜，看一眼就能脱稿）
 
-1. **Collect** — 1,849 real posts (4 platforms, no usernames)
-2. **Tag & Check** — 10 tags; middle number (76 viral posts), 98% quote match, 30 hand-checked
-3. **Time Range** — Overview: 30d / 90d / all year → fake meat & high price
-4. **Real Comments** — Posts tab: exact diner words, likes, mood
-5. **Tag Filter** — Pick Price + Date Night → instant slice
-6. **Auto Copy** — Studio: IG Reels, RED, Threads (20 banned words, 0 mistakes)
-7. **Tweak Live** — Left panel: type my idea → pick free/paid Gemini → Refine
-8. **Shoot Guide** — 4-photo plan + 15s script + free lighting diagram
-9. **AI Photo & Video Matrix** — One-click Banana + Omni (OFF by default) → low-cost multi-account buzz
+1. **Intro + Link** — Mianhua Wei (0005927) · Tertia AI agent · open `tertia-dining.github.io/agent/` together
+2. **Home Page** — big picture (count + topics) → scroll down (share + trend) → click in
+3. **Posts + Data Checks** — filters · 1,869 posts all year · auto-sync daily · no usernames · 3 checks (98% word-for-word, median vs average for viral outliers, random human check)
+4. **Studio Copy** — AI insights → auto copy (IG / RED / Threads) → type own idea to tweak
+5. **Photo Platforms** — shooting guide · free lighting layout · optional AI realistic photo
+6. **Video Platforms** — shot script → auto-split video slots → tweak each prompt · 1 clip or all · play on one screen
+7. **Takeaway** — faster & cheaper for Tertia · small teams can run a social matrix too · APA 7th · Q&A
