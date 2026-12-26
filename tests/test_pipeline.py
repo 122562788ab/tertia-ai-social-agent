@@ -198,6 +198,66 @@ class TestTertiaMusePipeline(unittest.TestCase):
             self.assertEqual(ts[0]["date"], "2026-12-20")
             self.assertEqual(ts[0]["fake_meat"], 1)
 
+    def test_export_pending_and_import_external_tags(self) -> None:
+        import json
+        from agent.corpus_store import CorpusStore
+        from agent.run_pipeline import export_pending_posts, import_external_tags
+
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            store = CorpusStore(td_path / "archive")
+            store.upsert_raw_posts(
+                [
+                    {
+                        "post_id": "lemmy_999",
+                        "source": "lemmy",
+                        "query_or_channel": "food",
+                        "author_anon": "l_01",
+                        "created_at": "2026-12-26T00:10:00Z",
+                        "text": "Paying $190 for bland lettuce and fake chicken feels like a rip-off on date night.",
+                        "likes": 12,
+                        "replies": 3,
+                        "reposts": 0,
+                        "engagement_total": 15,
+                        "permalink": "",
+                    }
+                ],
+                ingest_mode="daily_incremental",
+            )
+            pending_file = td_path / "pending.json"
+            exported = export_pending_posts(store, pending_file, source_telemetry=[{"source": "lemmy", "status": "ok"}])
+            self.assertEqual(exported["pending_count"], 1)
+            self.assertEqual(exported["posts"][0]["post_id"], "lemmy_999")
+
+            tags_file = td_path / "tags.json"
+            tags_file.write_text(
+                json.dumps(
+                    {
+                        "results": [
+                            {
+                                "post_id": "lemmy_999",
+                                "sentiment": "NEGATIVE",
+                                "pain_point_tag": "PRICE_VALUE_CONCERN",
+                                "topic_tags": ["PRICE_VALUE", "MOCK_MEAT", "DATE_SOCIAL_FIT", "BLAND_FLAVOR", "INVALID_TAG"],
+                                "is_sarcasm": False,
+                                "evidence_quote": "Paying $190 for bland lettuce and fake chicken",
+                                "confidence": 0.96,
+                            }
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+            updated, telemetry = import_external_tags(store, tags_file)
+            self.assertEqual(updated, 1)
+            self.assertEqual(telemetry["provider"], "antigravity")
+            self.assertEqual(len(store.get_pending()), 0)
+            rec = store.get_analyzed()[0]
+            self.assertEqual(rec["sentiment"], "negative")
+            self.assertEqual(rec["topic_tags"], ["PRICE_VALUE", "MOCK_MEAT", "DATE_SOCIAL_FIT"])
+            self.assertTrue(rec["evidence_grounded"])
+            self.assertEqual(rec["analyzed_by_provider"], "antigravity")
+
 
 if __name__ == "__main__":
     unittest.main()

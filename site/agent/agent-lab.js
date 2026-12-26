@@ -24,6 +24,9 @@
 
   const EXPLORER_URL = "../data/corpus-explorer.json";
   const REPORT_URL = "../data/latest-report.json";
+  const REMOTE_DATA_BASE = "https://122562788ab.github.io/tertia-ai-social-agent/data";
+  const REMOTE_EXPLORER_URL = `${REMOTE_DATA_BASE}/corpus-explorer.json`;
+  const REMOTE_REPORT_URL = `${REMOTE_DATA_BASE}/latest-report.json`;
   const DEFAULT_SAMPLE_PHOTO = "../assets/studio/sample_nano_banana_3_maitake.jpg";
   const DEFAULT_SAMPLE_VIDEO = "../assets/studio/sample_omni_12_maitake.mp4";
   const PAGE_SIZE = 12;
@@ -1944,13 +1947,17 @@
   /* --------------------------------------------------------------------------
    * Data Ingestion, Proxy Detection & Normalization
    * -------------------------------------------------------------------------- */
-  async function fetchJsonSafe(url) {
+  async function fetchJsonSafe(url, timeoutMs = 8000) {
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
     try {
-      const resp = await fetch(url, { cache: "no-store" });
+      const resp = await fetch(url, { cache: "no-store", signal: ctrl ? ctrl.signal : undefined });
       if (!resp.ok) return null;
       return await resp.json();
     } catch (_) {
       return null;
+    } finally {
+      if (timer) clearTimeout(timer);
     }
   }
 
@@ -1999,24 +2006,73 @@
     };
   }
 
-  async function loadAllData() {
+  async function loadAllData(evtOrForce) {
+    const isManualRefresh = Boolean(evtOrForce);
     const btn = document.getElementById("btn-refresh-data");
     if (btn) btn.textContent = dict().nav.syncing;
 
-    let explorerData = window.__TERTIA_INLINE_EXPLORER__ || null;
-    let reportData = window.__TERTIA_INLINE_REPORT__ || null;
+    const inlineExplorer = window.__TERTIA_INLINE_EXPLORER__ || null;
+    const inlineReport = window.__TERTIA_INLINE_REPORT__ || null;
+    const hasInline = Boolean(inlineExplorer || inlineReport);
 
-    if (!explorerData || !reportData) {
-      const [fExp, fRep] = await Promise.all([
-        explorerData ? Promise.resolve(explorerData) : fetchJsonSafe(EXPLORER_URL),
-        reportData ? Promise.resolve(reportData) : fetchJsonSafe(REPORT_URL)
-      ]);
-      explorerData = fExp;
-      reportData = fRep;
+    // 1. Instant 0ms first paint from embedded snapshot when running as a standalone file
+    if (hasInline && !state.records.length) {
+      hydrateWorkspace(inlineExplorer, inlineReport);
+    }
+
+    let explorerData = inlineExplorer;
+    let reportData = inlineReport;
+    let liveSynced = false;
+
+    // 2. On HTTP/HTTPS, always sync fresh daily JSON (local ../data/ or CORS live feed)
+    if (window.location.protocol !== "file:") {
+      const bust = `?v=${Date.now()}`;
+      let fExp = null;
+      let fRep = null;
+
+      if (hasInline) {
+        // Standalone deployment (e.g. tertia-dining.github.io/agent/) pulls daily Antigravity-tagged JSON via CORS
+        [fExp, fRep] = await Promise.all([
+          fetchJsonSafe(`${REMOTE_EXPLORER_URL}${bust}`),
+          fetchJsonSafe(`${REMOTE_REPORT_URL}${bust}`)
+        ]);
+      } else {
+        [fExp, fRep] = await Promise.all([
+          fetchJsonSafe(`${EXPLORER_URL}${bust}`),
+          fetchJsonSafe(`${REPORT_URL}${bust}`)
+        ]);
+        if (!fExp && !fRep) {
+          [fExp, fRep] = await Promise.all([
+            fetchJsonSafe(`${REMOTE_EXPLORER_URL}${bust}`),
+            fetchJsonSafe(`${REMOTE_REPORT_URL}${bust}`)
+          ]);
+        }
+      }
+
+      if (fExp || fRep) {
+        const inlineCount = inlineExplorer?.records?.length || 0;
+        const liveCount = fExp?.records?.length || 0;
+        const inlineGen = inlineReport?.generated_at_utc || "";
+        const liveGen = fRep?.generated_at_utc || "";
+        const isFresher =
+          !hasInline ||
+          isManualRefresh ||
+          liveCount !== inlineCount ||
+          (liveGen && liveGen !== inlineGen);
+
+        if (fExp) explorerData = fExp;
+        if (fRep) reportData = fRep;
+        liveSynced = true;
+        window.__TERTIA_LIVE_SYNCED_AT__ = liveGen || new Date().toISOString();
+
+        if (isFresher) {
+          hydrateWorkspace(explorerData, reportData);
+        }
+      }
     }
 
     if (btn) {
-      btn.textContent = explorerData || reportData ? dict().nav.synced : dict().nav.refresh;
+      btn.textContent = liveSynced || explorerData || reportData ? dict().nav.synced : dict().nav.refresh;
       setTimeout(() => {
         if (btn) btn.textContent = dict().nav.refresh;
       }, 1500);
@@ -2027,7 +2083,9 @@
       return;
     }
 
-    hydrateWorkspace(explorerData, reportData);
+    if (!state.records.length) {
+      hydrateWorkspace(explorerData, reportData);
+    }
   }
 
   function showFallbackNotice() {
@@ -2075,7 +2133,7 @@
       eIn.max = state.maxDate;
     }
 
-    applyDatePreset("30d", false);
+    applyDatePreset(state.datePreset || "30d", false);
     recomputeAndRender(true);
     renderConfirmationArchive();
   }

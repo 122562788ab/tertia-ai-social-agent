@@ -2,28 +2,35 @@ name: Tertia Muse — Daily Social Listening & Marketing Agent
 
 on:
   schedule:
-    # Runs daily at 01:00 UTC (09:00 CST / 12:00 AEDT)
-    - cron: "0 1 * * *"
+    # Runs daily at 00:17 UTC (08:17 CST / 11:17 AEDT) — off-peak minute, 28 min before Antigravity daily tagger
+    - cron: "17 0 * * *"
   workflow_dispatch:
     inputs:
+      pipeline_mode:
+        description: "Execution mode: scrape_only (handoff to Antigravity daily tagger, $0 API cost) or full_llm"
+        type: choice
+        options:
+          - scrape_only
+          - full_llm
+        default: "scrape_only"
       analyst_provider:
-        description: "Stage 1 Analyst Provider (gemini / openai / openai_compatible / anthropic)"
+        description: "Stage 1 Analyst Provider (only used in full_llm mode)"
         required: false
         default: "gemini"
       analyst_model:
-        description: "Stage 1 Analyst Model ID"
+        description: "Stage 1 Analyst Model ID (only used in full_llm mode)"
         required: false
         default: "gemini-4-hydrogen"
       creative_provider:
-        description: "Stage 2 Creative Provider (gemini / openai / openai_compatible / anthropic)"
+        description: "Stage 2 Creative Provider (only used in full_llm mode)"
         required: false
         default: "gemini"
       creative_model:
-        description: "Stage 2 Creative Model ID (e.g. gemini-4-hydrogen or gemini-4-neon)"
+        description: "Stage 2 Creative Model ID (only used in full_llm mode)"
         required: false
         default: "gemini-4-hydrogen"
       compare_prompts:
-        description: "Also run Prompt v1 baseline comparison for Analytical Confirmation"
+        description: "Also run Prompt v1 baseline comparison (only used in full_llm mode)"
         type: boolean
         default: false
 
@@ -45,8 +52,9 @@ jobs:
       - name: Run unit tests before live run
         run: python3 -m unittest discover -s tests -v
 
-      - name: Execute Tertia Muse closed-loop pipeline
+      - name: Execute Tertia Muse daily ingestion (handoff to Antigravity or full LLM)
         env:
+          PIPELINE_MODE: ${{ inputs.pipeline_mode || 'scrape_only' }}
           ANALYST_PROVIDER: ${{ inputs.analyst_provider || vars.ANALYST_PROVIDER || 'gemini' }}
           ANALYST_MODEL: ${{ inputs.analyst_model || vars.ANALYST_MODEL || 'gemini-4-hydrogen' }}
           CREATIVE_PROVIDER: ${{ inputs.creative_provider || vars.CREATIVE_PROVIDER || 'gemini' }}
@@ -60,22 +68,30 @@ jobs:
           BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
           REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
           REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
-          TERTIA_SITE_DOMAIN: ${{ vars.TERTIA_SITE_DOMAIN || 'https://tertia-dining.example.com' }}
+          TERTIA_SITE_DOMAIN: ${{ vars.TERTIA_SITE_DOMAIN || 'https://tertia-dining.github.io' }}
         run: |
-          ARGS="--mode daily"
-          if [ "${{ inputs.compare_prompts }}" = "true" ]; then
-            ARGS="$ARGS --compare-prompts"
+          if [ "$PIPELINE_MODE" = "full_llm" ]; then
+            ARGS="--mode daily"
+            if [ "${{ inputs.compare_prompts }}" = "true" ]; then
+              ARGS="$ARGS --compare-prompts"
+            fi
+            python3 -u -m agent.run_pipeline $ARGS
+          else
+            python3 -u -m agent.run_pipeline --mode daily --fetch-only --export-pending data/pending_for_agent.json
           fi
-          python3 -u -m agent.run_pipeline $ARGS
 
-      - name: Commit refreshed live report & persistent archive
+      - name: Commit scraped archive & pending Antigravity queue
         run: |
           git config user.name "Tertia Muse Bot"
           git config user.email "bot@tertia-muse.local"
-          git add data/archive data/raw data/processed data/audit site/data/latest-report.json site/data/corpus-explorer.json
+          git add data/archive data/raw data/pending_for_agent.json
+          if [ "${{ inputs.pipeline_mode || 'scrape_only' }}" = "full_llm" ]; then
+            git add data/processed data/audit site/data/latest-report.json site/data/corpus-explorer.json
+          fi
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "chore(agent): daily incremental corpus & targeted campaign update ($(date -u +%Y-%m-%d))"
+            git commit -m "chore(scraper): daily incremental scrape queued for Antigravity tagging ($(date -u +%Y-%m-%d))"
+            git pull --rebase origin main
             git push
           fi
