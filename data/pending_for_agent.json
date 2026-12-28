@@ -1,33 +1,33 @@
 {
   "schema_version": "1.0",
-  "exported_at_utc": "2026-12-27T05:54:02.697249+00:00",
+  "exported_at_utc": "2026-12-28T06:48:49.030855+00:00",
   "prompt_version": "v3.0",
-  "pending_count": 47,
-  "archive_total": 1916,
+  "pending_count": 88,
+  "archive_total": 1957,
   "latest_source_telemetry": [
     {
       "source": "hn_algolia",
       "status": "ok",
-      "fetched": 184,
-      "note": "Fetched 184 raw comments across 12 queries (paginated)"
+      "fetched": 242,
+      "note": "Fetched 242 raw comments across 12 queries (paginated)"
     },
     {
       "source": "mastodon",
       "status": "ok",
-      "fetched": 86,
-      "note": "Fetched 86 raw English posts across 6 hashtag(s) (paginated)"
+      "fetched": 93,
+      "note": "Fetched 93 raw English posts across 6 hashtag(s) (paginated)"
     },
     {
       "source": "lemmy",
       "status": "ok",
-      "fetched": 25,
-      "note": "Fetched 25 raw forum posts/comments across 7 queries"
+      "fetched": 33,
+      "note": "Fetched 33 raw forum posts/comments across 7 queries"
     },
     {
       "source": "food_rss",
       "status": "ok",
-      "fetched": 10,
-      "note": "Fetched 10 culinary media items from 4 RSS feed(s)"
+      "fetched": 12,
+      "note": "Fetched 12 culinary media items from 4 RSS feed(s)"
     },
     {
       "source": "youtube",
@@ -49,6 +49,334 @@
     }
   ],
   "posts": [
+    {
+      "post_id": "mstdn_117862431633486742",
+      "source": "mastodon",
+      "query_or_channel": "#dining",
+      "published_date": "2026-12-28",
+      "engagement_total": 0,
+      "text": "Allow 24 in of table width per person, and 36 in from the table edge to the wall so chairs can pull out. A 72 in table seats 6 comfortably, 8 tight. gableby.com # dining # furniture"
+    },
+    {
+      "post_id": "mstdn_117862035442545395",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-28",
+      "engagement_total": 1,
+      "text": "Restaurant MANNA Oranjesingel 2C, 6511 NS Nijmegen, Netherlands ★★★★☆ google.com/maps/search/?api=1& query=51.8425,5.85278&query_place_id=ChIJAeG2ZlsIx0cRP0JpZPZNGr0 # food # restaurant"
+    },
+    {
+      "post_id": "mstdn_117861528525203252",
+      "source": "mastodon",
+      "query_or_channel": "#finedining",
+      "published_date": "2026-12-28",
+      "engagement_total": 1,
+      "text": "The 50 Best Restaurants Asia Returns to Hong Kong on 17 March 2027 Hong Kong is keeping its place at the centre of Asia’s dining calendar. The 50 Best Restaurants Asia — the awards formerly known as Asia’s 50 Best Restaurants — will return to the city for a second consecutive year, with the 2027 ceremony taking place on Wednesday, 17 March 2027. The announcement follows the 2026 edition, the first time the awards were held in Hong Kong. There is a certain symmetry to the return. In 2026, Hong Kong’s own The Chairman was named The Best Restaurant in Asia, with fellow Hong Kong restaurant Wing at No. 2, so the home crowd had plenty to celebrate. Whether a Hong Kong restaurant can hold the top"
+    },
+    {
+      "post_id": "mstdn_117861525658715300",
+      "source": "mastodon",
+      "query_or_channel": "#finedining",
+      "published_date": "2026-12-28",
+      "engagement_total": 0,
+      "text": "Eight Seats, Seven Courses: Shisen Hanten’s Chef’s Table Winter Menu Is a Study in Seasonal Luxury Winter dining in Singapore rarely gets more intimate than this. Michelin-starred Shisen Hanten by Chen Kentaro is serving its Chef’s Table Winter Menu in an eight-seat private room, where a small group of diners gets a front-row view of the kitchen’s craft. The seven-course menu is priced at S$288++ per person and runs from now until 24 January 2027. The cooking follows the principles of Chūka Szechwan Ryori, the Japanese interpretation of Szechwan cuisine that defines the Chen family’s heritage. In practice, that means prized Japanese ingredients at their seasonal peak, treated with the warmth"
+    },
+    {
+      "post_id": "mstdn_117861516539197202",
+      "source": "mastodon",
+      "query_or_channel": "#dining",
+      "published_date": "2026-12-28",
+      "engagement_total": 1,
+      "text": "Chef’s Market Brings the World’s Great Food Markets to Hong Kong’s Central Market Hong Kong’s Central Market has a new reason to linger. Chef’s Market – Central’s Food Hub has opened in a revitalised 3,000 sq ft space at the street-level Oasis piazza, modelling itself on the world’s great food markets: open kitchens, market-style displays, dining counters and communal seating built for grazing from lunch through to after-work drinks. The anchor is a gourmet salad bar, available from 10am, where diners build their own bowls at HK$88 per 500g, with HK$20 for each extra 100g. Premium proteins and toppings include honey-glazed ham, pulled corned beef, slow-cooked chicken and sous-vide chicken br"
+    },
+    {
+      "post_id": "mstdn_117861320034204521",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-28",
+      "engagement_total": 1,
+      "text": "Resto Bafing Rue 309, Bamako, Mali ★★★★☆ google.com/maps/search/?api=1& query=12.60915,-7.97522&query_place_id=ChIJFwX1zavNUQ4RzTuA_bz5hMg # food # restaurant"
+    },
+    {
+      "post_id": "mstdn_117861293478257148",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-28",
+      "engagement_total": 1,
+      "text": "New Analysis Finds Egg Production Kills More Animals Than Beef, Lamb, And Pork Combined A new analysis shows that egg production results in the deaths of roughly 14 billion chickens each year, far exceeding the combined animal deaths from beef, lamb and pork. https:// nomilkforme.com/news/new-analy sis-finds-egg-production-kills-more-animals-than-beef-lamb-and-pork-com-my647xgy?utm_source=mastodon # vegan # plantbased # vegannews"
+    },
+    {
+      "post_id": "mstdn_117861250358056977",
+      "source": "mastodon",
+      "query_or_channel": "#mushrooms",
+      "published_date": "2026-12-28",
+      "engagement_total": 4,
+      "text": "Playing with my new inks and some polka-dotted mushroom motifs in today's # inkyDays drawing. Here's an in-progress shot. # ink # drawing # art # mushrooms # fungi # wip"
+    },
+    {
+      "post_id": "mstdn_117861175548415039",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-28",
+      "engagement_total": 0,
+      "text": "Katie Couric Is Like the Vegan Martha Stewart, and Her Chocolate Chip Cookies Are Proof Katie Couric worked with fitness guru Robin Arzón to create a vegan chocolate chip cookie recipe that is described as rich, buttery and tasty. https:// nomilkforme.com/news/katie-cou ric-is-like-the-vegan-martha-stewart-and-her-chocolate-chip-cookies-are-my64k13s?utm_source=mastodon # vegan # plantbased # vegannews"
+    },
+    {
+      "post_id": "mstdn_117861057603990765",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-28",
+      "engagement_total": 1,
+      "text": "Dr Shireen Kassam Picks Ten 2026 Research Papers That Back Plant Based Diets/ Dr Shireen Kassam compiled a list of ten 2026 research papers that provide scientific evidence supporting plant‑based diets. https:// nomilkforme.com/news/dr-shiree n-kassam-picks-ten-2026-research-papers-that-back-plant-based-diets-my64kdpy?utm_source=mastodon # vegan # plantbased # vegannews"
+    },
+    {
+      "post_id": "hn_51078833",
+      "source": "hn_algolia",
+      "query_or_channel": "mushroom dish",
+      "published_date": "2026-12-27",
+      "engagement_total": 0,
+      "text": "relating to the mushroom I find it highly interesting that people from Japan, China and a few other countries, all experienced similar hallucinations. Researchers then identified the mushroom as a cause. Other drugs have similar effects as the OP shows. May be Gulliver also experienced... What I find highly interesting is that thousands of kilometers of distances between people of different cultures and ages - all of them report of small humans doing small humans things like swimming in the cup or falling into it .. Obviously there are structures in the brain that must have connection to the visual cortex and whose path is unlocked by some mushroom. Such hallus are different from the ones or"
+    },
+    {
+      "post_id": "mstdn_117860535826773218",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-27",
+      "engagement_total": 9,
+      "text": "are you on the vegan side? it's much more pleasant over here 🩷 # vegan # plantbased # crueltyfree # veganuary"
+    },
+    {
+      "post_id": "hn_51078477",
+      "source": "hn_algolia",
+      "query_or_channel": "fine dining",
+      "published_date": "2026-12-27",
+      "engagement_total": 1,
+      "text": "I find arguments where AI is compared exclusively to weapons to be disingenuous. I think the current AI technologies are more akin to a technology like electricity. Electricity has negative scary uses (like powering an electric chair to kill people) but has a lot more potential upsides than downsides. So when I hear arguments from people like yourself that the average person should have access to AI because cyberattacks, I imagine it's kinda like saying you don't want people to have access to electricity because electric chairs. Of course, I'm misrepresenting your position, and the analogy isn't perfect (as no analogy is), but I think that people who use the \"AI = weapon\" argument are playin"
+    },
+    {
+      "post_id": "hn_51078398",
+      "source": "hn_algolia",
+      "query_or_channel": "beyond meat",
+      "published_date": "2026-12-27",
+      "engagement_total": 0,
+      "text": "I understand what you mean, and I think the term \"taste\" is not the right word for what the author is describing. However, I have had very similar thoughts which align with what he's saying. I have also concluded that there's a certain kind of person who doesn't care (is \"tasteless\" in the terms used in the article), and for whom not only has AI become a tool for mass producing mediocre crap, but also these people cannot even comprehend that other people do care (\"have taste\") and that they are therefore unimpressed by what they produce. In my mind it has something to do with aesthetics in the broadest sense, not in terms of having good aesthetic sense, but just having an aesthetic sense. An"
+    },
+    {
+      "post_id": "lemmy_c_27623507",
+      "source": "lemmy",
+      "query_or_channel": "fine dining",
+      "published_date": "2026-12-27",
+      "engagement_total": 4,
+      "text": "In my area, I noticed about 20 years ago or so, many of the small business restaurants, usually Asian or middle eastern cuisine, started doing this. I feel like it was an attempt to look more “professional”, like the big fast food chains, though they typically only did this with a couple of posters for whatever special they had that month or whatever deal they were advertising. We called them “the restaurants with pictures of food on the wall.” It’s funny because no “fine dining” restaurant would do such a thing. It’s almost tacky. So it doesn’t make them look more professional at all. It’s almost a signal that they are trashy. But now it’s so common, pretty much every small business local r"
+    },
+    {
+      "post_id": "lemmy_c_27622746",
+      "source": "lemmy",
+      "query_or_channel": "fine dining",
+      "published_date": "2026-12-27",
+      "engagement_total": 7,
+      "text": "#Planet Virt-Tools: RISC-V is sloooow - #Construction: $2.5M new-construction mansion boasts butler’s kitchen, sauna-ready basement - Biotechnology: #Cuba approves homegrown #Alzheimer’s drug - #Tulsa #News: #American Dream mall swarmed by police amid shooting reports - #Yahoo - #NewYork Times: It’s Hard to Decide What to Do After High School. This Program Helps. - #AndyHaylers Andy Hayler's #Restaurant Guide: I try the #Sportsman in Kent for the first time - #Utilities #News: #Kentucky-Sacred Heart Postgame Notes - ukathletics.com - NIMH: Mentoring Networks for Mental #Health #Research #Education - #Asia #News: Odisha's Udayagiri set to host #Buddhists from 17 countries for Guru Padmasambha"
+    },
+    {
+      "post_id": "lemmy_c_27622580",
+      "source": "lemmy",
+      "query_or_channel": "vegan restaurant",
+      "published_date": "2026-12-27",
+      "engagement_total": 27,
+      "text": "STV #News: Eclipse glasses to Grand Theft #Auto VI – what we bought in 2026 - #AntiguaAndBarbuda: #Caribbean on Edge as #US Reroutes Flights Amid #Cuba Tensions - #VegNews: Easy Vegan Poutine With Herby Gravy and Mozzarella - #Daily Mail: I'm 53 and have been with my husband for 29 years but had given up on my love life when the menopause killed my confidence. Then THIS good old-fashioned feminine trick made me irresistible again - #Help Scout Blog: Help Scout’s Brand Animation Process - #Zara Who What Wear: The Cutest Plaid Flannel Shirts From Zara, H&M, #Gap, and More - #JoaoPedro #Chelsea Sky #Sports: Joao Pedro opens scoring after Chelsea carve through Coventry defence - #MariahCarey #Wi"
+    },
+    {
+      "post_id": "lemmy_c_27622525",
+      "source": "lemmy",
+      "query_or_channel": "tasting menu",
+      "published_date": "2026-12-27",
+      "engagement_total": 33,
+      "text": "#AndyHaylers Andy Hayler's #Restaurant Guide: I go to the \"other\" restaurant at the Dorchester - Spiritual Prozac: Standing before #God? - #Laravel Daily: Personal Blog - #AndyHaylers Andy Hayler's #Restaurant Guide: Vendome has proper 3 star cooking - Stuff.co.nz: #Auckland to Mount Maunganui via Waihi - Hacker #News: Rust's #LLM policy doesn't work - FnB #News (Food & #Beverage): #Chinese Wok strengthens menu innovation with regional flavours - #Detroit #News: Royal Flying Doctor Service makes landing on highway near WA-SA border - Help Scout Blog: #AI Drafts, Snooze, Send Later, and More - #Trenton #Trenton, #New#Jersey: Deed fraud jumped 32% in just one year. Is your property at risk? -"
+    },
+    {
+      "post_id": "lemmy_c_27622500",
+      "source": "lemmy",
+      "query_or_channel": "vegan restaurant",
+      "published_date": "2026-12-27",
+      "engagement_total": 36,
+      "text": "The Independent: Several killed in stampede ahead of French rapper Tiakola's concert in #Cameroon - #NBC: #Lawmakers Urge #Trump to Not Launch #Military Action in #Cuba - #AndyHaylers Andy Hayler's #Restaurant Guide: More #Tokyo Dining - #Laravel Daily: Simple Example - #Books I've Read - Patton's Payback #StephenLMoore - #Laravel Daily: Should You Comment Your Code? [EXAMPLES] - #AndyHaylers Andy Hayler's #Restaurant Guide: StreetXO comes to #London - #JoaoPedro Evening Standard: Joao Pedro bags hat-trick as Blues get back to winning ways - #AndyHaylers Andy Hayler's #Restaurant Guide: This week I revisit the Ledbury and the #Sportsman - #COMIC STRIPS Catch up on all your favorite #cartoons"
+    },
+    {
+      "post_id": "lemmy_c_27622428",
+      "source": "lemmy",
+      "query_or_channel": "fine dining",
+      "published_date": "2026-12-27",
+      "engagement_total": 44,
+      "text": "#AndyHaylers Andy Hayler's #Restaurant Guide: Canvassing opinion in Marylebone - #Paris: (SpotNews) CAMEROON-YAOUNDE-CONCERT-STAMPEDE - GoAbroad: Study Abroad in #Chile! - #WhyMatheusCunha Evening Standard: Why Matheus Cunha is missing from #Manchester #United squad against Nottingham Forest today - #Omaha: Great Greens- A Guide to #Omahas Standout Salads - #Omaha Magazine - #Womens #Interest #News: PM Modi highlights Uttarakhand winter tourism in 'Mann ki Baat', revival of border villages - #Fox #News: #Cuba is not #Iran — it is the next #Venezuela, and #Trump should finish the job - #India: Missing woman’s body found in pond - #Help Scout Blog: 14 Support Queue Management Tips - The #NewYo"
+    },
+    {
+      "post_id": "mstdn_117860035242590393",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-27",
+      "engagement_total": 0,
+      "text": "Restaurants should never sell food that smells like septic sewage. #restaurant #bar #failure"
+    },
+    {
+      "post_id": "mstdn_117859451348803000",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-27",
+      "engagement_total": 6,
+      "text": "⭐️ UPDATE ⭐️ Between Christmas and New Year I'm sharing simple recipes and nibbles, then in January I'm sharing budget recipe to help your money go further. Don't miss out! 👇 https:// tinnedtomatoes.myflodesk.com/d aily-recipe 🥂 # plantbased # dairyfree # vegan # vegetarian"
+    },
+    {
+      "post_id": "mstdn_117859340421074948",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-27",
+      "engagement_total": 0,
+      "text": "\"Can we split the bill?\" The question that slows down every table. In KwaWingu Dine you tap split and pick how many guests. Each guest pays their own share, the change is worked out for you, and the bill is settled when the last one pays. No calculator at the table. Book a demo at kwawingu.com # restaurant # restaurantowner # pos # eastafrica"
+    },
+    {
+      "post_id": "hn_51075439",
+      "source": "hn_algolia",
+      "query_or_channel": "tasting menu",
+      "published_date": "2026-12-27",
+      "engagement_total": 0,
+      "text": "> The reason you have to be careful is because technical debt is so expensive, major refactoring is so hard, and the opportunity cost of rewrites is so high. But with the tools we have today, none of that is really true anymore. You talk about as if refactoring and rewrite suddenly takes five minutes and you can 100% sure about the results, which is kind of far from the truth as soon as what you refactored/rewrote interact with the real world. You still need countless hours of QA for things, and the more complicated something is, the more hours of testing you need. Unless, of course you go the vibe-coder way and just use the agent gets it right and release stuff without testing, seems this c"
+    },
+    {
+      "post_id": "mstdn_117859184319324360",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-27",
+      "engagement_total": 1,
+      "text": "Orange Roasted Carrots With Whipped Butter Beans https:// plantbasednews.org/veganrecipe s/dinner/orange-roasted-carrots-with-whipped-butter-beans/ # plantbased # food # vegan # veganfood # recipe # recipes # GoVegan # veganism"
+    },
+    {
+      "post_id": "rss_b9ea31ebfa",
+      "source": "food_rss",
+      "query_or_channel": "Google News Michelin Plant-Based (30d)",
+      "published_date": "2026-12-27",
+      "engagement_total": 0,
+      "text": "Swiss celebrity chef Daniel Humm and his quest for perfection - blue News. Swiss celebrity chef Daniel Humm and his quest for perfection blue News"
+    },
+    {
+      "post_id": "hn_51074471",
+      "source": "hn_algolia",
+      "query_or_channel": "tasting menu",
+      "published_date": "2026-12-27",
+      "engagement_total": 0,
+      "text": "That's what I was talking about it - reforming incarceration with the goal of rehabilitating people instead of punishing them. It's not just a program, it has to become the overarching philosophy of the entire justice system. In Norway incarceration follows what they call \"the normality principle\". Of course there's more to be done before it even comes that far (prevention-social work, mental health, poverty) and after they're out (reintegration, avoiding poverty, reducing social stigma). Contrast this to the US where in 2024 California (which is supposed to be one of the more progressive states) voted against banning involuntary servitude in prisons."
+    },
+    {
+      "post_id": "mstdn_117858828326892493",
+      "source": "mastodon",
+      "query_or_channel": "#mushrooms",
+      "published_date": "2026-12-27",
+      "engagement_total": 9,
+      "text": "Well it’s interesting. And it doesn’t seem like a terrible idea. First cuppa mushroom coffee now. Made it in a French press but probably too much ground coffee to water ratio. When I poured it in a cup I used a pour over coffee filter to catch the extra grounds, then added about 1/3 cup more hot water from the kettle. It’s dark roast “with notes of dark chocolate” and supposed to have a high caffeine level. Lion’s mane, cordyceps and vitamin B12 for “mental clarity and energy”. I wouldn’t have any issues subbing this coffee for my regular Kicking Horse coffee but I could always go half and half with it at the same time. Four Sigmatic Focus organic high caf coffee. Half price sale I used make"
+    },
+    {
+      "post_id": "mstdn_117858816972448771",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-27",
+      "engagement_total": 10,
+      "text": "❤️ I'll just leave this recipe here. Tasty, tasty! 😋 tinnedtomatoes.com/2026/12/pap rika-pasta.html # plantbased # dairyfree # vegan # vegetarian"
+    },
+    {
+      "post_id": "rss_ceb0f6a6d0",
+      "source": "food_rss",
+      "query_or_channel": "Google News Plant Dining (30d)",
+      "published_date": "2026-12-27",
+      "engagement_total": 0,
+      "text": "Plans move forward for new plant-based restaurant in Hoole - Chester Nub News. Plans move forward for new plant-based restaurant in Hoole Chester Nub News"
+    },
+    {
+      "post_id": "mstdn_117858093259892516",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-27",
+      "engagement_total": 2,
+      "text": "Vegetarian & #vegan diets are not uncommon in pediatric populations; current evidence suggests that appropriately monitored and supplemented #vegetarian & vegan #diets can support healthy growth & development in infants, #children & adolescents: doi.org/10.3928/1938... #plantbased #nutrition #health"
+    },
+    {
+      "post_id": "rss_dc7fe08885",
+      "source": "food_rss",
+      "query_or_channel": "The Guardian Food",
+      "published_date": "2026-12-27",
+      "engagement_total": 0,
+      "text": "Georgina Hayden’s recipe for Christmas leftover veg tarte tatin. You might find yourself saving Christmas veggie leftovers on purpose just to make this fabulously moreish savoury tart While this recipe was developed to solve the annual “what to do with leftover Christmas veg” dilemma, it is so delicious that we now cook the vegetables especially just to make it. It would also be perfect for any vegans visiting, because it works fabulously with dairy-free butter and bog-standard (ie, not all-butter) puff pastry. However you go about making it, it’s excellent. The key is not to let the tart sit for too long in the pan after it comes out of the oven, otherwise the caramel will harden and you wo"
+    },
+    {
+      "post_id": "mstdn_117857741126625268",
+      "source": "mastodon",
+      "query_or_channel": "#dining",
+      "published_date": "2026-12-27",
+      "engagement_total": 1,
+      "text": "An edit of candlelit spots for first dates and anniversaries. #travel #romance #dining The most romantic restaurants ..."
+    },
+    {
+      "post_id": "mstdn_117857741116348871",
+      "source": "mastodon",
+      "query_or_channel": "#dining",
+      "published_date": "2026-12-27",
+      "engagement_total": 0,
+      "text": "Romantic London restaurants for date night cntraveller.com/gallery/romant ic-restaurants-london An edit of candlelit spots for first dates and anniversaries. # travel # romance # dining"
+    },
+    {
+      "post_id": "mstdn_117857592577009554",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-27",
+      "engagement_total": 7,
+      "text": "⭐️ Today seems exactly the right sort of day for my slow cooker vegan Irish stew. 🍺 A beer to go in it and a beer to drink while eating it. 🍞 Oh and some buttered crusty bread to dunk in the gorgeous gravy! 👇 tinnedtomatoes.com/2018/12/slo w-cooker-vegan-irish-stew-5-2-diet-recipe.html # plantbased # dairyfree # vegan # vegetarian"
+    },
+    {
+      "post_id": "mstdn_117857560270594053",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-27",
+      "engagement_total": 9,
+      "text": "Have leftover parsnips? Then this is the soup for you. https:// theveganlunchbox.co.uk/creamy- vegan-parsnip-soup-with-apple Oh and try the pesto & cream swirl when serve. So tasty! # plantbased # dairyfree # vegan # vegetarian"
+    },
+    {
+      "post_id": "mstdn_117857522897885770",
+      "source": "mastodon",
+      "query_or_channel": "#dining",
+      "published_date": "2026-12-27",
+      "engagement_total": 3,
+      "text": "An edit of candlelit spots for first dates and anniversaries. # travel # romance # dining cntraveller.com/gallery/romant ic-restaurants-london?utm_source=flipboard&utm_medium=activitypub Posted into FLIPBOARD EXCHANGE FEED 🗞️ @ flipboard-exchange-feed-Econopass"
+    },
+    {
+      "post_id": "mstdn_117857433391742678",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-27",
+      "engagement_total": 8,
+      "text": "Evening lights under the trees at Meerendal Wine Estate, Durbanville.✨️ #fairylights #lights #eveningout #winefarm #Durbanville #restaurant #ambiance"
+    },
+    {
+      "post_id": "lemmy_c_27614307",
+      "source": "lemmy",
+      "query_or_channel": "vegan restaurant",
+      "published_date": "2026-12-27",
+      "engagement_total": 10,
+      "text": "> what are you absolutely addicted to that there isnt a vegan substitute that at least gets the itch even if its not a perfect match? Christmas is a bad time to ask this! From my meals/snacks this past week, I'd say steak, roast chicken, yebeg wot, deep fried chicken wings, brie/most cheese platters, bacon, most of the cookies people have given me (and most baking. Margarine is... Just less good.) specialty butter (brandy butter with scones was phenomenal), eggs, egg nog, charcuterie, jerky, fish n chips, paneer, ghee, hollandaise... I'm not sure what I'm forgetting but you get the idea. That being said, despite that delicious list, I actually personally work to add more veggie options to my"
+    },
+    {
+      "post_id": "rss_b84c868077",
+      "source": "food_rss",
+      "query_or_channel": "The Guardian Food",
+      "published_date": "2026-12-27",
+      "engagement_total": 0,
+      "text": "‘Twelve restaurants from 2026 that shine fluorescently in my mind’ | Grace Dent on restaurants. It must come as a relief to chefs that they usually see me only once. There are, however, some places I’d return to in an instant To every restaurateur’s great relief, they usually see me only once. After I’ve visited, eaten their food and scribbled a few notes, I rarely darken their doors again; deadlines are tight, new openings endless. Nights off? They lend themselves to buttonless trousers and lemon curd on toast with a grisly six-part Netflix murder. That said, here are 12 restaurants from 2026 that shine fluorescently in my mind: 11 I’d return to in a heartbeat because they were bliss, plus"
+    },
+    {
+      "post_id": "rss_e916832f14",
+      "source": "food_rss",
+      "query_or_channel": "Google News Plant Dining (30d)",
+      "published_date": "2026-12-27",
+      "engagement_total": 0,
+      "text": "The Best Vegan Restaurants in Miami, Florida - Justin Plus Lauren. The Best Vegan Restaurants in Miami, Florida Justin Plus Lauren"
+    },
     {
       "post_id": "mstdn_117856701519357183",
       "source": "mastodon",
