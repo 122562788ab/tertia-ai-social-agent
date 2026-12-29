@@ -1,33 +1,33 @@
 {
   "schema_version": "1.0",
-  "exported_at_utc": "2026-12-28T06:48:49.030855+00:00",
+  "exported_at_utc": "2026-12-29T07:17:57.092914+00:00",
   "prompt_version": "v3.0",
-  "pending_count": 88,
-  "archive_total": 1957,
+  "pending_count": 129,
+  "archive_total": 1998,
   "latest_source_telemetry": [
     {
       "source": "hn_algolia",
       "status": "ok",
-      "fetched": 242,
-      "note": "Fetched 242 raw comments across 12 queries (paginated)"
+      "fetched": 205,
+      "note": "Fetched 205 raw comments across 12 queries (paginated)"
     },
     {
       "source": "mastodon",
       "status": "ok",
-      "fetched": 93,
-      "note": "Fetched 93 raw English posts across 6 hashtag(s) (paginated)"
+      "fetched": 112,
+      "note": "Fetched 112 raw English posts across 6 hashtag(s) (paginated)"
     },
     {
       "source": "lemmy",
       "status": "ok",
-      "fetched": 33,
-      "note": "Fetched 33 raw forum posts/comments across 7 queries"
+      "fetched": 26,
+      "note": "Fetched 26 raw forum posts/comments across 7 queries"
     },
     {
       "source": "food_rss",
       "status": "ok",
-      "fetched": 12,
-      "note": "Fetched 12 culinary media items from 4 RSS feed(s)"
+      "fetched": 15,
+      "note": "Fetched 15 culinary media items from 4 RSS feed(s)"
     },
     {
       "source": "youtube",
@@ -49,6 +49,326 @@
     }
   ],
   "posts": [
+    {
+      "post_id": "hn_51099760",
+      "source": "hn_algolia",
+      "query_or_channel": "beyond meat",
+      "published_date": "2026-12-29",
+      "engagement_total": 0,
+      "text": "LLMs are \"pretty good\" at audio, video and language. But despite have a head start in these, AI is still \"not great\", all this is still coded as slop. AI simulates/emulates a very complex statistical texture that can found human-generated expression and that turns out to be good enough for most people. But human activity goes beyond this generation into a combination of a bunch of modeling and finding the intersection. Now with math, you have this emulation of proof texture combined with the ability to fine-tune it and that turns out to be enough to find proof to mathematical theorems. But the problem is that biology is neither \"standard human output\" nor standard human output modified by a"
+    },
+    {
+      "post_id": "mstdn_117868116191442104",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-29",
+      "engagement_total": 0,
+      "text": "Candy 33PX+MWG, 1st September St, Banghazi, Libya ★★★★☆ google.com/maps/search/?api=1& query=32.11486,20.06859&query_place_id=ChIJ0-sIuYwcgxMRXRd0ncaXs2k # food # restaurant"
+    },
+    {
+      "post_id": "hn_51098531",
+      "source": "hn_algolia",
+      "query_or_channel": "beyond meat",
+      "published_date": "2026-12-29",
+      "engagement_total": 0,
+      "text": "Hmm, I am deliberately not a fan of things like splash. I just googled \"what are the downsides of the splash llm inference engine for apple?\" Perhaps you should too, before jumping wholeheartedly into it (of course, ymmv): According to google, some of the downsides (for more details, use google yourself, because pasting llm output will get a comment flagged on hn): performance and reliability quirks: speed degradation on long contexts beyond 32k (and 32k is hardly long for me, 200k is where i could say \"long\"), sequential request queuing, output looping and early-stage bugs, among others. I tried out strata for a bit with q3.8fn. There was a significant gain in throughput. But finally decide"
+    },
+    {
+      "post_id": "mstdn_117867234056684275",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-29",
+      "engagement_total": 1,
+      "text": "Auberge milamac 8F6G+GMG, Ouaga 2000, Ouagadougou, Burkina Faso ★★★☆ google.com/maps/search/?api=1& query=12.37136,-1.41468&query_place_id=ChIJZV5X_SaWLg4RVe4_AMnU_uc # food # restaurant"
+    },
+    {
+      "post_id": "mstdn_117866955857011622",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-29",
+      "engagement_total": 0,
+      "text": "Antibiotic use on UK supermarket salmon farms jumps 52 percent An investigation by Vegan FTA finds that antibiotic use on salmon farms supplying major UK supermarkets has risen by 52 percent. https:// nomilkforme.com/news/antibioti c-use-on-uk-supermarket-salmon-farms-jumps-52-percent-my7wd5a4?utm_source=mastodon # vegan # plantbased # vegannews"
+    },
+    {
+      "post_id": "mstdn_117866876216052280",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-29",
+      "engagement_total": 0,
+      "text": "Closing alert -- Chinatown Cafe in Boston is now closed. https:// bostonrestaurants.blogspot.com /2026/12/chinatown-cafe-in-boston-is-closing.html # restaurant # boston"
+    },
+    {
+      "post_id": "mstdn_117866850171959743",
+      "source": "mastodon",
+      "query_or_channel": "#dining",
+      "published_date": "2026-12-29",
+      "engagement_total": 1,
+      "text": "Houston Families Find Dining Solutions for Autistic Children Through Community Support 📰 Original title: Webster mom's search for restaurants with autistic son sparks community project 🤖 IA: It's not clickbait ✅ 👥 Users: It's not clickbait ✅ 👇👇👇 https:// en.killbait.com/houston-famili es-find-dining-solutions-for-autistic-children-through-community-support.html?utm_source=mastodon_social&utm_medium=social&utm_campaign=killbait.mastodon_social # food # autism # dining # community"
+    },
+    {
+      "post_id": "mstdn_117866837874072954",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-29",
+      "engagement_total": 0,
+      "text": "Elephants in 2026: conservation pressures and human conflict Mongabay reviews a year of reporting on African and Asian elephants, from a continent-wide genomic study showing ancient mixing between savanna and forest species to ongoing conflicts with people. https:// nomilkforme.com/news/elephants -in-2026-conservation-pressures-and-human-conflict-my7wng71?utm_source=mastodon # vegan # plantbased # vegannews"
+    },
+    {
+      "post_id": "mstdn_117866720060887434",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-29",
+      "engagement_total": 0,
+      "text": "Veganuary 2027 backed by athletes, comedians and TV presenters Veganuary has announced a group of public figures, including wildlife presenter Kyle Thomas, boxer Harlem Eubank, creator Shabaz Ali and comedian Kerry Godliman, who are urging people to try vegan eating in January. https:// nomilkforme.com/news/veganuary -2027-backed-by-athletes-comedians-and-tv-presenters-my7wqnv5?utm_source=mastodon # vegan # plantbased # vegannews"
+    },
+    {
+      "post_id": "hn_51095131",
+      "source": "hn_algolia",
+      "query_or_channel": "tasting menu",
+      "published_date": "2026-12-28",
+      "engagement_total": 0,
+      "text": "I will reply to your comment to my comment here since HN deaded it for being anti-capitalist. > Here's the thing. I actually share many of those concerns. Where I think we differ is that I see much of what you're describing as a consequence of the economic system under which AI is being developed, deployed, and exploited, rather than an inherent consequence of the technology itself. Of course they are intimately entwined. So intimately entwined that there is no practical consequence to teasing apart the “technology itself” from capitalism. Not with the awesome we just caused a compute supply shortage for everyone else, tee hee ... means of production hoarding on display. But AI in itself als"
+    },
+    {
+      "post_id": "hn_51094270",
+      "source": "hn_algolia",
+      "query_or_channel": "beyond meat",
+      "published_date": "2026-12-28",
+      "engagement_total": 1,
+      "text": "No amount of reverse engineering is going to rule out a possible true case of targeted exfiltration attack by Anthropic engineers (beyond what they of course already did and admitted to). If the disclosed blob can receive instructions to carry out, and Anthropic can be selective as to which targets should receive what commands, then \"not finding the functionality you talk about\" is a moot point. To put it in perhaps easier to understand metaphor: Imagine multiple castles that all seem to have one foreign agent working as a spy. These spies receive a pigeon letter every day, containing instructions to carry out, which they do, always, and exactly, no matter what the instruction would be. Duri"
+    },
+    {
+      "post_id": "mstdn_117865002543158108",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-28",
+      "engagement_total": 0,
+      "text": "The fish is finished. But your menu still sells it. Before: the guest orders it anyway, and the waiter walks back to say sorry. After: one switch in KwaWingu Dine marks the dish sold out, and guests see it on your menu page straight away. Book a demo at kwawingu.com # restaurant # restaurantowner # menu # eastafrica"
+    },
+    {
+      "post_id": "mstdn_117865006712576528",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-28",
+      "engagement_total": 1,
+      "text": "2026 was a year of great food for us, here are my favorite bites of the year. #seattle #restaurant #blog #photography Memorable Restaurant Bites of ..."
+    },
+    {
+      "post_id": "mstdn_117864869784670321",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-28",
+      "engagement_total": 2,
+      "text": "Closing alert -- Bertucci's Pronto in downtown Boston has closed. https:// bostonrestaurants.blogspot.com /2026/12/bertuccis-pronto-in-downtown-boston-has.html # boston # restaurant"
+    },
+    {
+      "post_id": "mstdn_117864568848683817",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-28",
+      "engagement_total": 0,
+      "text": "Closing alert -- the Cottage restaurant in Wellesley has closed. https:// bostonrestaurants.blogspot.com /2026/12/the-cottage-in-wellesley-has-closed.html # restaurant # wellesley"
+    },
+    {
+      "post_id": "rss_6135beb0d6",
+      "source": "food_rss",
+      "query_or_channel": "Google News Michelin Plant-Based (30d)",
+      "published_date": "2026-12-28",
+      "engagement_total": 0,
+      "text": "Dalchini at Centara West Bay Doha receives three-star casual dining award from Qatar Tourism - ILoveQatar.net. Dalchini at Centara West Bay Doha receives three-star casual dining award from Qatar Tourism ILoveQatar.net"
+    },
+    {
+      "post_id": "hn_51088088",
+      "source": "hn_algolia",
+      "query_or_channel": "tasting menu",
+      "published_date": "2026-12-28",
+      "engagement_total": 5,
+      "text": "> I learned my iron was super low. Fun story, I go to do blood donations almost as often as they will let me (I try/remember to go about every three months, minimum wait for men is two here in Germany), and without any noticeable or memorable change in diet, my iron fluctuates from nearly being sent away at the donation facility due to being below or near the lower threshold, to almost comically high levels at times. Of course, most measurements will be squarely in the “normal” range, but regarding those outliers…, I have near-zero hopes of ever explaining this phenomenon. TL;DR: Don’t take a measurement value for unchangeable if it comes from a single point in time. ~~With iron, over-supply"
+    },
+    {
+      "post_id": "mstdn_117864355990144208",
+      "source": "mastodon",
+      "query_or_channel": "#mushrooms",
+      "published_date": "2026-12-28",
+      "engagement_total": 0,
+      "text": "Garlicky, golden air fryer mushrooms: a quick side that goes with steak, chicken or pasta. # AirFryer # Mushrooms https:// theflexiblefridge.com/air-frye r-garlic-mushrooms/?utm_source=flipboard&utm_medium=activitypub Posted into air Fryer trending recipes @ air-fryer-trending-recipes-SusanOlayinka"
+    },
+    {
+      "post_id": "mstdn_117864300773586433",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-28",
+      "engagement_total": 0,
+      "text": "Restaurant owners: one new dish, every app. Upload once and QueueBird posts it to every network, and your own website. 14 days free, then $29/month at queuebird.ai # restaurant # foodie # smallbusiness"
+    },
+    {
+      "post_id": "rss_c3e32e1937",
+      "source": "food_rss",
+      "query_or_channel": "The Guardian Food",
+      "published_date": "2026-12-28",
+      "engagement_total": 0,
+      "text": "Gooey, sweet and ready for its closeup: sticky toffee pudding gets a Hollywood makeover. Chefs in Los Angeles are putting their own twist on this British classic, giving it a global flair Perhaps you could blame it on the weather. This year, as southern California has dealt with extreme storms and torrential rain, Los Angeles restaurants have elevated an old British standby into the city’s trendiest new dessert . Continue reading..."
+    },
+    {
+      "post_id": "hn_51087471",
+      "source": "hn_algolia",
+      "query_or_channel": "beyond meat",
+      "published_date": "2026-12-28",
+      "engagement_total": 0,
+      "text": "You are of course correct, that history rhymes instead of repeating exactly, it is just a matter of degree. But artifacts surpassing human cognition, whose substrate can be improved in design/production cycles measured in months, instead of millions of years, goes beyond human-scale changes."
+    },
+    {
+      "post_id": "mstdn_117863939385796140",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-28",
+      "engagement_total": 5,
+      "text": "🍝 Sometimes only spaghetti will do. 🍅 One of my favourites is this grilled aubergine, asparagus and chilli spaghetti. tinnedtomatoes.com/2019/08/gri lled-aubergine-asparagus-chilli-spaghetti.html 🎍 🍆 So much flavour and the ingredients are grilled / broiled (or you could air fry) for a quick sauce. # plantbased # dairyfree # vegan # vegetarian"
+    },
+    {
+      "post_id": "mstdn_117863874839236447",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-28",
+      "engagement_total": 9,
+      "text": "🥂 These Vegan Pesto Cheese Swirls are the perfect snack for Hogmanay (New Year's Eve). https:// theveganlunchbox.co.uk/vegan-p esto-cheese-swirls/ Perfect with a glass of fizz 🥂 # plantbased # dairyfree # vegan # vegetarian"
+    },
+    {
+      "post_id": "mstdn_117863566982909548",
+      "source": "mastodon",
+      "query_or_channel": "#mushrooms",
+      "published_date": "2026-12-28",
+      "engagement_total": 0,
+      "text": "Strobilomyces confusus is a dark, shaggy bolete often called the confusing old man of the woods. Never eat a wild mushroom based on a photo or a post. Photo: Andrey Loria, CC BY 4.0, via iNaturalist. Read more: https:// themushroomy.com/go/4jyC5jKa # Strobilomyces # Mushrooms # Foraging # Mycology"
+    },
+    {
+      "post_id": "lemmy_p_56313237",
+      "source": "lemmy",
+      "query_or_channel": "beyond meat",
+      "published_date": "2026-12-28",
+      "engagement_total": 4,
+      "text": "Inflammation - MD Chaffee and Judy [Interview]. Why do some people greatly improve their health after changing their diet while others improve but still have lingering issues? I sit down with nutritionist Judy Cho to discuss her new book, Inflammation Fix: Root-Cause Healing in a Symptom-Chasing World, which explores her approach to chronic inflammation through nutrition, gut health, immune function, and multiple other factors beyond food. ::: spoiler generated summary **Dietary intervention and psychiatric recovery** - Following 12 years of plant-based nutrition, Judy Cho experienced severe psychiatric illness, disordered eating and involuntary hospitalization approximately six months postp"
+    },
+    {
+      "post_id": "mstdn_117863507815205687",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-28",
+      "engagement_total": 0,
+      "text": "Pest-Buda Bistro Budapest, Fortuna u. 3, 1014 Hungary ★★★★☆ google.com/maps/search/?api=1& query=47.49835,19.04045&query_place_id=ChIJV894sxjcQUcRHRuaZEY61ZU # food # restaurant"
+    },
+    {
+      "post_id": "mstdn_117863466000872197",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-28",
+      "engagement_total": 0,
+      "text": "SRK - Serana Racing Kart Circuit Total Imerintsiatosika, Antananarivo 112, Madagascar ★★★★☆ google.com/maps/search/?api=1& query=-18.91368,47.53613&query_place_id=ChIJh5lD-fiE-iERGyMFxDa9bLs # food # restaurant"
+    },
+    {
+      "post_id": "mstdn_117863462817136783",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-28",
+      "engagement_total": 0,
+      "text": "McDonald's Wali Al Ahed Hiqhway, الرفاع، Bahrain ★★★☆ google.com/maps/search/?api=1& query=26.06861,50.50389&query_place_id=ChIJccG9-OOtST4RtJjm-N4KCJ0 # food # restaurant"
+    },
+    {
+      "post_id": "mstdn_117863458838552883",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-28",
+      "engagement_total": 0,
+      "text": "ლუდის მოედანი (დიღომი) • Beer Square (Dighomi) Akaki Beliashvili St 99, T'bilisi, Georgia ★★★★☆ google.com/maps/search/?api=1& query=41.69143,44.83412&query_place_id=ChIJPVGM4JFtREARlisGbwCqh8I # food # restaurant"
+    },
+    {
+      "post_id": "mstdn_117863451750590420",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-28",
+      "engagement_total": 0,
+      "text": "Shakey's 291 Katipunan Ave, Quezon City, Metro Manila, Philippines ★★★★☆ google.com/maps/search/?api=1& query=14.706,121.108&query_place_id=ChIJgUCvhYG3lzMR3FCvFtiDTvY # food # restaurant"
+    },
+    {
+      "post_id": "mstdn_117863447845837813",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-28",
+      "engagement_total": 0,
+      "text": "Casa de Asturias C. de Argumosa, 4, Centro, 28012 Madrid, Spain ★★★☆ google.com/maps/search/?api=1& query=40.42248,-3.64741&query_place_id=ChIJa6hrhismQg0RuO0t8lwVOps # food # restaurant"
+    },
+    {
+      "post_id": "mstdn_117863442215359658",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-28",
+      "engagement_total": 0,
+      "text": "Nando's Newcastle Drive Thru Memel Rd, Hutten Heights, Newcastle, 2940, South Africa ★★★★ google.com/maps/search/?api=1& query=-27.41112,29.87375&query_place_id=ChIJg8Y1N4HC7R4RppTnp57Wk60 # food # restaurant"
+    },
+    {
+      "post_id": "mstdn_117863404597116338",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-28",
+      "engagement_total": 17,
+      "text": "Today's first recipe from TT is a hearty savoury lentil & bean stew. Perfect for easy dinners served with potatoes and veg or just some buttered crusty bread. tinnedtomatoes.com/2014/01/sav oury-lentil-bean-stew.html It freezes well too! # plantbased # dairyfree # vegan # vegetarian"
+    },
+    {
+      "post_id": "rss_52c351dda1",
+      "source": "food_rss",
+      "query_or_channel": "Google News Plant Dining (30d)",
+      "published_date": "2026-12-28",
+      "engagement_total": 0,
+      "text": "These new restaurants, markets will be coming to South Jersey in 2027 - Courier-Post. These new restaurants, markets will be coming to South Jersey in 2027 Courier-Post"
+    },
+    {
+      "post_id": "mstdn_117863374136758752",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-28",
+      "engagement_total": 8,
+      "text": "First up from the lunchbox today is a recipe for Harissa Aubergine & Tomato Soup. A rich creamy soup that can be made in a soup maker or pot. https:// theveganlunchbox.co.uk/vegan-s oup-maker-harissa-aubergine-tomato-soup/ # plantbased # dairyfree # vegan # vegetarian"
+    },
+    {
+      "post_id": "mstdn_117863351698319012",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-28",
+      "engagement_total": 0,
+      "text": "Your website scores 64 out of 100. What does that mean? A KwaWingu Scan score has five parts: reputation, booking, speed on a phone, booking sites and search. In this sample report the biggest loss is booking: guests can ask, but they cannot book. The report then lists what to fix first. Your first scan is free at scan.kwawingu.com # touroperator # hotel # restaurant # tanzania"
+    },
+    {
+      "post_id": "mstdn_117863168819505772",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-28",
+      "engagement_total": 2,
+      "text": "One mushroom burger isn't really a vegan menu. We think a restaurant should have at least two or three vegan mains, with some protein in them, plus a starter to share and a dessert that isn't just fruit. At Indian Room in Milton, Brisbane, the dinner menu has its own vegan section. Punjabi Chana Masala is a good place to start. What's one vegan dish you wish more restaurants would cook? indianroom.com.au/ # Vegan # Brisbane # IndianFood # VeganFood # PlantBased"
+    },
+    {
+      "post_id": "mstdn_117863067531505548",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-28",
+      "engagement_total": 0,
+      "text": "What’s cooking: Pier 38 Fish Market shares New Year’s ahi tradition flakefood.com/936512/whats-coo king-pier-38-fish-market-shares-new-years-ahi-tradition/ # ahi # AsianTradition # cooking # Families # fish # Fishing # fresh # FreshIslandFish # Hawaii # NewYears # Pier38 # restaurant # sashimi # seafood # tuna"
+    },
+    {
+      "post_id": "mstdn_117862938027762314",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-28",
+      "engagement_total": 0,
+      "text": "Letting ground flaxseed thicken into a gel before mixing it with flour and baking powder creates fluffy vegan pancakes that smell warm when fresh from your pan. https:// healthylivingenthusiast.com/ve gan-pancakes-recipe/?ref=mastodon # MeatlessMonday # PlantBased"
+    },
+    {
+      "post_id": "hn_51083547",
+      "source": "hn_algolia",
+      "query_or_channel": "beyond meat",
+      "published_date": "2026-12-28",
+      "engagement_total": 0,
+      "text": "I dunno, I use the example of a restaurant that wants their own bespoke take out ordering system without giving someone like DoorDash a cut. Agents give them a lot of flexibility, but a restaurant doesn't want to manage hosting and infra. If they could just tell the agent what they need, and then tell it to update the menu every day/week, that would probably work well. There are probably better examples, because restaurants do have options. But there is probably an long tail of business who don't have something like DoorDash. I think of food delivery before the delivery apps. Before it was Pizza and Chinese food, now it is everything. Now go beyond ordering systems. What would small business"
+    },
     {
       "post_id": "mstdn_117862431633486742",
       "source": "mastodon",
@@ -696,6 +1016,14 @@
       "published_date": "2026-12-26",
       "engagement_total": 0,
       "text": "🌿 10-Minute Cucumber Noodle Salad (Crisp & Sesame-Garlic) Cool, crisp ribbons of fresh cucumber tossed in a savory sesame oil, soy sauce, rice vinegar, and minced garlic dressing, finished with nutty toasted black sesame seeds and thin slices of red chili, make this Cucumber Noodle Salad a... 👉 Full printable recipe: https:// healthylivingenthusiast.com/cu cumber-noodle-salad/?ref=mastodon # VeganRecipes # PlantBased # HealthyCooking # WholeFoods # EasyRecipes"
+    },
+    {
+      "post_id": "rss_90e582f657",
+      "source": "food_rss",
+      "query_or_channel": "Google News Plant Dining (30d)",
+      "published_date": "2026-12-26",
+      "engagement_total": 0,
+      "text": "Why Michelin Chef Alexis Gauthier Refuses to Put Meat Back on the Menu - VegNews.com. Why Michelin Chef Alexis Gauthier Refuses to Put Meat Back on the Menu VegNews.com"
     },
     {
       "post_id": "lemmy_c_27598354",
