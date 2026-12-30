@@ -1,20 +1,20 @@
 {
-  "updated_at_utc": "2026-12-29T07:17:57.068519+00:00",
-  "total_archived": 1998,
+  "updated_at_utc": "2026-12-30T06:41:29.811827+00:00",
+  "total_archived": 2047,
   "analyzed_count": 1869,
-  "pending_analysis_count": 129,
+  "pending_analysis_count": 178,
   "date_coverage": {
     "earliest_published_date": "2026-01-01",
-    "latest_published_date": "2026-12-29"
+    "latest_published_date": "2026-12-30"
   },
   "source_counts": {
-    "hn_algolia": 540,
-    "mastodon": 548,
-    "food_rss": 100,
-    "lemmy": 810
+    "hn_algolia": 552,
+    "food_rss": 105,
+    "mastodon": 579,
+    "lemmy": 811
   },
   "ingest_mode_counts": {
-    "daily_incremental": 149,
+    "daily_incremental": 198,
     "30d_window": 674,
     "historical_backfill": 1175
   },

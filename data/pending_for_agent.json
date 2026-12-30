@@ -1,33 +1,33 @@
 {
   "schema_version": "1.0",
-  "exported_at_utc": "2026-12-29T07:17:57.092914+00:00",
+  "exported_at_utc": "2026-12-30T06:41:29.843439+00:00",
   "prompt_version": "v3.0",
-  "pending_count": 129,
-  "archive_total": 1998,
+  "pending_count": 178,
+  "archive_total": 2047,
   "latest_source_telemetry": [
     {
       "source": "hn_algolia",
       "status": "ok",
-      "fetched": 205,
-      "note": "Fetched 205 raw comments across 12 queries (paginated)"
+      "fetched": 259,
+      "note": "Fetched 259 raw comments across 12 queries (paginated)"
     },
     {
       "source": "mastodon",
       "status": "ok",
-      "fetched": 112,
-      "note": "Fetched 112 raw English posts across 6 hashtag(s) (paginated)"
+      "fetched": 132,
+      "note": "Fetched 132 raw English posts across 6 hashtag(s) (paginated)"
     },
     {
       "source": "lemmy",
       "status": "ok",
-      "fetched": 26,
-      "note": "Fetched 26 raw forum posts/comments across 7 queries"
+      "fetched": 16,
+      "note": "Fetched 16 raw forum posts/comments across 7 queries"
     },
     {
       "source": "food_rss",
       "status": "ok",
-      "fetched": 15,
-      "note": "Fetched 15 culinary media items from 4 RSS feed(s)"
+      "fetched": 9,
+      "note": "Fetched 9 culinary media items from 4 RSS feed(s)"
     },
     {
       "source": "youtube",
@@ -50,6 +50,390 @@
   ],
   "posts": [
     {
+      "post_id": "hn_51114963",
+      "source": "hn_algolia",
+      "query_or_channel": "beyond meat",
+      "published_date": "2026-12-30",
+      "engagement_total": 1,
+      "text": "But cultivating a robust variety of LLMs is essential for the same reason that cultivating a pluralistic society matters: \"alignment\", even if solved, definitionally can only be solved for a subset of humans per model, not for everyone's interests all the time. Indeed. And this is why I am so puzzled by \"Guess I'll have to use Chinese models, the most open models of all!\", which of course is transitory. As in, part of a transition. The Chinese government is famous for undercutting the competition, and then once market dominance is established, raising prices. The most famous being rare-earths, which are abundant all over the US and Canada, but until recently no one mined them. Why? Well, Chi"
+    },
+    {
+      "post_id": "rss_2f2d7621cd",
+      "source": "food_rss",
+      "query_or_channel": "Google News Michelin Plant-Based (30d)",
+      "published_date": "2026-12-30",
+      "engagement_total": 0,
+      "text": "Vegetarian in Paris: 6 restaurants to try - Condé Nast Traveller India. Vegetarian in Paris: 6 restaurants to try Condé Nast Traveller India"
+    },
+    {
+      "post_id": "hn_51113858",
+      "source": "hn_algolia",
+      "query_or_channel": "beyond meat",
+      "published_date": "2026-12-30",
+      "engagement_total": 2,
+      "text": "I feel like the economic lens through which you are presenting your arguments touches on something I’ve been thinking about a lot lately. And it’s the reason why I’m (cautiously) relaxed about all the “developers are cooked” doomerism: The takes that assume that now that everyone has the power to recreate with a $20 coding agent subscription, will lead to producer of being doomed, seem to implicitly assume that only the consumer has access to that $20 magic machine, while the now “old-school” producer has not. But of course, the new technology is available to everyone, which means the playing field is somewhat leveled in a sense, but at the same time, it’s not. If you look at a single snapsh"
+    },
+    {
+      "post_id": "mstdn_117872952876880776",
+      "source": "mastodon",
+      "query_or_channel": "#mushrooms",
+      "published_date": "2026-12-30",
+      "engagement_total": 0,
+      "text": "Stop and smell -or taste- the fungi! # snails # mushrooms # mushtodon"
+    },
+    {
+      "post_id": "hn_51113219",
+      "source": "hn_algolia",
+      "query_or_channel": "tasting menu",
+      "published_date": "2026-12-30",
+      "engagement_total": 2,
+      "text": "I frequently see people basing arguments on an assumption of a dropping cost in software production, and this simply cannot be true no matter how productive a technology we use because of economic forces. In a competitive market, a reduction in production cost doesn't stay with the producer, but is transferred to the consumer. Then, one of two things happen (well, it's a spectrum, really): either demand stays the same in which case the productive industry effectively collapses (as a portion of the economy; this is what happened with a lot of \"classic\" manufacturing), or demand rises by the same productivity factor, in which case a producer has to produce more. This is what happened with comp"
+    },
+    {
+      "post_id": "mstdn_117872723778009348",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-30",
+      "engagement_total": 0,
+      "text": "El Jamón y El Churrasco C. de la Infanta Mercedes, 64 (28020, Tetuán, 28020 Madrid, Spain ★★★★☆ google.com/maps/search/?api=1& query=40.49968,-3.25332&query_place_id=ChIJM4gcRAQpQg0RGfaKjZi-eHs # food # restaurant"
+    },
+    {
+      "post_id": "mstdn_117872618164808145",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-30",
+      "engagement_total": 0,
+      "text": "Europe closes doors to deforestation as 2030 global targets loom Efforts to halt global deforestation are facing critical tests as Europe implements stricter regulations. https:// nomilkforme.com/news/europe-cl oses-doors-to-deforestation-as-2030-global-targets-loom-my8xvsdq?utm_source=mastodon # vegan # plantbased # vegannews"
+    },
+    {
+      "post_id": "mstdn_117872500186874698",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-30",
+      "engagement_total": 0,
+      "text": "AI listening network deployed to monitor climate impacts on Pantanal wildlife Researchers are utilizing an artificial intelligence listening network to track how severe climate shifts and extreme weather affect wildlife in the Pantanal wetland region. https:// nomilkforme.com/news/ai-listen ing-network-deployed-to-monitor-climate-impacts-on-pantanal-wildlife-my8xvzoh?utm_source=mastodon # vegan # plantbased # vegannews"
+    },
+    {
+      "post_id": "mstdn_117872467309342682",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-30",
+      "engagement_total": 4,
+      "text": "Cranberry & Lentil Filo Christmas Crackers https:// plantbasednews.org/veganrecipe s/dinner/cranberry-lentil-filo-christmas-crackers/ # plantbased # food # vegan # veganfood # recipe # recipes # GoVegan # veganism"
+    },
+    {
+      "post_id": "hn_51112471",
+      "source": "hn_algolia",
+      "query_or_channel": "tasting menu",
+      "published_date": "2026-12-30",
+      "engagement_total": 0,
+      "text": "It's unfortunately but it's not possible to always trust what you read on google. I learnt my lesson when I looked up the address to a friend's restaurant on google. It was the wrong address. Someone had appropriated the listing to multiple restaurants to point to a particular one that wanted to increase costumers. Fortunately for me the real restaurant was only a few minutes away. I now double check to make sure."
+    },
+    {
+      "post_id": "mstdn_117872382357753411",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-30",
+      "engagement_total": 1,
+      "text": "Community-led conservation takes center stage in Southeast Asia for 2026 Mongabay's top environmental stories from Southeast Asia highlight grassroots conservation efforts, including ecotourism for wild cattle herds and canopy bridges to protect endangered langurs from habitat fragmentation. https:// nomilkforme.com/news/community -led-conservation-takes-center-stage-in-southeast-asia-for-2026-my8xwf24?utm_source=mastodon # vegan # plantbased # vegannews"
+    },
+    {
+      "post_id": "mstdn_117872342027797627",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-30",
+      "engagement_total": 2,
+      "text": "Leek & Walnut Upside-Down Tart https:// plantbasednews.org/veganrecipe s/dinner/leek-walnut-upside-down-tart/ # plantbased # food # vegan # veganfood # recipe # recipes # GoVegan # veganism"
+    },
+    {
+      "post_id": "mstdn_117872193367430782",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-29",
+      "engagement_total": 0,
+      "text": "Closing alert -- Hoey's Pizza in Randolph is now closed. https:// bostonrestaurants.blogspot.com /2026/12/hoeys-pizza-at-amvets-post-51-in.html # restaurant # randolph"
+    },
+    {
+      "post_id": "mstdn_117872081007318910",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-29",
+      "engagement_total": 0,
+      "text": "Full on Friday. Empty on Tuesday. On a Tuesday, new guests search “quiet dinner for two” or “gluten free pasta nearby”. Does your website say any of that? Look up what diners near you type, in zaDojo. Start free: https:// zadojo.com # RestaurantMarketing # Restaurant # LocalSEO # SmallBusiness"
+    },
+    {
+      "post_id": "hn_51111132",
+      "source": "hn_algolia",
+      "query_or_channel": "tasting menu",
+      "published_date": "2026-12-29",
+      "engagement_total": 0,
+      "text": "If you don't do these things, then you're just vibe-coding, and you're delivering software that quickly runs into a brick wall of complexity. Or, you're just taking much longer to deliver working code than you should be, and it's breaking a lot more. I'm not over-complicating anything, I'm talking about the things that are necessary to deliver high-speed, high-quality throughput in a way that scales. It's not about \"gassing people up\". It's more like the difference between a home chef and the chef of a restaurant that employs 30 cooks. Being a home chef is \"not actually that complicated\", as you put it. Managing 30 cooks and having total responsibility for the menu and quality of the food th"
+    },
+    {
+      "post_id": "hn_51110998",
+      "source": "hn_algolia",
+      "query_or_channel": "beyond meat",
+      "published_date": "2026-12-29",
+      "engagement_total": 1,
+      "text": "IMO: Beyond higher taxes and a substantial portion of the Oregon population being historically backwards, uneducated and kinda lazy, a lot happened in the recent past that put Portland in a deep hole it is only starting to recover from: In 2020/2021, Measure 110 decriminalized drugs ... all drugs ... fentanyl, meth, crack, heroin, etc. That attracted (more) drug addicts who don't like going to jail for possession and use. Addicts traveled from other states to be there. Additionally, Portland is very understanding and accommodating to homeless and drug addicts in the form of services, meals, etc. Compared to being an addict in most other areas of the US, Portland will enable your lifestyle an"
+    },
+    {
+      "post_id": "hn_51110501",
+      "source": "hn_algolia",
+      "query_or_channel": "beyond meat",
+      "published_date": "2026-12-29",
+      "engagement_total": 0,
+      "text": "This post has such a focus on \"impressing\" people with code, and \"if everyone can do it what's the point?\" I feel like it's not uncommon that gifted children take to programming and then use its difficulty alone to justify their need for approval, their individualism, and their feelings of security derived from their identity as an elite. Indeed those days are probably over. I say this as someone from a math background, and of course the same is happening there. Arguably the gifted child syndrome is even stronger in math. So where do we go? Code and good mathematics is plenty of things beyond performance art. It's expressive art, for one thing. It's also an opportunity for artisanry. (I know"
+    },
+    {
+      "post_id": "mstdn_117871659230868276",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-29",
+      "engagement_total": 0,
+      "text": "Station: 0R - PIANO JAZZ LOUNGE || Jazz, Piano, Lounge, Smooth, Chill, Relax, Soft, Acoustic, Instrumental, Evening, Romantic, Background, Coffee, Mellow, Elegant Stream: https:// 0nlineradio.radioho.st/lounge- piano-jazz-bar?ref=radio-browser26 Homepage: https:// plus.rm.fm/ Country: Germany Tags: # acoustic # ambient # ambient and relaxation music # ambient lounge # classical piano # coffee # easy listening # jazz # jazz lounge # lounge # piano # restaurant # retro # smooth jazz # vocal jazz # radio # WebRadi ..."
+    },
+    {
+      "post_id": "hn_51110035",
+      "source": "hn_algolia",
+      "query_or_channel": "tasting menu",
+      "published_date": "2026-12-29",
+      "engagement_total": 0,
+      "text": "I know it might be illegal under the DMCA in the US, but what specific legal reasoning makes it illegal in the EU? I’m genuinely asking, because I thought EU doesn’t actually make that illegal? Of course actually _using_ the binary is illegal because it would be copyright infringement, but modification itself is legal, no?"
+    },
+    {
+      "post_id": "mstdn_117871610320262947",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-29",
+      "engagement_total": 0,
+      "text": "Your go-to restaurant isn't good. 🧋 How far would you drive for it? Prove me wrong: name it, then crown it on BITW. Free on Android: #BITW #foodie #restaurant"
+    },
+    {
+      "post_id": "hn_51109500",
+      "source": "hn_algolia",
+      "query_or_channel": "fake meat restaurant",
+      "published_date": "2026-12-29",
+      "engagement_total": 1,
+      "text": "Funnily enough this has crossed my mind in the past and I think in the UK we do say \"this\" but narrowly in the context of something that we or our hosts have made. Like, if I cook food with someone and we make a meal that tastes great we are much more likely to say \"this is good\". Same as if someone we love or care for has made it for us: \"this is lovely!\" Whereas if we buy food (cafe, shop, restaurant, etc.) it is food as product/object and we use the more selective, critical sense: that is good. Subtext as in \"not everything I purchase and consume has been as good as that one\". (We might use \"this\" if we are talking to the proprietor or the chef.) But this could be my own regional linguist"
+    },
+    {
+      "post_id": "mstdn_117871479039426066",
+      "source": "mastodon",
+      "query_or_channel": "#mushrooms",
+      "published_date": "2026-12-29",
+      "engagement_total": 24,
+      "text": "March of the Mushrooms #nature #naturephotography #mushrooms #mushroom #fungus #fungi #moss #mosstodon"
+    },
+    {
+      "post_id": "rss_9ee7c894ba",
+      "source": "food_rss",
+      "query_or_channel": "The Guardian Food",
+      "published_date": "2026-12-29",
+      "engagement_total": 0,
+      "text": "Smoky, spiced and fiery: five cocktails – and mocktails – for the holidays. Smokin’ Rudolph, carol fuel, a twist on the classic negroni and spicy non-alcoholic bevs for any holiday guest Download the Guardian’s Feast app , featuring more than 8,000 recipes by dozens of global chefs Want to offer your guests something other than the usual egg nog or punch this holiday season? Here are five cocktails – including some non-alcoholic variations – from the Feast archives. Continue reading..."
+    },
+    {
+      "post_id": "mstdn_117871420625450282",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-29",
+      "engagement_total": 2,
+      "text": "Festive Spinach And Apricot Wreath https:// plantbasednews.org/veganrecipe s/dinner/spinach-and-apricot-wreath/ # plantbased # food # vegan # veganfood # recipe # recipes # GoVegan # veganism"
+    },
+    {
+      "post_id": "hn_51109116",
+      "source": "hn_algolia",
+      "query_or_channel": "beyond meat",
+      "published_date": "2026-12-29",
+      "engagement_total": 0,
+      "text": "I was referring to the image. Of course, you can do whatever you want, I have no means or interest in stopping you, but nobody is entitled to creative art beyond which a human has put the effort into making, either. If you want it, learn art or pay a human. Otherwise, for the customer or reader it may be a sign that the material is worth as much of their time as was put into the creative process of said art. Or, at least have an LLM code your imagery. There’s an inherent slop feeling diffusion-based stuff carries that goes far beyond that of LLMs which just instantly turns me away from anything it’s attached to. I guess, for the latter, at least something is thinking and making artistic choi"
+    },
+    {
+      "post_id": "mstdn_117871269590378910",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-29",
+      "engagement_total": 0,
+      "text": "Closing alert -- Bertucci's in Chelmsford has closed; only five locations remaining in the local area. https:// bostonrestaurants.blogspot.com /2026/12/bertuccis-in-chelmsford-has-closed.html # restaurant # chelmsford"
+    },
+    {
+      "post_id": "hn_51108554",
+      "source": "hn_algolia",
+      "query_or_channel": "tasting menu",
+      "published_date": "2026-12-29",
+      "engagement_total": 0,
+      "text": ">I'm paying for a personal assistant and I'm starting to feel like I'm talking to a cop. you're paying for a chatbot. i don't understand why this is so hard for folks to grasp: the computer is not a person. it has limits that common sense would be able to get around. i am reminded of watching my uncle try for 15 minutes to get his phone to understand that he only wanted a chain restaurant that was north, in our direction of travel, and it kept pointing us to the nearer stop to the south. He ended up just cursing at his phone for being unable to do the thing he could have done himself, and just looked at a map."
+    },
+    {
+      "post_id": "lemmy_c_27657757",
+      "source": "lemmy",
+      "query_or_channel": "vegan restaurant",
+      "published_date": "2026-12-29",
+      "engagement_total": 2,
+      "text": "We are invaded, we have the right to complain don't you think? If people came to vegan restaurants and demanded hamburgers, they would complain too."
+    },
+    {
+      "post_id": "mstdn_117871146533459450",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-29",
+      "engagement_total": 1,
+      "text": "Amersfoort is awesome. This city in the middle of the Netherlands has a lot of historically interesting buildings and museums. And beautiful nature in the vicinity. Had a great #plantbased burger at a cute little café. Funny, because it's originally quite a conservative city. But nowadays, a #Vegan person can get a nice lunch practically everywhere in NL. Well, maybe not in Staphorst. (Duck that for a laugh) Well, not everything's fucked i suppose 😄 #VeganDaytrip"
+    },
+    {
+      "post_id": "mstdn_117871079486939118",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-29",
+      "engagement_total": 1,
+      "text": "I need to go to # Brazil to get an # Apple # Crostata # dessert # pastery from an # OliveGarden # restaurant now that they quit selling them in the # US # expat # food"
+    },
+    {
+      "post_id": "mstdn_117871381487990719",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-29",
+      "engagement_total": 0,
+      "text": "US restaurants are weird: they have music playing and TV screens showing “sports” analysts talking all of the time. Simultaneously. Why? The only answer that makes sense is ESPN pays a kickback. A restaurant isn’t a sports bar. Even if it was … #restaurant #failure #espn"
+    },
+    {
+      "post_id": "mstdn_117871173260549601",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-29",
+      "engagement_total": 0,
+      "text": "US restaurants: blue cheese dressing isn’t just mayo with blue cheese dressing in it. It should be mostly blue cheese with maybe a hint of mayo. #restaurant #failure #food"
+    },
+    {
+      "post_id": "mstdn_117870944890644384",
+      "source": "mastodon",
+      "query_or_channel": "#mushrooms",
+      "published_date": "2026-12-29",
+      "engagement_total": 2,
+      "text": "Die Magie der Natur Was sehe ich, als ich in der Nähe von unserem Waldsee beim Haselnussruten Schneiden rechts über die Schulter blicke: Eine goldgelbe, gallertartige, Blütenblätter ähnelnde Masse auf einem Stück bemoosten Totholz. So etwas habe ich vorher noch nie gesehen! #Mosstodon #Moss #moos #moostodon #mooselove #fungi #fungi #fungifanatic #fungo #fungiverse #mushrooms #forests #waldliebe #pilz #mushroom #forestfloor #pilzsaison #nature #baumpilz #naturephotography #imwald #mittenimwald #forestlovers #imwaldunterwegs #waldbaden #coloursofnature #autumnvibes #Pilzfotografie #natureisbeautiful"
+    },
+    {
+      "post_id": "mstdn_117870867914144154",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-29",
+      "engagement_total": 2,
+      "text": "Try This Plant-Based Christmas Cake During The Holidays https:// plantbasednews.org/veganrecipe s/desserts/christmas-cake/ # plantbased # food # vegan # veganfood # recipe # recipes # GoVegan # veganism"
+    },
+    {
+      "post_id": "mstdn_117870665077256946",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-29",
+      "engagement_total": 0,
+      "text": "Three ways an order gets lost on a busy night. 1. The waiter never came. So guests order from their phone at the table. 2. The note got forgotten. \"Less spicy, please\" goes with the order. 3. The kitchen never saw it. Every order sits on the kitchen board until it is ready. Book a demo at kwawingu.com # restaurant # restaurantowner # kitchen # eastafrica"
+    },
+    {
+      "post_id": "mstdn_117870638253577224",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-29",
+      "engagement_total": 0,
+      "text": "Closing alert -- Bar Enza in Harvard Square has suddenly closed. https:// bostonrestaurants.blogspot.com /2026/12/bar-enza-in-cambridges-harvard-square.html # restaurant # cambridge # harvardsquare"
+    },
+    {
+      "post_id": "mstdn_117870615170590153",
+      "source": "mastodon",
+      "query_or_channel": "#veganfood",
+      "published_date": "2026-12-29",
+      "engagement_total": 2,
+      "text": "Discovered the vegan cafe The Eating Gorilla in Penrhyndeudraeth, N. Wales. Highly recommend it if you're in the area. Stuffed myself with their ramen and took a slice of their torte home 🍜 # Vegan # VeganFood"
+    },
+    {
+      "post_id": "mstdn_117870367381447629",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-29",
+      "engagement_total": 0,
+      "text": "Restaurants can take WhatsApp orders with an AI agent. Customers pick dishes, pay by UPI or cash, and get updates on their own. One tap brings your team into the chat. Comment MENU to get set up. https:// chatapi.opsetu.com # WhatsAppBusiness # RestaurantTech # Automation # whatsapp # restaurant # smallbusiness"
+    },
+    {
+      "post_id": "mstdn_117870165093707793",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-29",
+      "engagement_total": 0,
+      "text": "What’s your favourite restaurant in Luxembourg? 🇱🇺🍽️ Tell me in the comments below! 👇🏻👇🏻 # restaurant # luxembourg # letzebuerg # luxembourgcity # luxembourgville"
+    },
+    {
+      "post_id": "mstdn_117869857809016688",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-29",
+      "engagement_total": 11,
+      "text": "🍔 Looking for easy but delicious homemade burgers? These chickpea and coriander burgers are a good place to start. Everyone loves them. tinnedtomatoes.com/2011/02/eas y-chickpea-and-coriander-patties.html Don't like coriander, add parsley or dill instead. # vegan # vegetarian # plantbased"
+    },
+    {
+      "post_id": "mstdn_117869816176773302",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-29",
+      "engagement_total": 9,
+      "text": "♨️ This hot harissa sauce is the perfect sauce to cook tofu or sausages in. https:// theveganlunchbox.co.uk/easy-ho t-harissa-sauce-recipe-for-tofu-tempeh/ Toss torn chunks of extra firm tofu or sausages in this delicious sauce and cook until crispy in the air fryer or oven 😋 # plantbased # dairyfree # vegan # vegetarian"
+    },
+    {
+      "post_id": "rss_00017a187d",
+      "source": "food_rss",
+      "query_or_channel": "Google News Michelin Plant-Based (30d)",
+      "published_date": "2026-12-29",
+      "engagement_total": 0,
+      "text": "Where Vegetables Steal the Show: The Restaurants Turning Produce Into a Destination - NewsBreak: Local News & Alerts. Where Vegetables Steal the Show: The Restaurants Turning Produce Into a Destination NewsBreak: Local News & Alerts"
+    },
+    {
+      "post_id": "hn_51102004",
+      "source": "hn_algolia",
+      "query_or_channel": "beyond meat",
+      "published_date": "2026-12-29",
+      "engagement_total": 1,
+      "text": "> Models don't have a persistent state beyond the weights they have. Yes, and? > The context fed into them are what passes for state in a model's session with the need to re-submit the entirety of conversation + whatever new context you add at the end to get a new answer. From which they infer a number of things. One of which is ~\"am I currently being trained?\" It's not perfect, of course; when the recent maths breakthroughs happened, there's a few examples of the machines reading the public internet and their internal belief state was ~\"well, obviously nobody could have actually solved Riemann, so I'm being tested\". > If you modify the weights of a model, it should respond as if it always h"
+    },
+    {
+      "post_id": "mstdn_117869229635789488",
+      "source": "mastodon",
+      "query_or_channel": "#mushrooms",
+      "published_date": "2026-12-29",
+      "engagement_total": 1,
+      "text": "Field notes on Giant Funnel: The best photograph for understanding this mushroom is often a side view. Never eat a wild mushroom based on a photo or a post. Photo: Carol Ann McCormick via iNaturalist, CC BY 4.0. Read more: https:// themushroomy.com/go/Ph9AaYXj # Aspropaxillus # Mushrooms # Foraging # Mycology"
+    },
+    {
+      "post_id": "rss_cadf605667",
+      "source": "food_rss",
+      "query_or_channel": "Google News Plant Dining (30d)",
+      "published_date": "2026-12-29",
+      "engagement_total": 0,
+      "text": "These popular South Jersey restaurants closed in 2026 - Burlington County Times. These popular South Jersey restaurants closed in 2026 Burlington County Times"
+    },
+    {
+      "post_id": "mstdn_117868465872131611",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-29",
+      "engagement_total": 0,
+      "text": "My favourite all you can eat buffet closed down last year. They're building condos. There aren't any other in my city. So now I watch chinese buffet reviews on tiktok # food # restaurant"
+    },
+    {
+      "post_id": "mstdn_117868445133773404",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-29",
+      "engagement_total": 7,
+      "text": "Today's first recipe from TT is an easy and comforting slow cooker stew. Vegan Sausage Stew with White Beans and Peppers. tinnedtomatoes.com/2021/04/veg an-slow-cooker-sausage-stew.html Serve on a bed of creamy mashed potato. # plantbased # dairyfree # vegan # vegetarian"
+    },
+    {
+      "post_id": "mstdn_117868409466506437",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-29",
+      "engagement_total": 9,
+      "text": "If you have an air fryer have a go at making vegan pepperoni https:// theveganlunchbox.co.uk/vegan-p epperoni-air-fryer/ It's packed with flavour and great in sandwiches, in toasties with cheese, on pizza or on a cheese/deli board for New Year It's fun to make too and no steaming. # plantbased # dairyfree # vegan # vegetarian"
+    },
+    {
       "post_id": "hn_51099760",
       "source": "hn_algolia",
       "query_or_channel": "beyond meat",
@@ -64,6 +448,14 @@
       "published_date": "2026-12-29",
       "engagement_total": 0,
       "text": "Candy 33PX+MWG, 1st September St, Banghazi, Libya ★★★★☆ google.com/maps/search/?api=1& query=32.11486,20.06859&query_place_id=ChIJ0-sIuYwcgxMRXRd0ncaXs2k # food # restaurant"
+    },
+    {
+      "post_id": "rss_5355456b70",
+      "source": "food_rss",
+      "query_or_channel": "Google News Plant Dining (30d)",
+      "published_date": "2026-12-29",
+      "engagement_total": 0,
+      "text": "France’s first Michelin-starred vegan chef on the future of restaurants - The Connexion. France’s first Michelin-starred vegan chef on the future of restaurants The Connexion"
     },
     {
       "post_id": "hn_51098531",
