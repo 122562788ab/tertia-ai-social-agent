@@ -1,33 +1,33 @@
 {
   "schema_version": "1.0",
-  "exported_at_utc": "2026-12-30T06:41:29.843439+00:00",
+  "exported_at_utc": "2026-12-31T06:36:45.386963+00:00",
   "prompt_version": "v3.0",
-  "pending_count": 178,
-  "archive_total": 2047,
+  "pending_count": 210,
+  "archive_total": 2079,
   "latest_source_telemetry": [
     {
       "source": "hn_algolia",
       "status": "ok",
-      "fetched": 259,
-      "note": "Fetched 259 raw comments across 12 queries (paginated)"
+      "fetched": 78,
+      "note": "Fetched 78 raw comments across 12 queries (paginated)"
     },
     {
       "source": "mastodon",
       "status": "ok",
-      "fetched": 132,
-      "note": "Fetched 132 raw English posts across 6 hashtag(s) (paginated)"
+      "fetched": 134,
+      "note": "Fetched 134 raw English posts across 6 hashtag(s) (paginated)"
     },
     {
       "source": "lemmy",
       "status": "ok",
-      "fetched": 16,
-      "note": "Fetched 16 raw forum posts/comments across 7 queries"
+      "fetched": 6,
+      "note": "Fetched 6 raw forum posts/comments across 7 queries"
     },
     {
       "source": "food_rss",
       "status": "ok",
-      "fetched": 9,
-      "note": "Fetched 9 culinary media items from 4 RSS feed(s)"
+      "fetched": 14,
+      "note": "Fetched 14 culinary media items from 4 RSS feed(s)"
     },
     {
       "source": "youtube",
@@ -49,6 +49,254 @@
     }
   ],
   "posts": [
+    {
+      "post_id": "mstdn_117879403182972539",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-31",
+      "engagement_total": 0,
+      "text": "Chankiri Restaurant Kep Road 33A, Krong Kaeb, Cambodia ★★★★☆ google.com/maps/search/?api=1& query=10.61041,104.18145&query_place_id=ChIJl8ZjEC3NCTER6sj0nNPs5JQ # food # restaurant"
+    },
+    {
+      "post_id": "rss_96b0d6000c",
+      "source": "food_rss",
+      "query_or_channel": "The Guardian Food",
+      "published_date": "2026-12-31",
+      "engagement_total": 0,
+      "text": "Rachel. Roddy’s recipe for white lasagne | A kitchen in Rome. A comforting pasta bake with mushroom bechamel, heaps of cheese and a crusty top In their book Leaves from the Walnut Tree , Ann and Franco Taruschio give two recipes for an 18th-century pasta dish called vincisgrassi , both of which they served at The Walnut Tree Inn , their restaurant near the Black Mountains in Llanddewi Skirrid, about three miles east of Abergavenny. One version of this baroque baked pasta from Franco’s home region of Le Marche includes bacon, beef and chicken liver ragu, and abundant parmesan, while the other calls for sauteed mushrooms, prosciutto and a cream-enriched bechamel, It’s a gorgeous dish and the i"
+    },
+    {
+      "post_id": "mstdn_117878309526866061",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-31",
+      "engagement_total": 0,
+      "text": "Climate Extremes Killing Drought-Adapted Cacti in Southwest US Cacti species evolved for desert survival, including saguaros and prickly pears, are dying across Arizona and the Southwest due to intensifying drought and climate extremes. https:// nomilkforme.com/news/climate-e xtremes-killing-drought-adapted-cacti-in-southwest-us-myaslol7?utm_source=mastodon # vegan # plantbased # vegannews"
+    },
+    {
+      "post_id": "mstdn_117878191369592551",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-31",
+      "engagement_total": 0,
+      "text": "Plant-Based Diet Linked to Better Sleep Patterns in New Research Studies indicate that a healthy plant-based diet can improve sleep quality and patterns. https:// nomilkforme.com/news/plant-bas ed-diet-linked-to-better-sleep-patterns-in-new-research-myasmbcg?utm_source=mastodon # vegan # plantbased # vegannews"
+    },
+    {
+      "post_id": "mstdn_117878073942113602",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-31",
+      "engagement_total": 0,
+      "text": "Federal Hemp Restrictions Threaten Vegan THC Drink Market New federal limits on hemp-derived THC are reshaping the market for cannabis beverages and edibles, impacting vegan-friendly brands like Cann and Wynk. https:// nomilkforme.com/news/federal-h emp-restrictions-threaten-vegan-thc-drink-market-myasmno7?utm_source=mastodon # vegan # plantbased # vegannews"
+    },
+    {
+      "post_id": "mstdn_117877383862546737",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-30",
+      "engagement_total": 1,
+      "text": "Update -- Frenchie says farewell to the South End this weekend. https:// bostonrestaurants.blogspot.com /2026/10/osteria560-may-be-replacing-frenchie-in.html # boston # restaurant # southend"
+    },
+    {
+      "post_id": "mstdn_117877291312083964",
+      "source": "mastodon",
+      "query_or_channel": "#mushrooms",
+      "published_date": "2026-12-30",
+      "engagement_total": 7,
+      "text": "Found myself playing # ItTakesTwo the other day with my wife and - of course - I had to stop to take pictures of the pretty # mushrooms ! It's a fun game if you're into co-op adventures with lots of heart. These probably don't belong in # AWalkADay but I'm tagging them there anyway. It's my tag, I can do what I want with it. Cheers friends. # fungiverse # mushtodon # fungi # mushrooms # virtualphotography # gaming # coopgaming # videogames"
+    },
+    {
+      "post_id": "lemmy_c_27676389",
+      "source": "lemmy",
+      "query_or_channel": "fine dining",
+      "published_date": "2026-12-30",
+      "engagement_total": 7,
+      "text": "#Help Scout Blog: Planning Help Scout’s First Ever Remote Retreat - #AndyHaylers Andy Hayler's #Restaurant Guide: Fine Dining of #Shanghai - The #Irish Times #News: Child welfare checks required in about 1,200 cases that were closed during Covid - #Property #News: Don't Miss Your Opportunity to Become a #Future Digital Business Leader at SIDTM - #Alabama: More than 300 Chilton County residents attend hearing on proposed data center - #Yahoo: Early predictions for #Alabama's 2027 starters at every position - #Troy #Cardiff #News: Jury awards $12M to Troy #Police sergeant in lawsuit over Sig P320 discharge - #UNOLS (University-National Oceanographic Laboratory System): #Future of #US Marine Se"
+    },
+    {
+      "post_id": "mstdn_117877044596191061",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-30",
+      "engagement_total": 2,
+      "text": "Nhà Hàng 359 4F7V+FM8, ĐT334, Vân Đồn, Quảng Ninh, Vietnam ★★★☆ google.com/maps/search/?api=1& query=21.35314,107.59722&query_place_id=ChIJfcCXf-MPSzERo4nQWJW_-5w # food # restaurant"
+    },
+    {
+      "post_id": "mstdn_117876990501806534",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-30",
+      "engagement_total": 0,
+      "text": "News -- Chanh Chanh is opening in Cambridge's Inman Square. https:// bostonrestaurants.blogspot.com /2026/12/chanh-chanh-to-open-in-cambridges-inman.html # restaurant # cambridge # inmansquare"
+    },
+    {
+      "post_id": "mstdn_117876943033809099",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-30",
+      "engagement_total": 0,
+      "text": "Can you tag another unique restaurant in Luxembourg? 🇱🇺🤔👇🏻 # restaurant # luxembourg # letzebuerg # unique # spot"
+    },
+    {
+      "post_id": "mstdn_117876838361422220",
+      "source": "mastodon",
+      "query_or_channel": "#mushrooms",
+      "published_date": "2026-12-30",
+      "engagement_total": 1,
+      "text": "Have you found Medusa Mushroom near you? Its scientific name is Agaricus bohusii. The Medusa mushroom (Agaricus bohusii) often grows in such a tight bunch that the caps press against one another. Never eat a wild mushroom based on a photo or a post. Photo: Ross Krisztina, CC BY 4.0, via iNaturalist. Read more: https:// themushroomy.com/go/L3S5AwJo # Agaricus # Mushrooms # Foraging # Mycology"
+    },
+    {
+      "post_id": "mstdn_117876385290772049",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-30",
+      "engagement_total": 1,
+      "text": "Welcome to non- # vegan # cartography of # corruption https:// gothamist.com/news/table-of-su ccess-this-nyc-food-tour-charts-eric-adams-history-of-alleged-corruption # NYC # animalrights # food # restaurant"
+    },
+    {
+      "post_id": "mstdn_117876328511865731",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-30",
+      "engagement_total": 0,
+      "text": "New prices in January? Do not reprint the menu. In KwaWingu Dine you add a screen for the TV at your counter and open its link on the TV. Your menu is live there. Prices, and what is sold out, update by themselves. Change it once and every screen shows it. Book a demo at kwawingu.com # restaurant # restaurantowner # menu # eastafrica"
+    },
+    {
+      "post_id": "mstdn_117876151090551913",
+      "source": "mastodon",
+      "query_or_channel": "#dining",
+      "published_date": "2026-12-30",
+      "engagement_total": 1,
+      "text": "From Marlon Brando to Cliff Booth, Casa Vega Remains Hollywood’s Favorite Hideaway # Lifestyle # LifestyleNews # BradPitt # CaryGrant # DakotaFanning # Dining # FoodandRestaurants # MarlonBrando # OnceUponaTimeinHollywood # QuentinTarantino # Slash # TheFurtherMisAdventuresofCliffBooth hollywoodreporter.com/lifestyl e/lifestyle-news/casa-vega-marlon-brando-cliff-booth-70th-anniversary-1236787358/"
+    },
+    {
+      "post_id": "mstdn_117876147334553417",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-30",
+      "engagement_total": 5,
+      "text": "❤️ Starting on the first of January I'm sending out one easy, budget recipe to make your money go further including cost every morning.👇 https:// tinnedtomatoes.myflodesk.com/d aily-recipe Don't miss out and please share, it could be helpful for your family or friends. ⭐️ # plantbased # dairyfree # vegan # vegetarian"
+    },
+    {
+      "post_id": "rss_3fc613a21f",
+      "source": "food_rss",
+      "query_or_channel": "The Guardian Food",
+      "published_date": "2026-12-30",
+      "engagement_total": 0,
+      "text": "Eat this for luck: readers tell us the best foods to start the new year with a bang. Readers from all over answered our call about foods that bring prosperity, many being nods to cultural traditions Download Feast , with more than 8,000 global recipes from Guardian chefs including Yotam Ottolenghi and Meera Sodha For New Year’s Eve, Mehmet Öztan plans to crack open a pomegranate. That’s a nod to a tradition in Turkey , where the seed saver and farmer grew up, and other countries such as Greece . The Montclair, New Jersey, resident remembered living in Ankara and going “outside [at midnight] to throw the pomegranate on the ground, on the concrete”, smashing it. Its juice-filled seeds (or aril"
+    },
+    {
+      "post_id": "rss_ad193c4da8",
+      "source": "food_rss",
+      "query_or_channel": "Google News Plant Dining (30d)",
+      "published_date": "2026-12-30",
+      "engagement_total": 0,
+      "text": "20 Must-Try Vegan Restaurants in Montreal - RestoMontreal. 20 Must-Try Vegan Restaurants in Montreal RestoMontreal"
+    },
+    {
+      "post_id": "mstdn_117876004351862662",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-30",
+      "engagement_total": 0,
+      "text": "Opening alert -- Rory O'Connors Irish Pub is now open in West Medford. https:// bostonrestaurants.blogspot.com /2026/12/rory-oconnors-irish-pub-opens-in-west.html # restaurant # bar # medford"
+    },
+    {
+      "post_id": "rss_f1e8762e19",
+      "source": "food_rss",
+      "query_or_channel": "The Guardian Food",
+      "published_date": "2026-12-30",
+      "engagement_total": 0,
+      "text": "A little taste of Spain: three comforting winter recipes from chef José Andrés. These three dishes are a deeply personal tour of Andrés’s native country, taken from his cookbook Spain My Way Download the Guardian’s Feast app , featuring more than 8,000 recipes by dozens of global chefs There’s a lovely lull between Christmas and New Year’s Eve, when the days blur together, friends and family might still be in town, and there’s finally time to put a pot of something delicious on the stove and let it bubble away. Who better to turn to for inspiration than José Andrés, the Spanish-American chef, restaurateur and founder of the food aid charity World Central Kitchen, whose career has been built"
+    },
+    {
+      "post_id": "mstdn_117875559243924832",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-30",
+      "engagement_total": 8,
+      "text": "This makes my heart happy 🩷🐷 # vegan # crueltyfree # plantbased # veganuary"
+    },
+    {
+      "post_id": "mstdn_117875501922169587",
+      "source": "mastodon",
+      "query_or_channel": "#dining",
+      "published_date": "2026-12-30",
+      "engagement_total": 0,
+      "text": "Top 25 Columbus Restaurants of 2026 - Best of CU"
+    },
+    {
+      "post_id": "mstdn_117875500982063312",
+      "source": "mastodon",
+      "query_or_channel": "#dining",
+      "published_date": "2026-12-30",
+      "engagement_total": 0,
+      "text": "Top 10 Columbus Restaurants of 2026 - Best of CU"
+    },
+    {
+      "post_id": "mstdn_117875343956545698",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-30",
+      "engagement_total": 0,
+      "text": "Why does the restaurant inventory tracker sit empty? Because somebody has to type in every item and every case size first, and then the first ticket prints. Send one invoice photo in an Etsy message and see your own items in the list before you pay: etsy.com/listing/4649964063 # smallbusiness # restaurant"
+    },
+    {
+      "post_id": "mstdn_117875324119174784",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-30",
+      "engagement_total": 15,
+      "text": "If you're making nibbles for Hogmanay (New Year's Eve), these spicy lentil sausage rolls are perfect. tinnedtomatoes.com/2021/09/spi cy-lentil-vegan-sausage-rolls.html So good and you can cut them into mini bite-sized pieces before baking. # plantbased # dairyfree # vegan # vegetarian"
+    },
+    {
+      "post_id": "mstdn_117875299824275247",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-30",
+      "engagement_total": 14,
+      "text": "Next up from the lunchbox chewy Apple & Cinnamon Flapjacks baked in minutes in the microwave. https:// theveganlunchbox.co.uk/microwa ve-apple-cinnamon-flapjacks-quick-easy/ # plantbased # dairyfree # vegan # vegetarian"
+    },
+    {
+      "post_id": "mstdn_117874925169424549",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-30",
+      "engagement_total": 1,
+      "text": "KFC Kubang Kerian Lot 2100, Jalan Raja Perempuan Zainab 2, Kubang Kerian, 16150 Kota Bharu, Kelantan, Malaysia ★★★★ google.com/maps/search/?api=1& query=6.12361,102.24333&query_place_id=ChIJA1KC1qG6tjERcPhe76ySc2U # food # restaurant"
+    },
+    {
+      "post_id": "rss_c02aa490ba",
+      "source": "food_rss",
+      "query_or_channel": "Google News Plant Dining (30d)",
+      "published_date": "2026-12-30",
+      "engagement_total": 0,
+      "text": "Celebrity Big Brother star surprised by 'rule' as he dines at 'excellent' Birmingham restaurant Omnom - Birmingham Live. Celebrity Big Brother star surprised by 'rule' as he dines at 'excellent' Birmingham restaurant Omnom Birmingham Live"
+    },
+    {
+      "post_id": "mstdn_117874676184610403",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-30",
+      "engagement_total": 0,
+      "text": "2026 is closing. Where does your website rank? Every website KwaWingu Scan reads goes on one board, best score first: tour operators, lodges and hotels, restaurants. Search your name to see your place, then open the report to see your score and what it is made of. Start 2027 higher up. Your first scan is free at scan.kwawingu.com # touroperator # hotel # restaurant # eastafrica"
+    },
+    {
+      "post_id": "mstdn_117874515911228070",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-30",
+      "engagement_total": 0,
+      "text": "\"Who's warming up fish in the microwave?\" \"Don't worry, it's plant-based! :3\" # fish # food # PlantBased"
+    },
+    {
+      "post_id": "mstdn_117874513954973293",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-30",
+      "engagement_total": 9,
+      "text": "🍔 Black Bean, Beet & Brazil Nut Burgers are quick to whizz up in a food processor (or blender) and they have so much flavour. One of the best burgers I've ever made. 👇 tinnedtomatoes.com/2019/06/bla ck-bean-beet-brazil-nut-burgers.html # plantbased # dairyfree # vegan # vegetarian"
+    },
     {
       "post_id": "hn_51114963",
       "source": "hn_algolia",
@@ -752,6 +1000,14 @@
       "published_date": "2026-12-28",
       "engagement_total": 0,
       "text": "Letting ground flaxseed thicken into a gel before mixing it with flour and baking powder creates fluffy vegan pancakes that smell warm when fresh from your pan. https:// healthylivingenthusiast.com/ve gan-pancakes-recipe/?ref=mastodon # MeatlessMonday # PlantBased"
+    },
+    {
+      "post_id": "rss_3d918ca514",
+      "source": "food_rss",
+      "query_or_channel": "Google News Plant Dining (30d)",
+      "published_date": "2026-12-28",
+      "engagement_total": 0,
+      "text": "29 best restaurants in Singapore you need to cross off your list [Dec 2026] - SETHLUI.com. 29 best restaurants in Singapore you need to cross off your list [Dec 2026] SETHLUI.com"
     },
     {
       "post_id": "hn_51083547",
