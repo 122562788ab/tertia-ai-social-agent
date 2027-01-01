@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0",
-  "exported_at_utc": "2026-12-31T06:36:45.386963+00:00",
+  "exported_at_utc": "2027-01-01T07:05:29.761974+00:00",
   "prompt_version": "v3.0",
-  "pending_count": 210,
-  "archive_total": 2079,
+  "pending_count": 254,
+  "archive_total": 2123,
   "latest_source_telemetry": [
     {
       "source": "hn_algolia",
       "status": "ok",
-      "fetched": 78,
-      "note": "Fetched 78 raw comments across 12 queries (paginated)"
+      "fetched": 247,
+      "note": "Fetched 247 raw comments across 12 queries (paginated)"
     },
     {
       "source": "mastodon",
       "status": "ok",
-      "fetched": 134,
-      "note": "Fetched 134 raw English posts across 6 hashtag(s) (paginated)"
+      "fetched": 138,
+      "note": "Fetched 138 raw English posts across 6 hashtag(s) (paginated)"
     },
     {
       "source": "lemmy",
@@ -26,8 +26,8 @@
     {
       "source": "food_rss",
       "status": "ok",
-      "fetched": 14,
-      "note": "Fetched 14 culinary media items from 4 RSS feed(s)"
+      "fetched": 11,
+      "note": "Fetched 11 culinary media items from 4 RSS feed(s)"
     },
     {
       "source": "youtube",
@@ -50,6 +50,342 @@
   ],
   "posts": [
     {
+      "post_id": "mstdn_117885013131635722",
+      "source": "mastodon",
+      "query_or_channel": "#mushrooms",
+      "published_date": "2027-01-01",
+      "engagement_total": 1,
+      "text": "Stereum gausapatum mushroomexpert.com/Stereum_gau sapatum.html Ecology: Saprobic on the deadwood of oaks; growing densely gregariously, often from gaps in the bark; causing a white rot of the heartwood; annual; spring, summer, fall, and winter; widely distributed in North America. The illustrated and described collections are from Illinois. Fruiting Body: Sometimes resupinate or effused-reflexed, but usually creating fairly well-defined caps that grow in shelving clusters and often fuse laterally. Individual Caps: 2-6 cm across; 2-3 cm deep; thin; dry; with zones of color and texture; fuzzy; golden brown, brown, beige, and yellowish; often with a whitish margin; without a stem; the margin be"
+    },
+    {
+      "post_id": "lemmy_c_27697526",
+      "source": "lemmy",
+      "query_or_channel": "beyond meat",
+      "published_date": "2027-01-01",
+      "engagement_total": 1,
+      "text": "It's good to have more options, in my view. People are just not going to adopt vegetarianism/veganism universally. Given the impending climate crisis and the constantly increasing consumption of meat, the breakthroughs on this are good news. Having an on-ramp for people that do not want to have anything to do with vegetarianism or veganism is something that could have great impacts on humanity. While I don't eat meat, and I rarely opt for the alt-proteins (Impossible Burger, Morningstar, etc...) it's nice to see they are there. Unfortunately, the collapse of a lot of these has been not a great sign for uptake on vegetarian/veganism. I suspect part of their collapse is because a lot of them a"
+    },
+    {
+      "post_id": "mstdn_117884002198337377",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2027-01-01",
+      "engagement_total": 2,
+      "text": "10 High-Fiber Vegan Recipes https:// plantbasednews.org/veganrecipe s/high-fiber-vegan-recipes/ # plantbased # food # vegan # veganfood # recipe # recipes # GoVegan # veganism"
+    },
+    {
+      "post_id": "mstdn_117883971888043771",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2027-01-01",
+      "engagement_total": 0,
+      "text": "Climate Change Threatens Migratory Species and Ecosystems Rising temperatures and habitat disruption are endangering migratory animals like monarch butterflies, with scientists noting declining colony numbers in Mexico. https:// nomilkforme.com/news/climate-c hange-threatens-migratory-species-and-ecosystems-mybt0tmf?utm_source=mastodon # vegan # plantbased # vegannews"
+    },
+    {
+      "post_id": "mstdn_117883888070969474",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2027-01-01",
+      "engagement_total": 0,
+      "text": "築地鮮魚 (店休看最新動態） 300, Taiwan, Hsinchu City, East District, Jinshan Village, Jinshan 15th St, 5號1樓 ★★★★ google.com/maps/search/?api=1& query=24.83833,121.00778&query_place_id=ChIJ0cmIei82aDQRXIe95P0l7Fc # food # restaurant"
+    },
+    {
+      "post_id": "mstdn_117883853871363183",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2027-01-01",
+      "engagement_total": 0,
+      "text": "Nepal Struggles to Scale Tech Solutions for Human-Wildlife Conflict Despite high-tech efforts, Nepal faced escalating human-wildlife conflicts in 2026 involving species from monkeys to snow leopards. https:// nomilkforme.com/news/nepal-str uggles-to-scale-tech-solutions-for-human-wildlife-conflict-mybt1uzb?utm_source=mastodon # vegan # plantbased # vegannews"
+    },
+    {
+      "post_id": "mstdn_117883735888822538",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2027-01-01",
+      "engagement_total": 1,
+      "text": "Mining for Green Energy Minerals Impacts Marginalized Communities The global push for rare earth minerals essential to renewable energy and AI is extracting local costs in vulnerable communities. https:// nomilkforme.com/news/mining-fo r-green-energy-minerals-impacts-marginalized-communities-mybt274d?utm_source=mastodon # vegan # plantbased # vegannews"
+    },
+    {
+      "post_id": "hn_51140075",
+      "source": "hn_algolia",
+      "query_or_channel": "vegan restaurant",
+      "published_date": "2026-12-31",
+      "engagement_total": 0,
+      "text": "Heyy! My name is Daniel, I built Ai agents in Fullsite (Which is an AI native OS for restaurants) and I noticed that my agents started forgetting things after doing changes in the code because they used to check information in files and documents and if the search failed it felt like they lost memory but they where not looking the answers in the right information. I tested changing the embedding model (from MiniLM-L6 to bge-small) across 3,672 public questions (BEIR), focusing only on the Top 3 results. And the average success rate barely shifted—going from 49.0% (1,799) to 48.9% (1,797). Looking at it question by question, 382 queries that previously yielded correct results stopped doing so"
+    },
+    {
+      "post_id": "mstdn_117883264343690607",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-31",
+      "engagement_total": 1,
+      "text": "Cozy Festive Quince Pudding https:// plantbasednews.org/veganrecipe s/desserts/quince-pudding/ # plantbased # food # vegan # veganfood # recipe # recipes # GoVegan # veganism"
+    },
+    {
+      "post_id": "mstdn_117882980457718472",
+      "source": "mastodon",
+      "query_or_channel": "#mushrooms",
+      "published_date": "2026-12-31",
+      "engagement_total": 5,
+      "text": "What a blast 2026 was. First full year living in Finland with @mikmak.kakkerlak and 2 furry friends. From skiing, mushroom and berry picking, swimming in the lakes to running all over the place. What not to love. But how impossible to pick only a couple of pictures to describe a full year of fun. Pic 1-2 Had an absolute blast running a 200km route over 4 days. Carried all the supplies and sleeping equipment on my back. Very cool experience and my feet were only angry for a couple of days afterwards. Pic 3-6 The beginning of the year brought the best winter I ever lived through. First time skiing in my life and right from the front door. Iceskating, skiing, running, so much fun. Learned what"
+    },
+    {
+      "post_id": "mstdn_117882942919064562",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-31",
+      "engagement_total": 1,
+      "text": "Hearty one-pot vegan chili with sweet potato, mushrooms, kidney beans and spicy soy chorizo. High-protein, plant-based winter comfort food. Get the full printable recipe at Salt Sugar Spice: https:// saltsugarspice.com/2019/11/27/ vegan-chili-with-spicy-soy-chorizo/?utm_source=mastodon&utm_medium=syndication&utm_campaign=jan-2027-cozy-dinners # recipes # food # vegan # plantbased # cooking"
+    },
+    {
+      "post_id": "mstdn_117882504179842012",
+      "source": "mastodon",
+      "query_or_channel": "#mushrooms",
+      "published_date": "2026-12-31",
+      "engagement_total": 16,
+      "text": "Last #mushroom of 2026. Found and photographed today #nature #naturephotography #mushrooms #fungus #fungi #moss #mosstodon"
+    },
+    {
+      "post_id": "mstdn_117882481700345934",
+      "source": "mastodon",
+      "query_or_channel": "#mushrooms",
+      "published_date": "2026-12-31",
+      "engagement_total": 0,
+      "text": "A large rosette of overlapping fans at the foot of an oak could be a black-staining polypore (Meripilus sumstinei) or hen of the woods (Grifola frondosa). Never eat a wild mushroom based on a photo or a post. Photo: Ben Mowbray (iNaturalist), CC BY 4.0. Read more: https:// themushroomy.com/go/opoNtwNC # Meripilus # Mushrooms # Foraging # Mycology"
+    },
+    {
+      "post_id": "mstdn_117882471509219365",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-31",
+      "engagement_total": 0,
+      "text": "Closing alert -- The Fix Burger Bar in Marlborough has closed. https:// bostonrestaurants.blogspot.com /2026/12/the-fix-burger-bar-in-marlborough-has.html # restaurant # burgers # marlborough # metrowest"
+    },
+    {
+      "post_id": "hn_51136700",
+      "source": "hn_algolia",
+      "query_or_channel": "tasting menu",
+      "published_date": "2026-12-31",
+      "engagement_total": 0,
+      "text": "> The QR Code Backlash Is Back Good. So far, I've not been hit with the \"must use QR ordering\", but if that were to occur, I'm asking for a physical menu, and if they say no, then I'm getting up and leaving to look for somewhere else without the QR ordering scheme."
+    },
+    {
+      "post_id": "mstdn_117882283752784894",
+      "source": "mastodon",
+      "query_or_channel": "#veganfood",
+      "published_date": "2026-12-31",
+      "engagement_total": 0,
+      "text": "Here's the result. # vegan # veganfood # pizza # veganpizza"
+    },
+    {
+      "post_id": "mstdn_117882233626584637",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-31",
+      "engagement_total": 7,
+      "text": "Happy # NewYear ! Always a bit funny to make a big menu when it's just me, but I do enjoy getting creative in the kitchen from time to time. Appetizer: avocado toast. Main: Ravioli with chestnut-king oyster mushroom filling and walnut cream. First time I've tried making my own pasta. I think it turned out well. Dessert: Chocolate-orange pie. Not sure if me or the recipe, but both the dough and filling was extremely dry. Still, the taste was divine 😋 # Vegan # PlantBased"
+    },
+    {
+      "post_id": "mstdn_117881989545096660",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-31",
+      "engagement_total": 0,
+      "text": "New Year's Eve. Everyone wants a table tonight, and your phone does not stop ringing. With KwaWingu Dine guests ask for a table on your own page: a time, how many guests, a name. The request comes to you, you confirm it in one tap, and the guest is told. A full house, without the phone calls. Book a demo at kwawingu.com. Happy new year. # restaurant # newyearseve # restaurantowner # eastafrica"
+    },
+    {
+      "post_id": "mstdn_117881962182296213",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-31",
+      "engagement_total": 0,
+      "text": "Closing alert -- Seoul restaurant in Boston's Beacon Hill has shut down. https:// bostonrestaurants.blogspot.com /2026/12/seoul-in-bostons-beacon-hill.html # restaurant # boston # beaconhill"
+    },
+    {
+      "post_id": "hn_51135308",
+      "source": "hn_algolia",
+      "query_or_channel": "beyond meat",
+      "published_date": "2026-12-31",
+      "engagement_total": 0,
+      "text": "Sort of. Unfortunately we don't really have the exact reason why they're recommending everyone move. So it's speculation. But what I do know is that what scares cryptographers and what actual people have to worry about are often very different things. If it takes 1,000,000,000,000,000,000,000,000,000 years to crack an encryption key. And then suddenly someone comes along with a mechanism that makes that only take 1,000,000,000,000,000,000,000,000 years; that's a pretty massive jump in feasibility. And for cryptographers who are ultimately just mathematicians, that's a big jump. But for the average person, it's still 1,000,000,000,000,000,000,000,000 years. The fear, of course, is that comput"
+    },
+    {
+      "post_id": "hn_51134969",
+      "source": "hn_algolia",
+      "query_or_channel": "fine dining",
+      "published_date": "2026-12-31",
+      "engagement_total": 5,
+      "text": "> It also started me down a rabbit hole of measuring our house and feeding it photos to make a to-the-inch accurate 3D model that includes a FPS walkthrough feature. Useful for when furniture shopping to take a few photos of something, giving it to Claude, then seeing how it would look in a room in a few minutes. I'm just wrapping a blog post on doing something very similar, although less photo driven, using voice input to a long-running agent turn so you can just walk around your house, announce measurements, and get a 3d model out the other side. Incredible to be like \"I bought a dining set in Q4 2025, find it and put it in\" and that just... works. It's also useful for lighting realistical"
+    },
+    {
+      "post_id": "mstdn_117881816233618856",
+      "source": "mastodon",
+      "query_or_channel": "#veganfood",
+      "published_date": "2026-12-31",
+      "engagement_total": 171,
+      "text": "Our new year's mushroom wellington says Fuck Fascism # FuckFascism # VeganFood"
+    },
+    {
+      "post_id": "mstdn_117881710203329695",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-31",
+      "engagement_total": 9,
+      "text": "❤️ Starting tomorrow I'm sending out one easy, budget recipe to make your money go further (including cost) every morning in January 👇 https:// tinnedtomatoes.myflodesk.com/d aily-recipe Don't miss out and please share, it could be helpful for your family or friends. ⭐️ # plantbased # dairyfree # vegan # vegetarian"
+    },
+    {
+      "post_id": "rss_7f670e879f",
+      "source": "food_rss",
+      "query_or_channel": "Google News Plant Dining (30d)",
+      "published_date": "2026-12-31",
+      "engagement_total": 0,
+      "text": "Former Olympia butcher shop to become home to vegetarian and vegan restaurant - MyNorthwest.com. Former Olympia butcher shop to become home to vegetarian and vegan restaurant MyNorthwest.com"
+    },
+    {
+      "post_id": "mstdn_117881607604727585",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-31",
+      "engagement_total": 15,
+      "text": "Bright little still life to close out the year, Jewells Restaurant, Paarl.🌸🌹 #flowers #freshcut #paarl #frontdesk #restaurant #welcome #Entrance"
+    },
+    {
+      "post_id": "mstdn_117881526210947030",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-31",
+      "engagement_total": 1,
+      "text": "Miyama P.º de la Castellana, 45, Chamberí, 28046 Madrid, Spain ★★★★☆ google.com/maps/search/?api=1& query=40.43893,-3.61537&query_place_id=ChIJP3Jf-uwoQg0Rh5coctpDKto # food # restaurant"
+    },
+    {
+      "post_id": "mstdn_117881490101204838",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-31",
+      "engagement_total": 5,
+      "text": "Bright little still life, to close out the year, Jewells Restaurant, Spice Route, Paarl.🌸🌹 #flowers #paarl #restaurant #freshcut"
+    },
+    {
+      "post_id": "mstdn_117881211162831407",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-31",
+      "engagement_total": 0,
+      "text": "News -- SOJUba in Boston's Fenway is closing, moving to new location. https:// bostonrestaurants.blogspot.com /2026/12/sojuba-in-bostons-fenway-is-closing.html # restaurant # bar # boston # fenway"
+    },
+    {
+      "post_id": "hn_51132345",
+      "source": "hn_algolia",
+      "query_or_channel": "tasting menu",
+      "published_date": "2026-12-31",
+      "engagement_total": 0,
+      "text": "It's just one example; not only do all countries do this, but many companies, political parties, celebrities and influencers as well. Internet is now a cesspool of propaganda where in the mud of the stinky noise there is sometimes one spark of genuine desire to share or creativity. The rest are people wanting to manipulate you to buy stuff, pay attention to stuff, vote stuff, like stuff, hate stuff. And the worst is, most users are completely oblivious to it. They think what they see is real, no matter how many fake accounts, AI debunking and bot farm demo you show them. It's for the others. What THEY see is real. Their opinions are theirs. Their taste are theirs. The others are getting mani"
+    },
+    {
+      "post_id": "mstdn_117880952953558439",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-31",
+      "engagement_total": 2,
+      "text": "Perfect to serve tonight as a cheese board with oatcakes or crackers, some chutney, olives and grapes for something sweet. tinnedtomatoes.com/2017/07/sav oury-cheese-log-with-parsley-and-pistachios-veggie-and-vegan.html So tasty and easy to make. # plantbased # dairyfree # vegan # vegetarian"
+    },
+    {
+      "post_id": "mstdn_117880883261107752",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-31",
+      "engagement_total": 6,
+      "text": "🍏 Pick up some ready rolled shortcrust pastry to make these cute little apple pies. https:// theveganlunchbox.co.uk/easy-mi ni-vegan-apple-pies-with-shortcrust-pastry/ ⭐️ 🍎 Super easy to make and so tasty. Not to sweet either. # plantbased # dairyfree # vegan # vegetarian"
+    },
+    {
+      "post_id": "rss_8886749ea4",
+      "source": "food_rss",
+      "query_or_channel": "Google News Plant Dining (30d)",
+      "published_date": "2026-12-31",
+      "engagement_total": 0,
+      "text": "After welcoming more than 10,000 guests, this fine-dining restaurant in central Brussels is about to turn the page: there’s still time to dine there - Bruxelles Secrète. After welcoming more than 10,000 guests, this fine-dining restaurant in central Brussels is about to turn the page: there’s still time to dine there Bruxelles Secrète"
+    },
+    {
+      "post_id": "hn_51131020",
+      "source": "hn_algolia",
+      "query_or_channel": "michelin restaurant",
+      "published_date": "2026-12-31",
+      "engagement_total": 1,
+      "text": "fair point - however, there are alternatives. E.g. many wild grasses are edible and were used as \"salads\" for millenia. If youre curious, look it up. In spring, go for a walk, find them, wash them, taste them - most can easily be discerned to not be toxic or potentially dangerous - takes 3 min with a phone. I did it and the taste blew me away. Bitterness, fruityness - a single cm square held more than a pound of broccoli. I'd expect a few notches of this in michelin star restaurants. This, is flavour. E.g. most basic that grows even in london: Ribwort plantain - wiki: \"The leaves can be eaten when very young\" -"
+    },
+    {
+      "post_id": "mstdn_117880425532442317",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-31",
+      "engagement_total": 11,
+      "text": "If you're looking for an easy bake for tonight try my Vegan Sticky Golden Syrup Loaf Cake. It only takes minutes to make the cake batter, then in the oven to bake while you do other things. tinnedtomatoes.com/2021/11/veg an-sticky-golden-syrup-loaf-cake.html If you bake, you probably have all the ingredients too # plantbased # dairyfree # vegan # vegetarian"
+    },
+    {
+      "post_id": "mstdn_117880375553539716",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-31",
+      "engagement_total": 5,
+      "text": "If you're looking for the perfect wee canapé bite to bring in the new year tonight, even if you are at home, try these easy tomato pastry bites. Perfect with a glass of fizz. theveganlunchbox.co.uk/2020/09 /mini-tomato-pastry-bites-for-lunch-boxes.html # plantbased # dairyfree # vegan # vegetarian"
+    },
+    {
+      "post_id": "mstdn_117880339570507412",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-31",
+      "engagement_total": 0,
+      "text": "One resolution for 2027: more bookings from your own website. Start tonight. Type your website address into KwaWingu Scan. In about a minute you get one score out of 100 and a list of what to fix first. Then fix one thing a week. Your first scan is free at scan.kwawingu.com. Happy new year. # newyear # touroperator # hotel # restaurant"
+    },
+    {
+      "post_id": "mstdn_117880189397459158",
+      "source": "mastodon",
+      "query_or_channel": "#veganfood",
+      "published_date": "2026-12-31",
+      "engagement_total": 4,
+      "text": "Preparing home-baked vegan pizza for tonight. 🍕😊🌱 # vegan # veganfood # homemade # baking # pizza # veganpizza"
+    },
+    {
+      "post_id": "mstdn_117879924705285182",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2026-12-31",
+      "engagement_total": 0,
+      "text": "Roasting butternut squash halves with olive oil makes a perfect base for fluffy vegetable broth rice served as a hearty side dish. https:// healthylivingenthusiast.com/ve gan-stuffed-butternut-squash/?ref=mastodon # MeatlessMonday # PlantBased"
+    },
+    {
+      "post_id": "rss_9900578459",
+      "source": "food_rss",
+      "query_or_channel": "Google News Michelin Plant-Based (30d)",
+      "published_date": "2026-12-31",
+      "engagement_total": 0,
+      "text": "The Biggest Restaurant Openings of 2026 Around the World - Haute Living. The Biggest Restaurant Openings of 2026 Around the World Haute Living"
+    },
+    {
+      "post_id": "mstdn_117879786480910043",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-31",
+      "engagement_total": 0,
+      "text": "How to Get an FSSAI License for Swiggy and Zomato Restaurant Registration Planning to sell on Swiggy or Zomato? 🍔 First step: get your FSSAI license. ✅ Basic Registration from ₹100/year (turnover up to ₹1.5 crore) ✅ Choose \"Restaurants\" on FoSCoS, not \"Caterer\" ✅ Keep the same address on every document ✅ No renewal for licenses issued from April 2026 Full guide with documents and steps 👇 https:// officialdigifiling.blogspot.co m/2026/12/how-to-get-fssai-license-for-swiggy-and.html # FSSAI # Swiggy # Zomato # FoodBusiness # Restaurant"
+    },
+    {
+      "post_id": "hn_51129698",
+      "source": "hn_algolia",
+      "query_or_channel": "tasting menu",
+      "published_date": "2026-12-31",
+      "engagement_total": 0,
+      "text": "> Corn, potatoes, and beans — all quite caloric — are also vegetables. So are wheat and rice, to be technical. Not in these kinds of discussions, or, well, really generally at all. So I dispute even the \"technical\" qualification. \"Vegetable\" is only really useful as a sort of culinary term, not a scientific or nutritional one, as you have defined it. Tomato is mostly a vegetable, in cooking, regardless of it being biologically a fruit (or berry). Potato is mostly a starch / carb, and is only a vegetable in niche cases (some Indian dishes, thinly sliced on some pizzas, etc). What you are talking about are grains and legumes (two reasonably distinct categories), but definitely not what anyone"
+    },
+    {
+      "post_id": "hn_51129371",
+      "source": "hn_algolia",
+      "query_or_channel": "tasting menu",
+      "published_date": "2026-12-31",
+      "engagement_total": 7,
+      "text": "What's so ignorant about this? I've used AI to build products in 30 minutes that have served as perfectly viable alternatives to products built by teams of people over the course of years. Just because a large team of people is spending a lot of time on something doesn't mean they're adding a ton of value. For a lot of products, the vast majority of the value lies in a small subset of core features, and the rest is subject to diminishing returns. And for a lot of teams, a huge percentage of time spent is on bureaucracy and communication overhead. Not to mention time spent exploring and tossing potential solutions that ultimately didn't work."
+    },
+    {
       "post_id": "mstdn_117879403182972539",
       "source": "mastodon",
       "query_or_channel": "#restaurant",
@@ -64,6 +400,14 @@
       "published_date": "2026-12-31",
       "engagement_total": 0,
       "text": "Rachel. Roddy’s recipe for white lasagne | A kitchen in Rome. A comforting pasta bake with mushroom bechamel, heaps of cheese and a crusty top In their book Leaves from the Walnut Tree , Ann and Franco Taruschio give two recipes for an 18th-century pasta dish called vincisgrassi , both of which they served at The Walnut Tree Inn , their restaurant near the Black Mountains in Llanddewi Skirrid, about three miles east of Abergavenny. One version of this baroque baked pasta from Franco’s home region of Le Marche includes bacon, beef and chicken liver ragu, and abundant parmesan, while the other calls for sauteed mushrooms, prosciutto and a cream-enriched bechamel, It’s a gorgeous dish and the i"
+    },
+    {
+      "post_id": "mstdn_117879953516655173",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2026-12-31",
+      "engagement_total": 0,
+      "text": "Rhythm of the Wood Restaurant / MAS Architects archdaily.com/1022981/rhythm-o f-the-wood-restaurant-mas-architects"
     },
     {
       "post_id": "mstdn_117878309526866061",
@@ -104,6 +448,14 @@
       "published_date": "2026-12-30",
       "engagement_total": 7,
       "text": "Found myself playing # ItTakesTwo the other day with my wife and - of course - I had to stop to take pictures of the pretty # mushrooms ! It's a fun game if you're into co-op adventures with lots of heart. These probably don't belong in # AWalkADay but I'm tagging them there anyway. It's my tag, I can do what I want with it. Cheers friends. # fungiverse # mushtodon # fungi # mushrooms # virtualphotography # gaming # coopgaming # videogames"
+    },
+    {
+      "post_id": "hn_51123783",
+      "source": "hn_algolia",
+      "query_or_channel": "tasting menu",
+      "published_date": "2026-12-30",
+      "engagement_total": 0,
+      "text": "I would bet that you don't read the Terms of Use for all the items you interact with in your life. By doing so, you are ignorant of the contracts you are making. One might ask, what is wrong with you? Do you care so little for the agreements you make to others that you dont take the time to understand them? Of course this is all silly. What percentage of society over the age of 10 have not broken ToS yearly, weekly or daily? It's got to be close to 0%. No one gives a shit. These corporation never were and never will be bastions of ethics and purity. They will use the asymetry of their power to make you \"agree\" to things and then change what you can do with that product the next day without a"
     },
     {
       "post_id": "lemmy_c_27676389",
