@@ -1,33 +1,33 @@
 {
   "schema_version": "1.0",
-  "exported_at_utc": "2027-01-01T07:05:29.761974+00:00",
+  "exported_at_utc": "2027-01-02T06:35:58.237976+00:00",
   "prompt_version": "v3.0",
-  "pending_count": 254,
-  "archive_total": 2123,
+  "pending_count": 287,
+  "archive_total": 2156,
   "latest_source_telemetry": [
     {
       "source": "hn_algolia",
       "status": "ok",
-      "fetched": 247,
-      "note": "Fetched 247 raw comments across 12 queries (paginated)"
+      "fetched": 155,
+      "note": "Fetched 155 raw comments across 12 queries (paginated)"
     },
     {
       "source": "mastodon",
       "status": "ok",
-      "fetched": 138,
-      "note": "Fetched 138 raw English posts across 6 hashtag(s) (paginated)"
+      "fetched": 121,
+      "note": "Fetched 121 raw English posts across 6 hashtag(s) (paginated)"
     },
     {
       "source": "lemmy",
       "status": "ok",
-      "fetched": 6,
-      "note": "Fetched 6 raw forum posts/comments across 7 queries"
+      "fetched": 14,
+      "note": "Fetched 14 raw forum posts/comments across 7 queries"
     },
     {
       "source": "food_rss",
       "status": "ok",
-      "fetched": 11,
-      "note": "Fetched 11 culinary media items from 4 RSS feed(s)"
+      "fetched": 8,
+      "note": "Fetched 8 culinary media items from 4 RSS feed(s)"
     },
     {
       "source": "youtube",
@@ -49,6 +49,262 @@
     }
   ],
   "posts": [
+    {
+      "post_id": "rss_07f3a7ae27",
+      "source": "food_rss",
+      "query_or_channel": "The Guardian Food",
+      "published_date": "2027-01-02",
+      "engagement_total": 0,
+      "text": "Stosie Madi’s vegan recipe for chickpea kofta, potato and tomato hotpot | The new vegan. Layered savoury dishes are a staple of Lebanese cooking culture, but they can be very time-consuming. This hotpot delivers all the deliciousness of a much more involved meal but without all the hard work Layered savoury dishes are popular family meals on the Lebanese table, as they are in many Mediterranean cooking cultures, from Greek moussaka to Italian lasagne and beyond. The problem with them, though, is that they tend to be quite time-consuming, what with all those different layers of braised veg or mince, bechamel, tomato sauce and all the rest. Well, this one has all the deliciousness of a complex"
+    },
+    {
+      "post_id": "mstdn_117890496492654676",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2027-01-02",
+      "engagement_total": 1,
+      "text": "Peel Fisheries Fish & Fish 6 Christian St, Peel, Isle of Man IM5 1NR, Isle of Man ★★★★☆ google.com/maps/search/?api=1& query=54.07445,-4.65365&query_place_id=ChIJT0mqgaWTY0gRITAuTDmOUkc # food # restaurant"
+    },
+    {
+      "post_id": "mstdn_117890223236205126",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2027-01-02",
+      "engagement_total": 0,
+      "text": "Craving something gingery? 🌱 From zesty tofu stir-fry to iced ginger tea and roselle-kumquat jam, Thai plant-based cooking is full of warming flavor. What's your favorite way to use ginger? 🍜✨ https:// huahinservices.blogspot.com/20 24/06/some-thai-plant-based-dishes-that.html # HuaHin # ThaiFood # VeganRecipes # PlantBased"
+    },
+    {
+      "post_id": "mstdn_117890097536832218",
+      "source": "mastodon",
+      "query_or_channel": "#dining",
+      "published_date": "2027-01-02",
+      "engagement_total": 0,
+      "text": "Seat height 18 in pairs with a 30 in dining table. Plan 24 in between chair centers so elbows and knees have somewhere to go. gableby.com # dining # furniture"
+    },
+    {
+      "post_id": "hn_51155550",
+      "source": "hn_algolia",
+      "query_or_channel": "beyond meat",
+      "published_date": "2027-01-02",
+      "engagement_total": 0,
+      "text": "I'm not the person you asked, but I consider myself to have good taste and I believe most people who've met me would agree. (Though this is awkward to say and feels like tooting my own horn. It's very much a 'trust me' situation; taste is somewhat subjective, and obviously anyone should take a stranger on the Internet with an entire pillar of salt.) First, I'd distinguish between personal taste and societal taste. You can have personal taste without societal taste, but you can't really have societal taste without personal taste. Personal taste is exactly what it says on the tin: how you personally engage with the art, culture, aesthetics, and technology that you have access to. Developing th"
+    },
+    {
+      "post_id": "mstdn_117889634373981733",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2027-01-02",
+      "engagement_total": 0,
+      "text": "Opinion piece argues veganism is the ultimate answer A commentary makes the case that veganism addresses animal welfare, environmental and health concerns, framing plant-based living as a broad solution. https:// nomilkforme.com/news/opinion-p iece-argues-veganism-is-the-ultimate-answer-mydmetot?utm_source=mastodon # vegan # plantbased # vegannews"
+    },
+    {
+      "post_id": "mstdn_117889516350855398",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2027-01-02",
+      "engagement_total": 0,
+      "text": "New vegan restaurant blends New Orleans and Nigerian cuisine Cafe Tanjariné has opened in New Orleans, serving vegan gumbo, po boys and Nigerian flatbread inspired by the founders cultural roots. https:// nomilkforme.com/news/new-vegan -restaurant-blends-new-orleans-and-nigerian-cuisine-mydmfcza?utm_source=mastodon # vegan # plantbased # vegannews"
+    },
+    {
+      "post_id": "mstdn_117889398682007314",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2027-01-02",
+      "engagement_total": 0,
+      "text": "PETA Germany opens entries for Vegan Beauty Award 2027 PETA Germany is accepting applications for its 2027 Vegan Award in the beauty category, recognising vegan cosmetics manufacturers. https:// nomilkforme.com/news/peta-germ any-opens-entries-for-vegan-beauty-award-2027-mydmg3ay?utm_source=mastodon # vegan # plantbased # vegannews"
+    },
+    {
+      "post_id": "mstdn_117889071988950866",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2027-01-01",
+      "engagement_total": 1,
+      "text": "9 Vegan Treats With Classic Sweet Flavor Combinations https:// plantbasednews.org/veganrecipe s/desserts/classic-sweet-flavor-combinations/ # plantbased # food # vegan # veganfood # recipe # recipes # GoVegan # veganism"
+    },
+    {
+      "post_id": "hn_51153329",
+      "source": "hn_algolia",
+      "query_or_channel": "fake meat restaurant",
+      "published_date": "2027-01-01",
+      "engagement_total": 0,
+      "text": "In temple type veggie restaurants you tend to get a preponderance of highly synthetic vegetarian fake meats. Taiwan is the best place for these, Hong Kong has some good long-running restaurants of the same ilk. On the mainland they are typically less well done and I'm not really in to them. However, one very nice exception is a Shanghainese dish known as kaofu (烤麸) which is terrible if done badly but absolutely amazing when done well. Another good Shanghai veggie dish is Shiitake mushroom and wheat gluten noodles (香菇面筋面; xianggu mianjin mian ). Probably hard to find these days, used to be everywhere. Just mentioning in case you find a good Shanghai place in Chongqing (probably exists!). Anot"
+    },
+    {
+      "post_id": "hn_51153326",
+      "source": "hn_algolia",
+      "query_or_channel": "beyond meat",
+      "published_date": "2027-01-01",
+      "engagement_total": 0,
+      "text": "In fairness to Daniel Kokotajlo, he has absolutely not taken that point of view. On the contrary, he has laid out lots of specific ideas and plans to prevent that \"inevitability\", e.g. , and has been active online trying to convince people to act to present this dystopia, e.g. . That said, whether you say it's \"coming from the outside\" or \"we\" have the option to change its course really depends on who the \"we\" is. A lot of people are rightfully feeling so hopeless because, for all intents and purposes, they don't have much ability to change the trajectory beyond common stuff like calling your reps and attending a protest. It's really only a couple thousand people at most that have the abilit"
+    },
+    {
+      "post_id": "mstdn_117888838850099007",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2027-01-01",
+      "engagement_total": 0,
+      "text": "Am Weinberg Restaurant C4F5+FHX, Jan Jonker, Windhoek, Namibia ★★★★☆ google.com/maps/search/?api=1& query=-22.55941,17.08323&query_place_id=ChIJhZBl9s4ECxwR-ZwikJ3GjZw # food # restaurant"
+    },
+    {
+      "post_id": "lemmy_c_27710382",
+      "source": "lemmy",
+      "query_or_channel": "vegan restaurant",
+      "published_date": "2027-01-01",
+      "engagement_total": 42,
+      "text": "#FrederickDouglass #Books I've Read - #Frederick Douglass by #DavidWBlight - #NewerClaude Hacker #News: Newer Claude seems more willing to implement user tracking - #Anthony #Athletics #News: Anthony Colandrea's Late Heroics Lift #Nebraska Over #Florida In ReliaQuest Bowl - #CNN #Health: No Title - #Chef Koudy: Siblings with OREOS be like 😂💀❤️ - #Shanghai #News: CHINA-NEW YEAR'S DAY-MORNING GLOW (CN) - #Virginia #Richmond, #Virginia: Man dead in #NewYear's Day pedestrian crash in Henrico - NDTV #World #News: 90-Year-Old Woman #Books Rs 1700 #Uber Ride, Driver Allegedly Cheats Her Of Rs 25 Lakh - #ABC #News U.S. Headlines: From #Kenya to #SouthKorea to #NewYork #City, crowds ring in 2027 - He"
+    },
+    {
+      "post_id": "lemmy_c_27710359",
+      "source": "lemmy",
+      "query_or_channel": "tasting menu",
+      "published_date": "2027-01-01",
+      "engagement_total": 44,
+      "text": "#Bismarck, #NorthDakota: Stark County commission issues fire emergency, burn ban - #JohnGrisham #Books I've Read - Framed by John Grisham - #AndyHaylers Andy Hayler's #Restaurant Guide: Along the Grand Trunk Road - #Mergersand #Aquisitions #News: 'Stop being a bully'- #Americans protest overnight against #Cuba strikes - #RobinCook #Books I've Read - Bellevue by Robin Cook - Southeast #Asia #News: #UAE expresses solidarity with #Indonesia, conveys condolences to flood victims in Central Sulawesi Province - #Delhi #News: JK Dy CM Surinder Choudhary says Army, Air Force and NDRF involved in Gurez rescue operation - Ohsem #Tech: Synavelle to Unveil Brainwave-Adaptive Earbuds for Restorative Slee"
+    },
+    {
+      "post_id": "lemmy_c_27710336",
+      "source": "lemmy",
+      "query_or_channel": "vegan restaurant",
+      "published_date": "2027-01-01",
+      "engagement_total": 46,
+      "text": "#LIV Set #India: Anshika's Impressive Vocals | #Indian Idol S16 | Romantic Songs | Sign up for #Sony LIV on YouTube - #SirThomas #ByWilliamShakespeare Sir Thomas More By William Shakespeare - Help Scout Blog: 10 Ways to Improve Your Customer Service #Security - #AndyHaylers Andy Hayler's #Restaurant Guide: From White #City to Shoreditch - #Michigan: Can I save thank-you notes for 'me-centered' occassions? - #Deutsche Welle: Почему в Германии не запрещают новогодние фейерверки - The Associated Press: People in #Kyiv share reactions to the 48 hour ceasefire coming to an end - #ReceivesGrant #University of #Nebraska #Omaha #News: #UNO Receives Grant to Develop Next-Generation Imaging Probes for"
+    },
+    {
+      "post_id": "lemmy_c_27710319",
+      "source": "lemmy",
+      "query_or_channel": "fine dining",
+      "published_date": "2027-01-01",
+      "engagement_total": 48,
+      "text": "#AndyHaylers Andy Hayler's #Restaurant Guide: There is real food in Tottenham - # 'Difficult to bear' - #Boise,Idaho: #NewYear brings fresh snow to #Idaho and valley snow chances - # Chess reinvents itself — but at what cost? - Daily Mail: #ElonMusk spotted at Mar-a-Lago NYE bash with son X and Shivon Zilis… just months after she was 'let go' by #Tesla trillionaire - #Fernandes Red Rants: Fernandes and Rashford could achieve something only two legendary Man Utd duos have managed - #Indian #Defense #News: #India Moves Towards Acquiring Five More #Russian S-400 Air Defence Systems - #Planet Virt-Tools: the art of firmware logging - TARSS: KIX 360 debuts on Singtel #TV - #TheGuardian: The best"
+    },
+    {
+      "post_id": "lemmy_c_27710311",
+      "source": "lemmy",
+      "query_or_channel": "vegan restaurant",
+      "published_date": "2027-01-01",
+      "engagement_total": 49,
+      "text": "#AndyHaylers Andy Hayler's #Restaurant Guide: From White #City to Petersham - #TheGuardian #UK #News: Subsidiary of veterinary group ‘unlawfully’ collected direct debits from pet owners, legal filings set out - #Photography: I write about art for a living and these are the top five photography exhibitions you absolutely must see in 2027 - #Soccer #News: What I learned from 'White #Christmas' - #JohnConnollyJr #ABC #News U.S. Headlines: John Connolly Jr., the ex-FBI agent convicted of tipping off 'Whitey' Bulger, dies - #Cyprus: 29 suspected hazardous mine areas in #Cyprus remain uncleared - #TheGuardian – #Health: Death of doctor jailed by #China for criticising traditional medicine sparks g"
+    },
+    {
+      "post_id": "mstdn_117888627710679823",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2027-01-01",
+      "engagement_total": 3,
+      "text": "7 Vegan High-Protein Dips For Easy Sharing https:// plantbasednews.org/veganrecipe s/snacks/vegan-high-protein-dips/ # plantbased # food # vegan # veganfood # recipe # recipes # GoVegan # veganism"
+    },
+    {
+      "post_id": "hn_51152005",
+      "source": "hn_algolia",
+      "query_or_channel": "vegetarian restaurant",
+      "published_date": "2027-01-01",
+      "engagement_total": 1,
+      "text": "I was vegetarian for 14 years, which was one of my original motivations (the main one?) for learning Chinese. Another good local veg dish is fish-fragrant eggplant (鱼香茄子). I highly recommend finding a Xinjiang restaurant (新疆餐馆) and having their naan bread (Chinese call it 'nang bing' 馕饼) with the vegetarian tiger salad ('lao hu cai' 老虎菜) and any eggplant (茄子) dish which is usually excellent. Even better, if you can find a Dai restaurant (傣味餐馆; Tai Lu ethnic group bordering Yunnan and Burma/Laos) which most major cities have so Chongqing would have, you will absolutely love it. Look for bamboo sticky rice, pineapple rice, banana leaf wrapped BBQ dishes (palm heart, golden needle mushrooms, to"
+    },
+    {
+      "post_id": "mstdn_117888486919133808",
+      "source": "mastodon",
+      "query_or_channel": "#mushrooms",
+      "published_date": "2027-01-01",
+      "engagement_total": 3,
+      "text": "What to try in 2027? Experts Explore New Mushroom Which Causes Fairytale-Like Hallucinations Although Lanmaoa asiatica is a recent scientific discovery, the knowledge and use of this psychoactive mushroom may have much deeper ancient roots in Chinese culture. A prominent Daoist text from the 3rd century CE refers to a “flesh spirit mushroom,” which, according to the text, if consumed raw, allows one to “see a little person” and “attain transcendence immediately.” https:// nhmu.utah.edu/articles/experts -explore-new-mushroom-which-causes-fairytale-hallucinations # Mushrooms # Psychedelics"
+    },
+    {
+      "post_id": "hn_51151568",
+      "source": "hn_algolia",
+      "query_or_channel": "beyond meat",
+      "published_date": "2027-01-01",
+      "engagement_total": 0,
+      "text": "Historically (more on this at the end) golf courses were for land development what dance studios, martial arts gyms and massage spas are for commercial space. They're liquid. You can pour them in anywhere no matter how questionable the space because their demands of the space are low and they can be flexible. So a lot of golf courses exist where they do because the site they're on is The Worst(TM) They frequently are build on the brownest of brown fields, and not even the \"good ones\" with lots of pavement and impermeable areas but the bad \"this forest used to be a field behind the old chemical factory and it's an odd shape because all the clean land has bee subdivided off\" ones. Something th"
+    },
+    {
+      "post_id": "hn_51149791",
+      "source": "hn_algolia",
+      "query_or_channel": "michelin restaurant",
+      "published_date": "2027-01-01",
+      "engagement_total": 0,
+      "text": "It’s rough when you fly overseas every weekend to eat at a three star Michelin restaurant. You should try it and you’ll see."
+    },
+    {
+      "post_id": "mstdn_117887879262943581",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2027-01-01",
+      "engagement_total": 6,
+      "text": "Herbivore Haven is now free! 🌱 My vegan recipe app for iPhone, iPad, Mac and Apple Vision Pro: simple ingredients, approachable recipes, favorites synced with iCloud, adjustable servings, metric and imperial, and full VoiceOver support. No ads, no subscriptions. An optional tip jar if it earns a spot in your kitchen. Happy Veganuary! https:// apps.apple.com/app/herbivore-h aven/id6802318199 # Veganuary # Vegan # PlantBased # indiedev # iOSDev # visionOS"
+    },
+    {
+      "post_id": "mstdn_117887844320613026",
+      "source": "mastodon",
+      "query_or_channel": "#mushrooms",
+      "published_date": "2027-01-01",
+      "engagement_total": 2,
+      "text": "Entoloma ferruginans mushroomexpert.com/Entoloma_fe rruginans.html Ecology: Saprobic; growing alone, scattered, or gregariously under coast live oak and other oaks; winter; California. Cap: 5-9 cm; convex to bell-shaped, becoming planoconvex to broadly bell-shaped; sticky when fresh; finely, innately streaked; very dark grayish brown to black when young, becoming dark gray to black with age; the margin not lined. Gills: Narrowly attached to the stem; close or crowded; gray to dark gray at first, becoming pink; short-gills frequent. Stem: 5-8 cm long; 1.5-2.5 cm thick; equal or, more commonly, tapering to base; often with an underground, rooting portion; dry; bald or finely silky; whitish to"
+    },
+    {
+      "post_id": "hn_51149154",
+      "source": "hn_algolia",
+      "query_or_channel": "tasting menu",
+      "published_date": "2027-01-01",
+      "engagement_total": 2,
+      "text": "You can pretty much clone any simple-ish app in minutes now. I asked Claude to create an android app that photographs my food and estimates the calories. It took 60 minutes, and 30 minutess of that was running a slow emulator in the cloud. It then came back with an apk I could install on my phone. I think the \"moat\" if there is one, is taste and testing. i.e. you know the problem domain well (or dog food your own app) and also you do the testing to make sure the app works properly and handles edge cases. However, you need to price appropriately for your domain. If your app costs $5, I might forego the few hours to vibe-code a copy. If it costs $50 (even if on a subscription), I may create my"
+    },
+    {
+      "post_id": "mstdn_117887293333984105",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2027-01-01",
+      "engagement_total": 0,
+      "text": "Everyone saying Luxembourg 🇱🇺 is boring… Meanwhile, me discovering a new hidden gem every week 😅🤷🏻‍♂️ # restaurant # unique # spot # luxembourg # letzebuerg"
+    },
+    {
+      "post_id": "mstdn_117888502098957867",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2027-01-01",
+      "engagement_total": 0,
+      "text": "Sōko Restaurant / CAAM Arquitectos archdaily.com/1028934/soko-res taurant-caam-arquitectos"
+    },
+    {
+      "post_id": "mstdn_117886902405818425",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2027-01-01",
+      "engagement_total": 5,
+      "text": "🍞 While you are off why not have a go at making your own bread? This light rye bloomer is lush and a good one to have a go at baking. I include step by step instructions with photos, tips and a printable recipe. 👇 tinnedtomatoes.com/2019/05/lig ht-rye-bloomer-bread.html ⭐️ # plantbased # dairyfree # vegan # vegetarian"
+    },
+    {
+      "post_id": "mstdn_117886863159153736",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2027-01-01",
+      "engagement_total": 7,
+      "text": "Remember this quick & delicious air fryer garlic bread next time you are making pasta. Lighter than regular garlic bread but so, so good. https:// theveganlunchbox.co.uk/quick-v egan-air-fryer-garlic-bread/ # airfryer # plantbased # dairyfree # vegan # vegetarian"
+    },
+    {
+      "post_id": "mstdn_117886486830075644",
+      "source": "mastodon",
+      "query_or_channel": "#restaurant",
+      "published_date": "2027-01-01",
+      "engagement_total": 0,
+      "text": "Pedlar's Inn Cafe and Restaurant 92 Pedlar's Street, Galle 80000, Sri Lanka ★★★★☆ google.com/maps/search/?api=1& query=5.97501,80.42968&query_place_id=ChIJy9b-v6Zz4ToRugWnWhLsGj8 # food # restaurant"
+    },
+    {
+      "post_id": "mstdn_117886295471320333",
+      "source": "mastodon",
+      "query_or_channel": "#plantbased",
+      "published_date": "2027-01-01",
+      "engagement_total": 1,
+      "text": "For an easy, no fuss, store cupboatd recipe that tastes fresh and delicious it has to be penne arrabiata. tinnedtomatoes.com/2024/04/qui ck-homemade-arrabbiata-pasta.html A winner every time! # plantbased # dairyfree # vegan # vegetarian"
+    },
+    {
+      "post_id": "mstdn_117886181456670792",
+      "source": "mastodon",
+      "query_or_channel": "#veganfood",
+      "published_date": "2027-01-01",
+      "engagement_total": 38,
+      "text": "Happy New year everyone, may 2027 bring you peace, joy and happiness and lots of time and enthusiasm for # makingstuff Here's my full # vegan breakfast to get started 😎 The rainbowplantlife tofu scramble recipe is definitely a keeper. # veganfood # veganuary # veganuary2027"
+    },
     {
       "post_id": "mstdn_117885013131635722",
       "source": "mastodon",
@@ -104,6 +360,14 @@
       "published_date": "2027-01-01",
       "engagement_total": 1,
       "text": "Mining for Green Energy Minerals Impacts Marginalized Communities The global push for rare earth minerals essential to renewable energy and AI is extracting local costs in vulnerable communities. https:// nomilkforme.com/news/mining-fo r-green-energy-minerals-impacts-marginalized-communities-mybt274d?utm_source=mastodon # vegan # plantbased # vegannews"
+    },
+    {
+      "post_id": "rss_f8ecb6ce34",
+      "source": "food_rss",
+      "query_or_channel": "Google News Michelin Plant-Based (30d)",
+      "published_date": "2027-01-01",
+      "engagement_total": 0,
+      "text": "The best restaurants in London you should be booking (Updated January 2027) - Time Out Worldwide. The best restaurants in London you should be booking (Updated January 2027) Time Out Worldwide"
     },
     {
       "post_id": "hn_51140075",
